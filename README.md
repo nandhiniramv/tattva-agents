@@ -35,10 +35,24 @@ with stable segment indices and per-segment timestamp deep links. Out-of-scope i
 problems raise `UpstreamError` (`request_blocked`, `upstream_error`).
 
 ```bash
+# 1. YouTube URL (cache-first; add --capture to use Playwright on cache miss)
 tattva-gateway "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp"           # summary
+tattva-gateway "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp" --capture # Playwright on miss
+tattva-capture-captions "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp"  # standalone saver
 tattva-gateway <url> --check                                                 # pre-flight only
 tattva-gateway <url> --format json --out outputs/i1tZN41VKcE.transcript.json
 tattva-gateway <url> --format text                                           # [mm:ss] lines
+
+# 2. Saved caption JSON (no browser or YouTube request)
+tattva-gateway --from-json path/to/captions.json --url "https://youtu.be/i1tZN41VKcE" \
+  --format json --out outputs/i1tZN41VKcE.transcript.json
+```
+
+Optional Playwright setup for local visible-browser capture:
+
+```bash
+.venv/bin/pip install -e ".[browser]"
+.venv/bin/playwright install chromium
 ```
 
 Exit codes: `0` ok, `2` unsupported input, `3` YouTube/upstream error.

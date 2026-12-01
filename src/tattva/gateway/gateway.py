@@ -13,27 +13,38 @@ Chunking, passage IDs and embeddings belong to the Passage indexer (component 2)
 
 from __future__ import annotations
 
-import html
 import os
-import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from pathlib import Path
+from typing import Any
 
-from tattva.gateway.backends import CaptionBackend, RawSegment
+from tattva.gateway.backends import CaptionBackend
 from tattva.gateway.cache import DEFAULT_CACHE_DIR, TranscriptCache
+from tattva.gateway.caption_saver import save_captions
 from tattva.gateway.errors import ErrorCode, GatewayError, UnsupportedInputError
 from tattva.gateway.metadata import MetadataClient, OEmbedMetadataClient
 from tattva.gateway.models import (
     CaptionAvailability,
     CaptionTrack,
     Transcript,
-    TranscriptSegment,
     VideoMetadata,
 )
+from tattva.gateway.parser import build_segments, clean_text, parse_transcript
 from tattva.gateway.url import extract_video_id
 
 DEFAULT_PREFERRED_CODES: tuple[str, ...] = ("en", "en-US", "en-GB")
-_WS_RE = re.compile(r"\s+")
 _DEFAULT_CACHE: object = object()
+
+CaptionSaverFn = Callable[..., Transcript | Mapping[str, Any]]
+TranscriptParserFn = Callable[..., Transcript]
+
+__all__ = [
+    "DEFAULT_PREFERRED_CODES",
+    "TranscriptGateway",
+    "build_segments",
+    "clean_text",
+    "select_english_track",
+]
 
 
 def select_english_track(
@@ -64,23 +75,6 @@ def select_english_track(
     )
 
 
-def clean_text(text: str) -> str:
-    return _WS_RE.sub(" ", html.unescape(text)).strip()
-
-
-def build_segments(raw: Iterable[RawSegment]) -> list[TranscriptSegment]:
-    cleaned = [
-        (max(0.0, float(r["start"])), max(0.0, float(r["duration"])), clean_text(r["text"]))
-        for r in raw
-    ]
-    cleaned = [c for c in cleaned if c[2]]
-    cleaned.sort(key=lambda c: c[0])  # stable: preserves cue order for equal starts
-    return [
-        TranscriptSegment(index=i, start=round(start, 3), duration=round(dur, 3), text=text)
-        for i, (start, dur, text) in enumerate(cleaned)
-    ]
-
-
 class TranscriptGateway:
     def __init__(
         self,
@@ -90,8 +84,10 @@ class TranscriptGateway:
         cache: TranscriptCache | None | object = _DEFAULT_CACHE,
         allow_generated: bool = True,
         preferred_codes: Sequence[str] = DEFAULT_PREFERRED_CODES,
+        caption_saver: CaptionSaverFn | None = None,
+        parser: TranscriptParserFn | None = None,
     ):
-        if backend is None:
+        if backend is None and caption_saver is None:
             from tattva.gateway.backends import YouTubeTranscriptApiBackend
 
             backend = YouTubeTranscriptApiBackend()
@@ -107,18 +103,23 @@ class TranscriptGateway:
         self.cache = resolved_cache
         self.allow_generated = allow_generated
         self.preferred_codes = tuple(preferred_codes)
+        self.caption_saver = caption_saver
+        self.parser: TranscriptParserFn = parser or parse_transcript
 
     @classmethod
-    def from_env(cls) -> TranscriptGateway:
+    def from_env(cls, *, use_caption_saver: bool | None = None) -> TranscriptGateway:
         allow_generated = os.getenv("TATTVA_ALLOW_GENERATED", "true").lower() not in {
             "0",
             "false",
             "no",
         }
         cache_dir = os.getenv("TATTVA_CACHE_DIR", DEFAULT_CACHE_DIR)
+        if use_caption_saver is None:
+            use_caption_saver = os.getenv("TATTVA_CAPTURE_MODE", "").lower() == "playwright"
         return cls(
             cache=TranscriptCache(cache_dir) if cache_dir else None,
             allow_generated=allow_generated,
+            caption_saver=save_captions if use_caption_saver else None,
         )
 
     # ------------------------------------------------------------------ check
@@ -142,6 +143,11 @@ class TranscriptGateway:
                     available_tracks=[cached.track],
                     message=f"Using cached {kind} English captions ({cached.track.language_code}).",
                 )
+
+        if self.backend is None:
+            from tattva.gateway.backends import YouTubeTranscriptApiBackend
+
+            self.backend = YouTubeTranscriptApiBackend()
 
         try:
             tracks = self.backend.list_tracks(video_id)
@@ -192,8 +198,22 @@ class TranscriptGateway:
         if self.cache and not refresh:
             cached = self.cache.get(video_id)
             if cached is not None and (self.allow_generated or not cached.track.is_generated):
-                return cached
+                return self.parser(cached)
 
+        if self.caption_saver is not None:
+            saved = self.caption_saver(
+                url_or_id,
+                cache=self.cache,
+                allow_generated=self.allow_generated,
+                refresh=refresh,
+                parser=self.parser,
+            )
+            transcript = self.parser(saved, source_url_or_id=url_or_id)
+            if self.cache and not self.cache.has(transcript.video_id):
+                self.cache.put(transcript)
+            return transcript
+
+        assert self.backend is not None
         tracks = self.backend.list_tracks(video_id)
         track = select_english_track(
             tracks, allow_generated=self.allow_generated, preferred_codes=self.preferred_codes
@@ -209,16 +229,55 @@ class TranscriptGateway:
                 video_id=video_id,
             )
 
-        transcript = Transcript(
-            video_id=video_id,
-            source_url=url_or_id.strip(),
-            metadata=self.metadata_client.get(video_id),
-            track=track,
-            segments=segments,
+        transcript = self.parser(
+            Transcript(
+                video_id=video_id,
+                source_url=url_or_id.strip(),
+                metadata=self.metadata_client.get(video_id),
+                track=track,
+                segments=segments,
+            )
         )
         if self.cache:
             self.cache.put(transcript)
         return transcript
+
+    # ------------------------------------------------------------- saved JSON
+    def load_json(
+        self,
+        payload: Path | str | bytes | Mapping[str, Any] | list[Mapping[str, Any]],
+        *,
+        source_url_or_id: str | None = None,
+        save_to_cache: bool = True,
+    ) -> Transcript:
+        """Validate saved caption JSON through the shared parser without contacting YouTube."""
+        transcript = self.parser(payload, source_url_or_id=source_url_or_id)
+        if not self.allow_generated and transcript.track.is_generated:
+            raise UnsupportedInputError(
+                ErrorCode.NO_ENGLISH_CAPTIONS,
+                "Supplied captions are auto-generated and TATTVA_ALLOW_GENERATED=false.",
+                video_id=transcript.video_id,
+            )
+        if save_to_cache and self.cache is not None:
+            self.cache.put(transcript)
+        return transcript
+
+    def ingest(
+        self,
+        source: str | Path,
+        *,
+        source_url_or_id: str | None = None,
+        refresh: bool = False,
+        save_to_cache: bool = True,
+    ) -> Transcript:
+        """Accept either a YouTube URL/ID or a saved caption JSON file path."""
+        if isinstance(source, Path) or (isinstance(source, str) and Path(source).is_file()):
+            return self.load_json(
+                Path(source),
+                source_url_or_id=source_url_or_id,
+                save_to_cache=save_to_cache,
+            )
+        return self.fetch(str(source), refresh=refresh)
 
     # --------------------------------------------------------------- helpers
     def _no_english_error(

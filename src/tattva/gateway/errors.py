@@ -17,7 +17,9 @@ class ErrorCode(StrEnum):
     CAPTIONS_DISABLED = "captions_disabled"
     NO_ENGLISH_CAPTIONS = "no_english_captions"
     EMPTY_TRANSCRIPT = "empty_transcript"
+    INVALID_CAPTION_DATA = "invalid_caption_data"
     REQUEST_BLOCKED = "request_blocked"
+    CAPTURE_BLOCKED = "capture_blocked"
     UPSTREAM_ERROR = "upstream_error"
 
 
@@ -31,7 +33,14 @@ USER_INPUT_ERRORS = frozenset(
         ErrorCode.CAPTIONS_DISABLED,
         ErrorCode.NO_ENGLISH_CAPTIONS,
         ErrorCode.EMPTY_TRANSCRIPT,
+        ErrorCode.INVALID_CAPTION_DATA,
     }
+)
+
+
+SAVED_JSON_HINT = (
+    "To continue without contacting YouTube, save the captions as JSON and run: "
+    "tattva-gateway --from-json <captions.json> --url <youtube-url>"
 )
 
 
