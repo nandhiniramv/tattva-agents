@@ -13,8 +13,9 @@ checks them against the source transcript before publishing (see the capstone de
 | Component | Status |
 |---|---|
 | 1 Transcript gateway (`src/tattva/gateway`) | ✅ implemented + tested |
+| 2 Passage indexer (`src/tattva/indexing`) | ✅ implemented + tested |
 | YouTube MCP server (`src/tattva/mcp`) | ✅ implemented + tested |
-| 2–7 | ⏳ not started |
+| 3–7 | ⏳ not started |
 
 ## Setup
 
@@ -55,6 +56,37 @@ Transcripts are cached locally by default in `data/cache/transcripts/<video_id>.
 `fetch()`, `check_captions()`, and `get_metadata()`—whether via Python, CLI, or MCP—are
 served from the local JSON cache without contacting YouTube again. Pass `refresh=True` /
 `--refresh` to re-download. `content_sha256` identifies the frozen version used in an A/B run.
+
+## Passage indexer (component 2)
+
+The indexer normalizes transcript cues (including removing non-speech captions such as
+`[Music]`), groups words into overlapping passages, and preserves their source segment range,
+timestamps, and YouTube deep links. Passage IDs are deterministic for the same transcript and
+chunking settings. Chroma uses its local default embedding function and persists the collection
+under `data/chroma`; the embedding model is downloaded on first use if it is not cached.
+
+```bash
+tattva-indexer outputs/i1tZN41VKcE.transcript.json
+tattva-indexer outputs/i1tZN41VKcE.transcript.json --persist-dir data/chroma --max-words 120 --overlap-words 20
+```
+
+```python
+from pathlib import Path
+
+from tattva.indexing import ChromaPassageStore, PassageIndexer
+from tattva.gateway import Transcript
+
+transcript = Transcript.model_validate_json(
+    Path("transcript.json").read_text(encoding="utf-8")
+)
+with ChromaPassageStore() as store:
+    passages = PassageIndexer().index(transcript, store)
+    evidence = store.search("What does the speaker say about retrieval?", top_k=5)
+```
+
+Re-indexing a video replaces its old passages after the new passages are stored. Search results
+include the timestamped source span and its citation URL. To use a non-default embedding function,
+pass a Chroma-compatible embedding function to `ChromaPassageStore`.
 
 ## YouTube MCP server
 
