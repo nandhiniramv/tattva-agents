@@ -21,7 +21,6 @@ from mcp.server.mcpserver import MCPServer
 from tattva.gateway.errors import GatewayError
 from tattva.gateway.gateway import TranscriptGateway
 from tattva.gateway.models import Transcript, TranscriptSegment, format_timestamp
-from tattva.gateway.url import extract_video_id
 
 mcp = MCPServer(
     "tattva-youtube",
@@ -79,26 +78,27 @@ def _header(t: Transcript) -> dict[str, Any]:
 
 
 @mcp.tool()
-def check_english_captions(url: str) -> dict[str, Any]:
+def check_english_captions(url: str, refresh: bool = False) -> dict[str, Any]:
     """Check whether a YouTube video has accessible English captions.
 
     Args:
         url: Any YouTube URL (youtu.be, watch?v=, shorts, embed, live) or an 11-char video ID.
+        refresh: bypass the local cache and query YouTube directly.
 
     Returns supported=true with the selected track, or supported=false with an
     error_code (invalid_url, captions_disabled, no_english_captions, ...) and message.
     """
-    return get_gateway().check_captions(url).model_dump(mode="json")
+    return get_gateway().check_captions(url, refresh=refresh).model_dump(mode="json")
 
 
 @mcp.tool()
-def get_video_metadata(url: str) -> dict[str, Any]:
-    """Get title, channel and thumbnail for a YouTube video (no captions required)."""
+def get_video_metadata(url: str, refresh: bool = False) -> dict[str, Any]:
+    """Get title, channel and thumbnail for a YouTube video (uses local cache if available)."""
     try:
-        video_id = extract_video_id(url)
+        metadata = get_gateway().get_metadata(url, refresh=refresh)
     except GatewayError as err:
         return _error(err)
-    return {"ok": True, **get_gateway().metadata_client.get(video_id).model_dump(mode="json")}
+    return {"ok": True, **metadata.model_dump(mode="json")}
 
 
 @mcp.tool()

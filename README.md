@@ -50,9 +50,11 @@ t = gw.fetch("https://youtu.be/i1tZN41VKcE")
 t.segments[0].start, t.segment_url(t.segments[0]), t.content_sha256
 ```
 
-Transcripts are cached (frozen) in `data/cache/transcripts/<video_id>.json`; pass
-`refresh=True` / `--refresh` to re-download. `content_sha256` identifies the frozen version used
-in an A/B run.
+Transcripts are cached locally by default in `data/cache/transcripts/<video_id>.json`
+(for both `TranscriptGateway()` and `TranscriptGateway.from_env()`). Repeat calls to
+`fetch()`, `check_captions()`, and `get_metadata()`—whether via Python, CLI, or MCP—are
+served from the local JSON cache without contacting YouTube again. Pass `refresh=True` /
+`--refresh` to re-download. `content_sha256` identifies the frozen version used in an A/B run.
 
 ## YouTube MCP server
 

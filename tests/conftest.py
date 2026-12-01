@@ -78,4 +78,4 @@ def fake_backend(raw_en):
 
 @pytest.fixture
 def gateway(fake_backend):
-    return TranscriptGateway(fake_backend, metadata_client=NullMetadataClient())
+    return TranscriptGateway(fake_backend, metadata_client=NullMetadataClient(), cache=None)

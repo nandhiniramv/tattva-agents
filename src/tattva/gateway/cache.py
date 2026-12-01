@@ -14,13 +14,30 @@ from pydantic import ValidationError
 
 from tattva.gateway.models import Transcript
 
+DEFAULT_CACHE_DIR = "data/cache/transcripts"
+
 
 class TranscriptCache:
-    def __init__(self, cache_dir: str | os.PathLike[str]):
+    def __init__(self, cache_dir: str | os.PathLike[str] = DEFAULT_CACHE_DIR):
         self.cache_dir = Path(cache_dir)
 
     def path_for(self, video_id: str) -> Path:
         return self.cache_dir / f"{video_id}.json"
+
+    def has(self, video_id: str) -> bool:
+        return self.path_for(video_id).is_file()
+
+    def list_ids(self) -> list[str]:
+        if not self.cache_dir.is_dir():
+            return []
+        return sorted(p.stem for p in self.cache_dir.glob("*.json"))
+
+    def delete(self, video_id: str) -> bool:
+        path = self.path_for(video_id)
+        if not path.exists():
+            return False
+        path.unlink()
+        return True
 
     def get(self, video_id: str) -> Transcript | None:
         path = self.path_for(video_id)

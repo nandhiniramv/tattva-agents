@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     gateway = TranscriptGateway.from_env()
 
     if args.check:
-        result = gateway.check_captions(args.url)
+        result = gateway.check_captions(args.url, refresh=args.refresh)
         print(result.model_dump_json(indent=2))
         return 0 if result.supported else 2
 

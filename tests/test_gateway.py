@@ -139,7 +139,7 @@ def test_fetch_empty_track(gateway):
 
 def test_generated_disabled_by_config(fake_backend):
     gw = TranscriptGateway(
-        fake_backend, metadata_client=NullMetadataClient(), allow_generated=False
+        fake_backend, metadata_client=NullMetadataClient(), cache=None, allow_generated=False
     )
     with pytest.raises(UnsupportedInputError) as exc:
         gw.fetch(EXAMPLE_URL)
@@ -159,16 +159,62 @@ def test_cache_freezes_transcript(fake_backend, tmp_path):
     cache = TranscriptCache(tmp_path)
     gw = TranscriptGateway(fake_backend, metadata_client=NullMetadataClient(), cache=cache)
     first = gw.fetch(EXAMPLE_URL)
-    assert cache.path_for(EXAMPLE_ID).exists()
-    calls = fake_backend.fetch_calls
+    assert cache.has(EXAMPLE_ID)
+    assert cache.list_ids() == [EXAMPLE_ID]
+    list_calls = fake_backend.list_calls
+    fetch_calls = fake_backend.fetch_calls
 
+    # Same video via a different URL form or bare ID never hits YouTube again
     second = gw.fetch(f"https://www.youtube.com/watch?v={EXAMPLE_ID}")
-    assert fake_backend.fetch_calls == calls  # served from cache
-    assert second.content_sha256 == first.content_sha256
+    third = gw.fetch(EXAMPLE_ID)
+    assert fake_backend.list_calls == list_calls
+    assert fake_backend.fetch_calls == fetch_calls
+    assert second.content_sha256 == first.content_sha256 == third.content_sha256
     assert second.segments == first.segments
 
+    # check_captions also uses the local cache instead of hitting YouTube
+    check = gw.check_captions(EXAMPLE_URL)
+    assert check.supported
+    assert "cached" in check.message
+    assert fake_backend.list_calls == list_calls
+
     gw.fetch(EXAMPLE_URL, refresh=True)
-    assert fake_backend.fetch_calls == calls + 1
+    assert fake_backend.fetch_calls == fetch_calls + 1
+
+    assert cache.delete(EXAMPLE_ID) is True
+    assert cache.delete(EXAMPLE_ID) is False
+    assert not cache.has(EXAMPLE_ID)
+
+
+def test_default_gateway_caches_locally(fake_backend, tmp_path, monkeypatch):
+    monkeypatch.setenv("TATTVA_CACHE_DIR", str(tmp_path))
+    gw = TranscriptGateway(fake_backend, metadata_client=NullMetadataClient())
+    assert gw.cache is not None
+    gw.fetch(EXAMPLE_URL)
+    gw.fetch(EXAMPLE_URL)
+    assert fake_backend.list_calls == 1
+    assert fake_backend.fetch_calls == 1
+
+
+def test_metadata_uses_local_cache(fake_backend, tmp_path):
+    class CountingMetadataClient:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, video_id):
+            self.calls += 1
+            return VideoMetadata(video_id=video_id, title="Cached Title")
+
+    meta_client = CountingMetadataClient()
+    gw = TranscriptGateway(
+        fake_backend, metadata_client=meta_client, cache=TranscriptCache(tmp_path)
+    )
+    gw.fetch(EXAMPLE_URL)
+    assert meta_client.calls == 1
+
+    meta = gw.get_metadata(EXAMPLE_URL)
+    assert meta.title == "Cached Title"
+    assert meta_client.calls == 1  # served from cache, no duplicate oEmbed call
 
 
 def test_corrupt_cache_is_a_miss(tmp_path):

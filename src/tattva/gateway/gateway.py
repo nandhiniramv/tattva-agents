@@ -19,14 +19,21 @@ import re
 from collections.abc import Iterable, Sequence
 
 from tattva.gateway.backends import CaptionBackend, RawSegment
-from tattva.gateway.cache import TranscriptCache
+from tattva.gateway.cache import DEFAULT_CACHE_DIR, TranscriptCache
 from tattva.gateway.errors import ErrorCode, GatewayError, UnsupportedInputError
 from tattva.gateway.metadata import MetadataClient, OEmbedMetadataClient
-from tattva.gateway.models import CaptionAvailability, CaptionTrack, Transcript, TranscriptSegment
+from tattva.gateway.models import (
+    CaptionAvailability,
+    CaptionTrack,
+    Transcript,
+    TranscriptSegment,
+    VideoMetadata,
+)
 from tattva.gateway.url import extract_video_id
 
 DEFAULT_PREFERRED_CODES: tuple[str, ...] = ("en", "en-US", "en-GB")
 _WS_RE = re.compile(r"\s+")
+_DEFAULT_CACHE: object = object()
 
 
 def select_english_track(
@@ -80,7 +87,7 @@ class TranscriptGateway:
         backend: CaptionBackend | None = None,
         *,
         metadata_client: MetadataClient | None = None,
-        cache: TranscriptCache | None = None,
+        cache: TranscriptCache | None | object = _DEFAULT_CACHE,
         allow_generated: bool = True,
         preferred_codes: Sequence[str] = DEFAULT_PREFERRED_CODES,
     ):
@@ -88,9 +95,16 @@ class TranscriptGateway:
             from tattva.gateway.backends import YouTubeTranscriptApiBackend
 
             backend = YouTubeTranscriptApiBackend()
+        if cache is _DEFAULT_CACHE:
+            cache_dir = os.getenv("TATTVA_CACHE_DIR", DEFAULT_CACHE_DIR)
+            resolved_cache: TranscriptCache | None = (
+                TranscriptCache(cache_dir) if cache_dir else None
+            )
+        else:
+            resolved_cache = cache  # type: ignore[assignment]
         self.backend = backend
         self.metadata_client = metadata_client or OEmbedMetadataClient()
-        self.cache = cache
+        self.cache = resolved_cache
         self.allow_generated = allow_generated
         self.preferred_codes = tuple(preferred_codes)
 
@@ -101,14 +115,14 @@ class TranscriptGateway:
             "false",
             "no",
         }
-        cache_dir = os.getenv("TATTVA_CACHE_DIR", "data/cache/transcripts")
+        cache_dir = os.getenv("TATTVA_CACHE_DIR", DEFAULT_CACHE_DIR)
         return cls(
             cache=TranscriptCache(cache_dir) if cache_dir else None,
             allow_generated=allow_generated,
         )
 
     # ------------------------------------------------------------------ check
-    def check_captions(self, url_or_id: str) -> CaptionAvailability:
+    def check_captions(self, url_or_id: str, *, refresh: bool = False) -> CaptionAvailability:
         """Pre-flight: never raises; returns ``supported=False`` with a reason instead."""
         try:
             video_id = extract_video_id(url_or_id)
@@ -116,6 +130,19 @@ class TranscriptGateway:
             return CaptionAvailability(
                 video_id="", supported=False, error_code=err.code.value, message=err.message
             )
+
+        if self.cache and not refresh:
+            cached = self.cache.get(video_id)
+            if cached is not None and (self.allow_generated or not cached.track.is_generated):
+                kind = "auto-generated" if cached.track.is_generated else "manually-created"
+                return CaptionAvailability(
+                    video_id=video_id,
+                    supported=True,
+                    selected_track=cached.track,
+                    available_tracks=[cached.track],
+                    message=f"Using cached {kind} English captions ({cached.track.language_code}).",
+                )
+
         try:
             tracks = self.backend.list_tracks(video_id)
         except GatewayError as err:
@@ -147,6 +174,16 @@ class TranscriptGateway:
             message=f"Using {kind} English captions ({track.language_code}).",
         )
 
+    # --------------------------------------------------------------- metadata
+    def get_metadata(self, url_or_id: str, *, refresh: bool = False) -> VideoMetadata:
+        """Return video metadata, using the local cache if the video was already fetched."""
+        video_id = extract_video_id(url_or_id)
+        if self.cache and not refresh:
+            cached = self.cache.get(video_id)
+            if cached is not None:
+                return cached.metadata
+        return self.metadata_client.get(video_id)
+
     # ------------------------------------------------------------------ fetch
     def fetch(self, url_or_id: str, *, refresh: bool = False) -> Transcript:
         """Return a validated English ``Transcript`` or raise ``GatewayError``."""
@@ -154,7 +191,7 @@ class TranscriptGateway:
 
         if self.cache and not refresh:
             cached = self.cache.get(video_id)
-            if cached is not None:
+            if cached is not None and (self.allow_generated or not cached.track.is_generated):
                 return cached
 
         tracks = self.backend.list_tracks(video_id)
