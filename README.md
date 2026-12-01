@@ -1,2 +1,96 @@
 # tattva-agents
-This is the project tattva
+
+**Tattva** turns an English-captioned YouTube video into structured, timestamp-linked notes and
+checks them against the source transcript before publishing (see the capstone design doc).
+
+```
+1 Transcript gateway → 2 Passage indexer → 3 Notes generator → 4 Evidence retriever
+   → 5 Notes evaluator → 6 Quality gate + revision (retry once) → 7 Markdown publisher
+```
+
+## Status
+
+| Component | Status |
+|---|---|
+| 1 Transcript gateway (`src/tattva/gateway`) | ✅ implemented + tested |
+| YouTube MCP server (`src/tattva/mcp`) | ✅ implemented + tested |
+| 2–7 | ⏳ not started |
+
+## Setup
+
+```bash
+python3.12 -m venv .venv            # Python 3.11–3.13 (not 3.15 yet: wheels lag)
+.venv/bin/pip install -e ".[dev]"
+cp .env.example .env                # optional: proxy / cache settings
+```
+
+## Transcript gateway (component 1)
+
+Resolves any YouTube URL form → checks for an **English** caption track (manual preferred over
+auto-generated; translations never used) → returns a validated, frozen `Transcript` contract
+with stable segment indices and per-segment timestamp deep links. Out-of-scope inputs raise
+`UnsupportedInputError` with a stable `ErrorCode` (`invalid_url`, `captions_disabled`,
+`no_english_captions`, `video_unavailable`, `age_restricted`, `empty_transcript`); YouTube
+problems raise `UpstreamError` (`request_blocked`, `upstream_error`).
+
+```bash
+tattva-gateway "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp"           # summary
+tattva-gateway <url> --check                                                 # pre-flight only
+tattva-gateway <url> --format json --out outputs/i1tZN41VKcE.transcript.json
+tattva-gateway <url> --format text                                           # [mm:ss] lines
+```
+
+Exit codes: `0` ok, `2` unsupported input, `3` YouTube/upstream error.
+
+```python
+from tattva.gateway import TranscriptGateway, UnsupportedInputError
+
+gw = TranscriptGateway.from_env()
+t = gw.fetch("https://youtu.be/i1tZN41VKcE")
+t.segments[0].start, t.segment_url(t.segments[0]), t.content_sha256
+```
+
+Transcripts are cached (frozen) in `data/cache/transcripts/<video_id>.json`; pass
+`refresh=True` / `--refresh` to re-download. `content_sha256` identifies the frozen version used
+in an A/B run.
+
+## YouTube MCP server
+
+Tools: `check_english_captions`, `get_video_metadata`, `get_transcript` (paged, text or
+segments), `get_transcript_window` (verify a timestamp citation), `search_transcript` (lexical).
+
+```bash
+tattva-youtube-mcp        # stdio transport
+```
+
+MCP client config (Antigravity / Claude Desktop / Cursor style):
+
+```json
+{
+  "mcpServers": {
+    "tattva-youtube": {
+      "command": "/ABS/PATH/tattva-agents/.venv/bin/tattva-youtube-mcp",
+      "env": { "TATTVA_CACHE_DIR": "/ABS/PATH/tattva-agents/data/cache/transcripts" }
+    }
+  }
+}
+```
+
+> The LangGraph pipeline calls `TranscriptGateway` directly rather than through MCP, matching
+> the design's "bounded correction, no unrestricted agent tool use". MCP is for interactive
+> use, debugging, and benchmark annotation.
+
+## Tests
+
+```bash
+.venv/bin/pytest            # offline unit tests (fake backend)
+.venv/bin/pytest -m live    # hits real YouTube with the example video
+.venv/bin/ruff check src tests
+```
+
+## Failure log / design pivots
+
+- `mcp` 2.x renamed `FastMCP` → `MCPServer`; server targets `mcp>=2.3`.
+- Auto-generated captions contain inline tags like `[music]`; the gateway keeps them verbatim
+  (lossless) — stripping belongs in the Passage indexer's normalisation.
+- YouTube blocks most cloud/datacenter IPs: configure a proxy in `.env` for CI/servers.
