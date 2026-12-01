@@ -66,6 +66,23 @@ class ChromaPassageStore:
         if stale_ids:
             self._collection.delete(ids=stale_ids)
 
+    def get_video_passages(self, video_id: str) -> list[Passage]:
+        """Return all stored passages for ``video_id`` in timestamp order."""
+        result = self._collection.get(
+            where={"video_id": video_id},
+            include=["documents", "metadatas"],
+        )
+        ids = result.get("ids") or []
+        documents = result.get("documents") or []
+        metadatas = result.get("metadatas") or []
+        passages = [
+            Passage(id=passage_id, text=document, **metadata)
+            for passage_id, document, metadata in zip(ids, documents, metadatas, strict=True)
+            if document is not None and metadata is not None
+        ]
+        passages.sort(key=lambda p: (p.start_seconds, p.segment_start_index, p.id))
+        return passages
+
     def search(
         self,
         query: str,

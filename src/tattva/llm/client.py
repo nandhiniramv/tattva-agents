@@ -1,0 +1,238 @@
+"""LiteLLM-backed model adapter isolating Ollama/Qwen (or OpenAI/Gemini) calls.
+
+All downstream components depend on the small ``LLMClient`` protocol so offline
+unit tests can inject a deterministic fake without touching Ollama or network.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from typing import Any, Literal, Protocol, TypeVar
+
+from pydantic import BaseModel, ValidationError
+
+from tattva.observability import traceable
+
+DEFAULT_LLM_MODEL = "ollama/qwen2.5:7b-instruct"
+DEFAULT_OLLAMA_BASE = "http://localhost:11434"
+DEFAULT_OLLAMA_NUM_CTX = 8192
+
+TModel = TypeVar("TModel", bound=BaseModel)
+
+_CODE_FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL | re.IGNORECASE)
+
+
+class LLMError(RuntimeError):
+    """Raised when the LLM call fails or returns invalid structured output."""
+
+
+class LLMTimeoutError(LLMError):
+    """Raised when the LLM call times out."""
+
+
+class LLMTruncatedError(LLMError):
+    """Raised when the LLM output was cut off before completing valid JSON."""
+
+
+class LLMMessage(BaseModel):
+    role: Literal["system", "user", "assistant"]
+    content: str
+
+
+class LLMResponse(BaseModel):
+    content: str
+    model: str
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    finish_reason: str | None = None
+
+
+class LLMClient(Protocol):
+    model: str
+
+    def complete(
+        self,
+        messages: list[LLMMessage],
+        *,
+        temperature: float = 0.0,
+        json_mode: bool = False,
+        max_tokens: int | None = None,
+    ) -> LLMResponse: ...
+
+    def complete_structured(
+        self,
+        messages: list[LLMMessage],
+        response_model: type[TModel],
+        *,
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        max_json_retries: int = 1,
+    ) -> TModel: ...
+
+
+def extract_json_object(raw_text: str) -> str:
+    """Extract a JSON object/array string from raw model output (stripping markdown fences)."""
+    text = raw_text.strip()
+    if not text:
+        raise ValueError("Model returned empty text")
+
+    fence = _CODE_FENCE_RE.search(text)
+    if fence:
+        text = fence.group(1).strip()
+
+    # If the model wrapped JSON in prose, slice from first '{' to last '}'.
+    if not text.startswith(("{", "[")):
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end > start:
+            text = text[start : end + 1]
+    return text
+
+
+class LiteLLMClient:
+    """LiteLLM wrapper defaulting to local Ollama/Qwen."""
+
+    def __init__(
+        self,
+        model: str | None = None,
+        *,
+        api_base: str | None = None,
+        timeout: float = 300.0,
+    ):
+        self.model = model or os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
+        if api_base is not None:
+            self.api_base: str | None = api_base
+        elif self.model.startswith(("ollama/", "ollama_chat/")):
+            self.api_base = os.getenv("OLLAMA_API_BASE", DEFAULT_OLLAMA_BASE)
+        else:
+            self.api_base = None
+        self.timeout = timeout
+
+    @classmethod
+    def from_env(cls, *, role: Literal["generator", "judge"] = "generator") -> LiteLLMClient:
+        env_var = "TATTVA_JUDGE_MODEL" if role == "judge" else "TATTVA_LLM_MODEL"
+        model = os.getenv(env_var) or os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
+        return cls(model=model)
+
+    @traceable(name="litellm.complete", run_type="llm")
+    def complete(
+        self,
+        messages: list[LLMMessage],
+        *,
+        temperature: float = 0.0,
+        json_mode: bool = False,
+        max_tokens: int | None = 4096,
+    ) -> LLMResponse:
+        import litellm
+
+        is_ollama = self.model.startswith(("ollama/", "ollama_chat/"))
+        # Prefer Ollama's /api/chat endpoint so chat stop tokens work reliably.
+        litellm_model = (
+            f"ollama_chat/{self.model.removeprefix('ollama/')}"
+            if self.model.startswith("ollama/")
+            else self.model
+        )
+
+        kwargs: dict[str, Any] = {
+            "model": litellm_model,
+            "messages": [m.model_dump() for m in messages],
+            "temperature": temperature,
+            "timeout": self.timeout,
+        }
+        if max_tokens is not None:
+            kwargs["max_tokens"] = max_tokens
+        if self.api_base:
+            kwargs["api_base"] = self.api_base
+        if is_ollama:
+            num_ctx = int(os.getenv("TATTVA_OLLAMA_NUM_CTX", str(DEFAULT_OLLAMA_NUM_CTX)))
+            kwargs["num_ctx"] = num_ctx
+        if json_mode:
+            kwargs["response_format"] = {"type": "json_object"}
+
+        try:
+            resp = litellm.completion(**kwargs)
+        except Exception as exc:  # noqa: BLE001
+            raw_name = self.model.removeprefix("ollama_chat/").removeprefix("ollama/")
+            hint = (
+                f" (Is Ollama running at {self.api_base}? Try: `ollama serve` and "
+                f"`ollama pull {raw_name}`)"
+                if is_ollama
+                else ""
+            )
+            msg = f"LLM call to {self.model!r} failed: {exc}{hint}"
+            is_timeout = isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.lower()
+            if is_timeout or "timed out" in str(exc).lower():
+                raise LLMTimeoutError(msg) from exc
+            raise LLMError(msg) from exc
+
+        choice = resp.choices[0]
+        content = choice.message.content or ""
+        finish_reason = getattr(choice, "finish_reason", None)
+        usage = getattr(resp, "usage", None)
+        return LLMResponse(
+            content=content,
+            model=getattr(resp, "model", None) or self.model,
+            prompt_tokens=getattr(usage, "prompt_tokens", None),
+            completion_tokens=getattr(usage, "completion_tokens", None),
+            finish_reason=finish_reason,
+        )
+
+    def complete_structured(
+        self,
+        messages: list[LLMMessage],
+        response_model: type[TModel],
+        *,
+        temperature: float = 0.0,
+        max_tokens: int | None = None,
+        max_json_retries: int = 1,
+    ) -> TModel:
+        """Call the model in JSON mode and validate against ``response_model``."""
+        conversation = list(messages)
+        last_error: Exception | None = None
+        was_truncated = False
+
+        for attempt in range(max_json_retries + 1):
+            resp = self.complete(
+                conversation,
+                temperature=temperature,
+                json_mode=True,
+                max_tokens=max_tokens,
+            )
+            if resp.finish_reason == "length":
+                was_truncated = True
+            try:
+                json_text = extract_json_object(resp.content)
+                data = json.loads(json_text)
+                return response_model.model_validate(data)
+            except (ValueError, json.JSONDecodeError, ValidationError) as exc:
+                last_error = exc
+                if isinstance(exc, json.JSONDecodeError) and (
+                    "unterminated" in exc.msg.lower() or exc.pos >= max(0, len(exc.doc) - 2)
+                ):
+                    was_truncated = True
+                if was_truncated:
+                    raise LLMTruncatedError(
+                        f"Model {self.model!r} truncated {response_model.__name__} JSON "
+                        f"(max_tokens={max_tokens}): {exc}"
+                    ) from exc
+                if attempt >= max_json_retries:
+                    break
+                conversation = [
+                    *conversation,
+                    LLMMessage(role="assistant", content=resp.content),
+                    LLMMessage(
+                        role="user",
+                        content=(
+                            "Your previous response did not match the required JSON schema.\n"
+                            f"Validation error: {exc}\n"
+                            "Return ONLY a valid JSON object matching the schema, with no prose."
+                        ),
+                    ),
+                ]
+
+        raise LLMError(
+            f"Model {self.model!r} failed to produce valid {response_model.__name__} JSON "
+            f"after {max_json_retries + 1} attempt(s): {last_error}"
+        ) from last_error

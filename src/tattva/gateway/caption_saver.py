@@ -269,6 +269,44 @@ def capture_youtube_captions_playwright(
                         track_label = current_label
                         is_generated = bool(_AUTO_GENERATED_RE.search(current_label))
 
+                # Scroll the transcript panel to the bottom so lazy-loaded tail cues
+                # on long (>1 hr) videos are rendered before extraction.
+                stable_rounds = 0
+                prev_count = segments_locator.count()
+                for _ in range(25):
+                    scrolled = page.evaluate(
+                        """() => {
+                            const panel = document.querySelector(
+                                'ytd-engagement-panel-section-list-renderer'
+                                + '[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"]'
+                            );
+                            const targets = [
+                                panel && panel.querySelector('#segments-container'),
+                                panel && panel.querySelector('#content'),
+                                panel && panel.querySelector(
+                                    'ytd-transcript-segment-list-renderer'
+                                ),
+                                document.querySelector('#segments-container'),
+                            ].filter(Boolean);
+                            let moved = false;
+                            for (const el of targets) {
+                                const before = el.scrollTop;
+                                el.scrollTop = el.scrollHeight;
+                                if (el.scrollTop !== before) moved = true;
+                            }
+                            return moved;
+                        }"""
+                    )
+                    page.wait_for_timeout(350)
+                    curr_count = segments_locator.count()
+                    if curr_count > prev_count:
+                        prev_count = curr_count
+                        stable_rounds = 0
+                    else:
+                        stable_rounds += 1
+                        if not scrolled or stable_rounds >= 2:
+                            break
+
                 # Extract visible timestamps and caption text in DOM order.
                 raw_segments: list[dict[str, Any]] = page.evaluate(
                     """() => {

@@ -294,6 +294,21 @@ def test_supplied_json_missing_video_id_reports_how_to_pass_url(tmp_path):
     assert "--url" in exc_info.value.message
 
 
+def test_supplied_json_conflicting_url_raises_invalid_caption_data(tmp_path):
+    saved_file = tmp_path / "mismatched.json"
+    saved_file.write_text(json.dumps(_captured_payload(EXAMPLE_ID)), encoding="utf-8")
+
+    gw = TranscriptGateway(
+        cache=TranscriptCache(tmp_path / "cache"),
+        metadata_client=NullMetadataClient(),
+        caption_saver=lambda *a, **kw: pytest.fail("Should not launch browser"),
+    )
+    with pytest.raises(UnsupportedInputError) as exc_info:
+        gw.load_json(saved_file, source_url_or_id="https://youtu.be/OYvlznJ4IZQ")
+    assert exc_info.value.code is ErrorCode.INVALID_CAPTION_DATA
+    assert "does not match" in exc_info.value.message
+
+
 # ----------------------------------------------------------------- CLI integration
 
 

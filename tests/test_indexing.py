@@ -109,3 +109,31 @@ def test_chroma_store_persists_timestamp_metadata_and_replaces_old_version(tmp_p
         persisted_matches = reopened.search("updated version", video_id=updated_transcript.video_id)
 
     assert [match.passage.id for match in persisted_matches] == [updated[0].id]
+
+
+def test_chroma_get_video_passages_orders_and_isolates_videos(tmp_path):
+    ef = _FakeEmbeddingFunction()
+    t1 = make_transcript(["alpha one two three", "beta four five six"])
+    t2 = Transcript(
+        video_id="otherVid001",
+        source_url="https://youtu.be/otherVid001",
+        metadata=VideoMetadata(video_id="otherVid001", title="Other"),
+        track=CaptionTrack(language_code="en", language="English", is_generated=False),
+        segments=[TranscriptSegment(index=0, start=0.0, duration=3.0, text="gamma seven eight")],
+    )
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        p1 = PassageIndexer(max_words=4, overlap_words=0).index(t1, store)
+        p2 = PassageIndexer(max_words=4, overlap_words=0).index(t2, store)
+
+        loaded_t1 = store.get_video_passages(t1.video_id)
+        loaded_t2 = store.get_video_passages(t2.video_id)
+        loaded_missing = store.get_video_passages("notIndexed1")
+
+        assert [p.id for p in loaded_t1] == [p.id for p in p1]
+        assert [p.start_seconds for p in loaded_t1] == sorted(p.start_seconds for p in loaded_t1)
+        assert [p.id for p in loaded_t2] == [p.id for p in p2]
+        assert loaded_missing == []
+
+        # Replacing with empty passages (e.g. noise-only transcript) clears stale passages cleanly
+        store.replace_video_passages(t2.video_id, [])
+        assert store.get_video_passages(t2.video_id) == []
