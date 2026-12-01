@@ -16,6 +16,7 @@ dependencies = [
   "pydantic>=2.7",
   "youtube-transcript-api>=1.2,<2",
   "mcp>=2.3,<3",
+  "chromadb>=1.5,<2",
 ]
 
 [project.optional-dependencies]
@@ -24,6 +25,7 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
 [project.scripts]
 tattva-gateway = "tattva.gateway.cli:main"
 tattva-youtube-mcp = "tattva.mcp.youtube_server:main"
+tattva-indexer = "tattva.indexing.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tattva"]

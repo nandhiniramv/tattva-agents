@@ -1,0 +1,111 @@
+from __future__ import annotations
+
+import pytest
+from chromadb.api.types import Documents, EmbeddingFunction, Embeddings
+
+from tattva.gateway.models import CaptionTrack, Transcript, TranscriptSegment, VideoMetadata
+from tattva.indexing import ChromaPassageStore, PassageIndexer, normalize_text
+
+
+def make_transcript(texts: list[str]) -> Transcript:
+    video_id = "i1tZN41VKcE"
+    segments = [
+        TranscriptSegment(index=index, start=index * 2, duration=1, text=text)
+        for index, text in enumerate(texts)
+    ]
+    return Transcript(
+        video_id=video_id,
+        source_url=f"https://youtu.be/{video_id}",
+        metadata=VideoMetadata(video_id=video_id),
+        track=CaptionTrack(language_code="en", language="English", is_generated=False),
+        segments=segments,
+    )
+
+
+def test_normalize_text_removes_non_speech_cues_and_decodes_entities():
+    assert normalize_text("[Music]  A &amp; B\n[applause]") == "A & B"
+
+
+def test_build_passages_preserves_timestamps_and_stable_ids():
+    transcript = make_transcript(["[Music]", "First &amp; useful idea."])
+    indexer = PassageIndexer(max_words=3, overlap_words=1)
+
+    first = indexer.build(transcript)
+    again = indexer.build(transcript)
+
+    assert [passage.text for passage in first] == ["First & useful", "useful idea."]
+    assert first[0].text == "First & useful"
+    assert first[0].id == again[0].id
+    assert first[0].start_seconds == 2
+    assert first[0].end_seconds == 3
+    assert first[0].segment_start_index == first[0].segment_end_index == 1
+    assert first[0].timestamp_url.endswith("&t=2s")
+    assert first[0].source_url == transcript.source_url
+    assert first[0].transcript_sha256 == transcript.content_sha256
+    assert [passage.id for passage in first] == [passage.id for passage in again]
+
+
+def test_build_passages_overlap_words_and_retain_source_segment_ranges():
+    transcript = make_transcript(["one two three", "four five six"])
+    passages = PassageIndexer(max_words=4, overlap_words=1).build(transcript)
+
+    assert [passage.text for passage in passages] == ["one two three four", "four five six"]
+    assert passages[0].segment_start_index == 0
+    assert passages[0].segment_end_index == 1
+    assert passages[1].segment_start_index == 1
+
+
+@pytest.mark.parametrize(
+    ("max_words", "overlap_words"),
+    [(0, 0), (3, -1), (3, 3)],
+)
+def test_invalid_chunk_settings_are_rejected(max_words, overlap_words):
+    with pytest.raises(ValueError):
+        PassageIndexer(max_words=max_words, overlap_words=overlap_words)
+
+
+def test_empty_normalized_transcript_builds_no_passages():
+    assert PassageIndexer().build(make_transcript(["[Music]", "[Applause]"])) == []
+
+
+class _FakeEmbeddingFunction(EmbeddingFunction[Documents]):
+    def __init__(self) -> None:
+        pass
+
+    def __call__(self, input: Documents) -> Embeddings:
+        return [[float(len(text)), float(sum(map(ord, text)) % 997)] for text in input]
+
+    @staticmethod
+    def name() -> str:
+        return "tattva-test-embedding"
+
+    @staticmethod
+    def build_from_config(config: dict) -> _FakeEmbeddingFunction:
+        return _FakeEmbeddingFunction()
+
+    def get_config(self) -> dict:
+        return {}
+
+
+def test_chroma_store_persists_timestamp_metadata_and_replaces_old_version(tmp_path):
+    embedding_function = _FakeEmbeddingFunction()
+    store = ChromaPassageStore(tmp_path, embedding_function=embedding_function)
+    first_transcript = make_transcript(["first version"])
+    first = PassageIndexer().index(first_transcript, store)
+
+    initial_matches = store.search("first version", video_id=first_transcript.video_id)
+    assert len(initial_matches) == 1
+    assert initial_matches[0].passage.timestamp_url == first[0].timestamp_url
+
+    updated_transcript = make_transcript(["updated version"])
+    updated = PassageIndexer().index(updated_transcript, store)
+    matches = store.search("updated version", video_id=updated_transcript.video_id)
+
+    assert [match.passage.id for match in matches] == [updated[0].id]
+    assert matches[0].passage.text == "updated version"
+    store.close()
+
+    with ChromaPassageStore(tmp_path, embedding_function=embedding_function) as reopened:
+        persisted_matches = reopened.search("updated version", video_id=updated_transcript.video_id)
+
+    assert [match.passage.id for match in persisted_matches] == [updated[0].id]
