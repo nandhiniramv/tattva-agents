@@ -127,6 +127,7 @@ class LiteLLMClient:
     ) -> LLMResponse:
         import litellm
 
+        litellm.drop_params = True
         is_ollama = self.model.startswith(("ollama/", "ollama_chat/"))
         # Prefer Ollama's /api/chat endpoint so chat stop tokens work reliably.
         litellm_model = (
