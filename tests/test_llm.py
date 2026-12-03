@@ -70,7 +70,9 @@ def test_complete_streams_and_records_model_ttft_and_chunk_counts(monkeypatch):
         ),
         SimpleNamespace(
             model="served-model",
-            choices=[SimpleNamespace(delta=SimpleNamespace(content=" world"), finish_reason="stop")],
+            choices=[
+                SimpleNamespace(delta=SimpleNamespace(content=" world"), finish_reason="stop")
+            ],
             usage=SimpleNamespace(prompt_tokens=7, completion_tokens=2),
         ),
     ]
