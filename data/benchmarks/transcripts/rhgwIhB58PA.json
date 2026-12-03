@@ -1,0 +1,2651 @@
+{
+  "schema_version": "1.0",
+  "video_id": "rhgwIhB58PA",
+  "source_url": "https://www.youtube.com/watch?v=rhgwIhB58PA",
+  "metadata": {
+    "video_id": "rhgwIhB58PA",
+    "title": "The Biggest Myth In Education",
+    "channel": "Veritasium",
+    "channel_url": "https://www.youtube.com/@veritasium",
+    "thumbnail_url": "https://i.ytimg.com/vi/rhgwIhB58PA/hqdefault.jpg",
+    "url": "https://www.youtube.com/watch?v=rhgwIhB58PA"
+  },
+  "track": {
+    "language_code": "en",
+    "language": "English",
+    "is_generated": false,
+    "is_translatable": true,
+    "is_english": true
+  },
+  "segments": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "duration": 1.987,
+      "text": "- This video is about learning styles.",
+      "end": 1.987
+    },
+    {
+      "index": 1,
+      "start": 1.987,
+      "duration": 1.963,
+      "text": "What kind of learner are you?",
+      "end": 3.95
+    },
+    {
+      "index": 2,
+      "start": 3.95,
+      "duration": 1.11,
+      "text": "- Oh yeah, I'm a visual person",
+      "end": 5.06
+    },
+    {
+      "index": 3,
+      "start": 5.06,
+      "duration": 0.833,
+      "text": "so I have to see things, yeah. - Oh yeah, same.",
+      "end": 5.893
+    },
+    {
+      "index": 4,
+      "start": 5.893,
+      "duration": 1.737,
+      "text": "- I think visual learner.",
+      "end": 7.63
+    },
+    {
+      "index": 5,
+      "start": 7.63,
+      "duration": 0.833,
+      "text": "- Visual.",
+      "end": 8.463
+    },
+    {
+      "index": 6,
+      "start": 8.463,
+      "duration": 2.577,
+      "text": "- I mean, like, I remember formulas like auditory.",
+      "end": 11.04
+    },
+    {
+      "index": 7,
+      "start": 11.04,
+      "duration": 2.22,
+      "text": "- I need to be like, interacting with the material.",
+      "end": 13.26
+    },
+    {
+      "index": 8,
+      "start": 13.26,
+      "duration": 1.75,
+      "text": "- I like to learn by doing it myself.",
+      "end": 15.01
+    },
+    {
+      "index": 9,
+      "start": 15.01,
+      "duration": 0.833,
+      "text": "- Very hands-on.",
+      "end": 15.843
+    },
+    {
+      "index": 10,
+      "start": 15.843,
+      "duration": 0.977,
+      "text": "- Hands-on learner.",
+      "end": 16.82
+    },
+    {
+      "index": 11,
+      "start": 16.82,
+      "duration": 0.833,
+      "text": "- Hands-on?",
+      "end": 17.653
+    },
+    {
+      "index": 12,
+      "start": 17.653,
+      "duration": 1.827,
+      "text": "- So like, if I have a model, I'd like to look at that",
+      "end": 19.48
+    },
+    {
+      "index": 13,
+      "start": 19.48,
+      "duration": 0.95,
+      "text": "and look it over.",
+      "end": 20.43
+    },
+    {
+      "index": 14,
+      "start": 20.43,
+      "duration": 2.6,
+      "text": "- Part of this video was sponsored by Google Search.",
+      "end": 23.03
+    },
+    {
+      "index": 15,
+      "start": 25.04,
+      "duration": 2.47,
+      "text": "There is this idea in education that everyone",
+      "end": 27.51
+    },
+    {
+      "index": 16,
+      "start": 27.51,
+      "duration": 1.7,
+      "text": "has their own preferred way of learning,",
+      "end": 29.21
+    },
+    {
+      "index": 17,
+      "start": 29.21,
+      "duration": 1.95,
+      "text": "their so-called learning style.",
+      "end": 31.16
+    },
+    {
+      "index": 18,
+      "start": 31.16,
+      "duration": 1.68,
+      "text": "If information is presented in accordance",
+      "end": 32.84
+    },
+    {
+      "index": 19,
+      "start": 32.84,
+      "duration": 3.25,
+      "text": "with the learning style, well, then they'll learn better.",
+      "end": 36.09
+    },
+    {
+      "index": 20,
+      "start": 36.09,
+      "duration": 2.86,
+      "text": "Now, there are dozens of different learning style theories,",
+      "end": 38.95
+    },
+    {
+      "index": 21,
+      "start": 38.95,
+      "duration": 1.71,
+      "text": "but the most common one identifies",
+      "end": 40.66
+    },
+    {
+      "index": 22,
+      "start": 40.66,
+      "duration": 3.13,
+      "text": "four main learning styles, visual, auditory,",
+      "end": 43.79
+    },
+    {
+      "index": 23,
+      "start": 43.79,
+      "duration": 3.342,
+      "text": "reading-writing, and kinesthetic or VARK for short.",
+      "end": 47.132
+    },
+    {
+      "index": 24,
+      "start": 47.132,
+      "duration": 2.438,
+      "text": "Visual learners learn best from images,",
+      "end": 49.57
+    },
+    {
+      "index": 25,
+      "start": 49.57,
+      "duration": 1.99,
+      "text": "demonstrations, and pictures.",
+      "end": 51.56
+    },
+    {
+      "index": 26,
+      "start": 51.56,
+      "duration": 2.55,
+      "text": "- People may say things, but I can't really take it in.",
+      "end": 54.11
+    },
+    {
+      "index": 27,
+      "start": 54.11,
+      "duration": 3.72,
+      "text": "I just gotta see 'em act it out or write it or something.",
+      "end": 57.83
+    },
+    {
+      "index": 28,
+      "start": 57.83,
+      "duration": 1.4,
+      "text": "- [Derek] Auditory learners learn best",
+      "end": 59.23
+    },
+    {
+      "index": 29,
+      "start": 59.23,
+      "duration": 2.01,
+      "text": "from listening to an explanation.",
+      "end": 61.24
+    },
+    {
+      "index": 30,
+      "start": 61.24,
+      "duration": 3.17,
+      "text": "- Like in school, I was always engaged in the lecture",
+      "end": 64.41
+    },
+    {
+      "index": 31,
+      "start": 64.41,
+      "duration": 2.89,
+      "text": "and that was usually good enough to pass a test.",
+      "end": 67.3
+    },
+    {
+      "index": 32,
+      "start": 67.3,
+      "duration": 1.6,
+      "text": "- [Derek] Reading-writing learners learn best",
+      "end": 68.9
+    },
+    {
+      "index": 33,
+      "start": 68.9,
+      "duration": 1.2,
+      "text": "from reading and writing.",
+      "end": 70.1
+    },
+    {
+      "index": 34,
+      "start": 70.1,
+      "duration": 1.88,
+      "text": "- Like I can get pretty much anything",
+      "end": 71.98
+    },
+    {
+      "index": 35,
+      "start": 71.98,
+      "duration": 1.63,
+      "text": "out of reading a textbook or something.",
+      "end": 73.61
+    },
+    {
+      "index": 36,
+      "start": 73.61,
+      "duration": 2.4,
+      "text": "- [Derek] And kinesthetic learners learn best by doing.",
+      "end": 76.01
+    },
+    {
+      "index": 37,
+      "start": 76.01,
+      "duration": 1.73,
+      "text": "Physically interacting with the world.",
+      "end": 77.74
+    },
+    {
+      "index": 38,
+      "start": 77.74,
+      "duration": 0.833,
+      "text": "- Hands-on.",
+      "end": 78.573
+    },
+    {
+      "index": 39,
+      "start": 78.573,
+      "duration": 1.927,
+      "text": "You have to touch things, you have to play with things,",
+      "end": 80.5
+    },
+    {
+      "index": 40,
+      "start": 80.5,
+      "duration": 2.565,
+      "text": "you know, it's a contact sport.",
+      "end": 83.065
+    },
+    {
+      "index": 41,
+      "start": 83.065,
+      "duration": 1.485,
+      "text": "You have to do it yourself.",
+      "end": 84.55
+    },
+    {
+      "index": 42,
+      "start": 84.55,
+      "duration": 2.98,
+      "text": "- I want to try something with you, a little experiment.",
+      "end": 87.53
+    },
+    {
+      "index": 43,
+      "start": 87.53,
+      "duration": 1.537,
+      "text": "I want to show you 10 pictures of things",
+      "end": 89.067
+    },
+    {
+      "index": 44,
+      "start": 89.067,
+      "duration": 1.743,
+      "text": "and I don't want you to say anything",
+      "end": 90.81
+    },
+    {
+      "index": 45,
+      "start": 90.81,
+      "duration": 2.1,
+      "text": "while you're looking at them, and at the end of the 10",
+      "end": 92.91
+    },
+    {
+      "index": 46,
+      "start": 92.91,
+      "duration": 1.75,
+      "text": "you tell me how many you can remember.",
+      "end": 94.66
+    },
+    {
+      "index": 47,
+      "start": 94.66,
+      "duration": 0.833,
+      "text": "- Okay.",
+      "end": 95.493
+    },
+    {
+      "index": 48,
+      "start": 95.493,
+      "duration": 0.833,
+      "text": "- Okay? - Okay.",
+      "end": 96.326
+    },
+    {
+      "index": 49,
+      "start": 96.326,
+      "duration": 0.833,
+      "text": "- Okay.",
+      "end": 97.159
+    },
+    {
+      "index": 50,
+      "start": 98.91,
+      "duration": 1.99,
+      "text": "- Now, learning styles make intuitive sense",
+      "end": 100.9
+    },
+    {
+      "index": 51,
+      "start": 100.9,
+      "duration": 2.61,
+      "text": "because we know everyone is different.",
+      "end": 103.51
+    },
+    {
+      "index": 52,
+      "start": 103.51,
+      "duration": 2.45,
+      "text": "Some people have better spacial reasoning.",
+      "end": 105.96
+    },
+    {
+      "index": 53,
+      "start": 105.96,
+      "duration": 2.62,
+      "text": "Others have better listening comprehension.",
+      "end": 108.58
+    },
+    {
+      "index": 54,
+      "start": 108.58,
+      "duration": 1.63,
+      "text": "We know some people are better readers",
+      "end": 110.21
+    },
+    {
+      "index": 55,
+      "start": 110.21,
+      "duration": 2.33,
+      "text": "while others are good with their hands.",
+      "end": 112.54
+    },
+    {
+      "index": 56,
+      "start": 112.54,
+      "duration": 3.89,
+      "text": "- It's sort of very much fits with a broad strain",
+      "end": 116.43
+    },
+    {
+      "index": 57,
+      "start": 116.43,
+      "duration": 3.75,
+      "text": "of thought in the recent Western tradition is,",
+      "end": 120.18
+    },
+    {
+      "index": 58,
+      "start": 120.18,
+      "duration": 1.67,
+      "text": "we're all unique, we're all different.",
+      "end": 121.85
+    },
+    {
+      "index": 59,
+      "start": 121.85,
+      "duration": 0.95,
+      "text": "And so you don't want to say, like,",
+      "end": 122.8
+    },
+    {
+      "index": 60,
+      "start": 122.8,
+      "duration": 1.357,
+      "text": "everybody learns the same way.",
+      "end": 124.157
+    },
+    {
+      "index": 61,
+      "start": 124.157,
+      "duration": 2.933,
+      "text": "That sort of conflicts with our feelings",
+      "end": 127.09
+    },
+    {
+      "index": 62,
+      "start": 127.09,
+      "duration": 2.1,
+      "text": "about what it means to be human.",
+      "end": 129.19
+    },
+    {
+      "index": 63,
+      "start": 129.19,
+      "duration": 3.0,
+      "text": "- So doesn't it make sense that people should learn better",
+      "end": 132.19
+    },
+    {
+      "index": 64,
+      "start": 132.19,
+      "duration": 2.2,
+      "text": "in their own preferred learning style?",
+      "end": 134.39
+    },
+    {
+      "index": 65,
+      "start": 134.39,
+      "duration": 2.33,
+      "text": "Well, teachers certainly seem to think so.",
+      "end": 136.72
+    },
+    {
+      "index": 66,
+      "start": 136.72,
+      "duration": 2.69,
+      "text": "A survey of nearly 400 teachers from the UK",
+      "end": 139.41
+    },
+    {
+      "index": 67,
+      "start": 139.41,
+      "duration": 3.14,
+      "text": "and the Netherlands found that over 90% believed",
+      "end": 142.55
+    },
+    {
+      "index": 68,
+      "start": 142.55,
+      "duration": 2.96,
+      "text": "that individuals learn better when they receive information",
+      "end": 145.51
+    },
+    {
+      "index": 69,
+      "start": 145.51,
+      "duration": 1.83,
+      "text": "in their preferred learning style.",
+      "end": 147.34
+    },
+    {
+      "index": 70,
+      "start": 147.34,
+      "duration": 1.1,
+      "text": "- [Instructor] Just like every professor",
+      "end": 148.44
+    },
+    {
+      "index": 71,
+      "start": 148.44,
+      "duration": 1.56,
+      "text": "has a different style of teaching,",
+      "end": 150.0
+    },
+    {
+      "index": 72,
+      "start": 150.0,
+      "duration": 1.84,
+      "text": "you have a different style of learning.",
+      "end": 151.84
+    },
+    {
+      "index": 73,
+      "start": 151.84,
+      "duration": 2.16,
+      "text": "- [Instructor] But when his teacher starts using visuals,",
+      "end": 154.0
+    },
+    {
+      "index": 74,
+      "start": 154.0,
+      "duration": 1.62,
+      "text": "Johnathan finds it easier to focus",
+      "end": 155.62
+    },
+    {
+      "index": 75,
+      "start": 155.62,
+      "duration": 1.29,
+      "text": "and understand the material",
+      "end": 156.91
+    },
+    {
+      "index": 76,
+      "start": 156.91,
+      "duration": 2.472,
+      "text": "so he might be a visual learner.",
+      "end": 159.382
+    },
+    {
+      "index": 77,
+      "start": 159.382,
+      "duration": 2.228,
+      "text": "- [Derek] Can you tell me what that means to you?",
+      "end": 161.61
+    },
+    {
+      "index": 78,
+      "start": 161.61,
+      "duration": 1.75,
+      "text": "Like, what does it mean to be a visual learner?",
+      "end": 163.36
+    },
+    {
+      "index": 79,
+      "start": 163.36,
+      "duration": 2.26,
+      "text": "- To me it means that for me to learn something",
+      "end": 165.62
+    },
+    {
+      "index": 80,
+      "start": 165.62,
+      "duration": 2.63,
+      "text": "sometimes you need to draw it or I need to write it down",
+      "end": 168.25
+    },
+    {
+      "index": 81,
+      "start": 168.25,
+      "duration": 2.83,
+      "text": "or I need to see a picture or a movie.",
+      "end": 171.08
+    },
+    {
+      "index": 82,
+      "start": 171.08,
+      "duration": 3.12,
+      "text": "- For example, science classes, I get bored easily",
+      "end": 174.2
+    },
+    {
+      "index": 83,
+      "start": 174.2,
+      "duration": 3.12,
+      "text": "just listening and I think it's more interesting for me",
+      "end": 177.32
+    },
+    {
+      "index": 84,
+      "start": 177.32,
+      "duration": 1.82,
+      "text": "to actually be able to do it.",
+      "end": 179.14
+    },
+    {
+      "index": 85,
+      "start": 179.14,
+      "duration": 1.61,
+      "text": "- [Derek] How do you know that you're a visual learner?",
+      "end": 180.75
+    },
+    {
+      "index": 86,
+      "start": 180.75,
+      "duration": 1.503,
+      "text": "- I don't, I just assumed.",
+      "end": 182.253
+    },
+    {
+      "index": 87,
+      "start": 183.38,
+      "duration": 1.75,
+      "text": "- To take advantage of learning styles",
+      "end": 185.13
+    },
+    {
+      "index": 88,
+      "start": 185.13,
+      "duration": 2.39,
+      "text": "then teachers need to do two things.",
+      "end": 187.52
+    },
+    {
+      "index": 89,
+      "start": 187.52,
+      "duration": 2.26,
+      "text": "First, identify the learning style",
+      "end": 189.78
+    },
+    {
+      "index": 90,
+      "start": 189.78,
+      "duration": 1.34,
+      "text": "of each of their students.",
+      "end": 191.12
+    },
+    {
+      "index": 91,
+      "start": 191.12,
+      "duration": 2.21,
+      "text": "And second, teach each student",
+      "end": 193.33
+    },
+    {
+      "index": 92,
+      "start": 193.33,
+      "duration": 2.22,
+      "text": "in accordance with their learning style.",
+      "end": 195.55
+    },
+    {
+      "index": 93,
+      "start": 195.55,
+      "duration": 3.57,
+      "text": "On the VARK website it says, once you know about VARK,",
+      "end": 199.12
+    },
+    {
+      "index": 94,
+      "start": 199.12,
+      "duration": 3.6,
+      "text": "its power to explain things will be a revelation.",
+      "end": 202.72
+    },
+    {
+      "index": 95,
+      "start": 202.72,
+      "duration": 2.59,
+      "text": "But before you take an online learning styles quiz,",
+      "end": 205.31
+    },
+    {
+      "index": 96,
+      "start": 205.31,
+      "duration": 3.75,
+      "text": "it's a good idea to ask, do learning styles even exist?",
+      "end": 209.06
+    },
+    {
+      "index": 97,
+      "start": 209.06,
+      "duration": 1.2,
+      "text": "I mean, do you have one?",
+      "end": 210.26
+    },
+    {
+      "index": 98,
+      "start": 210.26,
+      "duration": 2.12,
+      "text": "And if you're taught in accordance with it,",
+      "end": 212.38
+    },
+    {
+      "index": 99,
+      "start": 212.38,
+      "duration": 2.94,
+      "text": "would you learn better? (warm instrumental music)",
+      "end": 215.32
+    },
+    {
+      "index": 100,
+      "start": 215.32,
+      "duration": 0.905,
+      "text": "Well, you could test this",
+      "end": 216.225
+    },
+    {
+      "index": 101,
+      "start": 216.225,
+      "duration": 2.138,
+      "text": "by running a randomized control trial",
+      "end": 218.363
+    },
+    {
+      "index": 102,
+      "start": 218.363,
+      "duration": 2.257,
+      "text": "where first you would identify learners",
+      "end": 220.62
+    },
+    {
+      "index": 103,
+      "start": 220.62,
+      "duration": 1.82,
+      "text": "with at least two different learning styles,",
+      "end": 222.44
+    },
+    {
+      "index": 104,
+      "start": 222.44,
+      "duration": 4.02,
+      "text": "say visual and auditory and then randomly assign learners",
+      "end": 226.46
+    },
+    {
+      "index": 105,
+      "start": 226.46,
+      "duration": 2.38,
+      "text": "to one of two educational presentations,",
+      "end": 228.84
+    },
+    {
+      "index": 106,
+      "start": 228.84,
+      "duration": 2.03,
+      "text": "one visual, one auditory.",
+      "end": 230.87
+    },
+    {
+      "index": 107,
+      "start": 230.87,
+      "duration": 1.55,
+      "text": "So for half of the students",
+      "end": 232.42
+    },
+    {
+      "index": 108,
+      "start": 232.42,
+      "duration": 2.28,
+      "text": "the experience will match their learning style",
+      "end": 234.7
+    },
+    {
+      "index": 109,
+      "start": 234.7,
+      "duration": 2.3,
+      "text": "and for the other half it won't.",
+      "end": 237.0
+    },
+    {
+      "index": 110,
+      "start": 237.0,
+      "duration": 2.93,
+      "text": "And then you give everyone the same test.",
+      "end": 239.93
+    },
+    {
+      "index": 111,
+      "start": 239.93,
+      "duration": 2.42,
+      "text": "If the learning style hypothesis is correct,",
+      "end": 242.35
+    },
+    {
+      "index": 112,
+      "start": 242.35,
+      "duration": 1.92,
+      "text": "the results should show better performance",
+      "end": 244.27
+    },
+    {
+      "index": 113,
+      "start": 244.27,
+      "duration": 2.73,
+      "text": "when the presentation matches the learning style",
+      "end": 247.0
+    },
+    {
+      "index": 114,
+      "start": 247.0,
+      "duration": 1.613,
+      "text": "than when they're mismatched.",
+      "end": 248.613
+    },
+    {
+      "index": 115,
+      "start": 249.83,
+      "duration": 2.32,
+      "text": "I tried a very unscientific version",
+      "end": 252.15
+    },
+    {
+      "index": 116,
+      "start": 252.15,
+      "duration": 1.94,
+      "text": "of this experiment on the street.",
+      "end": 254.09
+    },
+    {
+      "index": 117,
+      "start": 254.09,
+      "duration": 2.548,
+      "text": "For some people, I matched their learning style",
+      "end": 256.638
+    },
+    {
+      "index": 118,
+      "start": 256.638,
+      "duration": 4.512,
+      "text": "so I showed visual learners pictures of 10 items,",
+      "end": 261.15
+    },
+    {
+      "index": 119,
+      "start": 261.15,
+      "duration": 4.669,
+      "text": "but for other visual learners I read out the items instead.",
+      "end": 265.819
+    },
+    {
+      "index": 120,
+      "start": 265.819,
+      "duration": 3.991,
+      "text": "Bell, penguin, sun.",
+      "end": 269.81
+    },
+    {
+      "index": 121,
+      "start": 269.81,
+      "duration": 0.97,
+      "text": "- Okay, I'm maxed out.",
+      "end": 270.78
+    },
+    {
+      "index": 122,
+      "start": 270.78,
+      "duration": 1.253,
+      "text": "- [Derek] How many can you remember?",
+      "end": 272.033
+    },
+    {
+      "index": 123,
+      "start": 272.033,
+      "duration": 0.833,
+      "text": "- I don't know.",
+      "end": 272.866
+    },
+    {
+      "index": 124,
+      "start": 272.866,
+      "duration": 4.414,
+      "text": "- Hair, knife, duck, heart, butterfly.",
+      "end": 277.28
+    },
+    {
+      "index": 125,
+      "start": 278.8,
+      "duration": 3.43,
+      "text": "- Apple, bicycle, guitar.",
+      "end": 282.23
+    },
+    {
+      "index": 126,
+      "start": 282.23,
+      "duration": 1.083,
+      "text": "- There was a spider.",
+      "end": 283.313
+    },
+    {
+      "index": 127,
+      "start": 284.24,
+      "duration": 1.16,
+      "text": "Did I say eye already?",
+      "end": 285.4
+    },
+    {
+      "index": 128,
+      "start": 285.4,
+      "duration": 1.64,
+      "text": "- Trumpet, pear. - Pear.",
+      "end": 287.04
+    },
+    {
+      "index": 129,
+      "start": 287.04,
+      "duration": 1.3,
+      "text": "- Butterfly. - Duck.",
+      "end": 288.34
+    },
+    {
+      "index": 130,
+      "start": 288.34,
+      "duration": 1.01,
+      "text": "- Knife. - Boat.",
+      "end": 289.35
+    },
+    {
+      "index": 131,
+      "start": 289.35,
+      "duration": 0.85,
+      "text": "- Heart. - Knife.",
+      "end": 290.2
+    },
+    {
+      "index": 132,
+      "start": 290.2,
+      "duration": 0.833,
+      "text": "- Heart.",
+      "end": 291.033
+    },
+    {
+      "index": 133,
+      "start": 291.033,
+      "duration": 2.357,
+      "text": "- I couldn't tell you the rest, that's all I got.",
+      "end": 293.39
+    },
+    {
+      "index": 134,
+      "start": 293.39,
+      "duration": 1.45,
+      "text": "- [Derek] Most people could remember",
+      "end": 294.84
+    },
+    {
+      "index": 135,
+      "start": 294.84,
+      "duration": 2.057,
+      "text": "only about five or six things.",
+      "end": 296.897
+    },
+    {
+      "index": 136,
+      "start": 296.897,
+      "duration": 1.33,
+      "text": "- Yeah, yeah. - Six, six is not bad.",
+      "end": 298.227
+    },
+    {
+      "index": 137,
+      "start": 298.227,
+      "duration": 0.833,
+      "text": "- All right.",
+      "end": 299.06
+    },
+    {
+      "index": 138,
+      "start": 299.06,
+      "duration": 1.36,
+      "text": "- Six. - Six out of 10",
+      "end": 300.42
+    },
+    {
+      "index": 139,
+      "start": 300.42,
+      "duration": 1.587,
+      "text": "which is not bad, right? - Oh, all right, yeah.",
+      "end": 302.007
+    },
+    {
+      "index": 140,
+      "start": 302.007,
+      "duration": 1.163,
+      "text": "- That's a passing score.",
+      "end": 303.17
+    },
+    {
+      "index": 141,
+      "start": 303.17,
+      "duration": 0.833,
+      "text": "Candle. - Oh.",
+      "end": 304.003
+    },
+    {
+      "index": 142,
+      "start": 304.003,
+      "duration": 1.472,
+      "text": "- Candle. - Everyone forgets the candle.",
+      "end": 305.475
+    },
+    {
+      "index": 143,
+      "start": 305.475,
+      "duration": 3.065,
+      "text": "But a few could remember substantially more,",
+      "end": 308.54
+    },
+    {
+      "index": 144,
+      "start": 308.54,
+      "duration": 1.84,
+      "text": "say, eight or nine items.",
+      "end": 310.38
+    },
+    {
+      "index": 145,
+      "start": 310.38,
+      "duration": 2.052,
+      "text": "- Bug, I don't know if I said bug.",
+      "end": 312.432
+    },
+    {
+      "index": 146,
+      "start": 312.432,
+      "duration": 5.0,
+      "text": "Guitar, bike, eye, bell, spoon, sun, chair.",
+      "end": 317.432
+    },
+    {
+      "index": 147,
+      "start": 317.45,
+      "duration": 1.26,
+      "text": "I'm forgetting the last two.",
+      "end": 318.71
+    },
+    {
+      "index": 148,
+      "start": 318.71,
+      "duration": 1.56,
+      "text": "- That's pretty good. - Eight is really good.",
+      "end": 320.27
+    },
+    {
+      "index": 149,
+      "start": 320.27,
+      "duration": 0.833,
+      "text": "- Oh, cool.",
+      "end": 321.103
+    },
+    {
+      "index": 150,
+      "start": 321.103,
+      "duration": 0.947,
+      "text": "- Nine? - Nine out of 10.",
+      "end": 322.05
+    },
+    {
+      "index": 151,
+      "start": 322.05,
+      "duration": 2.85,
+      "text": "- Nine, very impressive.",
+      "end": 324.9
+    },
+    {
+      "index": 152,
+      "start": 324.9,
+      "duration": 2.61,
+      "text": "But the reason didn't seem to be because the presentation",
+      "end": 327.51
+    },
+    {
+      "index": 153,
+      "start": 327.51,
+      "duration": 2.42,
+      "text": "matched their preferred learning style",
+      "end": 329.93
+    },
+    {
+      "index": 154,
+      "start": 329.93,
+      "duration": 3.182,
+      "text": "but because they employed a memory strategy.",
+      "end": 333.112
+    },
+    {
+      "index": 155,
+      "start": 333.112,
+      "duration": 2.935,
+      "text": "- So as you were showing I was making an order in my head.",
+      "end": 336.047
+    },
+    {
+      "index": 156,
+      "start": 336.047,
+      "duration": 3.203,
+      "text": "So as I saw more I would just add it to the list",
+      "end": 339.25
+    },
+    {
+      "index": 157,
+      "start": 339.25,
+      "duration": 1.99,
+      "text": "and I was repeating the list as I was looking at them",
+      "end": 341.24
+    },
+    {
+      "index": 158,
+      "start": 341.24,
+      "duration": 1.36,
+      "text": "so I could just say it out loud.",
+      "end": 342.6
+    },
+    {
+      "index": 159,
+      "start": 342.6,
+      "duration": 2.188,
+      "text": "- Did you try a strategy while you were looking",
+      "end": 344.788
+    },
+    {
+      "index": 160,
+      "start": 344.788,
+      "duration": 1.792,
+      "text": "at those pictures? - Yeah, yeah.",
+      "end": 346.58
+    },
+    {
+      "index": 161,
+      "start": 346.58,
+      "duration": 2.683,
+      "text": "So I guess I tried creating a story",
+      "end": 349.263
+    },
+    {
+      "index": 162,
+      "start": 349.263,
+      "duration": 1.517,
+      "text": "'cause it's easier to remember a story",
+      "end": 350.78
+    },
+    {
+      "index": 163,
+      "start": 350.78,
+      "duration": 1.88,
+      "text": "than just individual objects.",
+      "end": 352.66
+    },
+    {
+      "index": 164,
+      "start": 352.66,
+      "duration": 2.53,
+      "text": "So I tried to tie it all into one story.",
+      "end": 355.19
+    },
+    {
+      "index": 165,
+      "start": 355.19,
+      "duration": 2.18,
+      "text": "- This is all obviously anecdotal evidence,",
+      "end": 357.37
+    },
+    {
+      "index": 166,
+      "start": 357.37,
+      "duration": 2.44,
+      "text": "but rigorous studies like the one I outlined",
+      "end": 359.81
+    },
+    {
+      "index": 167,
+      "start": 359.81,
+      "duration": 1.41,
+      "text": "have been conducted.",
+      "end": 361.22
+    },
+    {
+      "index": 168,
+      "start": 361.22,
+      "duration": 3.57,
+      "text": "For example, one looked at visualizers versus verbalizers",
+      "end": 364.79
+    },
+    {
+      "index": 169,
+      "start": 364.79,
+      "duration": 2.176,
+      "text": "instead of visual versus auditory learners.",
+      "end": 366.966
+    },
+    {
+      "index": 170,
+      "start": 366.966,
+      "duration": 2.634,
+      "text": "The study was computer-based,",
+      "end": 369.6
+    },
+    {
+      "index": 171,
+      "start": 369.6,
+      "duration": 2.27,
+      "text": "so first students' learning styles were assessed",
+      "end": 371.87
+    },
+    {
+      "index": 172,
+      "start": 371.87,
+      "duration": 3.15,
+      "text": "using questions like, would you rather read a paragraph",
+      "end": 375.02
+    },
+    {
+      "index": 173,
+      "start": 375.02,
+      "duration": 2.42,
+      "text": "or see a diagram describing an atom?",
+      "end": 377.44
+    },
+    {
+      "index": 174,
+      "start": 377.44,
+      "duration": 3.08,
+      "text": "The researchers also provided some challenging explanations",
+      "end": 380.52
+    },
+    {
+      "index": 175,
+      "start": 380.52,
+      "duration": 3.59,
+      "text": "with two buttons, visual help or verbal help.",
+      "end": 384.11
+    },
+    {
+      "index": 176,
+      "start": 384.11,
+      "duration": 2.18,
+      "text": "The visual one played a short animation",
+      "end": 386.29
+    },
+    {
+      "index": 177,
+      "start": 386.29,
+      "duration": 3.38,
+      "text": "whereas the verbal help gave a written explanation.",
+      "end": 389.67
+    },
+    {
+      "index": 178,
+      "start": 389.67,
+      "duration": 2.43,
+      "text": "From these measures combined, the researchers categorized",
+      "end": 392.1
+    },
+    {
+      "index": 179,
+      "start": 392.1,
+      "duration": 3.18,
+      "text": "the students as either visualizers or verbalizers",
+      "end": 395.28
+    },
+    {
+      "index": 180,
+      "start": 395.28,
+      "duration": 2.19,
+      "text": "and then the students were randomly assigned",
+      "end": 397.47
+    },
+    {
+      "index": 181,
+      "start": 397.47,
+      "duration": 1.62,
+      "text": "to go through a text-based",
+      "end": 399.09
+    },
+    {
+      "index": 182,
+      "start": 399.09,
+      "duration": 3.13,
+      "text": "or picture-based lesson on electronics.",
+      "end": 402.22
+    },
+    {
+      "index": 183,
+      "start": 402.22,
+      "duration": 2.24,
+      "text": "When a student hovered their mouse over key words",
+      "end": 404.46
+    },
+    {
+      "index": 184,
+      "start": 404.46,
+      "duration": 2.1,
+      "text": "in the lesson in the text-based group,",
+      "end": 406.56
+    },
+    {
+      "index": 185,
+      "start": 406.56,
+      "duration": 2.25,
+      "text": "a definition and clarification came up.",
+      "end": 408.81
+    },
+    {
+      "index": 186,
+      "start": 408.81,
+      "duration": 1.32,
+      "text": "But in the picture group,",
+      "end": 410.13
+    },
+    {
+      "index": 187,
+      "start": 410.13,
+      "duration": 2.65,
+      "text": "an annotated diagram was shown instead.",
+      "end": 412.78
+    },
+    {
+      "index": 188,
+      "start": 412.78,
+      "duration": 2.32,
+      "text": "And after the lesson, the students did a test",
+      "end": 415.1
+    },
+    {
+      "index": 189,
+      "start": 415.1,
+      "duration": 1.61,
+      "text": "to assess their learning.",
+      "end": 416.71
+    },
+    {
+      "index": 190,
+      "start": 416.71,
+      "duration": 1.76,
+      "text": "The students whose preferred learning style",
+      "end": 418.47
+    },
+    {
+      "index": 191,
+      "start": 418.47,
+      "duration": 4.09,
+      "text": "matched their instruction performed no better on the tests",
+      "end": 422.56
+    },
+    {
+      "index": 192,
+      "start": 422.56,
+      "duration": 2.64,
+      "text": "than those whose instruction was mismatched.",
+      "end": 425.2
+    },
+    {
+      "index": 193,
+      "start": 425.2,
+      "duration": 1.61,
+      "text": "The researchers ran the test again",
+      "end": 426.81
+    },
+    {
+      "index": 194,
+      "start": 426.81,
+      "duration": 2.44,
+      "text": "with 61 non-college-educated adults",
+      "end": 429.25
+    },
+    {
+      "index": 195,
+      "start": 429.25,
+      "duration": 2.114,
+      "text": "and found exactly the same result.",
+      "end": 431.364
+    },
+    {
+      "index": 196,
+      "start": 431.364,
+      "duration": 2.522,
+      "text": "But learning styles are a preference",
+      "end": 433.886
+    },
+    {
+      "index": 197,
+      "start": 433.886,
+      "duration": 3.824,
+      "text": "so how strongly do learners stick to their preference?",
+      "end": 437.71
+    },
+    {
+      "index": 198,
+      "start": 437.71,
+      "duration": 2.92,
+      "text": "Well, in a 2018 study during the first week of semester,",
+      "end": 440.63
+    },
+    {
+      "index": 199,
+      "start": 440.63,
+      "duration": 2.81,
+      "text": "over 400 students at a university in Indiana",
+      "end": 443.44
+    },
+    {
+      "index": 200,
+      "start": 443.44,
+      "duration": 3.04,
+      "text": "completed the VARK questionnaire and they were classified",
+      "end": 446.48
+    },
+    {
+      "index": 201,
+      "start": 446.48,
+      "duration": 1.62,
+      "text": "according to their learning style.",
+      "end": 448.1
+    },
+    {
+      "index": 202,
+      "start": 448.1,
+      "duration": 1.22,
+      "text": "Then at the end of the semester",
+      "end": 449.32
+    },
+    {
+      "index": 203,
+      "start": 449.32,
+      "duration": 3.054,
+      "text": "the same students completed a study strategy questionnaire.",
+      "end": 452.374
+    },
+    {
+      "index": 204,
+      "start": 452.374,
+      "duration": 3.406,
+      "text": "So how did they actually study during the term?",
+      "end": 455.78
+    },
+    {
+      "index": 205,
+      "start": 455.78,
+      "duration": 1.929,
+      "text": "Well, an overwhelming majority of students",
+      "end": 457.709
+    },
+    {
+      "index": 206,
+      "start": 457.709,
+      "duration": 2.972,
+      "text": "used study strategies which were supposedly incompatible",
+      "end": 460.681
+    },
+    {
+      "index": 207,
+      "start": 460.681,
+      "duration": 1.899,
+      "text": "with their learning style,",
+      "end": 462.58
+    },
+    {
+      "index": 208,
+      "start": 462.58,
+      "duration": 1.538,
+      "text": "and the minority of students who did",
+      "end": 464.118
+    },
+    {
+      "index": 209,
+      "start": 464.118,
+      "duration": 2.252,
+      "text": "did not perform significantly differently",
+      "end": 466.37
+    },
+    {
+      "index": 210,
+      "start": 466.37,
+      "duration": 2.183,
+      "text": "on the assessments in the course.",
+      "end": 468.553
+    },
+    {
+      "index": 211,
+      "start": 468.553,
+      "duration": 2.567,
+      "text": "The visual auditory reading-writing, kinesthetic",
+      "end": 471.12
+    },
+    {
+      "index": 212,
+      "start": 471.12,
+      "duration": 2.8,
+      "text": "or VARK model came about from Neil Fleming,",
+      "end": 473.92
+    },
+    {
+      "index": 213,
+      "start": 473.92,
+      "duration": 2.12,
+      "text": "a school inspector in New Zealand.",
+      "end": 476.04
+    },
+    {
+      "index": 214,
+      "start": 476.04,
+      "duration": 2.35,
+      "text": "Describing the origins of VARK he says,",
+      "end": 478.39
+    },
+    {
+      "index": 215,
+      "start": 478.39,
+      "duration": 2.15,
+      "text": "I was puzzled when I observed excellent teachers",
+      "end": 480.54
+    },
+    {
+      "index": 216,
+      "start": 480.54,
+      "duration": 3.68,
+      "text": "who did not reach some learners and poor teachers who did.",
+      "end": 484.22
+    },
+    {
+      "index": 217,
+      "start": 484.22,
+      "duration": 2.14,
+      "text": "I decided to try to solve this puzzle.",
+      "end": 486.36
+    },
+    {
+      "index": 218,
+      "start": 486.36,
+      "duration": 3.18,
+      "text": "There are, of course, many reasons for what I observed.",
+      "end": 489.54
+    },
+    {
+      "index": 219,
+      "start": 489.54,
+      "duration": 2.96,
+      "text": "But one topic that seemed to hold some magic,",
+      "end": 492.5
+    },
+    {
+      "index": 220,
+      "start": 492.5,
+      "duration": 1.65,
+      "text": "some explanatory power,",
+      "end": 494.15
+    },
+    {
+      "index": 221,
+      "start": 494.15,
+      "duration": 3.7,
+      "text": "was preferred modes of learning, modal preferences.",
+      "end": 497.85
+    },
+    {
+      "index": 222,
+      "start": 497.85,
+      "duration": 2.39,
+      "text": "And thus, VARK was born.",
+      "end": 500.24
+    },
+    {
+      "index": 223,
+      "start": 500.24,
+      "duration": 1.78,
+      "text": "There was no study that revealed",
+      "end": 502.02
+    },
+    {
+      "index": 224,
+      "start": 502.02,
+      "duration": 2.96,
+      "text": "students naturally cluster into four distinct groups.",
+      "end": 504.98
+    },
+    {
+      "index": 225,
+      "start": 504.98,
+      "duration": 1.74,
+      "text": "Just some magic that might explain",
+      "end": 506.72
+    },
+    {
+      "index": 226,
+      "start": 506.72,
+      "duration": 3.21,
+      "text": "why some teachers can reach students while others can't.",
+      "end": 509.93
+    },
+    {
+      "index": 227,
+      "start": 509.93,
+      "duration": 1.5,
+      "text": "But how can this be?",
+      "end": 511.43
+    },
+    {
+      "index": 228,
+      "start": 511.43,
+      "duration": 2.22,
+      "text": "If we accept that some people are more skilled",
+      "end": 513.65
+    },
+    {
+      "index": 229,
+      "start": 513.65,
+      "duration": 2.31,
+      "text": "at interpreting and remembering certain kinds of stimuli",
+      "end": 515.96
+    },
+    {
+      "index": 230,
+      "start": 515.96,
+      "duration": 2.7,
+      "text": "than others like visual or auditory,",
+      "end": 518.66
+    },
+    {
+      "index": 231,
+      "start": 518.66,
+      "duration": 2.52,
+      "text": "then why don't we see differences in learning",
+      "end": 521.18
+    },
+    {
+      "index": 232,
+      "start": 521.18,
+      "duration": 2.42,
+      "text": "or recall with different presentations?",
+      "end": 523.6
+    },
+    {
+      "index": 233,
+      "start": 523.6,
+      "duration": 2.88,
+      "text": "Well, it's because what we actually want people to recall",
+      "end": 526.48
+    },
+    {
+      "index": 234,
+      "start": 526.48,
+      "duration": 2.33,
+      "text": "is not the precise nature of the images",
+      "end": 528.81
+    },
+    {
+      "index": 235,
+      "start": 528.81,
+      "duration": 2.2,
+      "text": "or the pitch or quality of the sound.",
+      "end": 531.01
+    },
+    {
+      "index": 236,
+      "start": 531.01,
+      "duration": 2.202,
+      "text": "It's the meaning behind the presentations.",
+      "end": 533.212
+    },
+    {
+      "index": 237,
+      "start": 533.212,
+      "duration": 2.678,
+      "text": "There are some tasks that obviously require the use",
+      "end": 535.89
+    },
+    {
+      "index": 238,
+      "start": 535.89,
+      "duration": 1.63,
+      "text": "of a particular modality.",
+      "end": 537.52
+    },
+    {
+      "index": 239,
+      "start": 537.52,
+      "duration": 1.61,
+      "text": "Learning about music, for example,",
+      "end": 539.13
+    },
+    {
+      "index": 240,
+      "start": 539.13,
+      "duration": 2.05,
+      "text": "should have an auditory component.",
+      "end": 541.18
+    },
+    {
+      "index": 241,
+      "start": 541.18,
+      "duration": 1.73,
+      "text": "Similarly, learning about geography",
+      "end": 542.91
+    },
+    {
+      "index": 242,
+      "start": 542.91,
+      "duration": 2.145,
+      "text": "will involve looking at maps.",
+      "end": 545.055
+    },
+    {
+      "index": 243,
+      "start": 545.055,
+      "duration": 2.485,
+      "text": "And some people will have greater aptitude",
+      "end": 547.54
+    },
+    {
+      "index": 244,
+      "start": 547.54,
+      "duration": 1.77,
+      "text": "to learn one task over another.",
+      "end": 549.31
+    },
+    {
+      "index": 245,
+      "start": 549.31,
+      "duration": 1.78,
+      "text": "Someone with perfect pitch, for example,",
+      "end": 551.09
+    },
+    {
+      "index": 246,
+      "start": 551.09,
+      "duration": 2.74,
+      "text": "will be better able to recall certain tones in music.",
+      "end": 553.83
+    },
+    {
+      "index": 247,
+      "start": 553.83,
+      "duration": 1.99,
+      "text": "Someone with excellent visual-spatial reasoning",
+      "end": 555.82
+    },
+    {
+      "index": 248,
+      "start": 555.82,
+      "duration": 1.64,
+      "text": "will be better at learning the locations",
+      "end": 557.46
+    },
+    {
+      "index": 249,
+      "start": 557.46,
+      "duration": 1.41,
+      "text": "of countries on a map.",
+      "end": 558.87
+    },
+    {
+      "index": 250,
+      "start": 558.87,
+      "duration": 1.86,
+      "text": "But the claim of learning style theories",
+      "end": 560.73
+    },
+    {
+      "index": 251,
+      "start": 560.73,
+      "duration": 1.26,
+      "text": "is that these preferences",
+      "end": 561.99
+    },
+    {
+      "index": 252,
+      "start": 561.99,
+      "duration": 2.802,
+      "text": "will be consistent across learning domains.",
+      "end": 564.792
+    },
+    {
+      "index": 253,
+      "start": 564.792,
+      "duration": 2.078,
+      "text": "The person with perfect pitch",
+      "end": 566.87
+    },
+    {
+      "index": 254,
+      "start": 566.87,
+      "duration": 2.287,
+      "text": "should learn everything better auditorily",
+      "end": 569.157
+    },
+    {
+      "index": 255,
+      "start": 569.157,
+      "duration": 2.623,
+      "text": "but that is clearly not the case.",
+      "end": 571.78
+    },
+    {
+      "index": 256,
+      "start": 571.78,
+      "duration": 2.853,
+      "text": "Most people will learn geography better with a map.",
+      "end": 574.633
+    },
+    {
+      "index": 257,
+      "start": 575.94,
+      "duration": 2.97,
+      "text": "Review articles of learning styles consistently conclude",
+      "end": 578.91
+    },
+    {
+      "index": 258,
+      "start": 578.91,
+      "duration": 4.12,
+      "text": "there is no credible evidence that learning styles exist.",
+      "end": 583.03
+    },
+    {
+      "index": 259,
+      "start": 583.03,
+      "duration": 3.33,
+      "text": "In a 2009 review, the researchers note, the contrast",
+      "end": 586.36
+    },
+    {
+      "index": 260,
+      "start": 586.36,
+      "duration": 1.74,
+      "text": "between the enormous popularity",
+      "end": 588.1
+    },
+    {
+      "index": 261,
+      "start": 588.1,
+      "duration": 2.53,
+      "text": "of the learning styles approach within education",
+      "end": 590.63
+    },
+    {
+      "index": 262,
+      "start": 590.63,
+      "duration": 3.43,
+      "text": "and the lack of credible evidence for its utility is,",
+      "end": 594.06
+    },
+    {
+      "index": 263,
+      "start": 594.06,
+      "duration": 3.19,
+      "text": "in our opinion, striking and disturbing.",
+      "end": 597.25
+    },
+    {
+      "index": 264,
+      "start": 597.25,
+      "duration": 1.83,
+      "text": "If classification of students' learning styles",
+      "end": 599.08
+    },
+    {
+      "index": 265,
+      "start": 599.08,
+      "duration": 3.79,
+      "text": "has practical utility, it remains to be demonstrated.",
+      "end": 602.87
+    },
+    {
+      "index": 266,
+      "start": 602.87,
+      "duration": 3.34,
+      "text": "- What we're expecting is, if your style was honored",
+      "end": 606.21
+    },
+    {
+      "index": 267,
+      "start": 606.21,
+      "duration": 2.11,
+      "text": "you're going to perform better than if",
+      "end": 608.32
+    },
+    {
+      "index": 268,
+      "start": 608.32,
+      "duration": 2.56,
+      "text": "you had some experience that conflicted with your style.",
+      "end": 610.88
+    },
+    {
+      "index": 269,
+      "start": 610.88,
+      "duration": 2.83,
+      "text": "And this is where we don't see any support",
+      "end": 613.71
+    },
+    {
+      "index": 270,
+      "start": 613.71,
+      "duration": 2.02,
+      "text": "for the learning styles theory.",
+      "end": 615.73
+    },
+    {
+      "index": 271,
+      "start": 615.73,
+      "duration": 1.851,
+      "text": "- One of the reasons many people find learning styles",
+      "end": 617.581
+    },
+    {
+      "index": 272,
+      "start": 617.581,
+      "duration": 4.139,
+      "text": "so convincing is because they already believe it to be true.",
+      "end": 621.72
+    },
+    {
+      "index": 273,
+      "start": 621.72,
+      "duration": 1.568,
+      "text": "For example, they might already think",
+      "end": 623.288
+    },
+    {
+      "index": 274,
+      "start": 623.288,
+      "duration": 2.772,
+      "text": "that they're a visual learner, and then when a teacher",
+      "end": 626.06
+    },
+    {
+      "index": 275,
+      "start": 626.06,
+      "duration": 2.94,
+      "text": "shows them a diagram of, say, a bike pump",
+      "end": 629.0
+    },
+    {
+      "index": 276,
+      "start": 629.0,
+      "duration": 1.92,
+      "text": "and suddenly the concept clicks,",
+      "end": 630.92
+    },
+    {
+      "index": 277,
+      "start": 630.92,
+      "duration": 1.74,
+      "text": "well, they interpret this as evidence",
+      "end": 632.66
+    },
+    {
+      "index": 278,
+      "start": 632.66,
+      "duration": 1.65,
+      "text": "for their visual learning style.",
+      "end": 634.31
+    },
+    {
+      "index": 279,
+      "start": 634.31,
+      "duration": 2.5,
+      "text": "- You already believe that learning styles is right.",
+      "end": 636.81
+    },
+    {
+      "index": 280,
+      "start": 636.81,
+      "duration": 2.79,
+      "text": "When you have an experience the first think you think is,",
+      "end": 639.6
+    },
+    {
+      "index": 281,
+      "start": 639.6,
+      "duration": 2.66,
+      "text": "is that in some way consistent with learning styles?",
+      "end": 642.26
+    },
+    {
+      "index": 282,
+      "start": 642.26,
+      "duration": 1.57,
+      "text": "And if it is, you don't think further.",
+      "end": 643.83
+    },
+    {
+      "index": 283,
+      "start": 643.83,
+      "duration": 3.42,
+      "text": "- When in reality that diagram might just be a great diagram",
+      "end": 647.25
+    },
+    {
+      "index": 284,
+      "start": 647.25,
+      "duration": 1.99,
+      "text": "that would have helped anyone learn.",
+      "end": 649.24
+    },
+    {
+      "index": 285,
+      "start": 649.24,
+      "duration": 2.99,
+      "text": "When we already believe the world to be a certain way,",
+      "end": 652.23
+    },
+    {
+      "index": 286,
+      "start": 652.23,
+      "duration": 3.46,
+      "text": "then we interpret new experiences to fit with those beliefs",
+      "end": 655.69
+    },
+    {
+      "index": 287,
+      "start": 655.69,
+      "duration": 2.218,
+      "text": "whether they actually do or not.",
+      "end": 657.908
+    },
+    {
+      "index": 288,
+      "start": 657.908,
+      "duration": 1.702,
+      "text": "So if learning styles",
+      "end": 659.61
+    },
+    {
+      "index": 289,
+      "start": 659.61,
+      "duration": 2.83,
+      "text": "don't improve learning, then what does?",
+      "end": 662.44
+    },
+    {
+      "index": 290,
+      "start": 662.44,
+      "duration": 1.28,
+      "text": "Well, there's a large body of literature",
+      "end": 663.72
+    },
+    {
+      "index": 291,
+      "start": 663.72,
+      "duration": 2.26,
+      "text": "that supports the claim that everyone learns better",
+      "end": 665.98
+    },
+    {
+      "index": 292,
+      "start": 665.98,
+      "duration": 1.35,
+      "text": "with multimodal approaches",
+      "end": 667.33
+    },
+    {
+      "index": 293,
+      "start": 667.33,
+      "duration": 2.65,
+      "text": "where words and pictures are presented together",
+      "end": 669.98
+    },
+    {
+      "index": 294,
+      "start": 669.98,
+      "duration": 2.62,
+      "text": "rather than either words or pictures alone.",
+      "end": 672.6
+    },
+    {
+      "index": 295,
+      "start": 672.6,
+      "duration": 2.49,
+      "text": "Now there's gonna be words as well as the picture.",
+      "end": 675.09
+    },
+    {
+      "index": 296,
+      "start": 675.09,
+      "duration": 1.97,
+      "text": "We're gonna see if this is any better.",
+      "end": 677.06
+    },
+    {
+      "index": 297,
+      "start": 677.06,
+      "duration": 2.44,
+      "text": "This is known as the multimedia effect,",
+      "end": 679.5
+    },
+    {
+      "index": 298,
+      "start": 679.5,
+      "duration": 1.93,
+      "text": "and it explains in part, at least,",
+      "end": 681.43
+    },
+    {
+      "index": 299,
+      "start": 681.43,
+      "duration": 2.79,
+      "text": "why videos can be such powerful tools for learning",
+      "end": 684.22
+    },
+    {
+      "index": 300,
+      "start": 684.22,
+      "duration": 2.7,
+      "text": "when the narration complements the visuals.",
+      "end": 686.92
+    },
+    {
+      "index": 301,
+      "start": 686.92,
+      "duration": 1.093,
+      "text": "Duck. - Duck.",
+      "end": 688.013
+    },
+    {
+      "index": 302,
+      "start": 690.134,
+      "duration": 1.586,
+      "text": "- Heart. - Heart.",
+      "end": 691.72
+    },
+    {
+      "index": 303,
+      "start": 691.72,
+      "duration": 2.72,
+      "text": "- [Derek] In my PhD research, I found explicit discussion",
+      "end": 694.44
+    },
+    {
+      "index": 304,
+      "start": 694.44,
+      "duration": 1.7,
+      "text": "of misconceptions was essential",
+      "end": 696.14
+    },
+    {
+      "index": 305,
+      "start": 696.14,
+      "duration": 2.69,
+      "text": "in multimedia teaching for introductory physics.",
+      "end": 698.83
+    },
+    {
+      "index": 306,
+      "start": 698.83,
+      "duration": 1.22,
+      "text": "- How many is that? - Six.",
+      "end": 700.05
+    },
+    {
+      "index": 307,
+      "start": 700.05,
+      "duration": 0.98,
+      "text": "- Six, okay, that's good.",
+      "end": 701.03
+    },
+    {
+      "index": 308,
+      "start": 701.03,
+      "duration": 2.46,
+      "text": "- That is a whole 50% better.",
+      "end": 703.49
+    },
+    {
+      "index": 309,
+      "start": 703.49,
+      "duration": 1.458,
+      "text": "Do you think that was easier?",
+      "end": 704.948
+    },
+    {
+      "index": 310,
+      "start": 704.948,
+      "duration": 3.032,
+      "text": "- Yeah, yeah, 100%, 100%. - Yeah, with the words, yeah.",
+      "end": 707.98
+    },
+    {
+      "index": 311,
+      "start": 707.98,
+      "duration": 2.234,
+      "text": "- Ultimately, the most important thing for learning",
+      "end": 710.214
+    },
+    {
+      "index": 312,
+      "start": 710.214,
+      "duration": 2.766,
+      "text": "is not the way the information is presented",
+      "end": 712.98
+    },
+    {
+      "index": 313,
+      "start": 712.98,
+      "duration": 3.01,
+      "text": "but what is happening inside the learner's head.",
+      "end": 715.99
+    },
+    {
+      "index": 314,
+      "start": 715.99,
+      "duration": 2.32,
+      "text": "People learn best when they're actively thinking",
+      "end": 718.31
+    },
+    {
+      "index": 315,
+      "start": 718.31,
+      "duration": 2.14,
+      "text": "about the material, solving problems",
+      "end": 720.45
+    },
+    {
+      "index": 316,
+      "start": 720.45,
+      "duration": 3.56,
+      "text": "or imagining what happens if different variables change.",
+      "end": 724.01
+    },
+    {
+      "index": 317,
+      "start": 724.01,
+      "duration": 2.28,
+      "text": "I talked about how and why we learn best",
+      "end": 726.29
+    },
+    {
+      "index": 318,
+      "start": 726.29,
+      "duration": 3.4,
+      "text": "in my video, \"The Science of Thinking\" so check that out.",
+      "end": 729.69
+    },
+    {
+      "index": 319,
+      "start": 729.69,
+      "duration": 2.27,
+      "text": "Now, the truth is, there are many evidence-based",
+      "end": 731.96
+    },
+    {
+      "index": 320,
+      "start": 731.96,
+      "duration": 2.26,
+      "text": "teaching methods that improve learning.",
+      "end": 734.22
+    },
+    {
+      "index": 321,
+      "start": 734.22,
+      "duration": 3.59,
+      "text": "Learning styles is just not one of them.",
+      "end": 737.81
+    },
+    {
+      "index": 322,
+      "start": 737.81,
+      "duration": 2.4,
+      "text": "And it is likely, given the prevalence",
+      "end": 740.21
+    },
+    {
+      "index": 323,
+      "start": 740.21,
+      "duration": 1.62,
+      "text": "of the learning styles misconception",
+      "end": 741.83
+    },
+    {
+      "index": 324,
+      "start": 741.83,
+      "duration": 2.38,
+      "text": "that it actually makes learning worse.",
+      "end": 744.21
+    },
+    {
+      "index": 325,
+      "start": 744.21,
+      "duration": 2.92,
+      "text": "I mean, learning styles give teachers unnecessary things",
+      "end": 747.13
+    },
+    {
+      "index": 326,
+      "start": 747.13,
+      "duration": 2.51,
+      "text": "to worry about, and they make some students reluctant",
+      "end": 749.64
+    },
+    {
+      "index": 327,
+      "start": 749.64,
+      "duration": 3.01,
+      "text": "to engage with certain types of instruction.",
+      "end": 752.65
+    },
+    {
+      "index": 328,
+      "start": 752.65,
+      "duration": 2.57,
+      "text": "And all the time and money spent on learning styles",
+      "end": 755.22
+    },
+    {
+      "index": 329,
+      "start": 755.22,
+      "duration": 2.5,
+      "text": "and related training could be better spent on interventions",
+      "end": 757.72
+    },
+    {
+      "index": 330,
+      "start": 757.72,
+      "duration": 2.46,
+      "text": "that actually improve learning.",
+      "end": 760.18
+    },
+    {
+      "index": 331,
+      "start": 760.18,
+      "duration": 3.9,
+      "text": "You are not a visual learner nor an auditory learner",
+      "end": 764.08
+    },
+    {
+      "index": 332,
+      "start": 764.08,
+      "duration": 3.05,
+      "text": "nor a kinesthetic learner, or more accurately,",
+      "end": 767.13
+    },
+    {
+      "index": 333,
+      "start": 767.13,
+      "duration": 3.27,
+      "text": "you are all these kinds of learner in one.",
+      "end": 770.4
+    },
+    {
+      "index": 334,
+      "start": 770.4,
+      "duration": 2.07,
+      "text": "The best learning experiences are those",
+      "end": 772.47
+    },
+    {
+      "index": 335,
+      "start": 772.47,
+      "duration": 1.848,
+      "text": "that involve multiple different ways",
+      "end": 774.318
+    },
+    {
+      "index": 336,
+      "start": 774.318,
+      "duration": 2.302,
+      "text": "of understanding the same thing.",
+      "end": 776.62
+    },
+    {
+      "index": 337,
+      "start": 776.62,
+      "duration": 1.99,
+      "text": "And best of all, this strategy works",
+      "end": 778.61
+    },
+    {
+      "index": 338,
+      "start": 778.61,
+      "duration": 4.825,
+      "text": "not just for one subset of people but for everyone.",
+      "end": 783.435
+    },
+    {
+      "index": 339,
+      "start": 783.435,
+      "duration": 4.035,
+      "text": "(radio tuner chirping)",
+      "end": 787.47
+    },
+    {
+      "index": 340,
+      "start": 787.47,
+      "duration": 2.69,
+      "text": "This part of the video was sponsored by Google Search.",
+      "end": 790.16
+    },
+    {
+      "index": 341,
+      "start": 790.16,
+      "duration": 1.57,
+      "text": "Now, there are lots of topics out there",
+      "end": 791.73
+    },
+    {
+      "index": 342,
+      "start": 791.73,
+      "duration": 3.23,
+      "text": "that are controversial like learning styles, for example.",
+      "end": 794.96
+    },
+    {
+      "index": 343,
+      "start": 794.96,
+      "duration": 2.73,
+      "text": "Most people believe learning styles are a thing",
+      "end": 797.69
+    },
+    {
+      "index": 344,
+      "start": 797.69,
+      "duration": 1.58,
+      "text": "whereas educational researchers",
+      "end": 799.27
+    },
+    {
+      "index": 345,
+      "start": 799.27,
+      "duration": 2.13,
+      "text": "find no robust evidence for them.",
+      "end": 801.4
+    },
+    {
+      "index": 346,
+      "start": 801.4,
+      "duration": 1.879,
+      "text": "And if you search for learning styles,",
+      "end": 803.279
+    },
+    {
+      "index": 347,
+      "start": 803.279,
+      "duration": 3.241,
+      "text": "you'll get lots of sites with resources and quizzes.",
+      "end": 806.52
+    },
+    {
+      "index": 348,
+      "start": 806.52,
+      "duration": 2.61,
+      "text": "But if you search for learning styles debunked,",
+      "end": 809.13
+    },
+    {
+      "index": 349,
+      "start": 809.13,
+      "duration": 1.68,
+      "text": "well, then you'll find articles",
+      "end": 810.81
+    },
+    {
+      "index": 350,
+      "start": 810.81,
+      "duration": 1.82,
+      "text": "about how there is very little evidence",
+      "end": 812.63
+    },
+    {
+      "index": 351,
+      "start": 812.63,
+      "duration": 2.0,
+      "text": "for the learning styles hypothesis.",
+      "end": 814.63
+    },
+    {
+      "index": 352,
+      "start": 814.63,
+      "duration": 2.845,
+      "text": "I think one of the most common traps people fall into",
+      "end": 817.475
+    },
+    {
+      "index": 353,
+      "start": 817.475,
+      "duration": 1.995,
+      "text": "is only searching for information",
+      "end": 819.47
+    },
+    {
+      "index": 354,
+      "start": 819.47,
+      "duration": 2.28,
+      "text": "that confirms what they already believe.",
+      "end": 821.75
+    },
+    {
+      "index": 355,
+      "start": 821.75,
+      "duration": 2.67,
+      "text": "A common mistake is putting the answer you're looking for",
+      "end": 824.42
+    },
+    {
+      "index": 356,
+      "start": 824.42,
+      "duration": 1.72,
+      "text": "right in the search query.",
+      "end": 826.14
+    },
+    {
+      "index": 357,
+      "start": 826.14,
+      "duration": 2.48,
+      "text": "A better idea is to try another search,",
+      "end": 828.62
+    },
+    {
+      "index": 358,
+      "start": 828.62,
+      "duration": 2.89,
+      "text": "adding debunked or false at the end and see what comes up.",
+      "end": 831.51
+    },
+    {
+      "index": 359,
+      "start": 831.51,
+      "duration": 2.12,
+      "text": "And Google makes it easy to get more detail",
+      "end": 833.63
+    },
+    {
+      "index": 360,
+      "start": 833.63,
+      "duration": 1.94,
+      "text": "about the source of the information.",
+      "end": 835.57
+    },
+    {
+      "index": 361,
+      "start": 835.57,
+      "duration": 2.68,
+      "text": "Just click the three dots next to any search result",
+      "end": 838.25
+    },
+    {
+      "index": 362,
+      "start": 838.25,
+      "duration": 1.63,
+      "text": "and then you can judge for yourself",
+      "end": 839.88
+    },
+    {
+      "index": 363,
+      "start": 839.88,
+      "duration": 1.66,
+      "text": "whether the information is trustworthy",
+      "end": 841.54
+    },
+    {
+      "index": 364,
+      "start": 841.54,
+      "duration": 1.37,
+      "text": "and if you want to visit the site.",
+      "end": 842.91
+    },
+    {
+      "index": 365,
+      "start": 842.91,
+      "duration": 1.6,
+      "text": "A Google Search is meant to surface",
+      "end": 844.51
+    },
+    {
+      "index": 366,
+      "start": 844.51,
+      "duration": 2.85,
+      "text": "the most relevant information for your query.",
+      "end": 847.36
+    },
+    {
+      "index": 367,
+      "start": 847.36,
+      "duration": 2.8,
+      "text": "But it's up to you to formulate that query,",
+      "end": 850.16
+    },
+    {
+      "index": 368,
+      "start": 850.16,
+      "duration": 1.37,
+      "text": "try a few different searches,",
+      "end": 851.53
+    },
+    {
+      "index": 369,
+      "start": 851.53,
+      "duration": 3.04,
+      "text": "and assess whether the information is reliable.",
+      "end": 854.57
+    },
+    {
+      "index": 370,
+      "start": 854.57,
+      "duration": 2.73,
+      "text": "And the whole point of Veritasium is to get to the truth.",
+      "end": 857.3
+    },
+    {
+      "index": 371,
+      "start": 857.3,
+      "duration": 1.55,
+      "text": "So I'm excited to encourage everyone",
+      "end": 858.85
+    },
+    {
+      "index": 372,
+      "start": 858.85,
+      "duration": 3.22,
+      "text": "to think more critically about how we get information.",
+      "end": 862.07
+    },
+    {
+      "index": 373,
+      "start": 862.07,
+      "duration": 2.29,
+      "text": "I want to thank Google for sponsoring this part of the video",
+      "end": 864.36
+    },
+    {
+      "index": 374,
+      "start": 864.36,
+      "duration": 1.85,
+      "text": "and I want to thank you for watching.",
+      "end": 866.21
+    }
+  ],
+  "fetched_at": "2026-12-02T08:03:57.276202Z",
+  "canonical_url": "https://www.youtube.com/watch?v=rhgwIhB58PA",
+  "duration_seconds": 866.21,
+  "content_sha256": "66483f018568b3701d426150ced6aee8fd3275a53934cb10d2402229d0ea985f"
+}

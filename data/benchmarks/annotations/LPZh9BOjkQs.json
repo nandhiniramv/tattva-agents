@@ -1,0 +1,101 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "channel": "3Blue1Brown",
+  "canonical_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+  "duration_seconds": 456.9,
+  "annotators": [
+    "Nandhini",
+    "Srividhya"
+  ],
+  "key_ideas": [
+    {
+      "id": "gold-idea-1",
+      "idea": "model predicts the next word like an ai assistant",
+      "start_seconds": 64,
+      "end_seconds": 70,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=hDHEV1K9SJmlKsjW&t=64"
+    },
+    {
+      "id": "gold-idea-2",
+      "idea": "training is like turning the dial of a big machine",
+      "start_seconds": 108,
+      "end_seconds": 112,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=sbFx2eHCbEBb2leH&t=108"
+    },
+    {
+      "id": "gold-idea-3",
+      "idea": "algorithm backpropogation is used to tweak parameters",
+      "start_seconds": 163,
+      "end_seconds": 168,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=YH15jkB7MZr8sZs3&t=163"
+    },
+    {
+      "id": "gold-idea-4",
+      "idea": "chatbots go another training called reinforcement training with human feedback",
+      "start_seconds": 238,
+      "end_seconds": 243,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=F5T2SmDpQKINxUwx&t=238"
+    },
+    {
+      "id": "gold-idea-5",
+      "idea": "this staggerig amount of computations are only made possible by using special computer chips that are optimised for running many parallel operations, called GPUs ",
+      "start_seconds": 257,
+      "end_seconds": 268,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=3BJ6tT6Hd3ukbScq&t=257"
+    },
+    {
+      "id": "gold-idea-6",
+      "idea": "what makes transformers unique is reliance on a special operation known as attention",
+      "start_seconds": 310,
+      "end_seconds": 316,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=8Nxpf_PfJnWkT2LT&t=310"
+    },
+    {
+      "id": "gold-idea-7",
+      "idea": "Although researchers design the working framework, the specific behavior is an emegergent phenomenon based on the billion parameters' fine tuning",
+      "start_seconds": 388,
+      "end_seconds": 399,
+      "timestamp_url": "https://youtu.be/LPZh9BOjkQs?si=MdQ5mRmw2mxsM6Ze&t=388"
+    }
+    
+  ],
+  "claims": [
+    {
+      "id": "gold-claim-1",
+      "claim": "",
+      "start_seconds": null,
+      "end_seconds": null,
+      "timestamp_url": null
+    },
+    {
+      "id": "gold-claim-2",
+      "claim": "",
+      "start_seconds": null,
+      "end_seconds": null,
+      "timestamp_url": null
+    },
+    {
+      "id": "gold-claim-3",
+      "claim": "",
+      "start_seconds": null,
+      "end_seconds": null,
+      "timestamp_url": null
+    },
+    {
+      "id": "gold-claim-4",
+      "claim": "",
+      "start_seconds": null,
+      "end_seconds": null,
+      "timestamp_url": null
+    },
+    {
+      "id": "gold-claim-5",
+      "claim": "",
+      "start_seconds": null,
+      "end_seconds": null,
+      "timestamp_url": null
+    }
+  ],
+  "notes": ""
+}

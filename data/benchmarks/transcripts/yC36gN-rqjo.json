@@ -1,0 +1,2847 @@
+{
+  "schema_version": "1.0",
+  "video_id": "yC36gN-rqjo",
+  "source_url": "https://www.youtube.com/watch?v=yC36gN-rqjo",
+  "metadata": {
+    "video_id": "yC36gN-rqjo",
+    "title": "Agentic AI using LangGraph | New Playlist | LangGraph Tutorial",
+    "channel": "CampusX",
+    "channel_url": null,
+    "thumbnail_url": null,
+    "url": "https://www.youtube.com/watch?v=yC36gN-rqjo"
+  },
+  "track": {
+    "language_code": "en",
+    "language": "English (auto-generated)",
+    "is_generated": true,
+    "is_translatable": true,
+    "is_english": true
+  },
+  "segments": [
+    {
+      "index": 0,
+      "start": 0.278,
+      "duration": 3.321,
+      "text": "Hi guys, my name is Nitish, and welcome",
+      "end": 3.599
+    },
+    {
+      "index": 1,
+      "start": 2.658,
+      "duration": 3.881,
+      "text": "to my YouTube channel. So, I'm super",
+      "end": 6.539
+    },
+    {
+      "index": 2,
+      "start": 5.595,
+      "duration": 3.208,
+      "text": "happy to announce that we're starting a",
+      "end": 8.803
+    },
+    {
+      "index": 3,
+      "start": 7.86,
+      "duration": 3.095,
+      "text": "new playlist on this YouTube channel,",
+      "end": 10.955
+    },
+    {
+      "index": 4,
+      "start": 10.011,
+      "duration": 2.812,
+      "text": "and the topic of the playlist is",
+      "end": 12.823
+    },
+    {
+      "index": 5,
+      "start": 11.88,
+      "duration": 4.318,
+      "text": "Agentic AI using Lang Graphs. Honestly,",
+      "end": 16.198
+    },
+    {
+      "index": 6,
+      "start": 15.267,
+      "duration": 4.69,
+      "text": "this is a topic I've received countless",
+      "end": 19.957
+    },
+    {
+      "index": 7,
+      "start": 19.006,
+      "duration": 2.729,
+      "text": "messages about in the last three or",
+      "end": 21.735
+    },
+    {
+      "index": 8,
+      "start": 20.785,
+      "duration": 4.118,
+      "text": "four months. You guys have constantly",
+      "end": 24.903
+    },
+    {
+      "index": 9,
+      "start": 23.961,
+      "duration": 2.814,
+      "text": "asked me, \"Sir, please create a",
+      "end": 26.775
+    },
+    {
+      "index": 10,
+      "start": 25.834,
+      "duration": 4.556,
+      "text": "playlist on Lang Graphs.\" I decided",
+      "end": 30.39
+    },
+    {
+      "index": 11,
+      "start": 29.441,
+      "duration": 2.94,
+      "text": "around three or four months ago that I",
+      "end": 32.381
+    },
+    {
+      "index": 12,
+      "start": 31.432,
+      "duration": 2.838,
+      "text": "wanted to create a great playlist on",
+      "end": 34.27
+    },
+    {
+      "index": 13,
+      "start": 33.321,
+      "duration": 3.057,
+      "text": "this particular topic. That's why I've",
+      "end": 36.378
+    },
+    {
+      "index": 14,
+      "start": 35.426,
+      "duration": 2.776,
+      "text": "been doing extensive research on this",
+      "end": 38.202
+    },
+    {
+      "index": 15,
+      "start": 37.25,
+      "duration": 2.872,
+      "text": "topic for the past three or four months",
+      "end": 40.122
+    },
+    {
+      "index": 16,
+      "start": 39.122,
+      "duration": 3.28,
+      "text": ". I took a lot of time to define a",
+      "end": 42.402
+    },
+    {
+      "index": 17,
+      "start": 41.454,
+      "duration": 3.582,
+      "text": "curriculum. After that, I did a lot of",
+      "end": 45.036
+    },
+    {
+      "index": 18,
+      "start": 44.089,
+      "duration": 2.968,
+      "text": "preparation around that curriculum to",
+      "end": 47.057
+    },
+    {
+      "index": 19,
+      "start": 46.11,
+      "duration": 2.673,
+      "text": "prepare the content. I studied",
+      "end": 48.783
+    },
+    {
+      "index": 20,
+      "start": 47.84,
+      "duration": 3.038,
+      "text": "documentation extensively throughout",
+      "end": 50.878
+    },
+    {
+      "index": 21,
+      "start": 49.934,
+      "duration": 4.086,
+      "text": "this process. And finally, after three",
+      "end": 54.02
+    },
+    {
+      "index": 22,
+      "start": 53.076,
+      "duration": 3.162,
+      "text": "months, I'm confident enough that I can",
+      "end": 56.238
+    },
+    {
+      "index": 23,
+      "start": 55.293,
+      "duration": 5.449,
+      "text": "create a playlist on this topic. So",
+      "end": 60.742
+    },
+    {
+      "index": 24,
+      "start": 59.792,
+      "duration": 2.873,
+      "text": "today's video is special in the sense",
+      "end": 62.665
+    },
+    {
+      "index": 25,
+      "start": 61.716,
+      "duration": 2.569,
+      "text": "that if you want to follow this",
+      "end": 64.285
+    },
+    {
+      "index": 26,
+      "start": 63.335,
+      "duration": 2.923,
+      "text": "playlist completely, it's essential to",
+      "end": 66.258
+    },
+    {
+      "index": 27,
+      "start": 65.309,
+      "duration": 4.875,
+      "text": "watch it. Because in today's video, I'm",
+      "end": 70.184
+    },
+    {
+      "index": 28,
+      "start": 69.238,
+      "duration": 2.839,
+      "text": "going to share my complete thought",
+      "end": 72.077
+    },
+    {
+      "index": 29,
+      "start": 71.131,
+      "duration": 3.11,
+      "text": "process about how I planned this entire",
+      "end": 74.241
+    },
+    {
+      "index": 30,
+      "start": 73.296,
+      "duration": 3.683,
+      "text": "playlist. I'll also share the entire",
+      "end": 76.979
+    },
+    {
+      "index": 31,
+      "start": 76.033,
+      "duration": 3.952,
+      "text": "curriculum in this video. I'll also",
+      "end": 79.985
+    },
+    {
+      "index": 32,
+      "start": 79.036,
+      "duration": 4.502,
+      "text": "tell you the pre-requisites. We'll",
+      "end": 83.538
+    },
+    {
+      "index": 33,
+      "start": 82.585,
+      "duration": 2.851,
+      "text": "discuss any other doubts you might have",
+      "end": 85.436
+    },
+    {
+      "index": 34,
+      "start": 84.483,
+      "duration": 3.725,
+      "text": "about this playlist in this video. So,",
+      "end": 88.208
+    },
+    {
+      "index": 35,
+      "start": 87.269,
+      "duration": 3.605,
+      "text": "let's start the video. So, first, let's",
+      "end": 90.874
+    },
+    {
+      "index": 36,
+      "start": 89.937,
+      "duration": 3.2,
+      "text": "talk about why—the reasons behind",
+      "end": 93.137
+    },
+    {
+      "index": 37,
+      "start": 92.2,
+      "duration": 3.626,
+      "text": "starting this playlist. So, I had three",
+      "end": 95.826
+    },
+    {
+      "index": 38,
+      "start": 94.888,
+      "duration": 3.03,
+      "text": "primary reasons for starting this",
+      "end": 97.918
+    },
+    {
+      "index": 39,
+      "start": 96.98,
+      "duration": 3.348,
+      "text": "playlist. Okay? I'll explain them one",
+      "end": 100.328
+    },
+    {
+      "index": 40,
+      "start": 99.38,
+      "duration": 4.869,
+      "text": "by one. The first reason is timing. I",
+      "end": 104.249
+    },
+    {
+      "index": 41,
+      "start": 103.307,
+      "duration": 3.093,
+      "text": "feel like now is the perfect time to",
+      "end": 106.4
+    },
+    {
+      "index": 42,
+      "start": 105.458,
+      "duration": 5.887,
+      "text": "study agentic AI. Okay? Why? Because at",
+      "end": 111.345
+    },
+    {
+      "index": 43,
+      "start": 110.406,
+      "duration": 3.389,
+      "text": "this point, if you open any platform—",
+      "end": 113.795
+    },
+    {
+      "index": 44,
+      "start": 112.795,
+      "duration": 3.206,
+      "text": "YouTube, Twitter, Instagram—you'll",
+      "end": 116.001
+    },
+    {
+      "index": 45,
+      "start": 115.062,
+      "duration": 6.628,
+      "text": "constantly hear and see this term. All",
+      "end": 121.69
+    },
+    {
+      "index": 46,
+      "start": 120.742,
+      "duration": 3.014,
+      "text": "the big companies around the world, all",
+      "end": 123.756
+    },
+    {
+      "index": 47,
+      "start": 122.808,
+      "duration": 2.859,
+      "text": "the top thought leaders in those big",
+      "end": 125.667
+    },
+    {
+      "index": 48,
+      "start": 124.718,
+      "duration": 2.911,
+      "text": "companies, are hyping this particular",
+      "end": 127.629
+    },
+    {
+      "index": 49,
+      "start": 126.68,
+      "duration": 5.935,
+      "text": "term at this point. And I think it's",
+      "end": 132.615
+    },
+    {
+      "index": 50,
+      "start": 131.664,
+      "duration": 4.722,
+      "text": "valid to hype it up. Because this is",
+      "end": 136.386
+    },
+    {
+      "index": 51,
+      "start": 135.435,
+      "duration": 2.615,
+      "text": "going to be the next big thing in",
+      "end": 138.05
+    },
+    {
+      "index": 52,
+      "start": 137.099,
+      "duration": 4.095,
+      "text": "computer science. Imagine, your Chat",
+      "end": 141.194
+    },
+    {
+      "index": 53,
+      "start": 140.267,
+      "duration": 3.726,
+      "text": "GPT comes out in 2022, and since Chat",
+      "end": 143.993
+    },
+    {
+      "index": 54,
+      "start": 143.067,
+      "duration": 3.284,
+      "text": "GPT's arrival, a completely new",
+      "end": 146.351
+    },
+    {
+      "index": 55,
+      "start": 145.425,
+      "duration": 3.799,
+      "text": "treasury of generative AI has begun in",
+      "end": 149.224
+    },
+    {
+      "index": 56,
+      "start": 148.298,
+      "duration": 4.566,
+      "text": "computer science. And generative AI",
+      "end": 152.864
+    },
+    {
+      "index": 57,
+      "start": 151.92,
+      "duration": 3.014,
+      "text": "tools have now become so mature that",
+      "end": 154.934
+    },
+    {
+      "index": 58,
+      "start": 153.99,
+      "duration": 2.791,
+      "text": "they can be used to create truly",
+      "end": 156.781
+    },
+    {
+      "index": 59,
+      "start": 155.837,
+      "duration": 3.183,
+      "text": "powerful agents in the next five years.",
+      "end": 159.02
+    },
+    {
+      "index": 60,
+      "start": 160.441,
+      "duration": 3.103,
+      "text": "And these AI agents will create immense",
+      "end": 163.544
+    },
+    {
+      "index": 61,
+      "start": 162.598,
+      "duration": 4.484,
+      "text": "value in the future. That's why all the",
+      "end": 167.082
+    },
+    {
+      "index": 62,
+      "start": 166.13,
+      "duration": 5.608,
+      "text": "world's top leaders, CEOs of major",
+      "end": 171.738
+    },
+    {
+      "index": 63,
+      "start": 170.795,
+      "duration": 3.154,
+      "text": "companies, and people in very powerful",
+      "end": 173.949
+    },
+    {
+      "index": 64,
+      "start": 173.006,
+      "duration": 3.097,
+      "text": "positions are able to anticipate that",
+      "end": 176.103
+    },
+    {
+      "index": 65,
+      "start": 175.159,
+      "duration": 3.098,
+      "text": "this is something that can change the",
+      "end": 178.257
+    },
+    {
+      "index": 66,
+      "start": 177.313,
+      "duration": 5.596,
+      "text": "world. And that's why, at this point,",
+      "end": 182.909
+    },
+    {
+      "index": 67,
+      "start": 181.963,
+      "duration": 2.809,
+      "text": "if you study how to build agentic",
+      "end": 184.772
+    },
+    {
+      "index": 68,
+      "start": 183.827,
+      "duration": 2.918,
+      "text": "applications, I feel you'll be in a",
+      "end": 186.745
+    },
+    {
+      "index": 69,
+      "start": 185.8,
+      "duration": 2.863,
+      "text": "position where you, too, will have",
+      "end": 188.663
+    },
+    {
+      "index": 70,
+      "start": 187.718,
+      "duration": 4.56,
+      "text": "immense value in the future. Right? So,",
+      "end": 192.278
+    },
+    {
+      "index": 71,
+      "start": 191.343,
+      "duration": 3.203,
+      "text": "timing is the first reason. Reason",
+      "end": 194.546
+    },
+    {
+      "index": 72,
+      "start": 193.605,
+      "duration": 4.487,
+      "text": "number two is demand. As I mentioned at",
+      "end": 198.092
+    },
+    {
+      "index": 73,
+      "start": 197.145,
+      "duration": 3.065,
+      "text": "the beginning of the video, in the last",
+      "end": 200.21
+    },
+    {
+      "index": 74,
+      "start": 199.263,
+      "duration": 2.747,
+      "text": "three or four months, every third",
+      "end": 202.01
+    },
+    {
+      "index": 75,
+      "start": 201.063,
+      "duration": 3.064,
+      "text": "comment on my channel was, \"Sir, please",
+      "end": 204.127
+    },
+    {
+      "index": 76,
+      "start": 203.18,
+      "duration": 3.012,
+      "text": "leave everything and create a playlist",
+      "end": 206.192
+    },
+    {
+      "index": 77,
+      "start": 205.245,
+      "duration": 2.959,
+      "text": "on Langraft because it's being talked",
+      "end": 208.204
+    },
+    {
+      "index": 78,
+      "start": 207.256,
+      "duration": 3.859,
+      "text": "about so much in the industry.\" So,",
+      "end": 211.115
+    },
+    {
+      "index": 79,
+      "start": 210.173,
+      "duration": 3.265,
+      "text": "there was a very strong demand from you",
+      "end": 213.438
+    },
+    {
+      "index": 80,
+      "start": 212.438,
+      "duration": 3.152,
+      "text": ". That was the second reason. And the",
+      "end": 215.59
+    },
+    {
+      "index": 81,
+      "start": 214.638,
+      "duration": 5.18,
+      "text": "third reason was build-up. So far, if",
+      "end": 219.818
+    },
+    {
+      "index": 82,
+      "start": 218.875,
+      "duration": 3.226,
+      "text": "you've seen on this channel, we've been",
+      "end": 222.101
+    },
+    {
+      "index": 83,
+      "start": 221.158,
+      "duration": 3.055,
+      "text": "covering things in a very sequential",
+      "end": 224.213
+    },
+    {
+      "index": 84,
+      "start": 223.27,
+      "duration": 3.054,
+      "text": "manner, and I generally try to cover",
+      "end": 226.324
+    },
+    {
+      "index": 85,
+      "start": 225.381,
+      "duration": 3.169,
+      "text": "things in a very organized way, moving",
+      "end": 228.55
+    },
+    {
+      "index": 86,
+      "start": 227.607,
+      "duration": 3.758,
+      "text": "forward. So, we covered machine",
+      "end": 231.365
+    },
+    {
+      "index": 87,
+      "start": 230.418,
+      "duration": 2.999,
+      "text": "learning first on this channel. After",
+      "end": 233.417
+    },
+    {
+      "index": 88,
+      "start": 232.472,
+      "duration": 2.933,
+      "text": "that, we covered deep learning, and",
+      "end": 235.405
+    },
+    {
+      "index": 89,
+      "start": 234.46,
+      "duration": 3.046,
+      "text": "then we started Land Chain Extra. We",
+      "end": 237.506
+    },
+    {
+      "index": 90,
+      "start": 236.567,
+      "duration": 4.491,
+      "text": "started generative AI. So, at this",
+      "end": 241.058
+    },
+    {
+      "index": 91,
+      "start": 240.114,
+      "duration": 3.024,
+      "text": "point, I personally felt that we had",
+      "end": 243.138
+    },
+    {
+      "index": 92,
+      "start": 242.194,
+      "duration": 3.192,
+      "text": "studied enough to be ready to learn and",
+      "end": 245.386
+    },
+    {
+      "index": 93,
+      "start": 244.442,
+      "duration": 3.08,
+      "text": "understand language graphs and how to",
+      "end": 247.522
+    },
+    {
+      "index": 94,
+      "start": 246.578,
+      "duration": 4.598,
+      "text": "build AI agents. So, this was reason",
+      "end": 251.176
+    },
+    {
+      "index": 95,
+      "start": 250.238,
+      "duration": 3.881,
+      "text": "number three. So, because of these",
+      "end": 254.119
+    },
+    {
+      "index": 96,
+      "start": 253.173,
+      "duration": 3.085,
+      "text": "three reasons, I felt that we were in a",
+      "end": 256.258
+    },
+    {
+      "index": 97,
+      "start": 255.312,
+      "duration": 2.765,
+      "text": "position to start this particular",
+      "end": 258.077
+    },
+    {
+      "index": 98,
+      "start": 257.13,
+      "duration": 5.68,
+      "text": "playlist and study about it. Okay? Now,",
+      "end": 262.81
+    },
+    {
+      "index": 99,
+      "start": 261.867,
+      "duration": 3.004,
+      "text": "let's move on and discuss my vision",
+      "end": 264.871
+    },
+    {
+      "index": 100,
+      "start": 263.928,
+      "duration": 4.724,
+      "text": "behind starting this playlist. Anything",
+      "end": 268.652
+    },
+    {
+      "index": 101,
+      "start": 267.707,
+      "duration": 2.886,
+      "text": "you do, there's obviously a strong",
+      "end": 270.593
+    },
+    {
+      "index": 102,
+      "start": 269.648,
+      "duration": 3.936,
+      "text": "reason behind it. So, I want to share",
+      "end": 273.584
+    },
+    {
+      "index": 103,
+      "start": 272.633,
+      "duration": 2.755,
+      "text": "with you my vision of what I want to",
+      "end": 275.388
+    },
+    {
+      "index": 104,
+      "start": 274.436,
+      "duration": 5.984,
+      "text": "achieve through this playlist. So, to",
+      "end": 280.42
+    },
+    {
+      "index": 105,
+      "start": 279.476,
+      "duration": 3.137,
+      "text": "be honest, when Landgraf came into the",
+      "end": 282.613
+    },
+    {
+      "index": 106,
+      "start": 281.669,
+      "duration": 3.024,
+      "text": "market, and I slowly started getting",
+      "end": 284.693
+    },
+    {
+      "index": 107,
+      "start": 283.749,
+      "duration": 3.024,
+      "text": "messages from you asking me to teach",
+      "end": 286.773
+    },
+    {
+      "index": 108,
+      "start": 285.829,
+      "duration": 3.137,
+      "text": "Landgraf, the first thing I did was go",
+      "end": 288.966
+    },
+    {
+      "index": 109,
+      "start": 288.022,
+      "duration": 2.912,
+      "text": "on YouTube and search for existing",
+      "end": 290.934
+    },
+    {
+      "index": 110,
+      "start": 289.99,
+      "duration": 6.202,
+      "text": "content on Landgraf. I noticed that",
+      "end": 296.192
+    },
+    {
+      "index": 111,
+      "start": 295.242,
+      "duration": 2.546,
+      "text": "there were two types of content",
+      "end": 297.788
+    },
+    {
+      "index": 112,
+      "start": 296.838,
+      "duration": 4.481,
+      "text": "available on YouTube. The first was",
+      "end": 301.319
+    },
+    {
+      "index": 113,
+      "start": 300.371,
+      "duration": 2.755,
+      "text": "content that taught how to build a",
+      "end": 303.126
+    },
+    {
+      "index": 114,
+      "start": 302.177,
+      "duration": 4.511,
+      "text": "project directly using Landgraf. Okay?",
+      "end": 306.688
+    },
+    {
+      "index": 115,
+      "start": 305.788,
+      "duration": 4.149,
+      "text": "That was one type of content. Then",
+      "end": 309.937
+    },
+    {
+      "index": 116,
+      "start": 308.989,
+      "duration": 3.027,
+      "text": "there was a second type of content that",
+      "end": 312.016
+    },
+    {
+      "index": 117,
+      "start": 311.068,
+      "duration": 3.028,
+      "text": "taught very basic Landgraf fundamentals",
+      "end": 314.096
+    },
+    {
+      "index": 118,
+      "start": 313.096,
+      "duration": 6.582,
+      "text": ". Okay? And I noticed a flaw in both of",
+      "end": 319.678
+    },
+    {
+      "index": 119,
+      "start": 318.73,
+      "duration": 2.891,
+      "text": "these: where the project development",
+      "end": 321.621
+    },
+    {
+      "index": 120,
+      "start": 320.674,
+      "duration": 2.891,
+      "text": "was taught, the fundamentals weren't",
+      "end": 323.565
+    },
+    {
+      "index": 121,
+      "start": 322.617,
+      "duration": 2.681,
+      "text": "discussed as much, and where the",
+      "end": 325.298
+    },
+    {
+      "index": 122,
+      "start": 324.35,
+      "duration": 2.681,
+      "text": "fundamentals were focused on the",
+      "end": 327.031
+    },
+    {
+      "index": 123,
+      "start": 326.084,
+      "duration": 2.996,
+      "text": "fundamentals, they were very short and",
+      "end": 329.08
+    },
+    {
+      "index": 124,
+      "start": 328.132,
+      "duration": 4.819,
+      "text": "ended quickly. So, in short, I didn't",
+      "end": 332.951
+    },
+    {
+      "index": 125,
+      "start": 332.008,
+      "duration": 2.933,
+      "text": "find any comprehensive playlist on",
+      "end": 334.941
+    },
+    {
+      "index": 126,
+      "start": 333.997,
+      "duration": 3.161,
+      "text": "YouTube about Lang Graphs that, if one",
+      "end": 337.158
+    },
+    {
+      "index": 127,
+      "start": 336.214,
+      "duration": 3.161,
+      "text": "started and finished reading it, would",
+      "end": 339.375
+    },
+    {
+      "index": 128,
+      "start": 338.431,
+      "duration": 3.217,
+      "text": "give one complete, end-to-end knowledge",
+      "end": 341.648
+    },
+    {
+      "index": 129,
+      "start": 340.705,
+      "duration": 3.103,
+      "text": "of building agentic applications with",
+      "end": 343.808
+    },
+    {
+      "index": 130,
+      "start": 342.865,
+      "duration": 4.642,
+      "text": "the help of Lang Graphs. So, that's",
+      "end": 347.507
+    },
+    {
+      "index": 131,
+      "start": 346.567,
+      "duration": 2.863,
+      "text": "where I decided, let's create a",
+      "end": 349.43
+    },
+    {
+      "index": 132,
+      "start": 348.49,
+      "duration": 3.344,
+      "text": "playlist of maybe 30, 40, or 50 videos,",
+      "end": 351.834
+    },
+    {
+      "index": 133,
+      "start": 350.894,
+      "duration": 3.284,
+      "text": "and create that playlist in such a way",
+      "end": 354.178
+    },
+    {
+      "index": 134,
+      "start": 353.238,
+      "duration": 3.284,
+      "text": "that if someone watches it end-to-end,",
+      "end": 356.522
+    },
+    {
+      "index": 135,
+      "start": 355.582,
+      "duration": 2.804,
+      "text": "they'll learn to build agentic",
+      "end": 358.386
+    },
+    {
+      "index": 136,
+      "start": 357.446,
+      "duration": 3.284,
+      "text": "applications and have complete command",
+      "end": 360.73
+    },
+    {
+      "index": 137,
+      "start": 359.79,
+      "duration": 4.386,
+      "text": "over Lang Graphs. So, I have precisely",
+      "end": 364.176
+    },
+    {
+      "index": 138,
+      "start": 363.237,
+      "duration": 3.333,
+      "text": "three goals with this entire playlist.",
+      "end": 366.57
+    },
+    {
+      "index": 139,
+      "start": 368.015,
+      "duration": 3.086,
+      "text": "My first goal is to create a playlist",
+      "end": 371.101
+    },
+    {
+      "index": 140,
+      "start": 370.157,
+      "duration": 3.03,
+      "text": "so simple to understand that anyone,",
+      "end": 373.187
+    },
+    {
+      "index": 141,
+      "start": 372.243,
+      "duration": 3.03,
+      "text": "even a beginner, can easily learn to",
+      "end": 375.273
+    },
+    {
+      "index": 142,
+      "start": 374.329,
+      "duration": 3.199,
+      "text": "build agentic applications by following",
+      "end": 377.528
+    },
+    {
+      "index": 143,
+      "start": 376.584,
+      "duration": 2.861,
+      "text": "this playlist and have no trouble",
+      "end": 379.445
+    },
+    {
+      "index": 144,
+      "start": 378.501,
+      "duration": 5.795,
+      "text": "building any kind of agent. Okay?",
+      "end": 384.296
+    },
+    {
+      "index": 145,
+      "start": 384.168,
+      "duration": 2.958,
+      "text": "Second, my goal is that through this",
+      "end": 387.126
+    },
+    {
+      "index": 146,
+      "start": 386.181,
+      "duration": 2.795,
+      "text": "playlist, I want to teach you the",
+      "end": 388.976
+    },
+    {
+      "index": 147,
+      "start": 388.03,
+      "duration": 2.959,
+      "text": "fundamentals of Lang Graph in such a",
+      "end": 390.989
+    },
+    {
+      "index": 148,
+      "start": 390.044,
+      "duration": 3.013,
+      "text": "way that you gain a strong command of",
+      "end": 393.057
+    },
+    {
+      "index": 149,
+      "start": 392.111,
+      "duration": 6.604,
+      "text": "Lang Graph. And vision number three is",
+      "end": 398.715
+    },
+    {
+      "index": 150,
+      "start": 397.767,
+      "duration": 2.54,
+      "text": "that I want to give you such a",
+      "end": 400.307
+    },
+    {
+      "index": 151,
+      "start": 399.358,
+      "duration": 2.9,
+      "text": "conceptual understanding through this",
+      "end": 402.258
+    },
+    {
+      "index": 152,
+      "start": 401.31,
+      "duration": 3.002,
+      "text": "playlist that if Lang Graph is replaced",
+      "end": 404.312
+    },
+    {
+      "index": 153,
+      "start": 403.363,
+      "duration": 2.951,
+      "text": "by another new framework tomorrow, you",
+      "end": 406.314
+    },
+    {
+      "index": 154,
+      "start": 405.366,
+      "duration": 3.002,
+      "text": "will still have enough conceptual depth",
+      "end": 408.368
+    },
+    {
+      "index": 155,
+      "start": 407.419,
+      "duration": 6.182,
+      "text": "to easily learn that new framework. So,",
+      "end": 413.601
+    },
+    {
+      "index": 156,
+      "start": 412.654,
+      "duration": 2.84,
+      "text": "these are my three actionable goals",
+      "end": 415.494
+    },
+    {
+      "index": 157,
+      "start": 414.547,
+      "duration": 2.841,
+      "text": "that I want to achieve through this",
+      "end": 417.388
+    },
+    {
+      "index": 158,
+      "start": 416.44,
+      "duration": 4.45,
+      "text": "playlist. Okay? So, we've discussed why",
+      "end": 420.89
+    },
+    {
+      "index": 159,
+      "start": 419.949,
+      "duration": 3.951,
+      "text": "we started this playlist. We've also",
+      "end": 423.9
+    },
+    {
+      "index": 160,
+      "start": 422.953,
+      "duration": 2.953,
+      "text": "discussed my goals for this playlist.",
+      "end": 425.906
+    },
+    {
+      "index": 161,
+      "start": 425.466,
+      "duration": 3.108,
+      "text": "What is my vision? Now, let me tell you",
+      "end": 428.574
+    },
+    {
+      "index": 162,
+      "start": 427.627,
+      "duration": 2.526,
+      "text": "the most important thing: the",
+      "end": 430.153
+    },
+    {
+      "index": 163,
+      "start": 429.205,
+      "duration": 2.842,
+      "text": "curriculum we're going to follow in",
+      "end": 432.047
+    },
+    {
+      "index": 164,
+      "start": 431.1,
+      "duration": 3.153,
+      "text": "this playlist. Now, before we discuss",
+      "end": 434.253
+    },
+    {
+      "index": 165,
+      "start": 433.309,
+      "duration": 2.988,
+      "text": "the curriculum, I want to give you a",
+      "end": 436.297
+    },
+    {
+      "index": 166,
+      "start": 435.352,
+      "duration": 3.685,
+      "text": "disclaimer. And the disclaimer is that",
+      "end": 439.037
+    },
+    {
+      "index": 167,
+      "start": 438.084,
+      "duration": 2.79,
+      "text": "the curriculum I'm about to share with",
+      "end": 440.874
+    },
+    {
+      "index": 168,
+      "start": 439.921,
+      "duration": 4.047,
+      "text": "you right now isn't final. It's",
+      "end": 443.968
+    },
+    {
+      "index": 169,
+      "start": 443.014,
+      "duration": 2.794,
+      "text": "possible that in the future, I'll teach",
+      "end": 445.808
+    },
+    {
+      "index": 170,
+      "start": 444.854,
+      "duration": 2.472,
+      "text": "you things that aren't currently",
+      "end": 447.326
+    },
+    {
+      "index": 171,
+      "start": 446.372,
+      "duration": 3.843,
+      "text": "included in the curriculum. And it's",
+      "end": 450.215
+    },
+    {
+      "index": 172,
+      "start": 449.263,
+      "duration": 2.632,
+      "text": "possible that some of the things I",
+      "end": 451.895
+    },
+    {
+      "index": 173,
+      "start": 450.943,
+      "duration": 2.824,
+      "text": "discuss now won't be part of the final",
+      "end": 453.767
+    },
+    {
+      "index": 174,
+      "start": 452.815,
+      "duration": 4.212,
+      "text": "playlist. And there's a very simple",
+      "end": 457.027
+    },
+    {
+      "index": 175,
+      "start": 456.089,
+      "duration": 3.061,
+      "text": "reason behind this: Agentic AI is",
+      "end": 459.15
+    },
+    {
+      "index": 176,
+      "start": 458.213,
+      "duration": 4.048,
+      "text": "evolving very rapidly right now. Right?",
+      "end": 462.261
+    },
+    {
+      "index": 177,
+      "start": 461.361,
+      "duration": 2.919,
+      "text": "Something new is emerging every day.",
+      "end": 464.28
+    },
+    {
+      "index": 178,
+      "start": 463.38,
+      "duration": 3.5,
+      "text": "Old things are becoming obsolete. So",
+      "end": 466.88
+    },
+    {
+      "index": 179,
+      "start": 465.93,
+      "duration": 2.827,
+      "text": "you never know whether the curriculum",
+      "end": 468.757
+    },
+    {
+      "index": 180,
+      "start": 467.806,
+      "duration": 2.926,
+      "text": "you define today will be valid in three",
+      "end": 470.732
+    },
+    {
+      "index": 181,
+      "start": 469.781,
+      "duration": 3.705,
+      "text": "months or not. So, I want to give you",
+      "end": 473.486
+    },
+    {
+      "index": 182,
+      "start": 472.543,
+      "duration": 3.329,
+      "text": "this disclaimer in advance. And that's",
+      "end": 475.872
+    },
+    {
+      "index": 183,
+      "start": 474.924,
+      "duration": 2.535,
+      "text": "why I won't give you the exact",
+      "end": 477.459
+    },
+    {
+      "index": 184,
+      "start": 476.511,
+      "duration": 3.603,
+      "text": "topic-by-topic curriculum. Instead,",
+      "end": 480.114
+    },
+    {
+      "index": 185,
+      "start": 479.173,
+      "duration": 3.069,
+      "text": "I'll tell you the modules, how I've",
+      "end": 482.242
+    },
+    {
+      "index": 186,
+      "start": 481.301,
+      "duration": 3.009,
+      "text": "divided the entire curriculum into",
+      "end": 484.31
+    },
+    {
+      "index": 187,
+      "start": 483.369,
+      "duration": 3.929,
+      "text": "which modules. Okay? So, let's start",
+      "end": 487.298
+    },
+    {
+      "index": 188,
+      "start": 486.354,
+      "duration": 4.292,
+      "text": "with the first module. The first module",
+      "end": 490.646
+    },
+    {
+      "index": 189,
+      "start": 489.7,
+      "duration": 2.947,
+      "text": "is going to be on the foundations of",
+      "end": 492.647
+    },
+    {
+      "index": 190,
+      "start": 491.701,
+      "duration": 6.431,
+      "text": "agentic AI. So these will be the first",
+      "end": 498.132
+    },
+    {
+      "index": 191,
+      "start": 497.188,
+      "duration": 2.792,
+      "text": "five or six videos of our entire",
+      "end": 499.98
+    },
+    {
+      "index": 192,
+      "start": 499.036,
+      "duration": 3.128,
+      "text": "playlist, and my goal in these five or",
+      "end": 502.164
+    },
+    {
+      "index": 193,
+      "start": 501.219,
+      "duration": 2.792,
+      "text": "six videos is to give you a very",
+      "end": 504.011
+    },
+    {
+      "index": 194,
+      "start": 503.067,
+      "duration": 3.184,
+      "text": "in-depth overview of agentic AI and all",
+      "end": 506.251
+    },
+    {
+      "index": 195,
+      "start": 505.307,
+      "duration": 6.257,
+      "text": "the terms surrounding it. Okay? Here",
+      "end": 511.564
+    },
+    {
+      "index": 196,
+      "start": 510.625,
+      "duration": 3.012,
+      "text": "we'll discuss what agentic AI is?",
+      "end": 513.637
+    },
+    {
+      "index": 197,
+      "start": 512.882,
+      "duration": 2.952,
+      "text": "What's the difference between agentic",
+      "end": 515.834
+    },
+    {
+      "index": 198,
+      "start": 514.887,
+      "duration": 2.745,
+      "text": "AI and generative AI? What's the",
+      "end": 517.632
+    },
+    {
+      "index": 199,
+      "start": 516.686,
+      "duration": 2.771,
+      "text": "difference between agentic AI and",
+      "end": 519.457
+    },
+    {
+      "index": 200,
+      "start": 518.511,
+      "duration": 3.658,
+      "text": "generative AI? We'll also discuss what",
+      "end": 522.169
+    },
+    {
+      "index": 201,
+      "start": 521.233,
+      "duration": 3.714,
+      "text": "agentic AI is. How does traditional RAC",
+      "end": 524.947
+    },
+    {
+      "index": 202,
+      "start": 524.011,
+      "duration": 3.163,
+      "text": "differ from agentic AI? We'll discuss",
+      "end": 527.174
+    },
+    {
+      "index": 203,
+      "start": 526.22,
+      "duration": 3.764,
+      "text": "all of these things here. We'll also",
+      "end": 529.984
+    },
+    {
+      "index": 204,
+      "start": 529.037,
+      "duration": 2.862,
+      "text": "discuss what the top frameworks are",
+      "end": 531.899
+    },
+    {
+      "index": 205,
+      "start": 530.952,
+      "duration": 2.81,
+      "text": "that can help you build agentic AI",
+      "end": 533.762
+    },
+    {
+      "index": 206,
+      "start": 532.815,
+      "duration": 3.692,
+      "text": "applications. So these are kind of five",
+      "end": 536.507
+    },
+    {
+      "index": 207,
+      "start": 535.558,
+      "duration": 2.897,
+      "text": "or six videos, and if you watch them,",
+      "end": 538.455
+    },
+    {
+      "index": 208,
+      "start": 537.507,
+      "duration": 2.795,
+      "text": "you'll get a pretty good high-level",
+      "end": 540.302
+    },
+    {
+      "index": 209,
+      "start": 539.353,
+      "duration": 2.897,
+      "text": "overview of what we're going to cover",
+      "end": 542.25
+    },
+    {
+      "index": 210,
+      "start": 541.302,
+      "duration": 4.041,
+      "text": "in this playlist. So, variant modules.",
+      "end": 545.343
+    },
+    {
+      "index": 211,
+      "start": 544.443,
+      "duration": 3.899,
+      "text": "Okay? Next comes module two, where",
+      "end": 548.342
+    },
+    {
+      "index": 212,
+      "start": 547.397,
+      "duration": 3.034,
+      "text": "we'll begin our journey with the Lang",
+      "end": 550.431
+    },
+    {
+      "index": 213,
+      "start": 549.486,
+      "duration": 3.695,
+      "text": "Graph. So, in this particular module,",
+      "end": 553.181
+    },
+    {
+      "index": 214,
+      "start": 552.238,
+      "duration": 2.831,
+      "text": "my goal will be to teach you the",
+      "end": 555.069
+    },
+    {
+      "index": 215,
+      "start": 554.126,
+      "duration": 3.715,
+      "text": "fundamentals of Lang Graphs. Okay? How",
+      "end": 557.841
+    },
+    {
+      "index": 216,
+      "start": 556.889,
+      "duration": 3.127,
+      "text": "are things like graphs built? What is",
+      "end": 560.016
+    },
+    {
+      "index": 217,
+      "start": 559.066,
+      "duration": 3.082,
+      "text": "the concept of a state? What are nodes?",
+      "end": 562.148
+    },
+    {
+      "index": 218,
+      "start": 561.42,
+      "duration": 3.028,
+      "text": "What are edges? What are conditional",
+      "end": 564.448
+    },
+    {
+      "index": 219,
+      "start": 563.499,
+      "duration": 3.223,
+      "text": "edges? How is looping done in Lang",
+      "end": 566.722
+    },
+    {
+      "index": 220,
+      "start": 565.78,
+      "duration": 2.599,
+      "text": "Graphs? We'll discuss all these",
+      "end": 568.379
+    },
+    {
+      "index": 221,
+      "start": 567.427,
+      "duration": 2.54,
+      "text": "concepts here. And not only will we",
+      "end": 569.967
+    },
+    {
+      "index": 222,
+      "start": 569.006,
+      "duration": 2.51,
+      "text": "discuss these fundamental concepts, but",
+      "end": 571.516
+    },
+    {
+      "index": 223,
+      "start": 570.555,
+      "duration": 2.162,
+      "text": "we'll also be discussing these",
+      "end": 572.717
+    },
+    {
+      "index": 224,
+      "start": 571.755,
+      "duration": 2.571,
+      "text": "fundamental concepts. Using these",
+      "end": 574.326
+    },
+    {
+      "index": 225,
+      "start": 573.386,
+      "duration": 3.27,
+      "text": "concepts, I'll teach you how to create",
+      "end": 576.656
+    },
+    {
+      "index": 226,
+      "start": 575.716,
+      "duration": 3.778,
+      "text": "some very popular AI workflows. Okay?",
+      "end": 579.494
+    },
+    {
+      "index": 227,
+      "start": 578.594,
+      "duration": 3.348,
+      "text": "So, that's our plan for module two.",
+      "end": 581.942
+    },
+    {
+      "index": 228,
+      "start": 582.102,
+      "duration": 3.099,
+      "text": "After that comes module three, where",
+      "end": 585.201
+    },
+    {
+      "index": 229,
+      "start": 584.259,
+      "duration": 2.808,
+      "text": "we'll learn advanced Lang Graph",
+      "end": 587.067
+    },
+    {
+      "index": 230,
+      "start": 586.126,
+      "duration": 4.956,
+      "text": "concepts. So, once you've mastered the",
+      "end": 591.082
+    },
+    {
+      "index": 231,
+      "start": 590.136,
+      "duration": 2.998,
+      "text": "fundamentals and learned to create AI",
+      "end": 593.134
+    },
+    {
+      "index": 232,
+      "start": 592.188,
+      "duration": 3.052,
+      "text": "workflows with them, you'll gain a lot",
+      "end": 595.24
+    },
+    {
+      "index": 233,
+      "start": 594.294,
+      "duration": 3.052,
+      "text": "of confidence, and after that, it will",
+      "end": 597.346
+    },
+    {
+      "index": 234,
+      "start": 596.4,
+      "duration": 3.052,
+      "text": "be the right time to understand a Lang",
+      "end": 599.452
+    },
+    {
+      "index": 235,
+      "start": 598.506,
+      "duration": 5.212,
+      "text": "Graph in depth. So, LangGraph gives you",
+      "end": 603.718
+    },
+    {
+      "index": 236,
+      "start": 602.779,
+      "duration": 3.31,
+      "text": "a wide range of concepts that can help",
+      "end": 606.089
+    },
+    {
+      "index": 237,
+      "start": 605.15,
+      "duration": 4.704,
+      "text": "you build industry-grade AI agents. For",
+      "end": 609.854
+    },
+    {
+      "index": 238,
+      "start": 608.921,
+      "duration": 3.399,
+      "text": "example, persistence, the concept of",
+      "end": 612.32
+    },
+    {
+      "index": 239,
+      "start": 611.386,
+      "duration": 3.599,
+      "text": "memory, human-in-the-loop, breakpoints,",
+      "end": 614.985
+    },
+    {
+      "index": 240,
+      "start": 614.051,
+      "duration": 4.79,
+      "text": "checkpoints, and time travel. These are",
+      "end": 618.841
+    },
+    {
+      "index": 241,
+      "start": 617.894,
+      "duration": 2.839,
+      "text": "very advanced concepts that you can",
+      "end": 620.733
+    },
+    {
+      "index": 242,
+      "start": 619.786,
+      "duration": 2.945,
+      "text": "implement into your AI agents to make",
+      "end": 622.731
+    },
+    {
+      "index": 243,
+      "start": 621.783,
+      "duration": 4.259,
+      "text": "them truly industry-grade. We'll cover",
+      "end": 626.042
+    },
+    {
+      "index": 244,
+      "start": 625.092,
+      "duration": 2.89,
+      "text": "all of that in this particular module.",
+      "end": 627.982
+    },
+    {
+      "index": 245,
+      "start": 628.407,
+      "duration": 3.024,
+      "text": "Next comes the most interesting module",
+      "end": 631.431
+    },
+    {
+      "index": 246,
+      "start": 630.484,
+      "duration": 3.077,
+      "text": "in this playlist, where we'll learn how",
+      "end": 633.561
+    },
+    {
+      "index": 247,
+      "start": 632.614,
+      "duration": 5.038,
+      "text": "to build AI agents. So, by this point,",
+      "end": 637.652
+    },
+    {
+      "index": 248,
+      "start": 636.706,
+      "duration": 3.027,
+      "text": "we'll have covered LangGraph in great",
+      "end": 639.733
+    },
+    {
+      "index": 249,
+      "start": 638.788,
+      "duration": 2.917,
+      "text": "detail, and it'll be the time where",
+      "end": 641.705
+    },
+    {
+      "index": 250,
+      "start": 640.76,
+      "duration": 2.808,
+      "text": "we'll use that knowledge to build",
+      "end": 643.568
+    },
+    {
+      "index": 251,
+      "start": 642.623,
+      "duration": 4.767,
+      "text": "different kinds of AI agents. Okay? So,",
+      "end": 647.39
+    },
+    {
+      "index": 252,
+      "start": 646.449,
+      "duration": 3.175,
+      "text": "in this particular module, I'll first",
+      "end": 649.624
+    },
+    {
+      "index": 253,
+      "start": 648.683,
+      "duration": 3.293,
+      "text": "give you a theoretical understanding of",
+      "end": 651.976
+    },
+    {
+      "index": 254,
+      "start": 651.035,
+      "duration": 3.213,
+      "text": "AI agents. What are the popular design",
+      "end": 654.248
+    },
+    {
+      "index": 255,
+      "start": 653.298,
+      "duration": 2.804,
+      "text": "patterns used in the industry today?",
+      "end": 656.102
+    },
+    {
+      "index": 256,
+      "start": 656.02,
+      "duration": 2.634,
+      "text": "And then, we'll learn to build",
+      "end": 658.654
+    },
+    {
+      "index": 257,
+      "start": 657.709,
+      "duration": 3.125,
+      "text": "different types of AI agents one by one",
+      "end": 660.834
+    },
+    {
+      "index": 258,
+      "start": 659.834,
+      "duration": 3.434,
+      "text": ". We'll start with the React Agent.",
+      "end": 663.268
+    },
+    {
+      "index": 259,
+      "start": 663.876,
+      "duration": 3.194,
+      "text": "Next, we'll learn the Reflection design",
+      "end": 667.07
+    },
+    {
+      "index": 260,
+      "start": 666.126,
+      "duration": 3.562,
+      "text": "pattern. Then, we'll explore the",
+      "end": 669.688
+    },
+    {
+      "index": 261,
+      "start": 668.745,
+      "duration": 3.102,
+      "text": "Self-Ask-with-Help pattern. We'll work",
+      "end": 671.847
+    },
+    {
+      "index": 262,
+      "start": 670.894,
+      "duration": 4.136,
+      "text": "on that. We'll work on planning. And",
+      "end": 675.03
+    },
+    {
+      "index": 263,
+      "start": 674.087,
+      "duration": 3.228,
+      "text": "after all that, we'll also learn how to",
+      "end": 677.315
+    },
+    {
+      "index": 264,
+      "start": 676.372,
+      "duration": 3.185,
+      "text": "build multi-agent systems. So, all of",
+      "end": 679.557
+    },
+    {
+      "index": 265,
+      "start": 678.617,
+      "duration": 3.097,
+      "text": "this, the core of this playlist, is",
+      "end": 681.714
+    },
+    {
+      "index": 266,
+      "start": 680.774,
+      "duration": 3.278,
+      "text": "kind of covered in module number four.",
+      "end": 684.052
+    },
+    {
+      "index": 267,
+      "start": 683.422,
+      "duration": 3.601,
+      "text": "Okay? Once you complete this module,",
+      "end": 687.023
+    },
+    {
+      "index": 268,
+      "start": 686.077,
+      "duration": 3.017,
+      "text": "you'll learn to build all kinds of AI",
+      "end": 689.094
+    },
+    {
+      "index": 269,
+      "start": 688.148,
+      "duration": 3.563,
+      "text": "agents. After that, we'll take a",
+      "end": 691.711
+    },
+    {
+      "index": 270,
+      "start": 690.766,
+      "duration": 3.039,
+      "text": "different trajectory and learn how to",
+      "end": 693.805
+    },
+    {
+      "index": 271,
+      "start": 692.86,
+      "duration": 3.68,
+      "text": "build agentic RAG applications. Okay?",
+      "end": 696.54
+    },
+    {
+      "index": 272,
+      "start": 695.64,
+      "duration": 3.058,
+      "text": "So, you learned to build traditional",
+      "end": 698.698
+    },
+    {
+      "index": 273,
+      "start": 697.755,
+      "duration": 3.205,
+      "text": "RAGs in Langchen. A is a kind of",
+      "end": 700.96
+    },
+    {
+      "index": 274,
+      "start": 700.017,
+      "duration": 2.917,
+      "text": "advanced version of that, where we",
+      "end": 702.934
+    },
+    {
+      "index": 275,
+      "start": 701.991,
+      "duration": 3.2,
+      "text": "merge the concepts of an AI agent and a",
+      "end": 705.191
+    },
+    {
+      "index": 276,
+      "start": 704.247,
+      "duration": 3.386,
+      "text": "rack to create an agent RAG. There are",
+      "end": 707.633
+    },
+    {
+      "index": 277,
+      "start": 706.676,
+      "duration": 2.642,
+      "text": "different types of architectures here,",
+      "end": 709.318
+    },
+    {
+      "index": 278,
+      "start": 708.361,
+      "duration": 3.009,
+      "text": "and we'll discuss them. There's a C RAG",
+      "end": 711.37
+    },
+    {
+      "index": 279,
+      "start": 710.37,
+      "duration": 3.07,
+      "text": ", there's a self RAG. So, there are",
+      "end": 713.44
+    },
+    {
+      "index": 280,
+      "start": 712.493,
+      "duration": 2.802,
+      "text": "different RAG architectures, which",
+      "end": 715.295
+    },
+    {
+      "index": 281,
+      "start": 714.348,
+      "duration": 4.038,
+      "text": "we'll cover here. Okay? And then comes",
+      "end": 718.386
+    },
+    {
+      "index": 282,
+      "start": 717.434,
+      "duration": 2.892,
+      "text": "the final module of the playlist, where",
+      "end": 720.326
+    },
+    {
+      "index": 283,
+      "start": 719.374,
+      "duration": 4.466,
+      "text": "we'll learn about production. So, using",
+      "end": 723.84
+    },
+    {
+      "index": 284,
+      "start": 722.9,
+      "duration": 3.34,
+      "text": "everything we've studied so far in this",
+      "end": 726.24
+    },
+    {
+      "index": 285,
+      "start": 725.3,
+      "duration": 5.348,
+      "text": "playlist, we'll build a project. We'll",
+      "end": 730.648
+    },
+    {
+      "index": 286,
+      "start": 729.695,
+      "duration": 2.829,
+      "text": "build it in such a way that you can add",
+      "end": 732.524
+    },
+    {
+      "index": 287,
+      "start": 731.571,
+      "duration": 2.83,
+      "text": "it to your resume and show it to people",
+      "end": 734.401
+    },
+    {
+      "index": 288,
+      "start": 733.448,
+      "duration": 4.276,
+      "text": "in interviews. So, that's why here",
+      "end": 737.724
+    },
+    {
+      "index": 289,
+      "start": 736.783,
+      "duration": 4.374,
+      "text": "we'll provide a UI for our agent. We'll",
+      "end": 741.157
+    },
+    {
+      "index": 290,
+      "start": 740.213,
+      "duration": 3.12,
+      "text": "add debugging support. We'll add",
+      "end": 743.333
+    },
+    {
+      "index": 291,
+      "start": 742.392,
+      "duration": 3.155,
+      "text": "observability. We'll integrate",
+      "end": 745.547
+    },
+    {
+      "index": 292,
+      "start": 744.601,
+      "duration": 3.76,
+      "text": "Langsmith. And finally, we'll learn how",
+      "end": 748.361
+    },
+    {
+      "index": 293,
+      "start": 747.415,
+      "duration": 3.726,
+      "text": "to deploy it. Okay? So, these are the",
+      "end": 751.141
+    },
+    {
+      "index": 294,
+      "start": 750.201,
+      "duration": 3.096,
+      "text": "six modules that will comprise this",
+      "end": 753.297
+    },
+    {
+      "index": 295,
+      "start": 752.357,
+      "duration": 3.74,
+      "text": "entire playlist. I don't want to",
+      "end": 756.097
+    },
+    {
+      "index": 296,
+      "start": 755.145,
+      "duration": 2.87,
+      "text": "discuss the exact topics with you right",
+      "end": 758.015
+    },
+    {
+      "index": 297,
+      "start": 757.063,
+      "duration": 2.87,
+      "text": "now because they're constantly changing",
+      "end": 759.933
+    },
+    {
+      "index": 298,
+      "start": 758.933,
+      "duration": 3.74,
+      "text": ". But roughly the structure of the",
+      "end": 762.673
+    },
+    {
+      "index": 299,
+      "start": 761.719,
+      "duration": 4.035,
+      "text": "playlist is on your screen. Okay? So, I",
+      "end": 765.754
+    },
+    {
+      "index": 300,
+      "start": 764.811,
+      "duration": 2.43,
+      "text": "hope you're enjoying this",
+      "end": 767.241
+    },
+    {
+      "index": 301,
+      "start": 766.298,
+      "duration": 3.316,
+      "text": "well-organized curriculum. It seems",
+      "end": 769.614
+    },
+    {
+      "index": 302,
+      "start": 768.673,
+      "duration": 3.319,
+      "text": "logical to you. If you have any other",
+      "end": 771.992
+    },
+    {
+      "index": 303,
+      "start": 771.04,
+      "duration": 2.685,
+      "text": "feedback, please let me know in the",
+      "end": 773.725
+    },
+    {
+      "index": 304,
+      "start": 772.773,
+      "duration": 5.038,
+      "text": "comments. If I feel your feedback is",
+      "end": 777.811
+    },
+    {
+      "index": 305,
+      "start": 776.867,
+      "duration": 3.193,
+      "text": "really, really solid, I'll integrate it",
+      "end": 780.06
+    },
+    {
+      "index": 306,
+      "start": 779.116,
+      "duration": 6.02,
+      "text": "into this curriculum. Okay? Let's talk",
+      "end": 785.136
+    },
+    {
+      "index": 307,
+      "start": 784.189,
+      "duration": 5.034,
+      "text": "about pre-requisites. A lot of people",
+      "end": 789.223
+    },
+    {
+      "index": 308,
+      "start": 788.272,
+      "duration": 2.608,
+      "text": "have this doubt when they start a",
+      "end": 790.88
+    },
+    {
+      "index": 309,
+      "start": 789.928,
+      "duration": 2.851,
+      "text": "playlist: are they ready to start this",
+      "end": 792.779
+    },
+    {
+      "index": 310,
+      "start": 791.828,
+      "duration": 3.912,
+      "text": "playlist? So, if you want to learn,",
+      "end": 795.74
+    },
+    {
+      "index": 311,
+      "start": 794.8,
+      "duration": 2.997,
+      "text": "read, or watch this playlist, you",
+      "end": 797.797
+    },
+    {
+      "index": 312,
+      "start": 796.857,
+      "duration": 4.14,
+      "text": "should know three things. First, you",
+      "end": 800.997
+    },
+    {
+      "index": 313,
+      "start": 800.056,
+      "duration": 3.202,
+      "text": "should know Python, and for a change,",
+      "end": 803.258
+    },
+    {
+      "index": 314,
+      "start": 802.317,
+      "duration": 3.261,
+      "text": "I'm not going to say basic Python will",
+      "end": 805.578
+    },
+    {
+      "index": 315,
+      "start": 804.638,
+      "duration": 3.49,
+      "text": "work. In this playlist, you should know",
+      "end": 808.128
+    },
+    {
+      "index": 316,
+      "start": 807.178,
+      "duration": 2.703,
+      "text": "a little bit of intermediate-level",
+      "end": 809.881
+    },
+    {
+      "index": 317,
+      "start": 808.931,
+      "duration": 3.662,
+      "text": "Python. We'll be using some things here",
+      "end": 812.593
+    },
+    {
+      "index": 318,
+      "start": 811.642,
+      "duration": 2.753,
+      "text": "that aren't covered in basic Python.",
+      "end": 814.395
+    },
+    {
+      "index": 319,
+      "start": 814.606,
+      "duration": 3.261,
+      "text": "We'll be using OP a lot. Meaning, the",
+      "end": 817.867
+    },
+    {
+      "index": 320,
+      "start": 816.923,
+      "duration": 3.024,
+      "text": "principles of OPs will definitely be",
+      "end": 819.947
+    },
+    {
+      "index": 321,
+      "start": 819.003,
+      "duration": 3.463,
+      "text": "used. Besides that, your typing module,",
+      "end": 822.466
+    },
+    {
+      "index": 322,
+      "start": 821.528,
+      "duration": 3.355,
+      "text": "pydantic, and all these things will be",
+      "end": 824.883
+    },
+    {
+      "index": 323,
+      "start": 823.945,
+      "duration": 4.145,
+      "text": "used. Async IO will also be used. So,",
+      "end": 828.09
+    },
+    {
+      "index": 324,
+      "start": 827.149,
+      "duration": 2.999,
+      "text": "you should know all these advanced",
+      "end": 830.148
+    },
+    {
+      "index": 325,
+      "start": 829.207,
+      "duration": 3.697,
+      "text": "concepts in Python. If you don't know",
+      "end": 832.904
+    },
+    {
+      "index": 326,
+      "start": 831.952,
+      "duration": 2.709,
+      "text": "all these, then you won't be able to",
+      "end": 834.661
+    },
+    {
+      "index": 327,
+      "start": 833.708,
+      "duration": 3.508,
+      "text": "follow this playlist very well. Okay?",
+      "end": 837.216
+    },
+    {
+      "index": 328,
+      "start": 836.392,
+      "duration": 4.112,
+      "text": "So this is thing number one. The second",
+      "end": 840.504
+    },
+    {
+      "index": 329,
+      "start": 839.558,
+      "duration": 2.554,
+      "text": "thing is you should have some",
+      "end": 842.112
+    },
+    {
+      "index": 330,
+      "start": 841.166,
+      "duration": 3.627,
+      "text": "familiarity with LLMs. You should have",
+      "end": 844.793
+    },
+    {
+      "index": 331,
+      "start": 843.845,
+      "duration": 2.82,
+      "text": "some idea of how to work with LLMs.",
+      "end": 846.665
+    },
+    {
+      "index": 332,
+      "start": 846.222,
+      "duration": 3.548,
+      "text": "Okay? So if you've seen my Lang Chain",
+      "end": 849.77
+    },
+    {
+      "index": 333,
+      "start": 848.82,
+      "duration": 2.797,
+      "text": "playlist, then this particular thing",
+      "end": 851.617
+    },
+    {
+      "index": 334,
+      "start": 850.667,
+      "duration": 4.024,
+      "text": "won't be a problem for you. Okay? And",
+      "end": 854.691
+    },
+    {
+      "index": 335,
+      "start": 853.739,
+      "duration": 3.525,
+      "text": "the third thing is Lang Chain. A Lang",
+      "end": 857.264
+    },
+    {
+      "index": 336,
+      "start": 856.322,
+      "duration": 4.106,
+      "text": "Graph is built on top of Lang Chain. So",
+      "end": 860.428
+    },
+    {
+      "index": 337,
+      "start": 859.477,
+      "duration": 2.862,
+      "text": "you'll constantly see in this playlist",
+      "end": 862.339
+    },
+    {
+      "index": 338,
+      "start": 861.388,
+      "duration": 2.812,
+      "text": "that whenever we're writing any code,",
+      "end": 864.2
+    },
+    {
+      "index": 339,
+      "start": 863.249,
+      "duration": 2.91,
+      "text": "there will always be some dependency on",
+      "end": 866.159
+    },
+    {
+      "index": 340,
+      "start": 865.208,
+      "duration": 3.913,
+      "text": "Lang Chain. So if you haven't read Lang",
+      "end": 869.121
+    },
+    {
+      "index": 341,
+      "start": 868.17,
+      "duration": 2.829,
+      "text": "Chain at all, then this playlist will",
+      "end": 870.999
+    },
+    {
+      "index": 342,
+      "start": 870.048,
+      "duration": 3.367,
+      "text": "go over your head. So I would recommend",
+      "end": 873.415
+    },
+    {
+      "index": 343,
+      "start": 872.415,
+      "duration": 2.869,
+      "text": ", I would highly recommend that you",
+      "end": 875.284
+    },
+    {
+      "index": 344,
+      "start": 874.338,
+      "duration": 3.135,
+      "text": "check out my Lang Chain playlist. There",
+      "end": 877.473
+    },
+    {
+      "index": 345,
+      "start": 876.527,
+      "duration": 3.014,
+      "text": "are about 18 videos in that playlist.",
+      "end": 879.541
+    },
+    {
+      "index": 346,
+      "start": 878.641,
+      "duration": 2.973,
+      "text": "They're a bit long. But if you watch",
+      "end": 881.614
+    },
+    {
+      "index": 347,
+      "start": 880.667,
+      "duration": 3.022,
+      "text": "them, this particular playlist will be",
+      "end": 883.689
+    },
+    {
+      "index": 348,
+      "start": 882.743,
+      "duration": 3.805,
+      "text": "very helpful. Okay? So, from a",
+      "end": 886.548
+    },
+    {
+      "index": 349,
+      "start": 885.604,
+      "duration": 3.144,
+      "text": "pre-visit perspective, you should know",
+      "end": 888.748
+    },
+    {
+      "index": 350,
+      "start": 887.805,
+      "duration": 3.804,
+      "text": "these three things. Now, I'd like to",
+      "end": 891.609
+    },
+    {
+      "index": 351,
+      "start": 890.66,
+      "duration": 2.915,
+      "text": "answer a few more important questions",
+      "end": 893.575
+    },
+    {
+      "index": 352,
+      "start": 892.627,
+      "duration": 4.205,
+      "text": "at this point. First, many people ask,",
+      "end": 896.832
+    },
+    {
+      "index": 353,
+      "start": 895.889,
+      "duration": 2.889,
+      "text": "so I'm telling you what the total",
+      "end": 898.778
+    },
+    {
+      "index": 354,
+      "start": 897.835,
+      "duration": 3.587,
+      "text": "number of videos will be. How many",
+      "end": 901.422
+    },
+    {
+      "index": 355,
+      "start": 900.472,
+      "duration": 3.066,
+      "text": "videos will be in this playlist? So, at",
+      "end": 903.538
+    },
+    {
+      "index": 356,
+      "start": 902.599,
+      "duration": 3.346,
+      "text": "this point, I can't give you the exact",
+      "end": 905.945
+    },
+    {
+      "index": 357,
+      "start": 905.006,
+      "duration": 3.885,
+      "text": "count. But, according to my estimation,",
+      "end": 908.891
+    },
+    {
+      "index": 358,
+      "start": 907.953,
+      "duration": 3.38,
+      "text": "there will be somewhere around 35 to 50",
+      "end": 911.333
+    },
+    {
+      "index": 359,
+      "start": 910.394,
+      "duration": 4.295,
+      "text": "videos in this playlist. Again, since",
+      "end": 914.689
+    },
+    {
+      "index": 360,
+      "start": 913.762,
+      "duration": 3.659,
+      "text": "agentic AI is evolving very rapidly.",
+      "end": 917.421
+    },
+    {
+      "index": 361,
+      "start": 916.638,
+      "duration": 3.169,
+      "text": "The language graph itself is undergoing",
+      "end": 919.807
+    },
+    {
+      "index": 362,
+      "start": 918.862,
+      "duration": 3.244,
+      "text": "many changes. So, it's not possible to",
+      "end": 922.106
+    },
+    {
+      "index": 363,
+      "start": 921.165,
+      "duration": 3.463,
+      "text": "make an exact estimate. But somewhere",
+      "end": 924.628
+    },
+    {
+      "index": 364,
+      "start": 923.689,
+      "duration": 3.393,
+      "text": "between 35 and 50 videos will be there.",
+      "end": 927.082
+    },
+    {
+      "index": 365,
+      "start": 926.622,
+      "duration": 3.543,
+      "text": "Okay? What will be the frequency of my",
+      "end": 930.165
+    },
+    {
+      "index": 366,
+      "start": 929.219,
+      "duration": 3.718,
+      "text": "next video uploads? I'll be very honest",
+      "end": 932.937
+    },
+    {
+      "index": 367,
+      "start": 931.937,
+      "duration": 4.147,
+      "text": ". I'll try my best to bring you three",
+      "end": 936.084
+    },
+    {
+      "index": 368,
+      "start": 935.135,
+      "duration": 4.565,
+      "text": "videos a week. Okay? More than three is",
+      "end": 939.7
+    },
+    {
+      "index": 369,
+      "start": 938.752,
+      "duration": 3.65,
+      "text": "not possible for me. And if I ever make",
+      "end": 942.402
+    },
+    {
+      "index": 370,
+      "start": 941.452,
+      "duration": 2.891,
+      "text": "fewer than three, there'll be a reason",
+      "end": 944.343
+    },
+    {
+      "index": 371,
+      "start": 943.393,
+      "duration": 3.858,
+      "text": "behind it. Because you know, everyone",
+      "end": 947.251
+    },
+    {
+      "index": 372,
+      "start": 946.308,
+      "duration": 2.998,
+      "text": "has a personal life. Things can happen",
+      "end": 949.306
+    },
+    {
+      "index": 373,
+      "start": 948.349,
+      "duration": 2.897,
+      "text": "in that. So please take that with a",
+      "end": 951.246
+    },
+    {
+      "index": 374,
+      "start": 950.296,
+      "duration": 3.703,
+      "text": "grain of salt. But I'd like to give you",
+      "end": 953.999
+    },
+    {
+      "index": 375,
+      "start": 953.051,
+      "duration": 2.864,
+      "text": "this commitment from my side: I will",
+      "end": 955.915
+    },
+    {
+      "index": 376,
+      "start": 954.967,
+      "duration": 2.864,
+      "text": "try to upload three videos per week.",
+      "end": 957.831
+    },
+    {
+      "index": 377,
+      "start": 957.067,
+      "duration": 2.732,
+      "text": "Okay? So, you do the rest of the",
+      "end": 959.799
+    },
+    {
+      "index": 378,
+      "start": 958.846,
+      "duration": 2.827,
+      "text": "calculations: what will the timeline be",
+      "end": 961.673
+    },
+    {
+      "index": 379,
+      "start": 960.673,
+      "duration": 2.42,
+      "text": "? How much time will it take to",
+      "end": 963.093
+    },
+    {
+      "index": 380,
+      "start": 962.137,
+      "duration": 2.675,
+      "text": "complete this entire playlist? So, I",
+      "end": 964.812
+    },
+    {
+      "index": 381,
+      "start": 963.863,
+      "duration": 2.801,
+      "text": "think a lot of people ask these two",
+      "end": 966.664
+    },
+    {
+      "index": 382,
+      "start": 965.716,
+      "duration": 2.697,
+      "text": "questions, so I'll answer them in",
+      "end": 968.413
+    },
+    {
+      "index": 383,
+      "start": 967.465,
+      "duration": 3.133,
+      "text": "advance. If you have any other",
+      "end": 970.598
+    },
+    {
+      "index": 384,
+      "start": 969.648,
+      "duration": 2.703,
+      "text": "questions, feel free to ask in the",
+      "end": 972.351
+    },
+    {
+      "index": 385,
+      "start": 971.402,
+      "duration": 3.61,
+      "text": "comments. I or my team will try to",
+      "end": 975.012
+    },
+    {
+      "index": 386,
+      "start": 974.061,
+      "duration": 4.671,
+      "text": "answer them. Otherwise, if you want to",
+      "end": 978.732
+    },
+    {
+      "index": 387,
+      "start": 977.788,
+      "duration": 2.928,
+      "text": "learn Langraft, please follow this",
+      "end": 980.716
+    },
+    {
+      "index": 388,
+      "start": 979.772,
+      "duration": 5.751,
+      "text": "playlist. I've kind of promised myself",
+      "end": 985.523
+    },
+    {
+      "index": 389,
+      "start": 984.577,
+      "duration": 2.998,
+      "text": "to build and create the best playlist",
+      "end": 987.575
+    },
+    {
+      "index": 390,
+      "start": 986.629,
+      "duration": 4.951,
+      "text": "on Langraft. And for the next three or",
+      "end": 991.58
+    },
+    {
+      "index": 391,
+      "start": 990.639,
+      "duration": 3.25,
+      "text": "four months, I'm going to put 100%into",
+      "end": 993.889
+    },
+    {
+      "index": 392,
+      "start": 992.948,
+      "duration": 3.88,
+      "text": "this playlist. And I really hope you",
+      "end": 996.828
+    },
+    {
+      "index": 393,
+      "start": 995.876,
+      "duration": 2.845,
+      "text": "guys will love this playlist that we'll",
+      "end": 998.721
+    },
+    {
+      "index": 394,
+      "start": 997.769,
+      "duration": 2.947,
+      "text": "create in the future. So I'm super",
+      "end": 1000.716
+    },
+    {
+      "index": 395,
+      "start": 999.772,
+      "duration": 3.16,
+      "text": "excited for the playlist. I really hope",
+      "end": 1002.932
+    },
+    {
+      "index": 396,
+      "start": 1001.982,
+      "duration": 3.997,
+      "text": "you will too. If you liked this video",
+      "end": 1005.979
+    },
+    {
+      "index": 397,
+      "start": 1005.032,
+      "duration": 3.041,
+      "text": "and what we're about to do, please like",
+      "end": 1008.073
+    },
+    {
+      "index": 398,
+      "start": 1007.126,
+      "duration": 4.034,
+      "text": "this video. Share it with your friends.",
+      "end": 1011.16
+    },
+    {
+      "index": 399,
+      "start": 1010.36,
+      "duration": 2.863,
+      "text": "Whoever wants to read the langgraphs,",
+      "end": 1013.223
+    },
+    {
+      "index": 400,
+      "start": 1012.274,
+      "duration": 2.863,
+      "text": "and if you haven't subscribed to this",
+      "end": 1015.137
+    },
+    {
+      "index": 401,
+      "start": 1014.188,
+      "duration": 2.906,
+      "text": "channel, please do subscribe. See you",
+      "end": 1017.094
+    },
+    {
+      "index": 402,
+      "start": 1016.143,
+      "duration": 2.356,
+      "text": "in the next video. Bye.",
+      "end": 1018.499
+    }
+  ],
+  "fetched_at": "2026-12-01T08:40:20.615616Z",
+  "canonical_url": "https://www.youtube.com/watch?v=yC36gN-rqjo",
+  "duration_seconds": 1018.499,
+  "content_sha256": "42acf3ff3f2d92c37584188e69f9a119ab05720f01e628fda83ecf98f73b6fcf"
+}

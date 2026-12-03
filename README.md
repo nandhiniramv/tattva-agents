@@ -160,12 +160,15 @@ local Ollama (`ollama/qwen3:4b-instruct-2507-q4_K_M`) and OpenAI (`openai/gpt-4o
 
 ## Benchmark & Key-idea coverage
 
+Frozen benchmark transcripts and human-annotated golden key ideas live in `data/benchmarks/`
+(`transcripts/` and `annotations/`), separate from the git-ignored local `data/cache/` folder.
+
 ```bash
-# Run the 10-video Baseline A vs. Pipeline B benchmark on cached transcripts
-.venv/bin/tattva-benchmark data/cache/transcripts --out-dir outputs/benchmark
+# Run the 10-video Baseline A vs. Pipeline B benchmark on the frozen benchmark transcripts
+.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/benchmark
 
 # Generate human-annotation templates under data/benchmarks/annotations/
-.venv/bin/tattva-coverage init --transcripts-dir data/cache/transcripts
+.venv/bin/tattva-coverage init --transcripts-dir data/benchmarks/transcripts
 
 # Score Key-idea coverage (target >= 85%) against filled human annotations
 .venv/bin/tattva-coverage score --notes-dir outputs/benchmark --annotations-dir data/benchmarks/annotations
