@@ -131,6 +131,11 @@ Model runtime is isolated behind `LiteLLMClient` (`TATTVA_LLM_MODEL` / `TATTVA_J
 local Ollama (`ollama/qwen3:4b-instruct-2507-q4_K_M`) and OpenAI (`openai/gpt-4o-mini`,
 `openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`) are interchangeable with zero code changes. Set
 `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` for opt-in LangSmith tracing.
+LLM spans include the served model, first-text-token latency, response and stream chunk counts,
+duration, finish reason, and token usage when provided by the model API; the `litellm.complete`
+span summarizes rather than serializes its prompt and response. Indexing spans report passage
+chunk counts/settings and the embedding model, document count, and embedding/upsert duration.
+YouTube MCP and Google Drive tool spans record success or failure and duration.
 
 ## Evidence retriever, evaluator & LangGraph pipeline (components 4–7)
 

@@ -20,6 +20,8 @@ from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel, Field
 
+from tattva.observability import traceable
+
 DEFAULT_GDRIVE_DOC_MAP = "data/cache/gdrive_docs.json"
 GDRIVE_SCOPES = ["https://www.googleapis.com/auth/drive.file"]
 GOOGLE_DOC_MIME = "application/vnd.google-apps.document"
@@ -91,6 +93,26 @@ def build_drive_service_from_env() -> DriveServiceProtocol:
         )
 
     return build("drive", "v3", credentials=creds, cache_discovery=False)
+
+
+def _trace_publish_inputs(inputs: Any) -> dict[str, Any]:
+    if not isinstance(inputs, dict):
+        return {}
+    markdown = inputs.get("markdown_content")
+    return {
+        "video_id": inputs.get("video_id"),
+        "markdown_char_count": len(markdown) if isinstance(markdown, str) else None,
+    }
+
+
+def _trace_publish_outputs(output: Any) -> dict[str, Any]:
+    if not isinstance(output, DrivePublishResult):
+        return {}
+    return {
+        "video_id": output.video_id,
+        "file_id": output.file_id,
+        "action": output.action,
+    }
 
 
 class GoogleDrivePublisher:
@@ -167,6 +189,12 @@ class GoogleDrivePublisher:
         files = resp.get("files") if isinstance(resp, dict) else None
         return files[0] if files else None
 
+    @traceable(
+        name="publishing.google_drive",
+        run_type="tool",
+        process_inputs=_trace_publish_inputs,
+        process_outputs=_trace_publish_outputs,
+    )
     def publish(
         self,
         *,

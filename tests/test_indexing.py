@@ -5,6 +5,7 @@ from chromadb.api.types import Documents, EmbeddingFunction, Embeddings
 
 from tattva.gateway.models import CaptionTrack, Transcript, TranscriptSegment, VideoMetadata
 from tattva.indexing import ChromaPassageStore, PassageIndexer, normalize_text
+from tattva.indexing.passages import _trace_passage_outputs
 
 
 def make_transcript(texts: list[str]) -> Transcript:
@@ -43,6 +44,10 @@ def test_build_passages_preserves_timestamps_and_stable_ids():
     assert first[0].source_url == transcript.source_url
     assert first[0].transcript_sha256 == transcript.content_sha256
     assert [passage.id for passage in first] == [passage.id for passage in again]
+    assert _trace_passage_outputs(first) == {
+        "passage_count": 2,
+        "passage_word_count": 5,
+    }
 
 
 def test_build_passages_overlap_words_and_retain_source_segment_ranges():
@@ -85,6 +90,19 @@ class _FakeEmbeddingFunction(EmbeddingFunction[Documents]):
 
     def get_config(self) -> dict:
         return {}
+
+
+def test_embedding_upsert_reports_model_count_and_duration(tmp_path):
+    passages = PassageIndexer().build(make_transcript(["one two three"]))
+    with ChromaPassageStore(
+        tmp_path,
+        embedding_function=_FakeEmbeddingFunction(),
+    ) as store:
+        metrics = store._upsert_passages(passages)
+
+    assert metrics["embedding_model"] == "tattva-test-embedding"
+    assert metrics["document_count"] == 1
+    assert metrics["embedding_upsert_ms"] >= 0
 
 
 def test_chroma_store_persists_timestamp_metadata_and_replaces_old_version(tmp_path):

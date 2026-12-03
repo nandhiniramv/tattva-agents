@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sys
+from types import SimpleNamespace
 
 import pytest
 from pydantic import BaseModel
@@ -14,6 +16,7 @@ from tattva.llm.client import (
     LLMError,
     LLMMessage,
     LLMResponse,
+    _trace_llm_outputs,
     extract_json_object,
 )
 from tattva.observability import build_run_config, is_tracing_enabled
@@ -51,6 +54,89 @@ def test_litellm_client_role_override(monkeypatch):
     assert gen.api_base == DEFAULT_OLLAMA_BASE
     assert judge.model == "gemini/gemini-2.5-flash"
     assert judge.api_base is None
+
+
+def test_complete_streams_and_records_model_ttft_and_chunk_counts(monkeypatch):
+    chunks = [
+        SimpleNamespace(
+            model="served-model",
+            choices=[SimpleNamespace(delta=SimpleNamespace(content=None), finish_reason=None)],
+            usage=None,
+        ),
+        SimpleNamespace(
+            model="served-model",
+            choices=[SimpleNamespace(delta=SimpleNamespace(content="hello"), finish_reason=None)],
+            usage=None,
+        ),
+        SimpleNamespace(
+            model="served-model",
+            choices=[SimpleNamespace(delta=SimpleNamespace(content=" world"), finish_reason="stop")],
+            usage=SimpleNamespace(prompt_tokens=7, completion_tokens=2),
+        ),
+    ]
+    captured: dict = {}
+
+    class FakeLiteLLM:
+        drop_params = False
+
+        @staticmethod
+        def completion(**kwargs):
+            captured.update(kwargs)
+            return iter(chunks)
+
+    monkeypatch.setitem(sys.modules, "litellm", FakeLiteLLM)
+
+    response = LiteLLMClient(model="openai/example").complete(
+        [LLMMessage(role="user", content="hello")]
+    )
+
+    assert response.content == "hello world"
+    assert response.model == "served-model"
+    assert response.time_to_first_token_ms is not None
+    assert response.duration_ms >= response.time_to_first_token_ms
+    assert response.response_chunk_count == 2
+    assert response.stream_chunk_count == 3
+    assert response.prompt_tokens == 7
+    assert response.completion_tokens == 2
+    assert captured["stream"] is True
+    assert captured["stream_options"] == {"include_usage": True}
+    assert _trace_llm_outputs(response) == {
+        "model": "served-model",
+        "prompt_tokens": 7,
+        "completion_tokens": 2,
+        "finish_reason": "stop",
+        "time_to_first_token_ms": response.time_to_first_token_ms,
+        "response_chunk_count": 2,
+        "stream_chunk_count": 3,
+        "duration_ms": response.duration_ms,
+    }
+
+
+def test_complete_wraps_stream_iteration_errors(monkeypatch):
+    class FakeLiteLLM:
+        drop_params = False
+
+        @staticmethod
+        def completion(**kwargs):
+            def failing_stream():
+                yield SimpleNamespace(
+                    choices=[
+                        SimpleNamespace(
+                            delta=SimpleNamespace(content="partial"), finish_reason=None
+                        )
+                    ],
+                    usage=None,
+                )
+                raise TimeoutError("timed out")
+
+            return failing_stream()
+
+    monkeypatch.setitem(sys.modules, "litellm", FakeLiteLLM)
+
+    with pytest.raises(LLMError, match="timed out"):
+        LiteLLMClient(model="openai/example").complete(
+            [LLMMessage(role="user", content="hello")]
+        )
 
 
 def test_complete_structured_retries_once_on_bad_json():

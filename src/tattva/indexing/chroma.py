@@ -4,12 +4,25 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import TYPE_CHECKING
+from time import perf_counter
+from typing import TYPE_CHECKING, Any
 
 from tattva.indexing.models import Passage, PassageMatch
+from tattva.observability import DEFAULT_EMBEDDING_MODEL, traceable
 
 if TYPE_CHECKING:
     from chromadb.api.types import Documents, EmbeddingFunction
+
+
+def _trace_embedding_inputs(inputs: Any) -> dict[str, Any]:
+    if not isinstance(inputs, dict):
+        return {}
+    store = inputs.get("self")
+    passages = inputs.get("passages")
+    return {
+        "embedding_model": getattr(store, "embedding_model", None),
+        "document_count": len(passages) if isinstance(passages, Sequence) else None,
+    }
 
 
 class ChromaPassageStore:
@@ -26,6 +39,11 @@ class ChromaPassageStore:
 
         self.persist_directory = Path(persist_directory)
         self._client = chromadb.PersistentClient(path=str(self.persist_directory))
+        self.embedding_model = (
+            embedding_function.name()
+            if embedding_function is not None
+            else DEFAULT_EMBEDDING_MODEL
+        )
         if embedding_function is None:
             self._collection = self._client.get_or_create_collection(
                 name=collection_name,
@@ -37,6 +55,24 @@ class ChromaPassageStore:
                 metadata={"hnsw:space": "cosine"},
                 embedding_function=embedding_function,
             )
+
+    @traceable(
+        name="indexing.embed_and_upsert",
+        run_type="embedding",
+        process_inputs=_trace_embedding_inputs,
+    )
+    def _upsert_passages(self, passages: Sequence[Passage]) -> dict[str, str | int | float]:
+        started = perf_counter()
+        self._collection.upsert(
+            ids=[passage.id for passage in passages],
+            documents=[passage.text for passage in passages],
+            metadatas=[self._metadata(passage) for passage in passages],
+        )
+        return {
+            "embedding_model": self.embedding_model,
+            "document_count": len(passages),
+            "embedding_upsert_ms": round((perf_counter() - started) * 1000, 3),
+        }
 
     def __enter__(self) -> ChromaPassageStore:
         return self
@@ -55,11 +91,7 @@ class ChromaPassageStore:
 
         existing_ids = self._collection.get(where={"video_id": video_id})["ids"]
         if passages:
-            self._collection.upsert(
-                ids=[passage.id for passage in passages],
-                documents=[passage.text for passage in passages],
-                metadatas=[self._metadata(passage) for passage in passages],
-            )
+            self._upsert_passages(passages)
 
         current_ids = {passage.id for passage in passages}
         stale_ids = [passage_id for passage_id in existing_ids if passage_id not in current_ids]

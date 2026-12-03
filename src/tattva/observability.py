@@ -13,6 +13,7 @@ from functools import lru_cache
 from typing import Any, TypeVar
 
 F = TypeVar("F", bound=Callable[..., Any])
+TraceProcessor = Callable[[Any], Any]
 
 DEFAULT_LANGSMITH_PROJECT = "tattva"
 DEFAULT_EMBEDDING_MODEL = "chroma/all-MiniLM-L6-v2"
@@ -100,6 +101,8 @@ def traceable(
     *,
     name: str | None = None,
     run_type: str = "chain",
+    process_inputs: TraceProcessor | None = None,
+    process_outputs: TraceProcessor | None = None,
 ) -> Callable[[F], F]:
     """Wrap a function with ``langsmith.traceable`` if installed; safe no-op otherwise."""
     try:
@@ -107,4 +110,9 @@ def traceable(
     except ImportError:
         return lambda fn: fn
 
-    return _ls_traceable(name=name, run_type=run_type)  # type: ignore[return-value]
+    return _ls_traceable(
+        name=name,
+        run_type=run_type,
+        process_inputs=process_inputs,
+        process_outputs=process_outputs,
+    )  # type: ignore[return-value]

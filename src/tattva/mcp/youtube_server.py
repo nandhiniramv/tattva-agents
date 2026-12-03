@@ -14,13 +14,18 @@ for external agents that want the same validated transcripts.
 from __future__ import annotations
 
 import re
-from typing import Any
+from collections.abc import Callable
+from functools import wraps
+from typing import Any, ParamSpec
 
 from mcp.server.mcpserver import MCPServer
 
 from tattva.gateway.errors import GatewayError
 from tattva.gateway.gateway import TranscriptGateway
 from tattva.gateway.models import Transcript, TranscriptSegment, format_timestamp
+from tattva.observability import traceable
+
+P = ParamSpec("P")
 
 mcp = MCPServer(
     "tattva-youtube",
@@ -32,6 +37,61 @@ mcp = MCPServer(
 )
 
 _gateway: TranscriptGateway | None = None
+
+
+class _ToolResultFailure(RuntimeError):
+    def __init__(self, result: dict[str, Any], error_code: str):
+        super().__init__(f"MCP tool returned failure: {error_code}")
+        self.result = result
+
+
+def _trace_tool_inputs(_: Any) -> dict[str, Any]:
+    return {}
+
+
+def _trace_tool_outputs(output: Any) -> dict[str, Any]:
+    if not isinstance(output, dict):
+        return {"success": True}
+    summary: dict[str, Any] = {"success": True}
+    for key in ("video_id", "supported", "segment_count", "start_index", "next_index"):
+        if key in output:
+            summary[key] = output[key]
+    return summary
+
+
+def _traced_tool(
+    name: str,
+) -> Callable[[Callable[P, dict[str, Any]]], Callable[P, dict[str, Any]]]:
+    def decorate(function: Callable[P, dict[str, Any]]) -> Callable[P, dict[str, Any]]:
+        @traceable(
+            name=name,
+            run_type="tool",
+            process_inputs=_trace_tool_inputs,
+            process_outputs=_trace_tool_outputs,
+        )
+        @wraps(function)
+        def traced(*args: P.args, **kwargs: P.kwargs) -> dict[str, Any]:
+            result = function(*args, **kwargs)
+            if result.get("ok") is False:
+                error = result.get("error")
+                error_code = (
+                    error.get("code")
+                    if isinstance(error, dict)
+                    else result.get("error_code", "unknown")
+                )
+                raise _ToolResultFailure(result, str(error_code or "unknown"))
+            return result
+
+        @wraps(function)
+        def preserve_mcp_result(*args: P.args, **kwargs: P.kwargs) -> dict[str, Any]:
+            try:
+                return traced(*args, **kwargs)
+            except _ToolResultFailure as failure:
+                return failure.result
+
+        return preserve_mcp_result
+
+    return decorate
 
 
 def get_gateway() -> TranscriptGateway:
@@ -102,6 +162,7 @@ def _header(t: Transcript) -> dict[str, Any]:
 
 
 @mcp.tool()
+@_traced_tool("youtube.check_english_captions")
 def check_english_captions(url: str, refresh: bool = False) -> dict[str, Any]:
     """Check whether a YouTube video has accessible English captions.
 
@@ -119,6 +180,7 @@ def check_english_captions(url: str, refresh: bool = False) -> dict[str, Any]:
 
 
 @mcp.tool()
+@_traced_tool("youtube.get_video_metadata")
 def get_video_metadata(url: str, refresh: bool = False) -> dict[str, Any]:
     """Get title, channel and thumbnail for a YouTube video (uses local cache if available)."""
     try:
@@ -131,6 +193,7 @@ def get_video_metadata(url: str, refresh: bool = False) -> dict[str, Any]:
 
 
 @mcp.tool()
+@_traced_tool("youtube.get_transcript")
 def get_transcript(
     url: str,
     output_format: str = "timestamped_text",
@@ -180,6 +243,7 @@ def get_transcript(
 
 
 @mcp.tool()
+@_traced_tool("youtube.get_transcript_window")
 def get_transcript_window(url: str, start_seconds: float, end_seconds: float) -> dict[str, Any]:
     """Return transcript segments overlapping [start_seconds, end_seconds].
 
@@ -206,6 +270,7 @@ def get_transcript_window(url: str, start_seconds: float, end_seconds: float) ->
 
 
 @mcp.tool()
+@_traced_tool("youtube.search_transcript")
 def search_transcript(url: str, query: str, limit: int = 10) -> dict[str, Any]:
     """Keyword search over a video's transcript (case-insensitive, all terms must match).
 

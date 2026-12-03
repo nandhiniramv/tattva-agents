@@ -7,11 +7,12 @@ import html
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Any, Protocol
 
 from tattva.gateway.models import Transcript, TranscriptSegment
 from tattva.gateway.url import timestamp_url
 from tattva.indexing.models import Passage
+from tattva.observability import traceable
 
 _NON_SPEECH_CUE_RE = re.compile(
     r"\[(?:music|applause|laughter|inaudible|silence|noise)(?:\s+[^\]]*)?\]",
@@ -36,6 +37,28 @@ class PassageStore(Protocol):
     def replace_video_passages(self, video_id: str, passages: Sequence[Passage]) -> None: ...
 
 
+def _trace_passage_inputs(inputs: Any) -> dict[str, Any]:
+    if not isinstance(inputs, dict):
+        return {}
+    indexer = inputs.get("self")
+    transcript = inputs.get("transcript")
+    return {
+        "video_id": getattr(transcript, "video_id", None),
+        "transcript_sha256": getattr(transcript, "content_sha256", None),
+        "segment_count": len(getattr(transcript, "segments", ()) or ()),
+        "max_words": getattr(indexer, "max_words", None),
+        "overlap_words": getattr(indexer, "overlap_words", None),
+    }
+
+
+def _trace_passage_outputs(output: Any) -> dict[str, int]:
+    passages = output if isinstance(output, list) else []
+    return {
+        "passage_count": len(passages),
+        "passage_word_count": sum(len(passage.text.split()) for passage in passages),
+    }
+
+
 class PassageIndexer:
     """Build word-bounded passages while retaining original caption timestamps."""
 
@@ -47,6 +70,12 @@ class PassageIndexer:
         self.max_words = max_words
         self.overlap_words = overlap_words
 
+    @traceable(
+        name="indexing.chunk_passages",
+        run_type="chain",
+        process_inputs=_trace_passage_inputs,
+        process_outputs=_trace_passage_outputs,
+    )
     def build(self, transcript: Transcript) -> list[Passage]:
         """Create passages without inventing timestamps inside a caption segment."""
         words = [

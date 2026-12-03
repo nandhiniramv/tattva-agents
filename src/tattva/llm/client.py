@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from time import perf_counter
 from typing import Any, Literal, Protocol, TypeVar
 
 from pydantic import BaseModel, ValidationError
@@ -47,6 +48,39 @@ class LLMResponse(BaseModel):
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
     finish_reason: str | None = None
+    time_to_first_token_ms: float | None = None
+    response_chunk_count: int = 0
+    stream_chunk_count: int = 0
+    duration_ms: float = 0.0
+
+
+def _trace_llm_inputs(inputs: Any) -> dict[str, Any]:
+    if not isinstance(inputs, dict):
+        return {}
+    client = inputs.get("self")
+    messages = inputs.get("messages")
+    return {
+        "model": getattr(client, "model", None),
+        "message_count": len(messages) if isinstance(messages, list) else None,
+        "json_mode": inputs.get("json_mode"),
+        "max_tokens": inputs.get("max_tokens"),
+        "temperature": inputs.get("temperature"),
+    }
+
+
+def _trace_llm_outputs(output: Any) -> dict[str, Any]:
+    if not isinstance(output, LLMResponse):
+        return {}
+    return {
+        "model": output.model,
+        "prompt_tokens": output.prompt_tokens,
+        "completion_tokens": output.completion_tokens,
+        "finish_reason": output.finish_reason,
+        "time_to_first_token_ms": output.time_to_first_token_ms,
+        "response_chunk_count": output.response_chunk_count,
+        "stream_chunk_count": output.stream_chunk_count,
+        "duration_ms": output.duration_ms,
+    }
 
 
 class LLMClient(Protocol):
@@ -122,7 +156,12 @@ class LiteLLMClient:
         raw_effort = os.getenv(effort_var) or os.getenv("TATTVA_REASONING_EFFORT") or ""
         return cls(model=model, reasoning_effort=raw_effort.strip() or None)
 
-    @traceable(name="litellm.complete", run_type="llm")
+    @traceable(
+        name="litellm.complete",
+        run_type="llm",
+        process_inputs=_trace_llm_inputs,
+        process_outputs=_trace_llm_outputs,
+    )
     def complete(
         self,
         messages: list[LLMMessage],
@@ -159,9 +198,43 @@ class LiteLLMClient:
             kwargs["num_ctx"] = num_ctx
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
+        provider = self.model.split("/", maxsplit=1)[0] if "/" in self.model else "openai"
+        if provider == "openai":
+            kwargs["stream_options"] = {"include_usage": True}
+        kwargs["stream"] = True
 
+        started = perf_counter()
+        content_parts: list[str] = []
+        model_name = self.model
+        prompt_tokens: int | None = None
+        completion_tokens: int | None = None
+        finish_reason: str | None = None
+        first_token_at: float | None = None
+        response_chunk_count = 0
+        stream_chunk_count = 0
         try:
-            resp = litellm.completion(**kwargs)
+            stream = litellm.completion(**kwargs)
+            for chunk in stream:
+                stream_chunk_count += 1
+                model_name = getattr(chunk, "model", None) or model_name
+                choices = getattr(chunk, "choices", None) or []
+                if choices:
+                    choice = choices[0]
+                    delta = getattr(choice, "delta", None)
+                    content = getattr(delta, "content", None)
+                    if isinstance(content, str) and content:
+                        if first_token_at is None:
+                            first_token_at = perf_counter()
+                        response_chunk_count += 1
+                        content_parts.append(content)
+                    finish_reason = getattr(choice, "finish_reason", None) or finish_reason
+
+                usage = getattr(chunk, "usage", None)
+                if usage is not None:
+                    prompt_tokens = getattr(usage, "prompt_tokens", None) or prompt_tokens
+                    completion_tokens = (
+                        getattr(usage, "completion_tokens", None) or completion_tokens
+                    )
         except Exception as exc:  # noqa: BLE001
             raw_name = self.model.removeprefix("ollama_chat/").removeprefix("ollama/")
             hint = (
@@ -176,16 +249,21 @@ class LiteLLMClient:
                 raise LLMTimeoutError(msg) from exc
             raise LLMError(msg) from exc
 
-        choice = resp.choices[0]
-        content = choice.message.content or ""
-        finish_reason = getattr(choice, "finish_reason", None)
-        usage = getattr(resp, "usage", None)
+        finished = perf_counter()
         return LLMResponse(
-            content=content,
-            model=getattr(resp, "model", None) or self.model,
-            prompt_tokens=getattr(usage, "prompt_tokens", None),
-            completion_tokens=getattr(usage, "completion_tokens", None),
+            content="".join(content_parts),
+            model=model_name,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
             finish_reason=finish_reason,
+            time_to_first_token_ms=(
+                round((first_token_at - started) * 1000, 3)
+                if first_token_at is not None
+                else None
+            ),
+            response_chunk_count=response_chunk_count,
+            stream_chunk_count=stream_chunk_count,
+            duration_ms=round((finished - started) * 1000, 3),
         )
 
     def complete_structured(
