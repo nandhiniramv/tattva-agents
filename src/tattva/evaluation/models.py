@@ -24,6 +24,7 @@ class EvidenceItem(BaseModel):
     retrieved_matches: list[PassageMatch] = Field(default_factory=list)
     evidence_passages: list[Passage] = Field(default_factory=list)
     citation_in_top_k: bool = False
+    low_confidence: bool = False
 
 
 class EvidenceBundle(BaseModel):

@@ -15,8 +15,11 @@ checks them against the source transcript before publishing (see the capstone de
 | 1 Transcript gateway + Playwright caption saver (`src/tattva/gateway`) | ✅ implemented + tested |
 | 2 Passage indexer + Chroma store (`src/tattva/indexing`) | ✅ implemented + tested |
 | 3 Notes generator + LiteLLM / LangSmith (`src/tattva/llm`, `src/tattva/notes`) | ✅ implemented + tested |
+| 4 Evidence retriever (`src/tattva/evaluation/retriever.py`) | ✅ implemented + tested |
+| 5 Notes evaluator + Ragas adapter (`src/tattva/evaluation/evaluator.py`) | ✅ implemented + tested |
+| 6 Quality gate + LangGraph 1-retry revision (`src/tattva/pipeline`) | ✅ implemented + tested |
+| 7 Markdown + Google Drive Docs publisher (`src/tattva/publishing`) | ✅ implemented + tested |
 | YouTube MCP server (`src/tattva/mcp`) | ✅ implemented + tested |
-| 4–7 (Evidence retriever, Evaluator, LangGraph revision, Publisher) | ⏳ next |
 
 ## Setup
 
@@ -126,8 +129,47 @@ set -a && source .env && set +a
 
 Model runtime is isolated behind `LiteLLMClient` (`TATTVA_LLM_MODEL` / `TATTVA_JUDGE_MODEL`), so
 local Ollama (`ollama/qwen3:4b-instruct-2507-q4_K_M`) and OpenAI (`openai/gpt-4o-mini`,
-`openai/gpt-6.2-sol`) are interchangeable with zero code changes. Set `LANGSMITH_TRACING=true`
-and `LANGSMITH_API_KEY` in `.env` for opt-in LangSmith tracing.
+`openai/gpt-6.2-sol`, `openai/gpt-6.2-astra`) are interchangeable with zero code changes. Set
+`LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` in `.env` for opt-in LangSmith tracing.
+
+## Evidence retriever, evaluator & LangGraph pipeline (components 4–7)
+
+- **Component 4 (`EvidenceRetriever`):** Resolves cited passage IDs and queries Chroma for top-*k*
+  supporting passages scoped to `video_id`.
+- **Component 5 (`NotesEvaluator`):** Runs deterministic citation checks (passage existence, video
+  duration bounds, span alignment, URL format, verbatim quote match) plus an independent LLM
+  grounding judge (and optional Ragas `Faithfulness` via `pip install -e ".[eval]"`).
+- **Component 6 (`TattvaPipeline` / LangGraph):** Executes
+  `generate → retrieve → evaluate → quality_gate → (revise once → retrieve → evaluate | flag_uncertain) → publish`,
+  enforcing a strict 1-retry cap and flagging any remaining uncertain statements.
+- **Component 7 (`MarkdownPublisher` & `GoogleDrivePublisher`):** Renders Markdown with clickable
+  timestamps, `⚠️ Needs Verification` callouts, and provenance/score footers; optionally uploads and
+  updates native Google Docs inside `TATTVA_GDRIVE_FOLDER_ID` using `GOOGLE_OAUTH_TOKEN_JSON` (or a
+  service account) and `TATTVA_GDRIVE_DOC_MAP` (`pip install -e ".[gdrive]"`).
+
+```bash
+# Score an existing draft
+.venv/bin/tattva-eval outputs/OYvlznJ4IZQ.draft.json --transcript data/cache/transcripts/OYvlznJ4IZQ.json
+
+# Run Baseline A, Pipeline B, or side-by-side A/B comparison
+.venv/bin/tattva-run data/cache/transcripts/i1tZN41VKcE.json --mode ab --out-dir outputs
+
+# Optional: publish verified note to Google Drive as a versioned Google Doc
+.venv/bin/tattva-run data/cache/transcripts/i1tZN41VKcE.json --mode verified --publish-gdrive
+```
+
+## Benchmark & Key-idea coverage
+
+```bash
+# Run the 10-video Baseline A vs. Pipeline B benchmark on cached transcripts
+.venv/bin/tattva-benchmark data/cache/transcripts --out-dir outputs/benchmark
+
+# Generate human-annotation templates under data/benchmarks/annotations/
+.venv/bin/tattva-coverage init --transcripts-dir data/cache/transcripts
+
+# Score Key-idea coverage (target >= 85%) against filled human annotations
+.venv/bin/tattva-coverage score --notes-dir outputs/benchmark --annotations-dir data/benchmarks/annotations
+```
 
 ## YouTube MCP server
 
@@ -184,10 +226,20 @@ MCP client config (Antigravity / Claude Desktop / Cursor style):
   calls to `ollama_chat/`, added ~5-minute token-budgeted sectioning with split-and-retry recovery,
   fingerprint-keyed section checkpoints (cutting a 40-min rerun from `364 s` to `108 s` with 10/10
   sections reused), and bounded hierarchical merging.
-- **Model pivot (local 4B Qwen → OpenAI `gpt-4o-mini` / `gpt-6.2-sol`):** Qualitative review of
-  Baseline A `.md` outputs showed local `qwen3:4b-instruct` took ~6 min cold on 40-minute videos
-  and duplicated 4 of 6 Key Ideas verbatim into Attributed Claims on `OYvlznJ4IZQ`, whereas
-  `openai/gpt-4o-mini` finished a 37-minute video (`i1tZN41VKcE`) in ~1 min with zero duplication,
-  sharper verifiable claims, and consistent speaker-hedging tags. To meet the capstone's ≥95%
-  groundedness and ≤5% unsupported-claim targets, we are pivoting primary evaluation runs to OpenAI
-  models (`gpt-4o-mini` / `gpt-6.2-sol`) while keeping local Ollama fully supported via LiteLLM.
+- **Model pivot (local 4B Qwen → OpenAI `gpt-4o-mini` / `gpt-6.2-sol` + `gpt-6.2-astra`):**
+  Qualitative review of Baseline A `.md` outputs showed local `qwen3:4b-instruct` took ~6 min cold
+  on 40-minute videos and duplicated 4 of 6 Key Ideas verbatim into Attributed Claims on
+  `OYvlznJ4IZQ` (`35.7%` groundedness, `23.7%` attribution), whereas `openai/gpt-4o-mini` finished
+  a 37-minute video (`i1tZN41VKcE`) in ~1 min with zero duplication and consistent speaker-hedging
+  tags. To eliminate judge self-bias and target ≥95% groundedness, `.env.example` pairs
+  `openai/gpt-6.2-sol` (creator) with `openai/gpt-6.2-astra` (independent judge); full 10-video
+  benchmark results on that pairing will be recorded once all 10 videos are rerun.
+- **Reasoning-model `temperature` compatibility:** Reasoning models (`gpt-6.2-sol`, `gpt-6.2-astra`)
+  reject `temperature=0.0` unless `litellm.drop_params = True` is enabled; added `drop_params=True`
+  plus configurable `TATTVA_REASONING_EFFORT` / `TATTVA_JUDGE_REASONING_EFFORT` (`low`).
+- **Judge-jitter regressions on untouched items → scoped post-revision re-evaluation:** In our
+  10-video `gpt-4o-mini` A/B run (mean groundedness `86.6% → 94.0%`, `100.0%` attribution, `0.0%`
+  unsupported claims, `11` fixed), `mIlw5j3WyVk` regressed `92.3% → 84.6%` (`idea-6`) even though
+  `NoteReviser` had not edited `idea-6` — re-judging all items post-revision introduced LLM variance
+  on untouched items. We updated `NotesEvaluator.evaluate()` and `graph.py` to carry forward
+  existing `ItemEvaluation` results for untouched items and only re-judge `revised_item_ids`.

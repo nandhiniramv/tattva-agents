@@ -62,6 +62,30 @@ def _error(err: GatewayError) -> dict[str, Any]:
     return {"ok": False, "error": err.to_dict()}
 
 
+def _validation_error(message: str) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "error": {
+            "code": "invalid_arguments",
+            "message": message,
+            "video_id": None,
+            "retryable": False,
+        },
+    }
+
+
+def _unexpected_error(exc: Exception) -> dict[str, Any]:
+    return {
+        "ok": False,
+        "error": {
+            "code": "internal_error",
+            "message": f"{type(exc).__name__}: {exc}",
+            "video_id": None,
+            "retryable": False,
+        },
+    }
+
+
 def _header(t: Transcript) -> dict[str, Any]:
     return {
         "ok": True,
@@ -88,7 +112,10 @@ def check_english_captions(url: str, refresh: bool = False) -> dict[str, Any]:
     Returns supported=true with the selected track, or supported=false with an
     error_code (invalid_url, captions_disabled, no_english_captions, ...) and message.
     """
-    return get_gateway().check_captions(url, refresh=refresh).model_dump(mode="json")
+    try:
+        return get_gateway().check_captions(url, refresh=refresh).model_dump(mode="json")
+    except Exception as exc:  # noqa: BLE001
+        return _unexpected_error(exc)
 
 
 @mcp.tool()
@@ -98,6 +125,8 @@ def get_video_metadata(url: str, refresh: bool = False) -> dict[str, Any]:
         metadata = get_gateway().get_metadata(url, refresh=refresh)
     except GatewayError as err:
         return _error(err)
+    except Exception as exc:  # noqa: BLE001
+        return _unexpected_error(exc)
     return {"ok": True, **metadata.model_dump(mode="json")}
 
 
@@ -119,13 +148,24 @@ def get_transcript(
         max_segments: maximum number of segments to return in this call.
         refresh: re-download instead of using the frozen cached copy.
     """
+    if output_format not in {"timestamped_text", "segments"}:
+        return _validation_error(
+            f"Unsupported output_format {output_format!r}. "
+            "Use 'timestamped_text' or 'segments'."
+        )
+    if start_index < 0:
+        return _validation_error("start_index must be >= 0.")
+    if max_segments < 1:
+        return _validation_error("max_segments must be >= 1.")
+
     try:
         t = get_gateway().fetch(url, refresh=refresh)
     except GatewayError as err:
         return _error(err)
+    except Exception as exc:  # noqa: BLE001
+        return _unexpected_error(exc)
 
-    start_index = max(0, start_index)
-    page = t.segments[start_index : start_index + max(1, max_segments)]
+    page = t.segments[start_index : start_index + max_segments]
     next_index = start_index + len(page)
     result = {
         **_header(t),
@@ -151,6 +191,8 @@ def get_transcript_window(url: str, start_seconds: float, end_seconds: float) ->
         t = get_gateway().fetch(url)
     except GatewayError as err:
         return _error(err)
+    except Exception as exc:  # noqa: BLE001
+        return _unexpected_error(exc)
     window = t.window(start_seconds, end_seconds)
     return {
         "ok": True,
@@ -170,10 +212,14 @@ def search_transcript(url: str, query: str, limit: int = 10) -> dict[str, Any]:
     This is a lexical helper for humans/agents. Semantic retrieval for the
     pipeline lives in the Chroma-backed Evidence retriever.
     """
+    if limit < 1:
+        return _validation_error("limit must be >= 1.")
     try:
         t = get_gateway().fetch(url)
     except GatewayError as err:
         return _error(err)
+    except Exception as exc:  # noqa: BLE001
+        return _unexpected_error(exc)
     terms = [w for w in re.findall(r"\w+", query.lower()) if w]
     if not terms:
         return {"ok": True, "video_id": t.video_id, "query": query, "matches": []}

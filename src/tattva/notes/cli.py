@@ -29,7 +29,12 @@ def _load_chroma_passages(
         with ChromaPassageStore(chroma_dir, collection_name=collection) as store:
             passages = store.get_video_passages(video_id)
             return passages or None
-    except Exception:  # noqa: BLE001 - fall back cleanly to building passages from transcript
+    except (OSError, ValueError) as exc:
+        print(
+            f"Warning: could not read Chroma passages for {video_id} ({exc}); "
+            "falling back to PassageIndexer.",
+            file=sys.stderr,
+        )
         return None
 
 

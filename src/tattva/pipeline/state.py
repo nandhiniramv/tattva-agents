@@ -1,0 +1,30 @@
+"""Typed state for the Component 6 LangGraph state machine."""
+
+from __future__ import annotations
+
+import operator
+from typing import Annotated, TypedDict
+
+from tattva.evaluation.models import EvaluationReport, EvidenceBundle
+from tattva.notes.models import StructuredNote
+from tattva.publishing.gdrive import DrivePublishResult
+
+
+class TattvaState(TypedDict, total=False):
+    # Lightweight provenance & routing keys (no raw Transcript/Passage blobs in state)
+    video_id: str
+    transcript_sha256: str
+    duration_seconds: float
+
+    # Pipeline artifacts (overwrite semantics on current working objects)
+    draft: StructuredNote
+    evidence: EvidenceBundle
+    evaluation: EvaluationReport
+    revised_item_ids: list[str]
+    final_note: StructuredNote
+    published_markdown: str
+    gdrive_result: DrivePublishResult | None
+
+    # Accumulators with explicit reducers
+    revision_count: Annotated[int, operator.add]
+    audit_log: Annotated[list[str], operator.add]

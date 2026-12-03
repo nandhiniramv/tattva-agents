@@ -105,10 +105,22 @@ def test_observability_helpers(monkeypatch):
         video_id="aircAruvnKk",
         pipeline_mode="pipeline_b",
         transcript_sha256="abc123",
-        model_name="ollama/qwen2.5:7b-instruct",
+        model_name="openai/gpt-6.2-sol",
+        judge_model="openai/gpt-6.2-astra",
+        prompt_version="2.0",
+        judge_prompt_version="1.0",
+        thread_id="aircAruvnKk:abc123",
+        recursion_limit=10,
         revision_count=1,
     )
     assert cfg["run_name"] == "tattva-pipeline_b-aircAruvnKk"
+    assert cfg["recursion_limit"] == 10
+    assert cfg["configurable"]["thread_id"] == "aircAruvnKk:abc123"
     assert "mode:pipeline_b" in cfg["tags"]
     assert cfg["metadata"]["project"] == "tattva-eval"
     assert cfg["metadata"]["revision_count"] == 1
+    assert cfg["metadata"]["judge_model"] == "openai/gpt-6.2-astra"
+    assert cfg["metadata"]["prompt_version"] == "2.0"
+    assert cfg["metadata"]["judge_prompt_version"] == "1.0"
+    assert cfg["metadata"]["embedding_model"]
+    assert cfg["metadata"]["git_sha"]

@@ -211,8 +211,16 @@ class NotesEvaluator:
         *,
         video_passages: Sequence[Passage] | None = None,
         video_duration_seconds: float | None = None,
+        previous_evaluation: EvaluationReport | None = None,
+        only_item_ids: set[str] | None = None,
     ) -> EvaluationReport:
-        """Evaluate every key idea and claim in ``note`` using ``evidence_bundle``."""
+        """Evaluate every key idea and claim in ``note`` using ``evidence_bundle``.
+
+        When ``previous_evaluation`` and ``only_item_ids`` are both provided (e.g., after
+        targeted revision), only items in ``only_item_ids`` are re-judged; untouched
+        items carry forward their previous ``ItemEvaluation`` to avoid judge-jitter
+        regressions and redundant LLM calls.
+        """
         if evidence_bundle.video_id != note.video_id:
             raise ValueError(
                 f"EvidenceBundle video_id ({evidence_bundle.video_id!r}) does not match "
@@ -242,12 +250,26 @@ class NotesEvaluator:
             elif isinstance(raw_ragas, (int, float)):
                 ragas_overall = round(float(raw_ragas), 4)
 
+        prev_by_id = (
+            {it.item_id: it for it in previous_evaluation.items}
+            if previous_evaluation is not None
+            else {}
+        )
+
         item_evals: list[ItemEvaluation] = []
         ordered_items: list[tuple[str, KeyIdea | AttributedClaim, str]] = [
             ("idea", idea, f"{idea.title}: {idea.summary}") for idea in note.key_ideas
         ] + [("claim", claim, claim.statement) for claim in note.claims]
 
         for kind, item, statement in ordered_items:
+            if (
+                only_item_ids is not None
+                and item.id not in only_item_ids
+                and item.id in prev_by_id
+            ):
+                item_evals.append(prev_by_id[item.id])
+                continue
+
             evidence = evidence_by_id.get(item.id)
             if evidence is None:
                 raise ValueError(f"EvidenceBundle is missing entry for item {item.id!r}.")
@@ -320,12 +342,20 @@ class NotesEvaluator:
         speaker_hedging: bool,
         evidence: EvidenceItem,
     ) -> JudgeItemPayload:
-        if not evidence.evidence_passages:
+        if not evidence.evidence_passages or (
+            evidence.low_confidence and not evidence.cited_passages
+        ):
+            reason = (
+                "Insufficient evidence: retrieved passages exceeded distance threshold "
+                "and no valid cited passages exist."
+                if evidence.low_confidence
+                else "No transcript evidence passages were retrieved for this statement."
+            )
             return JudgeItemPayload(
                 grounding_verdict="unsupported",
                 citation_supports_statement=False,
                 hedging_preserved=True,
-                rationale="No transcript evidence passages were retrieved for this statement.",
+                rationale=reason,
                 best_supporting_passage_ids=[],
                 suggested_fix="Remove or verify this statement against the source transcript.",
             )

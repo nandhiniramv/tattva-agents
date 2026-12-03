@@ -100,6 +100,7 @@ class LiteLLMClient:
         *,
         api_base: str | None = None,
         timeout: float = 300.0,
+        reasoning_effort: str | None = None,
     ):
         self.model = model or os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
         if api_base is not None:
@@ -109,12 +110,17 @@ class LiteLLMClient:
         else:
             self.api_base = None
         self.timeout = timeout
+        self.reasoning_effort = reasoning_effort
 
     @classmethod
     def from_env(cls, *, role: Literal["generator", "judge"] = "generator") -> LiteLLMClient:
         env_var = "TATTVA_JUDGE_MODEL" if role == "judge" else "TATTVA_LLM_MODEL"
         model = os.getenv(env_var) or os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
-        return cls(model=model)
+        effort_var = (
+            "TATTVA_JUDGE_REASONING_EFFORT" if role == "judge" else "TATTVA_REASONING_EFFORT"
+        )
+        raw_effort = os.getenv(effort_var) or os.getenv("TATTVA_REASONING_EFFORT") or ""
+        return cls(model=model, reasoning_effort=raw_effort.strip() or None)
 
     @traceable(name="litellm.complete", run_type="llm")
     def complete(
@@ -144,6 +150,8 @@ class LiteLLMClient:
         }
         if max_tokens is not None:
             kwargs["max_tokens"] = max_tokens
+        if self.reasoning_effort:
+            kwargs["reasoning_effort"] = self.reasoning_effort
         if self.api_base:
             kwargs["api_base"] = self.api_base
         if is_ollama:

@@ -178,3 +178,15 @@ def test_retrieve_for_single_statement(tmp_path):
         assert ev.citation_in_top_k is True
         assert ev.retrieved_matches[0].passage.video_id == EXAMPLE_ID
         assert EXAMPLE_URL.startswith("https://")
+
+
+def test_retrieve_flags_low_confidence_when_distance_exceeds_threshold(tmp_path):
+    ef = _KeywordEmbedding()
+    t1 = _make_transcript(EXAMPLE_ID, ["Token attention words."])
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        PassageIndexer(max_words=10, overlap_words=0).index(t1, store)
+        # Very strict max_distance triggers low_confidence when no cited_passage_ids exist
+        retriever = EvidenceRetriever(store, top_k=1, max_distance=0.0001)
+        ev = retriever.retrieve_for_statement(EXAMPLE_ID, "Completely unrelated query")
+        assert ev.low_confidence is True
+        assert ev.evidence_passages == []

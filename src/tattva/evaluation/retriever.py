@@ -33,11 +33,20 @@ class EvidenceStore(Protocol):
 class EvidenceRetriever:
     """Retrieve supporting transcript passages from Chroma for note verification."""
 
-    def __init__(self, store: EvidenceStore, *, top_k: int = 3):
+    def __init__(
+        self,
+        store: EvidenceStore,
+        *,
+        top_k: int = 3,
+        max_distance: float | None = 0.90,
+    ):
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
+        if max_distance is not None and max_distance <= 0:
+            raise ValueError("max_distance must be > 0")
         self.store = store
         self.top_k = top_k
+        self.max_distance = max_distance
 
     @traceable(name="evaluation.retrieve", run_type="retriever")
     def retrieve_for_note(
@@ -153,10 +162,16 @@ class EvidenceRetriever:
         retrieved_ids = {m.passage.id for m in matches}
         citation_in_top_k = bool(seen_cited & retrieved_ids)
 
-        # Deduplicated union: cited passages first, then semantic top-k matches.
+        if self.max_distance is not None:
+            confident_matches = [m for m in matches if m.distance <= self.max_distance]
+        else:
+            confident_matches = list(matches)
+        low_confidence = not cited_passages and not confident_matches
+
+        # Deduplicated union: cited passages first, then confident semantic matches.
         evidence_passages: list[Passage] = list(cited_passages)
         included_ids = {p.id for p in evidence_passages}
-        for match in matches:
+        for match in confident_matches:
             if match.passage.id not in included_ids:
                 included_ids.add(match.passage.id)
                 evidence_passages.append(match.passage)
@@ -171,4 +186,5 @@ class EvidenceRetriever:
             retrieved_matches=matches,
             evidence_passages=evidence_passages,
             citation_in_top_k=citation_in_top_k,
+            low_confidence=low_confidence,
         )

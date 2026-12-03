@@ -70,6 +70,17 @@ def test_metadata_tool_invalid():
     assert srv.get_video_metadata("nope")["ok"] is False
 
 
+def test_tool_argument_validation():
+    bad_fmt = srv.get_transcript(EXAMPLE_URL, output_format="xml")
+    assert bad_fmt["ok"] is False and bad_fmt["error"]["code"] == "invalid_arguments"
+
+    bad_max = srv.get_transcript(EXAMPLE_URL, max_segments=0)
+    assert bad_max["ok"] is False and bad_max["error"]["code"] == "invalid_arguments"
+
+    bad_limit = srv.search_transcript(EXAMPLE_URL, "agents", limit=0)
+    assert bad_limit["ok"] is False and bad_limit["error"]["code"] == "invalid_arguments"
+
+
 async def _list_tools():
     return await srv.mcp.list_tools()
 
