@@ -4,118 +4,115 @@
   "channel": "3Blue1Brown",
   "canonical_url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
   "duration_seconds": 1612.4,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": ["Nandhini"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Text generation repeatedly predicts the next token and feeds the generated token back into the growing context called sampling.",
+      "start_seconds": 107.551,
+      "end_seconds": 175.85,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=107s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A transformer first splits its input into tokens and maps each token to a vector.",
+      "start_seconds": 188.64,
+      "end_seconds": 234.68,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=188s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Attention uses relationships between surrounding tokens to update a token's representation.",
+      "start_seconds": 235.28,
+      "end_seconds": 298.181,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=235s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The architecture repeatedly alternates attention with multilayer perceptron operations or forward feed layer.",
+      "start_seconds": 272.276,
+      "end_seconds": 342.318,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=272s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A chatbot can frame generation as continuing a dialogue between a user and a helpful assistant called system prompt.",
+      "start_seconds": 365.58,
+      "end_seconds": 410.931,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=365s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Training tunes a flexible model's parameters based on examples.",
+      "start_seconds": 477.695,
+      "end_seconds": 545.562,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=477s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Learned weights determine behavior, they are distinct from the data or activations that flow through the network for a particular input.",
+      "start_seconds": 725.253,
+      "end_seconds": 779.42,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=725s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A token vector can encode position and can be enriched with meaning from its surrounding context.",
+      "start_seconds": 1105.43,
+      "end_seconds": 1197.672,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1105s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The final representation is projected to scores over the vocabulary and softmax turns them into next-token probabilities.",
+      "start_seconds": 1225.23,
+      "end_seconds": 1356.554,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1225s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Temperature controls how concentrated the sampling distribution is around the highest-scoring tokens.",
+      "start_seconds": 1410.17,
+      "end_seconds": 1519.35,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1410s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "GPT stands for Generative Pretrained Transformer.",
+      "start_seconds": 0.0,
+      "end_seconds": 20.04,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=0s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The video says Google introduced the original transformer in 2017 for translation.",
+      "start_seconds": 66.0,
+      "end_seconds": 98.26,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=66s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter describes GPT-3's 175 billion weights as organized into just under 28,000 matrices.",
+      "start_seconds": 666.34,
+      "end_seconds": 691.36,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=666s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "In the illustrated embedding matrix, each vocabulary entry corresponds to a column.",
+      "start_seconds": 783.112,
+      "end_seconds": 810.75,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=783s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "In the story experiment, temperature zero always selects the most probable next token.",
+      "start_seconds": 1466.911,
+      "end_seconds": 1506.01,
+      "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1466s"
     }
   ],
-  "notes": ""
+  "notes": "human reviewed."
 }

@@ -1,0 +1,118 @@
+{
+  "video_id": "iVCDIOf7vXw",
+  "title": "Building a Debugging Agent Harness at Uber - Kriti Dangi",
+  "channel": "Agentic AI Foundation",
+  "canonical_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw",
+  "duration_seconds": 1749.58,
+  "annotators": ["Nandhini"],
+  "key_ideas": [
+    {
+      "id": "gold-idea-1",
+      "idea": "Uber captures app issues via Wisdom (manual in-app bug reports with logs and screenshots) and Healthline (automatic crash/hang analytics with stack traces).",
+      "start_seconds": 38.56,
+      "end_seconds": 178.32,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=38s"
+    },
+    {
+      "id": "gold-idea-2",
+      "idea": "Debugging at Uber is slow because context is scattered across tools and vast mono-repos with cross-team dependencies.",
+      "start_seconds": 206.16,
+      "end_seconds": 295.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=206s"
+    },
+    {
+      "id": "gold-idea-3",
+      "idea": "Debug Assist follows an end-to-end agentic journey from discovery and auto-triaging to deep root cause analysis and actionable resolution.",
+      "start_seconds": 315.6,
+      "end_seconds": 383.2,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=315s"
+    },
+    {
+      "id": "gold-idea-4",
+      "idea": "In a battery-drain demo, Debug Assist root- identified a rootcause that a fore ground loop path path with an evidence timeline and doesnt hallucinate.",
+      "start_seconds": 365.64,
+      "end_seconds": 509.04,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=365s"
+    },
+    {
+      "id": "gold-idea-5",
+      "idea": "Debug Assist runs on a LangGraph pipeline that uses deterministic nodes to fetch, parse, and prune large logs before invoking LLMs.",
+      "start_seconds": 552.16,
+      "end_seconds": 640.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=552s"
+    },
+    {
+      "id": "gold-idea-6",
+      "idea": "The classification and RCA node (running on Sonnet with a 20-turn cap) queries Uber MCPs and fans out parallel sub-agents like breadcrumb analysis and crash correlation.",
+      "start_seconds": 637.72,
+      "end_seconds": 758.08,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=637s"
+    },
+    {
+      "id": "gold-idea-7",
+      "idea": "The fixing node (running on Opus) checks feature flags for fast rollback mitigation before writing a code fix.",
+      "start_seconds": 777.64,
+      "end_seconds": 861.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=777s"
+    },
+    {
+      "id": "gold-idea-8",
+      "idea": "The validation stage verifies fixes via unit, integration, or simulator end-to-end tests and attaches the resulting PR to Jira, Healthline/Wisdom, and Slack.",
+      "start_seconds": 859.72,
+      "end_seconds": 941.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=859s"
+    },
+    {
+      "id": "gold-idea-9",
+      "idea": "Uber scales eight agents across five mono-repos on a shared Python harness where domain teams plug in runtime skills from a marketplace of ~3,000 plugins.",
+      "start_seconds": 938.48,
+      "end_seconds": 1076.32,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=938s"
+    },
+    {
+      "id": "gold-idea-10",
+      "idea": "Developers can refine outputs interactively using Diff Fixer, Ask AI chat, or pre-configured local/remote environments.",
+      "start_seconds": 1074.76,
+      "end_seconds": 1186.76,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1074s"
+    }
+  ],
+  "claims": [
+    {
+      "id": "gold-claim-1",
+      "claim": "Between Healthline and Wisdom, nearly 50,000 issues are assigned annually, 90% customer-impacting, triggering 12,000 pagers.",
+      "start_seconds": 174.68,
+      "end_seconds": 210.12,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=174s"
+    },
+    {
+      "id": "gold-claim-2",
+      "claim": "Engineers at Uber take nearly 28 days on average to resolve an issue, and a Stripe report cited says developers spend 40% of their time debugging.",
+      "start_seconds": 277.68,
+      "end_seconds": 307.6,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=277s"
+    },
+    {
+      "id": "gold-claim-3",
+      "claim": "A P1 push-notification crash caught at a 5% rollout was diagnosed, fixed, merged, and deployed the same day.",
+      "start_seconds": 509.04,
+      "end_seconds": 554.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=509s"
+    },
+    {
+      "id": "gold-claim-4",
+      "claim": "Debug Assist runs on about 9,000 issues per month with 50% exact RCA accuracy and another 40% pointing in the right direction.",
+      "start_seconds": 1169.84,
+      "end_seconds": 1211.72,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1169s"
+    },
+    {
+      "id": "gold-claim-5",
+      "claim": "Jira resolution speed improved twofold and the PR merge rate rose from 5% a year ago to nearly 48%.",
+      "start_seconds": 1209.36,
+      "end_seconds": 1251.6,
+      "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1209s"
+    }
+  ],
+  "notes": " human reviewed "
+}

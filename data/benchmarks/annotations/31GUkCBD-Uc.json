@@ -1,0 +1,118 @@
+{
+  "video_id": "31GUkCBD-Uc",
+  "title": "Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber",
+  "channel": "AI Engineer",
+  "canonical_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc",
+  "duration_seconds": 1298.279,
+  "annotators": ["Nandhini"],
+  "key_ideas": [
+    {
+      "id": "gold-idea-1",
+      "idea": "Small Uber Eats merchants often lack high-quality menu photos, yet enhancements must stay faithful to the original dish and avoid looking AI-generated.",
+      "start_seconds": 104.48,
+      "end_seconds": 213.92,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=104s"
+    },
+    {
+      "id": "gold-idea-2",
+      "idea": "Uber balances brittle rule-based systems against unconstrained agent agency by pairing creativity with strict guardrails.",
+      "start_seconds": 225.519,
+      "end_seconds": 314.32,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=225s"
+    },
+    {
+      "id": "gold-idea-3",
+      "idea": "The production pipeline combines an image-understanding router, an iterative image-editing loop with QA feedback, and a final publish gate.",
+      "start_seconds": 312.48,
+      "end_seconds": 389.76,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=312s"
+    },
+    {
+      "id": "gold-idea-4",
+      "idea": "All agent orchestration state is logged in a flat JSON structure from the start so engineers and product teams can diagnose issues and build self-learning loops.",
+      "start_seconds": 377.68,
+      "end_seconds": 443.24,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=377s"
+    },
+    {
+      "id": "gold-idea-5",
+      "idea": "The router is evaluated like a classifier using confusion matrices (precision and recall) to avoid degrading good images or passing mismatched ones.",
+      "start_seconds": 441.48,
+      "end_seconds": 518.56,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=441s"
+    },
+    {
+      "id": "gold-idea-6",
+      "idea": "Offline alignment relies on a representative golden dataset labeled by humans with objective guidelines, using recall as the router's guardrail metric.",
+      "start_seconds": 532.12,
+      "end_seconds": 591.2,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=532s"
+    },
+    {
+      "id": "gold-idea-7",
+      "idea": "To handle production drift without a human in the loop, an umbrella diagnosis agent routes mismatches to reflect-and-synthesize prompt optimizer sub-agents and benchmarks before rollout.",
+      "start_seconds": 646.92,
+      "end_seconds": 796.64,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=646s"
+    },
+    {
+      "id": "gold-idea-8",
+      "idea": "Image enhancement runs in a three-step loop (prompt generation, editing, and multi-dimensional QA gate) measured by pass@k.",
+      "start_seconds": 794.68,
+      "end_seconds": 896.72,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=794s"
+    },
+    {
+      "id": "gold-idea-9",
+      "idea": "Pairwise comparison evals check faithfulness, completeness, naturalness, and realism, catching failure modes like hallucinated ingredients, omitted sauces, and reward hacking.",
+      "start_seconds": 893.68,
+      "end_seconds": 1042.36,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=893s"
+    },
+    {
+      "id": "gold-idea-10",
+      "idea": "A holistic final publish-ready QA gate acts like a Swiss cheese model, while online dogfooding and conversion metrics sliced by geo, device, and dish type feed back into the diagnoser.",
+      "start_seconds": 1055.44,
+      "end_seconds": 1275.96,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1055s"
+    }
+  ],
+  "claims": [
+    {
+      "id": "gold-claim-1",
+      "claim": "Uber Eats does roughly $90 billion in annual run rate, grows at 20% year-on-year, and operates in 10,000 cities globally.",
+      "start_seconds": 56.32,
+      "end_seconds": 95.68,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=56s"
+    },
+    {
+      "id": "gold-claim-2",
+      "claim": "Merchants cite three main barriers to better photos: lack of time, lack of know-how, and the cost of professional shoots.",
+      "start_seconds": 131.2,
+      "end_seconds": 158.72,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=131s"
+    },
+    {
+      "id": "gold-claim-3",
+      "claim": "In a recall-miss example, the dish name listed eight chicken wings while the photo showed six, risking hallucinated extra wings during enhancement.",
+      "start_seconds": 613.04,
+      "end_seconds": 645.16,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=613s"
+    },
+    {
+      "id": "gold-claim-4",
+      "claim": "In the sweet potato fries example, the first iteration failed QA for unrealistic plating and portion size before passing on the second iteration.",
+      "start_seconds": 844.64,
+      "end_seconds": 880.52,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=844s"
+    },
+    {
+      "id": "gold-claim-5",
+      "claim": "In the wonton example, the image did not clearly show eight pieces, so the system output \"unsure\" and rejected the edit in production.",
+      "start_seconds": 1040.079,
+      "end_seconds": 1067.76,
+      "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1040s"
+    }
+  ],
+  "notes": " human reviewed."
+}
