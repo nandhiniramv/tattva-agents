@@ -13,20 +13,24 @@ from tattva.notes.models import AttributedClaim, Citation, KeyIdea, StructuredNo
 from tattva.observability import traceable
 
 _REVISE_SYSTEM_PROMPT = """You are Tattva's bounded note editor.
-You are given ONE note item that failed grounding or citation checks, the judge's
-feedback, and the retrieved transcript passages for this video.
+You are given ONE note item (summary, key idea, or claim) that failed grounding,
+assertion, or citation checks, the judge's feedback, and the retrieved transcript passages.
 
 Rules (STRICT):
 1. Revise the item using ONLY facts explicitly stated in the provided transcript passages.
-2. Fix any distortion, overstatement, missing nuance, or missing speaker hedging
-   ("probably", "might", "around", "roughly", "usually").
-3. Set "speaker_hedging": true whenever the speaker expressed uncertainty or qualification.
-4. Cite 1-2 passage aliases from the provided passages (e.g. ["E0"]) that DIRECTLY
-   support every part of your revised statement.
-5. Keep the revised statement concise (1-2 sentences).
-6. Return ONLY a single valid JSON object (no markdown or prose):
+2. If the cited passage was wrong/irrelevant but another provided passage supports the
+   statement, keep the accurate wording and cite the supporting passage alias(es).
+3. If only part of a compound statement is supported, narrow the wording to ONLY the
+   supported facts and drop any unsupported or contradicted clauses.
+4. Preserve exact numbers, denominators, qualifiers ("around", "at the time"),
+   speaker attribution, speaker uncertainty ("speaker_hedging": true when hedged), and
+   modality (current deployed behavior vs. estimates, goals, or proposed future changes).
+5. For "idea" and "claim", cite 1-2 passage aliases from the provided passages (e.g. ["E0"])
+   that DIRECTLY support every part of your revised statement. For "summary", return [].
+6. Keep the revised statement concise (1-2 sentences for ideas/claims; 2-4 for summary).
+7. Return ONLY a single valid JSON object (no markdown or prose):
 {
-  "title": "Short concept title (only for ideas; null for claims)",
+  "title": "Short concept title (only for ideas; null for summary/claims)",
   "statement": "Revised grounded statement.",
   "speaker_hedging": true | false,
   "passage_ids": ["E0"]
@@ -37,7 +41,7 @@ class RevisedItemPayload(BaseModel):
     title: str | None = None
     statement: str = Field(min_length=1)
     speaker_hedging: bool = False
-    passage_ids: list[str] = Field(min_length=1)
+    passage_ids: list[str] = Field(default_factory=list)
 
 
 def _resolve_citations(
@@ -90,6 +94,24 @@ class NoteReviser:
     ) -> StructuredNote:
         eval_by_id = {it.item_id: it for it in evaluation.items}
         ev_by_id = evidence_bundle.by_item_id()
+
+        new_summary = note.summary
+        summary_eval = eval_by_id.get("summary")
+        summary_ev = ev_by_id.get("summary")
+        if (
+            summary_eval
+            and summary_eval.needs_revision
+            and summary_ev
+            and summary_ev.evidence_passages
+        ):
+            revised_summary = self._revise_single_item(
+                item_kind="summary",
+                current_title=None,
+                current_statement=note.summary,
+                eval_item=summary_eval,
+                evidence=summary_ev,
+            )
+            new_summary = revised_summary.statement.strip()
 
         new_ideas: list[KeyIdea] = []
         for idea in note.key_ideas:
@@ -148,6 +170,7 @@ class NoteReviser:
 
         return note.model_copy(
             update={
+                "summary": new_summary,
                 "key_ideas": new_ideas,
                 "claims": new_claims,
                 "pipeline_mode": "pipeline_b",
@@ -179,6 +202,26 @@ class NoteReviser:
         title_line = f"Current title: {current_title}\n" if current_title else ""
         fix_line = f"Suggested fix: {eval_item.suggested_fix}\n" if eval_item.suggested_fix else ""
         best_line = f"Best supporting aliases: {best_aliases}\n" if best_aliases else ""
+        assertion_lines: list[str] = []
+        for a in eval_item.assertions:
+            flags: list[str] = []
+            if not a.citation_supports_assertion:
+                flags.append("citation_mismatch")
+            if not a.qualifier_or_number_accurate:
+                flags.append("number_or_qualifier_error")
+            if not a.speaker_attribution_accurate:
+                flags.append("speaker_attribution_error")
+            if not a.modality_accurate:
+                flags.append("modality_error")
+            flag_str = f" [{', '.join(flags)}]" if flags else ""
+            assertion_lines.append(
+                f"  - [{a.assertion_id} | {a.status}{flag_str}] {a.assertion_text} -> {a.rationale}"
+            )
+        assertions_block = (
+            "Assertion-level findings:\n" + "\n".join(assertion_lines) + "\n"
+            if assertion_lines
+            else ""
+        )
 
         messages = [
             LLMMessage(role="system", content=_REVISE_SYSTEM_PROMPT),
@@ -189,6 +232,7 @@ class NoteReviser:
                     f"{title_line}"
                     f"Current statement: {current_statement}\n"
                     f"Judge feedback: {eval_item.rationale}\n"
+                    f"{assertions_block}"
                     f"{fix_line}"
                     f"{best_line}\n"
                     "Transcript passages:\n" + "\n\n".join(blocks)
@@ -203,14 +247,15 @@ class NoteReviser:
                 messages,
                 RevisedItemPayload,
                 temperature=0.0,
-                max_tokens=450,
+                max_tokens=900,
             )
             try:
-                _resolve_citations(
-                    payload.passage_ids,
-                    evidence=evidence,
-                    statement=payload.statement,
-                )
+                if item_kind != "summary":
+                    _resolve_citations(
+                        payload.passage_ids,
+                        evidence=evidence,
+                        statement=payload.statement,
+                    )
                 return payload
             except ValueError as exc:
                 last_err = exc

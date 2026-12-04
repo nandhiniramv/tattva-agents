@@ -73,8 +73,14 @@ def flag_uncertain_items(
         else:
             flagged_claims.append(claim)
 
+    flagged_summary = note.summary
+    summary_ev = eval_by_id.get("summary")
+    if summary_ev is not None and summary_ev.needs_revision:
+        flagged_summary = f"{note.summary}\n\n[⚠️ Needs Verification: {summary_ev.rationale}]"
+
     return note.model_copy(
         update={
+            "summary": flagged_summary,
             "key_ideas": flagged_ideas,
             "claims": flagged_claims,
         }
@@ -123,6 +129,19 @@ def build_tattva_graph(
 
     def retrieve_node(state: TattvaState) -> dict:
         bundle = retriever.retrieve_for_note(state["draft"])
+        revised_ids = state.get("revised_item_ids") or []
+        if (
+            "summary" in revised_ids
+            and state.get("evidence") is not None
+            and state.get("evaluation") is not None
+            and hasattr(retriever, "merge_revised_summary_bundle")
+        ):
+            bundle = retriever.merge_revised_summary_bundle(
+                fresh_bundle=bundle,
+                previous_bundle=state["evidence"],
+                previous_evaluation=state["evaluation"],
+                revised_summary=state["draft"].summary,
+            )
         return {
             "evidence": bundle,
             "audit_log": [f"retrieve:{len(bundle.items)}"],

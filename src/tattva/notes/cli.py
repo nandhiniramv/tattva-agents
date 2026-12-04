@@ -56,8 +56,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--section-minutes", type=float, default=5.0)
     parser.add_argument("--section-output-tokens", type=int, default=600)
     parser.add_argument("--max-input-tokens", type=int, default=None)
-    parser.add_argument("--max-ideas", type=int, default=8)
-    parser.add_argument("--max-claims", type=int, default=6)
+    parser.add_argument(
+        "--detail",
+        choices=["concise", "standard", "detailed"],
+        default="standard",
+        help="duration-scaled note length preset",
+    )
+    parser.add_argument("--max-ideas", type=int, default=None)
+    parser.add_argument("--max-claims", type=int, default=None)
     parser.add_argument("--format", choices=["summary", "json"], default="summary")
     parser.add_argument("--out", type=Path, default=None, help="write output to file")
     args = parser.parse_args(argv)
@@ -90,6 +96,7 @@ def main(argv: list[str] | None = None) -> int:
         note = generator.generate(
             transcript,
             passages,
+            detail=args.detail,
             max_ideas=args.max_ideas,
             max_claims=args.max_claims,
             refresh_checkpoints=args.refresh,

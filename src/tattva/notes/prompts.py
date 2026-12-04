@@ -6,6 +6,7 @@ Keep ``PROMPT_VERSION`` frozen across Baseline A and Pipeline B during A/B runs.
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import Literal
 
 from tattva.gateway.models import Transcript, format_timestamp
 from tattva.indexing.models import Passage
@@ -13,7 +14,39 @@ from tattva.llm.client import LLMMessage
 from tattva.notes.models import SectionNote
 from tattva.notes.sections import PassageSection, format_passage_line
 
-PROMPT_VERSION = "2.0"
+PROMPT_VERSION = "2.1"
+
+NoteDetailLevel = Literal["concise", "standard", "detailed"]
+
+_DURATION_DETAIL_BUDGETS: tuple[tuple[float, dict[NoteDetailLevel, tuple[int, int]]], ...] = (
+    (
+        1200.0,  # <= 20 min
+        {"concise": (5, 4), "standard": (8, 6), "detailed": (12, 8)},
+    ),
+    (
+        2700.0,  # 20–45 min
+        {"concise": (7, 5), "standard": (12, 8), "detailed": (18, 12)},
+    ),
+    (
+        float("inf"),  # > 45 min
+        {"concise": (8, 6), "standard": (16, 10), "detailed": (24, 15)},
+    ),
+)
+
+
+def resolve_note_budget(
+    duration_seconds: float,
+    detail: NoteDetailLevel = "standard",
+) -> tuple[int, int]:
+    """Return ``(max_ideas, max_claims)`` scaled to video duration and detail preset."""
+    if detail not in {"concise", "standard", "detailed"}:
+        raise ValueError(
+            f"Unsupported detail level {detail!r}; expected concise, standard, or detailed."
+        )
+    for max_duration, presets in _DURATION_DETAIL_BUDGETS:
+        if duration_seconds <= max_duration:
+            return presets[detail]
+    return _DURATION_DETAIL_BUDGETS[-1][1][detail]
 
 _SECTION_SYSTEM_PROMPT = """You are Tattva, an evidence-grounded technical note writer.
 You are given ONE short section of timestamped transcript passages from an English YouTube video.
@@ -75,13 +108,22 @@ Synthesize the provided section notes from a single English YouTube video into o
 structured JSON draft.
 
 Rules:
-1. Deduplicate repeated ideas and claims across sections.
-2. Produce up to {max_ideas} concise key_ideas and up to {max_claims} concise factual claims.
-3. Preserve speaker uncertainty ("speaker_hedging": true when hedged).
-4. Every key_idea and every claim MUST preserve 1-2 exact passage_ids copied verbatim from
-   the input section notes. Never invent or alter passage_ids.
-5. Keep the summary to 2-4 sentences and each idea/claim to 1 concise sentence.
-6. Return ONLY a single valid JSON object (no markdown or prose):
+1. Deduplicate repeated ideas and claims across sections, and do NOT repeat the same
+   point under both key_ideas and claims (key_ideas = high-level concepts/architecture;
+   claims = distinct specific technical facts, metrics, or operational details).
+2. Prioritize distinct ideas spanning the full video (early, middle, and late sections)
+   and preserve useful operational details when budget allows.
+3. Produce up to {max_ideas} key_ideas and up to {max_claims} factual claims.
+4. Preserve exact numbers, denominators, qualifiers ("around", "at the time"),
+   speaker attribution, speaker uncertainty ("speaker_hedging": true when hedged), and
+   modality (distinguish current deployed behavior from estimates, goals, or proposed
+   future changes).
+5. Every key_idea and every claim MUST preserve 1-2 exact passage_ids copied verbatim from
+   the input section notes that directly support that specific statement.
+   Never invent or alter passage_ids.
+6. Keep the summary to 2-4 sentences grounded in the sections, and each idea/claim to
+   1-2 concise sentences.
+7. Return ONLY a single valid JSON object (no markdown or prose):
 {{
   "summary": "2-4 sentence overview of the entire video.",
   "key_ideas": [

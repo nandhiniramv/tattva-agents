@@ -170,6 +170,16 @@ def test_pipeline_b_revises_once_and_passes_gate(tmp_path):
                     "grounding_verdict": "partially_supported",
                     "citation_supports_statement": False,
                     "hedging_preserved": False,
+                    "assertions": [
+                        {
+                            "assertion_id": "a1",
+                            "assertion_text": "RAG always requires vector databases.",
+                            "status": "partially_supported",
+                            "citation_supports_assertion": False,
+                            "rationale": "Speaker said 'usually', not 'always requires'.",
+                            "supporting_passage_ids": ["E0"],
+                        }
+                    ],
                     "rationale": "Speaker said 'usually', not 'always requires'.",
                     "best_supporting_passage_ids": ["E0"],
                     "suggested_fix": "State that RAG usually uses vector databases.",
@@ -178,6 +188,16 @@ def test_pipeline_b_revises_once_and_passes_gate(tmp_path):
                 "grounding_verdict": "supported",
                 "citation_supports_statement": True,
                 "hedging_preserved": True,
+                "assertions": [
+                    {
+                        "assertion_id": "a1",
+                        "assertion_text": "Statement.",
+                        "status": "supported",
+                        "citation_supports_assertion": True,
+                        "rationale": "Directly supported by E0.",
+                        "supporting_passage_ids": ["E0"],
+                    }
+                ],
                 "rationale": "Directly supported by E0.",
                 "best_supporting_passage_ids": ["E0"],
                 "suggested_fix": None,
@@ -207,12 +227,12 @@ def test_pipeline_b_revises_once_and_passes_gate(tmp_path):
             assert (tmp_path / "lg.sqlite").is_file()
             # Valid claim-1 was NOT revised (only 1 RevisedItemPayload call)
             assert gen_llm.calls.count("RevisedItemPayload") == 1
-            # Post-revision evaluation ONLY re-judged idea-1 (1 call), not untouched claim-1:
-            # 2 calls in Baseline A + 2 in Pipeline B pass 1 + 1 in Pipeline B pass 2 = 5 total
-            assert len(judge_llm.calls) == 5
+            # Post-revision evaluation re-judged only idea-1 (1 call), not summary/claim-1:
+            # 3 calls in Baseline A + 3 in Pipeline B pass 1 + 1 in Pipeline B pass 2 = 7 total
+            assert len(judge_llm.calls) == 7
             assert ab.fixed_item_ids == ["idea-1"]
             assert ab.regressed_item_ids == []
-            assert ab.groundedness_delta == pytest.approx(0.5)
+            assert ab.groundedness_delta == pytest.approx(0.3333, abs=1e-4)
         finally:
             conn.close()
     finally:
@@ -243,6 +263,16 @@ def test_pipeline_b_enforces_max_one_retry_and_flags_uncertain(tmp_path):
                 "grounding_verdict": "unsupported",
                 "citation_supports_statement": False,
                 "hedging_preserved": False,
+                "assertions": [
+                    {
+                        "assertion_id": "a1",
+                        "assertion_text": "Still uncertain statement.",
+                        "status": "unsupported",
+                        "citation_supports_assertion": False,
+                        "rationale": "Still unsupported after revision.",
+                        "supporting_passage_ids": [],
+                    }
+                ],
                 "rationale": "Still unsupported after revision.",
                 "best_supporting_passage_ids": [],
                 "suggested_fix": "Verify manually.",
@@ -326,6 +356,16 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
                 "grounding_verdict": "supported",
                 "citation_supports_statement": True,
                 "hedging_preserved": True,
+                "assertions": [
+                    {
+                        "assertion_id": "a1",
+                        "assertion_text": "Statement.",
+                        "status": "supported",
+                        "citation_supports_assertion": True,
+                        "rationale": "Supported.",
+                        "supporting_passage_ids": ["E0"],
+                    }
+                ],
                 "rationale": "Supported.",
                 "best_supporting_passage_ids": ["E0"],
                 "suggested_fix": None,
@@ -396,3 +436,225 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
         )
         == 3
     )
+
+
+def test_prompt_detail_level_interactive_and_non_tty_defaults(monkeypatch):
+    # Non-TTY defaults straight to standard without prompting.
+    monkeypatch.setattr(pipeline_cli.sys.stdin, "isatty", lambda: False)
+    monkeypatch.setattr(pipeline_cli.sys.stdout, "isatty", lambda: False)
+    assert pipeline_cli._prompt_detail_level(5600.0) == "standard"
+
+    # Interactive TTY accepts empty Enter -> standard, or explicit choice.
+    monkeypatch.setattr(pipeline_cli.sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(pipeline_cli.sys.stdout, "isatty", lambda: True)
+    monkeypatch.setattr("builtins.input", lambda _: "")
+    assert pipeline_cli._prompt_detail_level(5600.0) == "standard"
+    monkeypatch.setattr("builtins.input", lambda _: "detailed")
+    assert pipeline_cli._prompt_detail_level(5600.0) == "detailed"
+    monkeypatch.setattr("builtins.input", lambda _: "1")
+    assert pipeline_cli._prompt_detail_level(5600.0) == "concise"
+
+
+def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, monkeypatch):
+    import json
+
+    from tattva.evaluation import coverage_cli
+    from tattva.evaluation.coverage import GoldenKeyIdea, KeyIdeaCoverageReport, VideoAnnotation
+    from tattva.llm.client import LLMTruncatedError
+    from tattva.notes.models import StructuredNote
+
+    t, store, _ = _setup_store(tmp_path)
+    store.close()
+    t_path = tmp_path / "transcript.json"
+    t_path.write_text(t.model_dump_json(), encoding="utf-8")
+
+    orig_store_cls = pipeline_cli.ChromaPassageStore
+    monkeypatch.setattr(
+        pipeline_cli,
+        "ChromaPassageStore",
+        lambda path, collection_name="tattva_passages": orig_store_cls(
+            path, collection_name=collection_name, embedding_function=_KeywordEmbedding()
+        ),
+    )
+
+    def _ok_or_cov(messages, response_model):
+        if response_model.__name__ == "JudgeItemPayload":
+            return {
+                "grounding_verdict": "supported",
+                "citation_supports_statement": True,
+                "hedging_preserved": True,
+                "assertions": [
+                    {
+                        "assertion_id": "a1",
+                        "assertion_text": "Statement.",
+                        "status": "supported",
+                        "citation_supports_assertion": True,
+                        "rationale": "Supported.",
+                        "supporting_passage_ids": ["E0"],
+                    }
+                ],
+                "rationale": "Supported.",
+                "best_supporting_passage_ids": ["E0"],
+                "suggested_fix": None,
+            }
+        if response_model.__name__ == "GoldenIdeaMatchPayload":
+            return {
+                "captured": True,
+                "matched_item_id": "idea-1",
+                "rationale": "Captured by idea-1.",
+            }
+        return _draft_handler(messages, response_model)
+
+    mock_llm = ScriptedLLM(_ok_or_cov)
+
+    class _ClientFactory:
+        def __new__(cls, model=None):
+            return mock_llm
+
+        @classmethod
+        def from_env(cls, role="generator"):
+            return mock_llm
+
+    monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _ClientFactory)
+    monkeypatch.setattr(coverage_cli, "LiteLLMClient", _ClientFactory)
+
+    out_std = tmp_path / "out_standard"
+    rc = pipeline_cli.main(
+        [
+            str(t_path),
+            "--mode",
+            "ab",
+            "--detail",
+            "standard",
+            "--judge-workers",
+            "2",
+            "--chroma-dir",
+            str(tmp_path / "chroma"),
+            "--checkpoint-dir",
+            str(tmp_path / "ckpts"),
+            "--langgraph-db",
+            str(tmp_path / "lg_std.sqlite"),
+            "--out-dir",
+            str(out_std),
+        ]
+    )
+    assert rc == 0
+
+    note_a_path = out_std / f"{EXAMPLE_ID}.baseline_a.json"
+    note_b_path = out_std / f"{EXAMPLE_ID}.verified.json"
+    meta_path = out_std / f"{EXAMPLE_ID}.run_metadata.json"
+    assert note_a_path.is_file()
+    assert note_b_path.is_file()
+    assert meta_path.is_file()
+
+    note_a = StructuredNote.model_validate_json(note_a_path.read_text(encoding="utf-8"))
+    note_b = StructuredNote.model_validate_json(note_b_path.read_text(encoding="utf-8"))
+    assert note_a.video_id == note_b.video_id == EXAMPLE_ID
+    assert note_a.transcript_sha256 == note_b.transcript_sha256 == t.content_sha256
+    assert note_a.pipeline_mode == "baseline_a"
+    assert note_b.pipeline_mode == "pipeline_b"
+
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    assert meta["detail"] == "standard"
+    assert meta["incomplete"] is False
+    assert meta["judge_settings"]["max_workers"] == 2
+    assert "generator_prompt_version" in meta
+    assert "judge_prompt_version" in meta
+
+    # Score both exported StructuredNote JSONs through tattva-coverage score
+    ann_path = tmp_path / "annotation.json"
+    ann = VideoAnnotation(
+        video_id=EXAMPLE_ID,
+        canonical_url=t.canonical_url,
+        duration_seconds=t.duration_seconds,
+        key_ideas=[GoldenKeyIdea(id="gold-1", idea="RAG uses vector databases.")],
+    )
+    ann_path.write_text(ann.model_dump_json(indent=2), encoding="utf-8")
+
+    cov_a_path = out_std / f"{EXAMPLE_ID}.baseline_a.coverage.json"
+    cov_b_path = out_std / f"{EXAMPLE_ID}.verified.coverage.json"
+    assert (
+        coverage_cli.main(
+            [
+                "score",
+                str(note_a_path),
+                "--annotation",
+                str(ann_path),
+                "--format",
+                "json",
+                "--out",
+                str(cov_a_path),
+            ]
+        )
+        == 0
+    )
+    assert (
+        coverage_cli.main(
+            [
+                "score",
+                str(note_b_path),
+                "--annotation",
+                str(ann_path),
+                "--format",
+                "json",
+                "--out",
+                str(cov_b_path),
+            ]
+        )
+        == 0
+    )
+    cov_a = KeyIdeaCoverageReport.model_validate_json(cov_a_path.read_text(encoding="utf-8"))
+    cov_b = KeyIdeaCoverageReport.model_validate_json(cov_b_path.read_text(encoding="utf-8"))
+    assert cov_a.pipeline_mode == "baseline_a"
+    assert cov_b.pipeline_mode == "pipeline_b"
+    assert cov_a.key_idea_coverage == 1.0
+    assert cov_b.key_idea_coverage == 1.0
+
+    # Incomplete evaluation stays clearly identifiable in saved eval and run_metadata
+    def _incomplete_judge(messages, response_model):
+        if response_model.__name__ == "JudgeItemPayload":
+            raise LLMTruncatedError("truncated")
+        if response_model.__name__ == "RevisedItemPayload":
+            return {
+                "title": "RAG",
+                "statement": "RAG uses vector databases.",
+                "speaker_hedging": False,
+                "passage_ids": ["E0"],
+            }
+        return _draft_handler(messages, response_model)
+
+    inc_llm = ScriptedLLM(_incomplete_judge)
+
+    class _IncFactory:
+        def __new__(cls, model=None):
+            return inc_llm
+
+        @classmethod
+        def from_env(cls, role="generator"):
+            return inc_llm
+
+    monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _IncFactory)
+    out_inc = tmp_path / "out_incomplete"
+    rc_inc = pipeline_cli.main(
+        [
+            str(t_path),
+            "--mode",
+            "ab",
+            "--detail",
+            "concise",
+            "--chroma-dir",
+            str(tmp_path / "chroma"),
+            "--checkpoint-dir",
+            str(tmp_path / "ckpts_inc"),
+            "--langgraph-db",
+            str(tmp_path / "lg_inc.sqlite"),
+            "--out-dir",
+            str(out_inc),
+        ]
+    )
+    assert rc_inc == 0
+    inc_meta = json.loads((out_inc / f"{EXAMPLE_ID}.run_metadata.json").read_text(encoding="utf-8"))
+    assert inc_meta["detail"] == "concise"
+    assert inc_meta["incomplete"] is True
+    assert inc_meta["arms"]["baseline_a"]["evaluation_incomplete"] is True
+    assert inc_meta["arms"]["pipeline_b"]["passed_gate"] is False

@@ -1,0 +1,140 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "pilot_scope": "separate_from_10_video_benchmark",
+  "runs": [
+    {
+      "run_id": "v2_0_langsmith_test",
+      "status": "completed",
+      "mode": "verified_only",
+      "configuration": "standard (pre-detail)",
+      "generator_prompt_version": "2.0",
+      "judge_prompt_version": "1.0",
+      "judge_workers": 1,
+      "coverage_reference": "6/9 (66.7%) judge-scored",
+      "present_artifacts": [
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": []
+    },
+    {
+      "run_id": "v2_0_langsmith_test_v2",
+      "status": "completed",
+      "mode": "verified_only",
+      "configuration": "standard",
+      "generator_prompt_version": "2.0",
+      "judge_prompt_version": "1.0",
+      "judge_workers": 1,
+      "coverage_reference": "not_measured",
+      "present_artifacts": [
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": []
+    },
+    {
+      "run_id": "v4_concise",
+      "status": "completed",
+      "mode": "ab",
+      "configuration": "concise (budget=2600, group=5)",
+      "generator_prompt_version": "2.1",
+      "judge_prompt_version": "2.0",
+      "judge_workers": 3,
+      "coverage_reference": "5/9 (55.6%) Pipeline B judge-scored; Baseline A not measured",
+      "present_artifacts": [
+        "MDUYSMJmi8A.ab_report.json",
+        "MDUYSMJmi8A.ab_summary.md",
+        "MDUYSMJmi8A.baseline_a.eval.json",
+        "MDUYSMJmi8A.baseline_a.md",
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.baseline_a.json",
+        "MDUYSMJmi8A.verified.json",
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": []
+    },
+    {
+      "run_id": "v4_standard",
+      "status": "completed",
+      "mode": "ab",
+      "configuration": "standard (budget=2600, group=5)",
+      "generator_prompt_version": "2.1",
+      "judge_prompt_version": "2.0",
+      "judge_workers": 3,
+      "coverage_reference": "4/9 (44.4%) Baseline A & Pipeline B judge-scored",
+      "present_artifacts": [
+        "MDUYSMJmi8A.ab_report.json",
+        "MDUYSMJmi8A.ab_summary.md",
+        "MDUYSMJmi8A.baseline_a.eval.json",
+        "MDUYSMJmi8A.baseline_a.md",
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.baseline_a.json",
+        "MDUYSMJmi8A.verified.json",
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": []
+    },
+    {
+      "run_id": "v5_standard_budget5200",
+      "status": "completed",
+      "mode": "ab",
+      "configuration": "standard (budget=5200, group=8)",
+      "generator_prompt_version": "2.1",
+      "judge_prompt_version": "2.0",
+      "judge_workers": 3,
+      "coverage_reference": "3/9 (33.3%) Pipeline B judge-scored",
+      "present_artifacts": [
+        "MDUYSMJmi8A.ab_report.json",
+        "MDUYSMJmi8A.ab_summary.md",
+        "MDUYSMJmi8A.baseline_a.eval.json",
+        "MDUYSMJmi8A.baseline_a.md",
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.baseline_a.json",
+        "MDUYSMJmi8A.verified.json",
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": []
+    },
+    {
+      "run_id": "v6_controlled_incomplete",
+      "status": "incomplete",
+      "mode": "ab",
+      "configuration": "standard (budget=2600, group=5, assertion-aware reviser)",
+      "generator_prompt_version": "2.1",
+      "judge_prompt_version": "2.0",
+      "judge_workers": 3,
+      "coverage_reference": "judge-scored coverage blocked (429 spend limit); deterministic section/draft/final trace: 6/9 kept in A and B",
+      "present_artifacts": [
+        "MDUYSMJmi8A.ab_report.json",
+        "MDUYSMJmi8A.ab_summary.md",
+        "MDUYSMJmi8A.baseline_a.eval.json",
+        "MDUYSMJmi8A.baseline_a.md",
+        "MDUYSMJmi8A.verified.eval.json",
+        "MDUYSMJmi8A.verified.md"
+      ],
+      "missing_legacy_artifacts": [
+        "MDUYSMJmi8A.baseline_a.json",
+        "MDUYSMJmi8A.verified.json",
+        "MDUYSMJmi8A.run_metadata.json"
+      ],
+      "notes": [
+        "Pipeline B claim-3..claim-5 failed with 429 RateLimitError (evaluation_incomplete=True)"
+      ]
+    }
+  ]
+}

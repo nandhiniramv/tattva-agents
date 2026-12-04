@@ -30,7 +30,7 @@ class SectionConfig(BaseModel):
     target_duration_seconds: float = Field(default=300.0, gt=0)
     context_window_tokens: int = Field(default=4096, ge=1024)
     prompt_overhead_tokens: int = Field(default=450, ge=0)
-    section_output_tokens: int = Field(default=600, ge=128)
+    section_output_tokens: int = Field(default=1024, ge=128)
     max_input_tokens: int | None = Field(default=None, ge=256)
     synthesis_input_tokens: int = Field(default=2600, ge=512)
     synthesis_output_tokens: int = Field(default=1800, ge=256)

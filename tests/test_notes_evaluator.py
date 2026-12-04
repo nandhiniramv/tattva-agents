@@ -236,6 +236,16 @@ def test_evaluator_passes_when_all_items_supported_and_citations_valid():
             "grounding_verdict": "supported",
             "citation_supports_statement": True,
             "hedging_preserved": True,
+            "assertions": [
+                {
+                    "assertion_id": "a1",
+                    "assertion_text": "Statement.",
+                    "status": "supported",
+                    "citation_supports_assertion": True,
+                    "rationale": "Directly supported by E0.",
+                    "supporting_passage_ids": ["E0"],
+                }
+            ],
             "rationale": "Directly supported by [CITED] passage E0.",
             "best_supporting_passage_ids": ["E0"],
             "suggested_fix": None,
@@ -322,6 +332,16 @@ def test_evaluator_catches_wrong_citation_and_unsupported_claim():
                 "grounding_verdict": "supported",
                 "citation_supports_statement": False,
                 "hedging_preserved": True,
+                "assertions": [
+                    {
+                        "assertion_id": "a1",
+                        "assertion_text": "Brutus is used as a stop-token prediction example.",
+                        "status": "supported",
+                        "citation_supports_assertion": False,
+                        "rationale": "Brutus is in E1 (RETRIEVED), not in E0 (CITED).",
+                        "supporting_passage_ids": ["E1"],
+                    }
+                ],
                 "rationale": "Brutus is in E1 (RETRIEVED), not in E0 (CITED).",
                 "best_supporting_passage_ids": ["E1"],
                 "suggested_fix": "Update citation to E1.",
@@ -331,6 +351,16 @@ def test_evaluator_catches_wrong_citation_and_unsupported_claim():
             "grounding_verdict": "unsupported",
             "citation_supports_statement": True,
             "hedging_preserved": True,
+            "assertions": [
+                {
+                    "assertion_id": "a1",
+                    "assertion_text": "The model has 999 billion parameters.",
+                    "status": "unsupported",
+                    "citation_supports_assertion": False,
+                    "rationale": "999 billion parameters is never mentioned.",
+                    "supporting_passage_ids": [],
+                }
+            ],
             "rationale": "999 billion parameters is never mentioned.",
             "best_supporting_passage_ids": [],
             "suggested_fix": "Remove unsupported parameter claim.",
@@ -360,6 +390,16 @@ def test_evaluator_handles_empty_evidence_and_mismatches():
         lambda msgs: JudgeItemPayload(
             grounding_verdict="supported",
             citation_supports_statement=True,
+            assertions=[
+                {
+                    "assertion_id": "a1",
+                    "assertion_text": "Statement.",
+                    "status": "supported",
+                    "citation_supports_assertion": True,
+                    "rationale": "Ok",
+                    "supporting_passage_ids": ["E0"],
+                }
+            ],
             rationale="Ok",
             best_supporting_passage_ids=["E0"],
         ).model_dump()
@@ -447,6 +487,16 @@ def test_eval_cli_end_to_end_and_error_codes(tmp_path, monkeypatch, capsys):
             "grounding_verdict": "supported",
             "citation_supports_statement": True,
             "hedging_preserved": True,
+            "assertions": [
+                {
+                    "assertion_id": "a1",
+                    "assertion_text": "Statement.",
+                    "status": "supported",
+                    "citation_supports_assertion": True,
+                    "rationale": "Supported by E0.",
+                    "supporting_passage_ids": ["E0"],
+                }
+            ],
             "rationale": "Supported by E0.",
             "best_supporting_passage_ids": ["E0"],
             "suggested_fix": None,

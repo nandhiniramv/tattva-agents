@@ -30,6 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--judge-model", default=None, help="LiteLLM judge model override")
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--max-workers", type=int, default=3, help="concurrent judge workers")
     parser.add_argument(
         "--ragas",
         action="store_true",
@@ -65,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         else LiteLLMClient.from_env(role="judge")
     )
     ragas_fn = compute_ragas_faithfulness if args.ragas else None
-    evaluator = NotesEvaluator(judge_client, ragas_scorer=ragas_fn)
+    evaluator = NotesEvaluator(judge_client, ragas_scorer=ragas_fn, max_workers=args.max_workers)
 
     try:
         report = evaluator.evaluate(
@@ -76,6 +77,10 @@ def main(argv: list[str] | None = None) -> int:
         )
     except (LLMError, RuntimeError, ValueError) as exc:
         print(f"Evaluation failed: {exc}", file=sys.stderr)
+        return 3
+
+    if report.evaluation_incomplete and report.scored_items_count == 0:
+        print("Evaluation failed: all items failed to score.", file=sys.stderr)
         return 3
 
     if args.format == "json":

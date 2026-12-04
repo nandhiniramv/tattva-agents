@@ -1,0 +1,1295 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "transcript_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-6.2-astra",
+  "judge_prompt_version": "2.0",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Uber works on AI agents for engineers and other teams. Its internal systems include the MCP Gateway and Slate, which lets developers deploy the branch they’re working on to its own instance. The host observes that agents appear to validate their own work.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber works on AI agents for engineers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E2, the guest describes working on “agent AI for engineers.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-7dbd24d4debcbfe43a07023e15ecd15e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber works on AI agents for other teams.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E2, the guest distinguishes work for engineers from work on “agent AI for rest of the company.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-7dbd24d4debcbfe43a07023e15ecd15e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber's internal systems include the MCP Gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 identifies the MCP Gateway as a foundational AI system Uber built, and E3 mentions its integration with Uber's workplace tools.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-474f93494f15bff8707d5a997742163f",
+            "MDUYSMJmi8A-e2fabc8438fede593e1f5fb91ccdef07"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber's internal systems include Slate.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists Slate among the systems Uber engineers use.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-474f93494f15bff8707d5a997742163f"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Slate lets developers deploy their current branch to its own instance.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E4, the guest explains that Slate lets a developer create an instance that deploys the branch they are working on.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65eee19ca87d05a4c5ff4bee6a5157e8"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The host observes that agents appear to validate their own work.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the host says “agents are validating themselves” as part of an observation introduced with “it seems.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6a51937a0ace11ab1ac8d4c7cbbc487c"
+          ]
+        }
+      ],
+      "rationale": "The passages support both audiences for Uber's agent work, identify the two internal systems, and describe Slate's branch deployment capability. “Appear to” preserves the host's tentative framing of agent self-validation.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-7dbd24d4debcbfe43a07023e15ecd15e",
+        "MDUYSMJmi8A-65eee19ca87d05a4c5ff4bee6a5157e8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Shared infrastructure for agents: The host suggests that developer platforms built before AI can give agents a head start: Uber reused almost all of its Dev Pod infrastructure to build Minions, and agents can use existing software validation and safe rollout systems as tools or feedback loops.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The host suggests that pre-AI developer platforms can give agents a head start.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "The host says Uber’s earlier developer-productivity investments seem to be paying off and tentatively extends that observation to companies with pre-AI developer platform teams.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+            "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber reused almost all of its Dev Pod infrastructure to build Minions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 explicitly says Uber reused “almost all of this infra” from Dev Pods in building Minions.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Agents can use existing software validation systems as tools or feedback loops.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names existing systems that validate software among those agents can now use as tools or feedback loops.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Agents can use existing safe rollout systems as tools or feedback loops.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 includes systems for safely rolling out software in the same description of tools and feedback loops available to agents.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        }
+      ],
+      "rationale": "E0 directly supports the Dev Pod reuse and the uses of validation and rollout systems. The note’s “suggests” and “can” preserve the host’s tentative framing of the broader lesson in E1.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+        "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Centralized model access: Uber’s Model Gateway is a single entry point for all model requests, providing access to open- and closed-weight models through OpenAI- or Anthropic-compatible APIs. This shared request path enables audit logging, session tracing, and tracking of billing and cache rates.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber’s Model Gateway is the single entry point for every model request at Uber.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest explicitly says every model request at Uber goes through this single entry point.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The gateway provides access to open-weight models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the guest includes open-weight models among those behind the gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The gateway provides access to closed-weight models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the guest also includes closed-weight models behind the gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The gateway exposes an OpenAI-compatible or Anthropic-compatible API for model access.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 identifies OpenAI and Anthropic as the API compatibility options.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The shared request path enables audit logging.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest says routing requests through one place made it possible to add audit logging.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The shared request path enables session tracing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 names session traces as another capability the shared path made possible.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "The shared request path enables billing tracking.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest confirms the host’s suggestion that billing can be tracked.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "The shared request path enables cache-rate tracking.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest explicitly lists cache rate as a metric the gateway can track.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        }
+      ],
+      "rationale": "E0 establishes the model types and API compatibility, while E1 establishes universal routing at Uber and the capabilities it enables. The statement describes those capabilities without claiming that every request is logged or traced.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9",
+        "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Standardized tool access: Uber’s MCP Gateway generates default MCP specifications from registered Thrift and Protobuf service contracts and exposes internal and vendor tools through MCP or a CLI.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-415fa393a642d32036757743ec16dada",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber’s MCP Gateway generates default MCP specifications from registered Thrift and Protobuf service contracts.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes using the shared Thrift and Protobuf registry to generate default MCP specs, and E3 confirms that the auto-generated servers are available in the gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-415fa393a642d32036757743ec16dada",
+            "MDUYSMJmi8A-8e022bd2d34d5effb8a53bd5a2f39735"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The gateway exposes internal tools through MCP.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 identifies internal MCP tools alongside external ones, and E3 describes finding tools generated from internal service APIs in the gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac",
+            "MDUYSMJmi8A-8e022bd2d34d5effb8a53bd5a2f39735"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The gateway exposes vendor tools through MCP.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 explicitly says vendor tools, including Google and Slack, are exposed through MCP Gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A CLI is an alternative way to invoke both internal and vendor MCP tools.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "After discussing internal and external tools, E1 says all of these MCPs were projected as CLIs and users can choose either interface.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+          ]
+        }
+      ],
+      "rationale": "E0 supports the contract-to-spec generation mechanism, and E1 supports standardized access to internal and vendor tools through MCP or a CLI. E3 confirms that generation was implemented rather than merely proposed.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-415fa393a642d32036757743ec16dada",
+        "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Portable agent skills: One installer configures shared skills across supported agent harnesses, and Uber is working on using execution traces to generate patches that improve those skills.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-6e08713d708ccb7a085e05be8980962d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-93e2ff3bff24fada827d8c23b7494c14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "One installer configures shared skills across supported agent harnesses.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that adding a skill through the common installation tool updates the configuration of every harness, even one not currently in use.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6e08713d708ccb7a085e05be8980962d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber is working on using execution traces from agent harnesses to generate skill-improvement patches.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes collecting harness traces to generate improvement patches for skills as work “in flight,” not a deployed capability.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-93e2ff3bff24fada827d8c23b7494c14"
+          ]
+        }
+      ],
+      "rationale": "The cited passages support both claims and preserve the distinction between the existing installer and the patch-generation work still underway.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-6e08713d708ccb7a085e05be8980962d",
+        "MDUYSMJmi8A-93e2ff3bff24fada827d8c23b7494c14"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Graph-first grounding: Uber’s assistant uses a context graph to identify relevant domains and services before reading detailed documents; the speaker reports fewer turns and improvements in answer quality, cost, and latency.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber’s assistant first uses a context graph to identify the domain and services relevant to a question.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the graph as the assistant’s default grounding and says it first uses the graph to identify the domain and set of services.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The assistant reads detailed documents after graph grounding when it needs to go deeper.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that once grounded in the relevant domain and services, the assistant can “go deep” and read other documents.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker reports that the assistant needs fewer turns to produce a good answer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 explicitly says graph grounding reduces the turns the assistant needs to give a good answer.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speaker reports improved answer quality.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the team already sees quality increase across many categories of questions.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The speaker reports lower cost.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 reports that across many question categories, “the cost goes down.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The speaker reports lower latency.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 reports that across many question categories, “the latency goes down.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14"
+          ]
+        }
+      ],
+      "rationale": "E0 establishes that graph navigation precedes deeper document reading. E1 directly supports fewer turns and describes quality, cost, and latency improvements as observed results rather than projections.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127",
+        "MDUYSMJmi8A-e3aba129970bdf67ccc4896846e26c14"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "From project specs to pull requests: Uber links project specs to Jira or Linear so teams can trace how projects were executed. Minion can generate one or more pull requests across repositories from a plan and spec.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-9b6350be2d59e1d51719da036eb2cacc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-a63faefb5344789c31b8f7de51a41441",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber links project specs to Jira or Linear.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes a source of project specs whose entries include a Jira or Linear link.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-9b6350be2d59e1d51719da036eb2cacc"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Teams can use those links to trace how a project was executed.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the speaker explains that the links let them trace a project through to its execution.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-9b6350be2d59e1d51719da036eb2cacc"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Minion can generate one or more pull requests across repositories based on a plan and spec.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 explicitly says Minion can generate “one PR or multiple PRs across repositories” based on the plan and spec.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a63faefb5344789c31b8f7de51a41441"
+          ]
+        }
+      ],
+      "rationale": "E0 supports the spec links and their traceability purpose. E1 describes cross-repository pull request generation as a current capability, not a future goal.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-9b6350be2d59e1d51719da036eb2cacc",
+        "MDUYSMJmi8A-a63faefb5344789c31b8f7de51a41441"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Automated checks, human merge decisions: Agents can run routine validation before opening pull requests, and automated checks flag changes for deeper review, but humans still make every merge decision.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Agents can run routine validation before opening pull requests.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes moving lint, coverage, build, and template checks from post-PR CI into a command agents can run in the development loop.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7",
+            "MDUYSMJmi8A-be163744541967fe9d4f4b5d85cd48d4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Automated checks flag changes for deeper review.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 explains that automated checks provide risk and quality signals that help engineers identify PRs worth reviewing in depth.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Humans still make every merge decision in Uber's PR workflow.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 explicitly says every PR is merged only after a human engineer decides it should be.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        }
+      ],
+      "rationale": "The cited passages support the distinction between automated validation and review signals on the one hand and human authority over merges on the other.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7",
+        "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Getting more from current models: The speaker suggests that better orchestration, harnesses, and tools could help engineers and agents get more out of existing models.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-28d69fbdf8596dc8b6e9766d3ae96d6c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker suggests that better orchestration could help engineers and agents make fuller use of current models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 identifies insufficient orchestration as a limit on how current models are used, and E1 identifies engineers and agents as the intended beneficiaries of better foundations.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+            "MDUYSMJmi8A-28d69fbdf8596dc8b6e9766d3ae96d6c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The speaker suggests that better harnesses could help engineers and agents make fuller use of current models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names harnesses as something needed to use models in the right places and ways, and E1 describes the goal of making work easier for engineers and agents.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+            "MDUYSMJmi8A-28d69fbdf8596dc8b6e9766d3ae96d6c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker suggests that better tools could help engineers and agents make fuller use of current models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 includes tools among the missing supports for current models, and E1 connects foundational work to the needs of engineers and agents.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+            "MDUYSMJmi8A-28d69fbdf8596dc8b6e9766d3ae96d6c"
+          ]
+        }
+      ],
+      "rationale": "The cited passages identify all three ways the speaker thinks current models could be used more effectively. “Suggests” and “could” preserve the distinction between a potential benefit and a demonstrated gain.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+        "MDUYSMJmi8A-28d69fbdf8596dc8b6e9766d3ae96d6c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Measuring feature delivery: Uber uses AI to link related work records and fill in missing tags so it can measure median end-to-end feature delivery time by complexity and identify bottlenecks.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-24b8e8292c632377b1a8db7eb44a67e5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber uses AI to link related work records.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the guest says Uber now uses AI to cluster related product design documents, engineering design documents, and tasks when tracing between them is incomplete.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber uses AI to fill in missing tags on work records.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the guest says AI is used to “tag any missing things.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This lets Uber measure median end-to-end feature delivery time by feature complexity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the metric as end-to-end cycle time and specifies P50, the median, for features of different complexities.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber can use the resulting measurements to identify feature delivery bottlenecks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0–E1, the guest explains that Uber can investigate whether the bottleneck lies in the PRD, launch, or rollout phase.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74",
+            "MDUYSMJmi8A-24b8e8292c632377b1a8db7eb44a67e5"
+          ]
+        }
+      ],
+      "rationale": "The cited passages support both the current AI clustering and tagging practice and its purpose: measuring median cycle time by complexity and locating bottlenecks. The note does not claim that any particular bottleneck has already been found.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-a07dfb1ae90d77c80ba4545ad92f4a74",
+        "MDUYSMJmi8A-24b8e8292c632377b1a8db7eb44a67e5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "During its hypergrowth phase, Uber invested in deployment and observability tooling to help its teams keep up with business growth.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-25f30a3705876cc6f0cfa6998d03c23e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "During hypergrowth, Uber invested in deployment tooling.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the speaker lists deployment among Uber’s service infrastructure investments during hypergrowth.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-25f30a3705876cc6f0cfa6998d03c23e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "During hypergrowth, Uber invested in observability tooling.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0, the speaker explicitly names observability alongside metrics, tracing, and monitoring when describing those investments.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-25f30a3705876cc6f0cfa6998d03c23e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The investments were intended to help Uber’s teams build functionality quickly enough to keep pace with business growth.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 links the investments to teams’ need to build functionality “very quickly” to match the scale of business growth.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-25f30a3705876cc6f0cfa6998d03c23e"
+          ]
+        }
+      ],
+      "rationale": "E0 directly supports the timing, both types of tooling, and the purpose of the investments without claiming a measured outcome.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-25f30a3705876cc6f0cfa6998d03c23e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Uber’s context graph links employees to assets they manage and design documents they contribute to. The system preserves existing user permissions, so users can only access data they already have permission to see.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-267e34de540c2b367799057627455013",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber’s context graph links employees to assets they manage.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes a node for every employee and gives “Uday manages this asset” as an example of a link.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber’s context graph links employees to design documents they contribute to.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists “I contributed to this design doc” as an employee-node relationship.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The system preserves existing user permissions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest says, “we carry forward all of the existing user permissions.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-267e34de540c2b367799057627455013"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "As a result, users can access only data they already have permission to see.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1, the guest explains the effect of carrying permissions forward: “I'm only able to access the stuff that I had access to.”",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-267e34de540c2b367799057627455013"
+          ]
+        }
+      ],
+      "rationale": "E0 identifies asset management and design-document contribution as graph relationships. E1 confirms that existing permissions carry forward and continue to limit data access.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd",
+        "MDUYSMJmi8A-267e34de540c2b367799057627455013"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The mesh uses propagated trace metadata to route test requests to Slate environments. Match Guard uses live combinations derived from captured requests to check pull requests before deployment in CI/CD.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-84b01a12e0c1e808882ab5091649f82f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "unsupported",
+      "hedging_preserved": true,
+      "assertions": [],
+      "rationale": "Evaluation incomplete (LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.).",
+      "best_supporting_passage_ids": [],
+      "suggested_fix": "Re-run evaluation; item could not be scored.",
+      "needs_revision": true,
+      "evaluation_error": "LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.",
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Shepherd automatically creates a pull request for each module in a migration. When an engineer approves a root cause and requests a fix, Minion uses the available context to create a pull request.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-e9d98a53ab0611abcbc1326658b802a9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-fd4b2327fd57dcdefcf08922120a7b95",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "unsupported",
+      "hedging_preserved": true,
+      "assertions": [],
+      "rationale": "Evaluation incomplete (LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.).",
+      "best_supporting_passage_ids": [],
+      "suggested_fix": "Re-run evaluation; item could not be scored.",
+      "needs_revision": true,
+      "evaluation_error": "LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.",
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The speaker estimates that testing and identifying the right APIs and properties used to take weeks and now takes on the order of days per policy. They suggest synthetic evaluations could speed deployment and verification, and say the proposed automated workflow needs guardrails and human verification steps.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-588175c2410becc8df2d7d6af9cc7494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-4885a28b3c5fe490407761f6426810ef",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "unsupported",
+      "hedging_preserved": true,
+      "assertions": [],
+      "rationale": "Evaluation incomplete (LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.).",
+      "best_supporting_passage_ids": [],
+      "suggested_fix": "Re-run evaluation; item could not be scored.",
+      "needs_revision": true,
+      "evaluation_error": "LLMError: LLM call to 'openai/gpt-6.2-astra' failed: litellm.RateLimitError: RateLimitError: OpenAIException - Your project has reached its configured enforced spend limit. Update your limit at https://platform.openai.com/settings/proj_OO6QJudCKJD2wLjbUL7hZ1Jc/limits.",
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 15,
+  "supported_count": 12,
+  "partially_supported_count": 0,
+  "unsupported_count": 3,
+  "contradicted_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 3,
+  "total_citations": 27,
+  "valid_citations_count": 21,
+  "groundedness": 0.8,
+  "attribution_accuracy": 0.7778,
+  "unsupported_claim_rate": 0.6,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "claim-3",
+    "claim-4",
+    "claim-5"
+  ],
+  "expected_items": 15,
+  "scored_items_count": 12,
+  "failed_items_count": 3,
+  "judge_retry_count": 3,
+  "evaluation_incomplete": true,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-03T14:42:14.426896Z"
+}

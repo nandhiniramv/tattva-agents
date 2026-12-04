@@ -20,10 +20,12 @@ from tattva.notes.models import (
 )
 from tattva.notes.prompts import (
     PROMPT_VERSION,
+    NoteDetailLevel,
     build_final_merge_messages,
     build_generation_messages,
     build_group_merge_messages,
     build_section_messages,
+    resolve_note_budget,
 )
 from tattva.notes.sections import (
     PassageSection,
@@ -41,6 +43,7 @@ __all__ = [
     "KeyIdea",
     "MergedNotePayload",
     "NOTE_SCHEMA_VERSION",
+    "NoteDetailLevel",
     "NoteDraftPayload",
     "NotesGenerator",
     "PROMPT_VERSION",
@@ -59,5 +62,6 @@ __all__ = [
     "compute_run_fingerprint",
     "estimate_tokens",
     "group_passages_into_sections",
+    "resolve_note_budget",
     "split_section",
 ]

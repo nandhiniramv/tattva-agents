@@ -37,10 +37,12 @@ from tattva.notes.models import (
 )
 from tattva.notes.prompts import (
     PROMPT_VERSION,
+    NoteDetailLevel,
     build_final_merge_messages,
     build_group_merge_messages,
     build_section_messages,
     format_section_notes_for_merge,
+    resolve_note_budget,
 )
 from tattva.notes.sections import (
     PassageSection,
@@ -156,6 +158,25 @@ def _dedupe_key(text: str) -> str:
     return " ".join(_WORD_RE.findall(text.lower()))
 
 
+def _is_near_duplicate(
+    candidate: str,
+    existing_keys: Sequence[str],
+    *,
+    threshold: float = 0.75,
+) -> bool:
+    cand_tokens = set(_WORD_RE.findall(candidate.lower()))
+    if not cand_tokens:
+        return False
+    for existing in existing_keys:
+        ex_tokens = set(existing.split())
+        if not ex_tokens:
+            continue
+        overlap = len(cand_tokens & ex_tokens) / min(len(cand_tokens), len(ex_tokens))
+        if overlap >= threshold:
+            return True
+    return False
+
+
 class NotesGenerator:
     """Generate a validated ``StructuredNote`` via section-wise Ollama calls + synthesis merge."""
 
@@ -166,10 +187,12 @@ class NotesGenerator:
         indexer: PassageIndexer | None = None,
         section_config: SectionConfig | None = None,
         checkpoint_store: SectionCheckpointStore | None | object = _DEFAULT_CHECKPOINT,
+        default_detail: NoteDetailLevel = "standard",
     ):
         self.llm_client = llm_client
         self.indexer = indexer or PassageIndexer()
         self.section_config = section_config or SectionConfig()
+        self.default_detail: NoteDetailLevel = default_detail
         if checkpoint_store is _DEFAULT_CHECKPOINT:
             ckpt_dir = os.getenv("TATTVA_CHECKPOINT_DIR", DEFAULT_CHECKPOINT_DIR)
             self.checkpoint_store: SectionCheckpointStore | None = (
@@ -185,12 +208,19 @@ class NotesGenerator:
         transcript: Transcript,
         passages: Sequence[Passage] | None = None,
         *,
-        max_ideas: int = 8,
-        max_claims: int = 6,
+        detail: NoteDetailLevel | None = None,
+        max_ideas: int | None = None,
+        max_claims: int | None = None,
         temperature: float = 0.0,
         refresh_checkpoints: bool = False,
     ) -> StructuredNote:
         t0 = time.monotonic()
+        budget_ideas, budget_claims = resolve_note_budget(
+            transcript.duration_seconds,
+            detail=detail or self.default_detail,
+        )
+        resolved_max_ideas = budget_ideas if max_ideas is None else max_ideas
+        resolved_max_claims = budget_claims if max_claims is None else max_claims
         resolved_passages = (
             sorted(passages, key=lambda p: (p.start_seconds, p.segment_start_index, p.id))
             if passages is not None
@@ -226,8 +256,8 @@ class NotesGenerator:
             transcript,
             resolved_passages,
             section_notes,
-            max_ideas=max_ideas,
-            max_claims=max_claims,
+            max_ideas=resolved_max_ideas,
+            max_claims=resolved_max_claims,
             temperature=temperature,
             counters=counters,
         )
@@ -458,13 +488,18 @@ class NotesGenerator:
             max_claims=max_claims,
         )
 
+        synthesis_output_tokens = max(
+            self.section_config.synthesis_output_tokens,
+            min(4096, (max_ideas + max_claims) * 140),
+        )
+
         def _call_final_merge(msgs: list[LLMMessage]) -> MergedNotePayload:
             try:
                 return self.llm_client.complete_structured(
                     msgs,
                     MergedNotePayload,
                     temperature=temperature,
-                    max_tokens=self.section_config.synthesis_output_tokens,
+                    max_tokens=synthesis_output_tokens,
                 )
             except LLMTruncatedError:
                 # Retry once with tighter item caps so the draft fits the synthesis budget.
@@ -480,7 +515,7 @@ class NotesGenerator:
                     tight_msgs,
                     MergedNotePayload,
                     temperature=temperature,
-                    max_tokens=self.section_config.synthesis_output_tokens,
+                    max_tokens=synthesis_output_tokens,
                 )
 
         last_err: Exception | None = None
@@ -513,6 +548,8 @@ class NotesGenerator:
 
                 claims: list[AttributedClaim] = []
                 seen_claims: set[str] = set()
+                idea_keys = list(seen_ideas)
+                fallback_claims: list[AttributedClaim] = []
                 for claim in merged.claims:
                     key = _dedupe_key(claim.statement)
                     if key in seen_claims:
@@ -525,14 +562,20 @@ class NotesGenerator:
                         statement=claim.statement,
                         scope_label=f"video {transcript.video_id}",
                     )
-                    claims.append(
-                        AttributedClaim(
-                            id=f"claim-{len(claims) + 1}",
-                            statement=claim.statement.strip(),
-                            speaker_hedging=claim.speaker_hedging,
-                            citations=citations,
-                        )
+                    built_claim = AttributedClaim(
+                        id=f"claim-{len(claims) + len(fallback_claims) + 1}",
+                        statement=claim.statement.strip(),
+                        speaker_hedging=claim.speaker_hedging,
+                        citations=citations,
                     )
+                    if _is_near_duplicate(claim.statement, idea_keys):
+                        fallback_claims.append(built_claim)
+                    else:
+                        built_claim.id = f"claim-{len(claims) + 1}"
+                        claims.append(built_claim)
+                if not claims and fallback_claims:
+                    fallback_claims[0].id = "claim-1"
+                    claims.append(fallback_claims[0])
 
                 return StructuredNote(
                     video_id=transcript.video_id,

@@ -121,7 +121,7 @@ def test_retrieve_for_note_resolves_citations_detects_missing_and_isolates_video
 
         assert isinstance(bundle, EvidenceBundle)
         assert bundle.video_id == EXAMPLE_ID
-        assert len(bundle.items) == 2
+        assert len(bundle.items) == 3  # summary + idea-1 + claim-1
 
         by_id = bundle.by_item_id()
         idea_ev = by_id["idea-1"]
@@ -190,3 +190,400 @@ def test_retrieve_flags_low_confidence_when_distance_exceeds_threshold(tmp_path)
         ev = retriever.retrieve_for_statement(EXAMPLE_ID, "Completely unrelated query")
         assert ev.low_confidence is True
         assert ev.evidence_passages == []
+
+
+def test_summary_retrieval_covers_distant_sections_and_feeds_judge_and_reviser(tmp_path):
+    """Summary retrieval splits sentences/clauses, caps the pool, and feeds judge & reviser."""
+    from tattva.evaluation.evaluator import NotesEvaluator
+    from tattva.evaluation.models import ItemEvaluation
+    from tattva.pipeline.reviser import NoteReviser
+
+    ef = _KeywordEmbedding()
+    t1 = _make_transcript(
+        EXAMPLE_ID,
+        [
+            (
+                "Token embeddings encode subword token token token units cleanly "
+                "across every input sequence."
+            ),
+            (
+                "Filler segment one with unrelated background remarks that span "
+                "enough words to stay separate."
+            ),
+            (
+                "Attention heads compute attention attention attention weights in "
+                "parallel across all positions."
+            ),
+            (
+                "Filler segment two with more unrelated commentary that spans "
+                "enough words to stay separate."
+            ),
+            "RAG pipelines index external documents for RAG RAG RAG retrieval and lookup.",
+            (
+                "Quantization compresses model weights via quantization quantization "
+                "quantization for efficient deployment."
+            ),
+        ],
+    )
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        passages = PassageIndexer(max_words=15, overlap_words=0).index(t1, store)
+        note = StructuredNote(
+            video_id=EXAMPLE_ID,
+            title="AI Concepts",
+            channel="Test",
+            source_url=f"https://www.youtube.com/watch?v={EXAMPLE_ID}",
+            transcript_sha256=t1.content_sha256,
+            summary=(
+                "The video explains token embeddings; attention heads compute weights in parallel. "
+                "It also covers RAG lookup; quantization compresses weights for deployment."
+            ),
+            key_ideas=[
+                KeyIdea(
+                    id="idea-1",
+                    title="Tokenization",
+                    summary="Token embeddings encode subword units.",
+                    citations=[
+                        Citation(
+                            passage_id=passages[0].id,
+                            start_seconds=0.0,
+                            end_seconds=30.0,
+                            timestamp_url=f"https://www.youtube.com/watch?v={EXAMPLE_ID}&t=0s",
+                        )
+                    ],
+                )
+            ],
+            claims=[
+                AttributedClaim(
+                    id="claim-1",
+                    statement="Quantization compresses weights.",
+                    citations=[
+                        Citation(
+                            passage_id=passages[-1].id,
+                            start_seconds=passages[-1].start_seconds,
+                            end_seconds=passages[-1].end_seconds,
+                            timestamp_url=f"https://www.youtube.com/watch?v={EXAMPLE_ID}&t={int(passages[-1].start_seconds)}s",
+                        )
+                    ],
+                )
+            ],
+            model_name="fake-model",
+            prompt_version="2.1",
+        )
+
+        retriever = EvidenceRetriever(store, top_k=2, summary_max_passages=4)
+        bundle = retriever.retrieve_for_note(note)
+        by_id = bundle.by_item_id()
+
+        # Cited-item retrieval remains bounded by top_k=2.
+        assert len(by_id["idea-1"].retrieved_matches) == 2
+        assert len(by_id["claim-1"].retrieved_matches) == 2
+
+        summary_ev = by_id["summary"]
+        ev_ids = [p.id for p in summary_ev.evidence_passages]
+        assert len(ev_ids) == len(set(ev_ids))
+        assert len(ev_ids) <= 4
+        joined = " ".join(p.text.lower() for p in summary_ev.evidence_passages)
+        for kw in ("token", "attention", "rag", "quantization"):
+            assert kw in joined
+
+        # Verify both judge and reviser receive all distant passages for summary.
+        judge_prompts: list[str] = []
+        reviser_prompts: list[str] = []
+
+        class _FakeJudgeClient:
+            model = "fake-judge"
+            reasoning_effort = None
+
+            def complete_structured(self, messages, response_model, **kwargs):
+                prompt_text = " ".join(m.content for m in messages)
+                judge_prompts.append(prompt_text)
+                is_summary = note.summary in prompt_text
+                verdict = "partially_supported" if is_summary else "supported"
+                return response_model.model_validate(
+                    {
+                        "item_id": "summary" if is_summary else "item",
+                        "grounding_verdict": verdict,
+                        "citation_supports_statement": True,
+                        "hedging_preserved": True,
+                        "assertions": [
+                            {
+                                "assertion_id": "a1",
+                                "assertion_text": (
+                                    "The video covers token, attention, RAG, and quantization."
+                                ),
+                                "status": verdict,
+                                "citation_supports_assertion": True,
+                                "qualifier_or_number_accurate": True,
+                                "speaker_attribution_accurate": True,
+                                "modality_accurate": True,
+                                "rationale": "Test verdict.",
+                                "supporting_passage_ids": [summary_ev.evidence_passages[0].id],
+                            }
+                        ],
+                        "rationale": "Test verdict.",
+                        "best_supporting_passage_ids": [summary_ev.evidence_passages[0].id],
+                        "suggested_fix": "Refine wording." if is_summary else None,
+                    }
+                )
+
+        class _FakeReviserClient:
+            model = "fake-reviser"
+            reasoning_effort = None
+
+            def complete_structured(self, messages, response_model, **kwargs):
+                reviser_prompts.append(" ".join(m.content for m in messages))
+                return response_model.model_validate(
+                    {
+                        "statement": note.summary,
+                        "passage_ids": [],
+                    }
+                )
+
+        evaluator = NotesEvaluator(_FakeJudgeClient(), max_workers=1)
+        eval_report = evaluator.evaluate(
+            note,
+            bundle,
+            video_passages=passages,
+            video_duration_seconds=180.0,
+        )
+        assert isinstance(eval_report.items[0], ItemEvaluation)
+        assert judge_prompts
+        for kw in ("token", "attention", "rag", "quantization"):
+            assert kw in judge_prompts[0].lower()
+
+        reviser = NoteReviser(_FakeReviserClient())
+        reviser.revise(note, bundle, eval_report)
+        assert reviser_prompts
+        for kw in ("token", "attention", "rag", "quantization"):
+            assert kw in reviser_prompts[0].lower()
+
+
+def test_summary_revision_handoff_preserves_retained_support_and_fresh_room(tmp_path):
+    """Re-scoring a revised summary keeps retained supporting passages and fresh slots."""
+    from tattva.evaluation.evaluator import NotesEvaluator
+    from tattva.evaluation.models import AssertionEvaluation, EvaluationReport, ItemEvaluation
+
+    ef = _KeywordEmbedding()
+    t1 = _make_transcript(
+        EXAMPLE_ID,
+        [
+            "Token embeddings encode subword token token token units cleanly across every input.",
+            "Attention heads compute attention attention attention weights in parallel positions.",
+            "RAG pipelines index external documents for RAG RAG RAG retrieval and lookup.",
+            "Quantization compresses weights via quantization quantization quantization savings.",
+        ],
+    )
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        passages = PassageIndexer(max_words=10, overlap_words=0).index(t1, store)
+        retriever = EvidenceRetriever(store, top_k=1, summary_max_passages=4)
+
+        old_summary = (
+            "The video explains token embeddings. "
+            "It also mentions an unsupported claim."
+        )
+        revised_summary = (
+            "The video explains token embeddings. "
+            "It also covers RAG lookup and quantization."
+        )
+        prev_item = retriever.retrieve_for_statement(
+            EXAMPLE_ID,
+            old_summary,
+            item_id="summary",
+            item_kind="summary",
+        )
+        retained_passage = passages[0]
+        assert retained_passage.id in [p.id for p in prev_item.evidence_passages]
+
+        # Simulate fresh retrieval on revised summary that drops the retained token passage.
+        fresh_item_without_token = prev_item.model_copy(
+            update={
+                "statement": revised_summary,
+                "evidence_passages": [passages[2], passages[3], passages[1]],
+            }
+        )
+        prev_eval = ItemEvaluation(
+            item_id="summary",
+            item_kind="summary",
+            statement=old_summary,
+            speaker_hedging=True,
+            citation_checks=[],
+            deterministic_citations_valid=True,
+            citation_supports_statement=True,
+            grounding_verdict="partially_supported",
+            hedging_preserved=True,
+            assertions=[
+                AssertionEvaluation(
+                    assertion_id="a1",
+                    assertion_text="The video explains token embeddings.",
+                    status="supported",
+                    citation_supports_assertion=True,
+                    qualifier_or_number_accurate=True,
+                    speaker_attribution_accurate=True,
+                    modality_accurate=True,
+                    rationale="Supported by token passage.",
+                    supporting_passage_ids=[retained_passage.id],
+                ),
+                AssertionEvaluation(
+                    assertion_id="a2",
+                    assertion_text="It also mentions an unsupported claim.",
+                    status="unsupported",
+                    citation_supports_assertion=False,
+                    qualifier_or_number_accurate=True,
+                    speaker_attribution_accurate=True,
+                    modality_accurate=True,
+                    rationale="Unsupported.",
+                    supporting_passage_ids=[],
+                ),
+            ],
+            rationale="One assertion supported, one unsupported.",
+            best_supporting_passage_ids=[retained_passage.id],
+            suggested_fix="Replace unsupported claim.",
+            needs_revision=True,
+        )
+
+        merged = retriever.merge_revised_summary_evidence(
+            fresh_item=fresh_item_without_token,
+            previous_item=prev_item,
+            previous_evaluation=prev_eval,
+            revised_summary=revised_summary,
+        )
+        merged_ids = [p.id for p in merged.evidence_passages]
+        assert len(merged_ids) == len(set(merged_ids))
+        assert len(merged_ids) <= 4
+        # Retained passage survived the handoff, and fresh passages for changed assertions fit too.
+        assert retained_passage.id in merged_ids
+        assert passages[2].id in merged_ids
+        assert passages[3].id in merged_ids
+
+        # Re-evaluating with only_item_ids={"summary"} re-judges against merged evidence.
+        seen_prompts: list[str] = []
+
+        class _RejudgeClient:
+            model = "fake-judge"
+            reasoning_effort = None
+
+            def complete_structured(self, messages, response_model, **kwargs):
+                seen_prompts.append(" ".join(m.content for m in messages))
+                return response_model.model_validate(
+                    {
+                        "item_id": "summary",
+                        "grounding_verdict": "supported",
+                        "citation_supports_statement": True,
+                        "hedging_preserved": True,
+                        "assertions": [
+                            {
+                                "assertion_id": "a1",
+                                "assertion_text": "The video explains token embeddings.",
+                                "status": "supported",
+                                "citation_supports_assertion": True,
+                                "qualifier_or_number_accurate": True,
+                                "speaker_attribution_accurate": True,
+                                "modality_accurate": True,
+                                "rationale": "Retained passage present.",
+                                "supporting_passage_ids": [retained_passage.id],
+                            }
+                        ],
+                        "rationale": "All assertions supported.",
+                        "best_supporting_passage_ids": [retained_passage.id],
+                        "suggested_fix": None,
+                    }
+                )
+
+        base_note = _make_note(EXAMPLE_ID, t1.content_sha256, valid_pid=passages[0].id)
+        revised_note = base_note.model_copy(update={"summary": revised_summary})
+        prev_idea = ItemEvaluation(
+            item_id="idea-1",
+            item_kind="idea",
+            statement="RAG",
+            speaker_hedging=False,
+            citation_checks=[],
+            deterministic_citations_valid=True,
+            citation_supports_statement=True,
+            grounding_verdict="supported",
+            hedging_preserved=True,
+            assertions=[],
+            rationale="Supported.",
+            best_supporting_passage_ids=[passages[0].id],
+            suggested_fix=None,
+            needs_revision=False,
+        )
+        prev_claim = prev_idea.model_copy(
+            update={"item_id": "claim-1", "item_kind": "claim", "statement": "Claim"}
+        )
+        prev_report = EvaluationReport(
+            video_id=EXAMPLE_ID,
+            transcript_sha256=t1.content_sha256,
+            pipeline_mode="pipeline_b",
+            judge_model="fake-judge",
+            judge_prompt_version="2.0",
+            items=[prev_eval, prev_idea, prev_claim],
+            total_items=3,
+            supported_count=2,
+            partially_supported_count=1,
+            unsupported_count=0,
+            total_claims=1,
+            unsupported_claims_count=0,
+            total_citations=2,
+            valid_citations_count=2,
+            groundedness=2 / 3,
+            attribution_accuracy=1.0,
+            unsupported_claim_rate=0.0,
+            passed_gate=False,
+            failing_item_ids=["summary"],
+            expected_items=3,
+            scored_items_count=3,
+        )
+        bundle = EvidenceBundle(
+            video_id=EXAMPLE_ID,
+            transcript_sha256=t1.content_sha256,
+            top_k=1,
+            items=[merged],
+        )
+        re_eval = NotesEvaluator(_RejudgeClient(), max_workers=1).evaluate(
+            revised_note,
+            bundle,
+            video_passages=passages,
+            video_duration_seconds=120.0,
+            previous_evaluation=prev_report,
+            only_item_ids={"summary"},
+        )
+        assert seen_prompts
+        assert "token embeddings encode subword" in seen_prompts[0].lower()
+        assert re_eval.items[0].grounding_verdict == "supported"
+        assert re_eval.passed_gate is True
+
+
+def test_pilot2_summary_regression_control(tmp_path):
+    """Offline regression control modeled on Pilot 2's supported multi-sentence summary."""
+    ef = _KeywordEmbedding()
+    t1 = _make_transcript(
+        "LPZh9BOjkQs",
+        [
+            "Token next-word token probability distribution drives dialogue generation.",
+            "Filler segment with unrelated remarks spanning enough words to stay separate.",
+            "RAG backpropagation and human feedback train and refine the parameters.",
+            "Attention layers and feed-forward attention layers process text in parallel.",
+            "Quantization and emergent behavior make the resulting behavior hard to interpret.",
+        ],
+    )
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        PassageIndexer(max_words=15, overlap_words=0).index(t1, store)
+        retriever = EvidenceRetriever(store, top_k=3, summary_max_passages=15)
+        pilot2_summary = (
+            "The video explains that a large language model predicts a probability "
+            "distribution over the next token, and chatbots apply it to a growing dialogue. "
+            "It describes how parameters are learned with RAG backpropagation and refined "
+            "with human feedback. It then outlines how transformers use attention and "
+            "feed-forward layers, and notes that quantization and emergent behavior are "
+            "hard to interpret."
+        )
+        ev = retriever.retrieve_for_statement(
+            "LPZh9BOjkQs",
+            pilot2_summary,
+            item_id="summary",
+            item_kind="summary",
+        )
+        assert len(ev.evidence_passages) <= 15
+        joined = " ".join(p.text.lower() for p in ev.evidence_passages)
+        for kw in ("token", "backpropagation", "attention", "emergent"):
+            assert kw in joined

@@ -1,0 +1,32 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "title": "Uber’s AI infra, from the inside",
+  "transcript_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b",
+  "generator_model": "openai/gpt-6.2-sol",
+  "judge_model": "openai/gpt-6.2-astra",
+  "baseline_groundedness": 0.6429,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.3571,
+  "baseline_attribution": 0.4615,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.5385,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": true,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "claim-1",
+    "claim-4",
+    "idea-1",
+    "idea-4",
+    "idea-5",
+    "idea-6",
+    "idea-7",
+    "summary"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-03T14:03:01.647983Z"
+}

@@ -9,14 +9,14 @@ from pydantic import BaseModel, Field
 
 from tattva.indexing.models import Passage, PassageMatch
 
-GroundingVerdict = Literal["supported", "partially_supported", "unsupported"]
+GroundingVerdict = Literal["supported", "partially_supported", "unsupported", "contradicted"]
 
 
 class EvidenceItem(BaseModel):
-    """Supporting transcript evidence gathered for one key idea or attributed claim."""
+    """Supporting transcript evidence gathered for one summary, key idea, or claim."""
 
     item_id: str = Field(min_length=1)
-    item_kind: Literal["idea", "claim"]
+    item_kind: Literal["summary", "idea", "claim"]
     statement: str = Field(min_length=1)
     cited_passage_ids: list[str] = Field(default_factory=list)
     cited_passages: list[Passage] = Field(default_factory=list)
@@ -55,22 +55,37 @@ class CitationCheckResult(BaseModel):
     issues: list[str] = Field(default_factory=list)
 
 
+class AssertionEvaluation(BaseModel):
+    """Independent verification result for one atomic factual assertion."""
+
+    assertion_id: str = Field(min_length=1)
+    assertion_text: str = Field(min_length=1)
+    status: GroundingVerdict
+    citation_supports_assertion: bool = True
+    qualifier_or_number_accurate: bool = True
+    speaker_attribution_accurate: bool = True
+    modality_accurate: bool = True
+    rationale: str = Field(min_length=1)
+    supporting_passage_ids: list[str] = Field(default_factory=list)
+
+
 class JudgeItemPayload(BaseModel):
     """Raw structured verdict returned by the independent grounding judge."""
 
     grounding_verdict: GroundingVerdict
     citation_supports_statement: bool
     hedging_preserved: bool = True
+    assertions: list[AssertionEvaluation] = Field(min_length=1)
     rationale: str = Field(min_length=1)
     best_supporting_passage_ids: list[str] = Field(default_factory=list)
     suggested_fix: str | None = None
 
 
 class ItemEvaluation(BaseModel):
-    """Combined deterministic + LLM-judge evaluation for one key idea or claim."""
+    """Combined deterministic + LLM-judge evaluation for one summary, key idea, or claim."""
 
     item_id: str = Field(min_length=1)
-    item_kind: Literal["idea", "claim"]
+    item_kind: Literal["summary", "idea", "claim"]
     statement: str = Field(min_length=1)
     speaker_hedging: bool = False
     citation_checks: list[CitationCheckResult] = Field(default_factory=list)
@@ -78,10 +93,12 @@ class ItemEvaluation(BaseModel):
     citation_supports_statement: bool
     grounding_verdict: GroundingVerdict
     hedging_preserved: bool = True
+    assertions: list[AssertionEvaluation] = Field(default_factory=list)
     rationale: str = Field(min_length=1)
     best_supporting_passage_ids: list[str] = Field(default_factory=list)
     suggested_fix: str | None = None
     needs_revision: bool
+    evaluation_error: str | None = None
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
 
 
@@ -106,6 +123,7 @@ class EvaluationReport(BaseModel):
     supported_count: int = Field(ge=0)
     partially_supported_count: int = Field(ge=0)
     unsupported_count: int = Field(ge=0)
+    contradicted_count: int = Field(default=0, ge=0)
     total_claims: int = Field(ge=0)
     unsupported_claims_count: int = Field(ge=0)
     total_citations: int = Field(ge=0)
@@ -116,4 +134,10 @@ class EvaluationReport(BaseModel):
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     passed_gate: bool
     failing_item_ids: list[str] = Field(default_factory=list)
+    expected_items: int = Field(default=0, ge=0)
+    scored_items_count: int = Field(default=0, ge=0)
+    failed_items_count: int = Field(default=0, ge=0)
+    judge_retry_count: int = Field(default=0, ge=0)
+    evaluation_incomplete: bool = False
+    max_workers: int = Field(default=1, ge=1)
     evaluated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))

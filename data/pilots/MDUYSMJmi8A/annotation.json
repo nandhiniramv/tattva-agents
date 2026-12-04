@@ -1,0 +1,77 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "title": "Uber’s AI infra, from the inside",
+  "channel": "The Pragmatic Engineer",
+  "canonical_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A",
+  "duration_seconds": 5659.28,
+  "annotators": [
+    "Nandhini"
+  ],
+  "key_ideas": [
+    {
+      "id": "plat-1",
+      "idea": "Uber's earlier developer and service infrastructure laid the groundwork for AI agents.",
+      "start_seconds": 360.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=360s"
+    },
+    {
+      "id": "aiguard-2",
+      "idea": "AI Guard middleware on Model Gateway checks requests/responses for sensitive content.",
+      "start_seconds": 1408.6,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1408s"
+    },
+    {
+      "id": "tiers-3",
+      "idea": "Model Gateway tracks caller attribution and enforces project/user token spend tiers.",
+      "start_seconds": 1460.5,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1460s"
+    },
+    {
+      "id": "harness-4",
+      "idea": "Shared skill marketplace updates configuration across agent harnesses automatically.",
+      "start_seconds": 2289.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=2289s"
+    },
+    {
+      "id": "minion-5",
+      "idea": "Around 15% of production PRs went through Minion at the time, including Slack-to-PR.",
+      "start_seconds": 3053.6,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3053s"
+    },
+    {
+      "id": "review-6",
+      "idea": "Engineers must review every merge today; auto-landing low-risk PRs is only proposed.",
+      "start_seconds": 3550.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3550s"
+    },
+    {
+      "id": "testing-7",
+      "idea": "Slate routes test accounts, Match Guard checks live-request combos, Capri replays events.",
+      "start_seconds": 3641.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3641s"
+    },
+    {
+      "id": "delivery-8",
+      "idea": "AI groups related work and fills missing tags to measure end-to-end feature delivery.",
+      "start_seconds": 5044.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5044s"
+    },
+    {
+      "id": "support-9",
+      "idea": "Policy conversion cut from weeks to days; synthetic evals aid verification.",
+      "start_seconds": 5349.0,
+      "end_seconds": null,
+      "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5349s"
+    }
+  ],
+  "claims": [],
+  "notes": "Pilot regression fixture for MDUYSMJmi8A (kept separate from the 10-video benchmark)."
+}

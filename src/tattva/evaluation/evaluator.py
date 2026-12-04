@@ -8,57 +8,92 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable, Sequence
+from concurrent.futures import ThreadPoolExecutor
+
+from pydantic import ValidationError
 
 from tattva.evaluation.models import (
+    AssertionEvaluation,
     CitationCheckResult,
     EvaluationReport,
     EvaluationThresholds,
     EvidenceBundle,
     EvidenceItem,
+    GroundingVerdict,
     ItemEvaluation,
     JudgeItemPayload,
 )
 from tattva.gateway.models import format_timestamp
 from tattva.gateway.url import timestamp_url
 from tattva.indexing.models import Passage
-from tattva.llm.client import LLMClient, LLMMessage
-from tattva.notes.models import AttributedClaim, Citation, KeyIdea, StructuredNote
+from tattva.llm.client import LLMClient, LLMError, LLMMessage, LLMTruncatedError
+from tattva.notes.models import Citation, StructuredNote
 from tattva.observability import traceable
 
-JUDGE_PROMPT_VERSION = "1.0"
+JUDGE_PROMPT_VERSION = "2.0"
 
 _WS_RE = re.compile(r"\s+")
 
 _JUDGE_SYSTEM_PROMPT = """You are Tattva's independent transcript-grounding judge.
-Your job is to verify whether a note statement is factually faithful to what the
-speaker actually said in the provided transcript passages.
+Your job is to decompose a note statement into atomic factual assertions and verify
+each assertion independently against the provided transcript passages.
 
 Rules:
 1. Use ONLY the provided transcript passages as truth. Do NOT use outside knowledge.
 2. Be fair to minor automatic-speech-recognition (ASR) spelling differences
    (for example "C RAG" vs "CRAG" or phonetic proper-noun spellings), as long as the
    spoken meaning matches.
-3. Classify "grounding_verdict" across ALL provided passages ([CITED] and [RETRIEVED]):
-   - "supported": every factual detail in the statement is directly supported by the passages.
-   - "partially_supported": the main topic was said, but a number, scope, or nuance is
-     distorted, overstated, or missing from the passages.
-   - "unsupported": the statement contradicts the passages or introduces facts not spoken.
-4. Set "citation_supports_statement" to true ONLY if the passages marked [CITED]
-   themselves support the statement. (If no [CITED] passages are valid, set it to false.)
-5. Check "hedging_preserved": if the speaker used uncertain/hedged language ("probably",
-   "might", "around", "roughly", "I think") and the statement presents it as an absolute
-   certainty without hedging, set "hedging_preserved" to false.
-6. In "best_supporting_passage_ids", list 1-2 passage aliases (e.g. ["E0", "E2"]) from the
-   provided evidence that best support the statement (or [] if unsupported).
-7. If anything fails (grounding_verdict != "supported", citation_supports_statement == false,
-   or hedging_preserved == false), give a concise "suggested_fix" for a targeted revision;
-   otherwise set "suggested_fix" to null.
-8. Return ONLY a single valid JSON object (no markdown or prose):
+3. Split compound statements (including multi-sentence summaries or clauses joined by
+   "and", "while", commas, or semicolons) into atomic assertions in "assertions".
+4. For EACH assertion, verify ALL of the following against the passages:
+   - Numbers and denominators (e.g. "15% of production PRs" vs "15% of all PRs").
+   - Qualifiers and scope (e.g. "went through Minion" vs "fully authored by Minion",
+     "weeks to days for policy conversion" vs "synthetic evals").
+   - Speaker attribution (do not confuse host vs guest, or Uber vs another company).
+   - Modality: distinguish currently deployed behavior from estimates, goals, or
+     proposed/future changes (e.g. "could enable auto-landing" is NOT deployed).
+   - Set "qualifier_or_number_accurate", "speaker_attribution_accurate", and
+     "modality_accurate" to false whenever any of those are distorted.
+5. Classify each assertion's "status" across ALL provided passages ([CITED] and [RETRIEVED]):
+   - "supported": every detail (facts, numbers, denominator, speaker, modality) matches.
+   - "partially_supported": the topic is present, but a number, denominator, qualifier,
+     speaker, or modality is distorted/missing, or only part of the assertion is backed.
+   - "unsupported": the assertion introduces facts not spoken in the passages.
+   - "contradicted": the assertion directly conflicts with what was said in the passages.
+6. Set "citation_supports_assertion" (and overall "citation_supports_statement"):
+   - For "idea" and "claim": true ONLY if the passages marked [CITED] themselves
+     directly support that specific assertion. A real timestamp on an unrelated topic
+     MUST be false! If [RETRIEVED] supports the assertion but [CITED] does NOT,
+     set "citation_supports_assertion": false while "status" may still be "supported".
+   - For "summary" (no [CITED] passages): set "citation_supports_assertion": true when
+     "status" == "supported", else false.
+7. Check "hedging_preserved": if the speaker used uncertain/hedged language ("probably",
+   "might", "around", "roughly", "I think", "at the time") and the statement presents it
+   as an absolute certainty without hedging, set "hedging_preserved" to false.
+8. In "best_supporting_passage_ids", list 1-2 passage aliases (e.g. ["E0", "E2"]) from the
+   provided evidence that best support the statement (or [] if unsupported/contradicted).
+9. If anything fails (any assertion not "supported", citation_supports_statement == false,
+   or hedging_preserved == false), give a concise "suggested_fix" (e.g. narrow wording,
+   fix citation to [E1], or remove unsupported part); otherwise set "suggested_fix" to null.
+10. Return ONLY a single valid JSON object (no markdown or prose):
 {
-  "grounding_verdict": "supported" | "partially_supported" | "unsupported",
+  "grounding_verdict": "supported" | "partially_supported" | "unsupported" | "contradicted",
   "citation_supports_statement": true | false,
   "hedging_preserved": true | false,
-  "rationale": "1-2 concise sentences citing specific evidence.",
+  "assertions": [
+    {
+      "assertion_id": "a1",
+      "assertion_text": "One atomic factual assertion.",
+      "status": "supported" | "partially_supported" | "unsupported" | "contradicted",
+      "citation_supports_assertion": true | false,
+      "qualifier_or_number_accurate": true | false,
+      "speaker_attribution_accurate": true | false,
+      "modality_accurate": true | false,
+      "rationale": "1 concise sentence citing evidence.",
+      "supporting_passage_ids": ["E0"]
+    }
+  ],
+  "rationale": "1-2 concise sentences summarizing the item verdict.",
   "best_supporting_passage_ids": ["E0"],
   "suggested_fix": null
 }"""
@@ -197,11 +232,19 @@ class NotesEvaluator:
         thresholds: EvaluationThresholds | None = None,
         timestamp_tolerance_seconds: float = 1.0,
         ragas_scorer: RagasScorerFn | None = None,
+        max_workers: int = 3,
+        max_transient_retries: int = 1,
     ):
+        if max_workers < 1:
+            raise ValueError("max_workers must be at least 1")
+        if max_transient_retries < 0:
+            raise ValueError("max_transient_retries must be >= 0")
         self.llm_client = llm_client
         self.thresholds = thresholds or EvaluationThresholds()
         self.timestamp_tolerance_seconds = timestamp_tolerance_seconds
         self.ragas_scorer = ragas_scorer
+        self.max_workers = max_workers
+        self.max_transient_retries = max_transient_retries
 
     @traceable(name="evaluation.evaluate", run_type="chain")
     def evaluate(
@@ -213,6 +256,7 @@ class NotesEvaluator:
         video_duration_seconds: float | None = None,
         previous_evaluation: EvaluationReport | None = None,
         only_item_ids: set[str] | None = None,
+        max_workers: int | None = None,
     ) -> EvaluationReport:
         """Evaluate every key idea and claim in ``note`` using ``evidence_bundle``.
 
@@ -257,22 +301,69 @@ class NotesEvaluator:
         )
 
         item_evals: list[ItemEvaluation] = []
-        ordered_items: list[tuple[str, KeyIdea | AttributedClaim, str]] = [
-            ("idea", idea, f"{idea.title}: {idea.summary}") for idea in note.key_ideas
-        ] + [("claim", claim, claim.statement) for claim in note.claims]
+        ordered_items: list[tuple[str, str, str, bool, bool, list[Citation]]] = []
+        if "summary" in evidence_by_id and note.summary.strip():
+            ordered_items.append(
+                (
+                    "summary",
+                    "summary",
+                    note.summary,
+                    True,
+                    "[⚠️ Needs Verification:" in note.summary,
+                    [],
+                )
+            )
+        for idea in note.key_ideas:
+            ordered_items.append(
+                (
+                    "idea",
+                    idea.id,
+                    f"{idea.title}: {idea.summary}",
+                    idea.speaker_hedging,
+                    idea.flagged,
+                    idea.citations,
+                )
+            )
+        for claim in note.claims:
+            ordered_items.append(
+                (
+                    "claim",
+                    claim.id,
+                    claim.statement,
+                    claim.speaker_hedging,
+                    claim.flagged,
+                    claim.citations,
+                )
+            )
 
-        for kind, item, statement in ordered_items:
+        workers = max_workers if max_workers is not None else self.max_workers
+        if workers < 1:
+            raise ValueError("max_workers must be at least 1")
+
+        ordered_slots: list[ItemEvaluation | None] = [None] * len(ordered_items)
+        pending_tasks: list[
+            tuple[int, str, str, str, bool, bool, EvidenceItem, list[CitationCheckResult], bool]
+        ] = []
+
+        for idx, (
+            kind,
+            item_id,
+            statement,
+            speaker_hedging,
+            is_flagged,
+            citations,
+        ) in enumerate(ordered_items):
             if (
                 only_item_ids is not None
-                and item.id not in only_item_ids
-                and item.id in prev_by_id
+                and item_id not in only_item_ids
+                and item_id in prev_by_id
             ):
-                item_evals.append(prev_by_id[item.id])
+                ordered_slots[idx] = prev_by_id[item_id]
                 continue
 
-            evidence = evidence_by_id.get(item.id)
+            evidence = evidence_by_id.get(item_id)
             if evidence is None:
-                raise ValueError(f"EvidenceBundle is missing entry for item {item.id!r}.")
+                raise ValueError(f"EvidenceBundle is missing entry for item {item_id!r}.")
 
             citation_checks = [
                 check_citation(
@@ -282,56 +373,189 @@ class NotesEvaluator:
                     video_duration_seconds=video_duration_seconds,
                     timestamp_tolerance_seconds=self.timestamp_tolerance_seconds,
                 )
-                for c in item.citations
+                for c in citations
             ]
-            det_valid = bool(citation_checks) and all(
-                chk.deterministic_valid for chk in citation_checks
+            det_valid = (
+                True
+                if kind == "summary"
+                else bool(citation_checks)
+                and all(chk.deterministic_valid for chk in citation_checks)
             )
-
-            judge = self._judge_item(
-                item_kind=kind,
-                statement=statement,
-                speaker_hedging=item.speaker_hedging,
-                evidence=evidence,
-            )
-
-            # Enforce hard rule: if no valid cited passage exists, citation cannot support.
-            has_valid_cited_passage = bool(evidence.cited_passages) and det_valid
-            citation_supports = judge.citation_supports_statement and has_valid_cited_passage
-
-            resolved_best_ids = self._resolve_best_ids(
-                judge.best_supporting_passage_ids,
-                evidence=evidence,
-            )
-            needs_revision = (
-                not det_valid
-                or not citation_supports
-                or judge.grounding_verdict != "supported"
-                or not judge.hedging_preserved
-            )
-            item_evals.append(
-                ItemEvaluation(
-                    item_id=item.id,
-                    item_kind=kind,  # type: ignore[arg-type]
-                    statement=statement,
-                    speaker_hedging=item.speaker_hedging,
-                    citation_checks=citation_checks,
-                    deterministic_citations_valid=det_valid,
-                    citation_supports_statement=citation_supports,
-                    grounding_verdict=judge.grounding_verdict,
-                    hedging_preserved=judge.hedging_preserved,
-                    rationale=judge.rationale.strip(),
-                    best_supporting_passage_ids=resolved_best_ids,
-                    suggested_fix=judge.suggested_fix.strip() if judge.suggested_fix else None,
-                    needs_revision=needs_revision,
-                    ragas_faithfulness=ragas_scores.get(item.id),
+            pending_tasks.append(
+                (
+                    idx,
+                    kind,
+                    item_id,
+                    statement,
+                    speaker_hedging,
+                    is_flagged,
+                    evidence,
+                    citation_checks,
+                    det_valid,
                 )
             )
+
+        total_retries = 0
+        if workers == 1 or len(pending_tasks) <= 1:
+            for task in pending_tasks:
+                idx = task[0]
+                ev_item, retries = self._evaluate_pending_task(
+                    task, ragas_score=ragas_scores.get(task[2])
+                )
+                ordered_slots[idx] = ev_item
+                total_retries += retries
+        else:
+            with ThreadPoolExecutor(max_workers=min(workers, len(pending_tasks))) as pool:
+                futures = [
+                    (
+                        task[0],
+                        pool.submit(
+                            self._evaluate_pending_task,
+                            task,
+                            ragas_score=ragas_scores.get(task[2]),
+                        ),
+                    )
+                    for task in pending_tasks
+                ]
+                for idx, future in futures:
+                    ev_item, retries = future.result()
+                    ordered_slots[idx] = ev_item
+                    total_retries += retries
+
+        item_evals = [slot for slot in ordered_slots if slot is not None]
 
         return self._build_report(
             note=note,
             item_evals=item_evals,
             ragas_overall=ragas_overall,
+            judge_retry_count=total_retries,
+            max_workers=workers,
+        )
+
+    def _evaluate_pending_task(
+        self,
+        task: tuple[
+            int, str, str, str, bool, bool, EvidenceItem, list[CitationCheckResult], bool
+        ],
+        *,
+        ragas_score: float | None,
+    ) -> tuple[ItemEvaluation, int]:
+        (
+            _,
+            kind,
+            item_id,
+            statement,
+            speaker_hedging,
+            is_flagged,
+            evidence,
+            citation_checks,
+            det_valid,
+        ) = task
+        retries_used = 0
+        judge: JudgeItemPayload | None = None
+        last_exc: Exception | None = None
+
+        for attempt in range(self.max_transient_retries + 1):
+            try:
+                judge = self._judge_item(
+                    item_kind=kind,
+                    statement=statement,
+                    speaker_hedging=speaker_hedging,
+                    evidence=evidence,
+                )
+                break
+            except LLMTruncatedError as exc:
+                last_exc = exc
+                break
+            except LLMError as exc:
+                last_exc = exc
+                if attempt < self.max_transient_retries:
+                    retries_used += 1
+                    continue
+                break
+            except (ValidationError, ValueError) as exc:
+                last_exc = exc
+                break
+
+        if judge is None:
+            err_msg = (
+                f"{type(last_exc).__name__}: {last_exc}"
+                if last_exc
+                else "Unknown judge error"
+            )
+            return (
+                ItemEvaluation(
+                    item_id=item_id,
+                    item_kind=kind,  # type: ignore[arg-type]
+                    statement=statement,
+                    speaker_hedging=speaker_hedging,
+                    citation_checks=citation_checks,
+                    deterministic_citations_valid=det_valid,
+                    citation_supports_statement=False,
+                    grounding_verdict="unsupported",
+                    hedging_preserved=True,
+                    assertions=[],
+                    rationale=f"Evaluation incomplete ({err_msg}).",
+                    best_supporting_passage_ids=[],
+                    suggested_fix="Re-run evaluation; item could not be scored.",
+                    needs_revision=True,
+                    evaluation_error=err_msg,
+                    ragas_faithfulness=ragas_score,
+                ),
+                retries_used,
+            )
+
+        verdict, assertions_cite_ok = self._rollup_assertions(
+            judge.grounding_verdict,
+            judge.assertions,
+            evidence=evidence,
+        )
+
+        if kind == "summary":
+            citation_supports = True
+            needs_revision = verdict != "supported" or not judge.hedging_preserved or is_flagged
+        else:
+            # Enforce hard rule: if no valid cited passage exists, citation cannot support.
+            has_valid_cited_passage = bool(evidence.cited_passages) and det_valid
+            citation_supports = (
+                judge.citation_supports_statement
+                and has_valid_cited_passage
+                and assertions_cite_ok
+            )
+            needs_revision = (
+                not det_valid
+                or not citation_supports
+                or verdict != "supported"
+                or not judge.hedging_preserved
+                or is_flagged
+            )
+
+        if is_flagged and verdict == "supported":
+            verdict = "partially_supported"
+
+        resolved_best_ids = self._resolve_best_ids(
+            judge.best_supporting_passage_ids,
+            evidence=evidence,
+        )
+        return (
+            ItemEvaluation(
+                item_id=item_id,
+                item_kind=kind,  # type: ignore[arg-type]
+                statement=statement,
+                speaker_hedging=speaker_hedging,
+                citation_checks=citation_checks,
+                deterministic_citations_valid=det_valid,
+                citation_supports_statement=citation_supports,
+                grounding_verdict=verdict,
+                hedging_preserved=judge.hedging_preserved,
+                assertions=judge.assertions,
+                rationale=judge.rationale.strip(),
+                best_supporting_passage_ids=resolved_best_ids,
+                suggested_fix=judge.suggested_fix.strip() if judge.suggested_fix else None,
+                needs_revision=needs_revision,
+                ragas_faithfulness=ragas_score,
+            ),
+            retries_used,
         )
 
     def _judge_item(
@@ -355,6 +579,16 @@ class NotesEvaluator:
                 grounding_verdict="unsupported",
                 citation_supports_statement=False,
                 hedging_preserved=True,
+                assertions=[
+                    AssertionEvaluation(
+                        assertion_id="a1",
+                        assertion_text=statement,
+                        status="unsupported",
+                        citation_supports_assertion=False,
+                        rationale=reason,
+                        supporting_passage_ids=[],
+                    )
+                ],
                 rationale=reason,
                 best_supporting_passage_ids=[],
                 suggested_fix="Remove or verify this statement against the source transcript.",
@@ -370,8 +604,48 @@ class NotesEvaluator:
             messages,
             JudgeItemPayload,
             temperature=0.0,
-            max_tokens=450,
+            max_tokens=1800,
         )
+
+    @classmethod
+    def _rollup_assertions(
+        cls,
+        raw_verdict: GroundingVerdict,
+        assertions: Sequence[AssertionEvaluation],
+        *,
+        evidence: EvidenceItem,
+    ) -> tuple[GroundingVerdict, bool]:
+        """Roll up per-assertion verdicts so a compound statement cannot false-pass."""
+        if not assertions:
+            raise ValueError("Judge response must include at least one assertion evaluation.")
+
+        for assertion in assertions:
+            if assertion.supporting_passage_ids:
+                assertion.supporting_passage_ids = cls._resolve_best_ids(
+                    assertion.supporting_passage_ids,
+                    evidence=evidence,
+                )
+
+        statuses = [a.status for a in assertions]
+        has_nuance_error = any(
+            not (
+                a.qualifier_or_number_accurate
+                and a.speaker_attribution_accurate
+                and a.modality_accurate
+            )
+            for a in assertions
+        )
+        if "contradicted" in statuses:
+            verdict: GroundingVerdict = "contradicted"
+        elif all(s == "unsupported" for s in statuses):
+            verdict = "unsupported"
+        elif "unsupported" in statuses or "partially_supported" in statuses or has_nuance_error:
+            verdict = "partially_supported"
+        else:
+            verdict = "supported"
+
+        citations_ok = all(a.citation_supports_assertion for a in assertions)
+        return verdict, citations_ok
 
     @staticmethod
     def _resolve_best_ids(raw_ids: Sequence[str], *, evidence: EvidenceItem) -> list[str]:
@@ -391,18 +665,30 @@ class NotesEvaluator:
         note: StructuredNote,
         item_evals: list[ItemEvaluation],
         ragas_overall: float | None,
+        judge_retry_count: int = 0,
+        max_workers: int = 1,
     ) -> EvaluationReport:
         total_items = len(item_evals)
-        supported_count = sum(1 for it in item_evals if it.grounding_verdict == "supported")
+        failed_items_count = sum(1 for it in item_evals if it.evaluation_error is not None)
+        scored_items_count = total_items - failed_items_count
+        evaluation_incomplete = failed_items_count > 0 or scored_items_count != total_items
+        scored_evals = [it for it in item_evals if it.evaluation_error is None]
+        supported_count = sum(1 for it in scored_evals if it.grounding_verdict == "supported")
         partial_count = sum(
-            1 for it in item_evals if it.grounding_verdict == "partially_supported"
+            1 for it in scored_evals if it.grounding_verdict == "partially_supported"
         )
-        unsupported_count = sum(1 for it in item_evals if it.grounding_verdict == "unsupported")
+        unsupported_count = sum(1 for it in scored_evals if it.grounding_verdict == "unsupported")
+        contradicted_count = sum(
+            1 for it in scored_evals if it.grounding_verdict == "contradicted"
+        )
 
         claim_evals = [it for it in item_evals if it.item_kind == "claim"]
         total_claims = len(claim_evals)
         unsupported_claims_count = sum(
-            1 for it in claim_evals if it.grounding_verdict == "unsupported"
+            1
+            for it in claim_evals
+            if it.evaluation_error is None
+            and it.grounding_verdict in {"unsupported", "contradicted"}
         )
 
         # Attribution accuracy: citation must pass deterministic checks AND be supported by judge.
@@ -428,6 +714,7 @@ class NotesEvaluator:
             and attribution_accuracy >= self.thresholds.min_attribution_accuracy
             and unsupported_claim_rate <= self.thresholds.max_unsupported_claim_rate
             and not failing_item_ids
+            and not evaluation_incomplete
         )
 
         return EvaluationReport(
@@ -441,6 +728,7 @@ class NotesEvaluator:
             supported_count=supported_count,
             partially_supported_count=partial_count,
             unsupported_count=unsupported_count,
+            contradicted_count=contradicted_count,
             total_claims=total_claims,
             unsupported_claims_count=unsupported_claims_count,
             total_citations=total_citations,
@@ -451,4 +739,10 @@ class NotesEvaluator:
             ragas_faithfulness=ragas_overall,
             passed_gate=passed_gate,
             failing_item_ids=failing_item_ids,
+            expected_items=total_items,
+            scored_items_count=scored_items_count,
+            failed_items_count=failed_items_count,
+            judge_retry_count=judge_retry_count,
+            evaluation_incomplete=evaluation_incomplete,
+            max_workers=max_workers,
         )

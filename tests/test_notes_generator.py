@@ -622,3 +622,35 @@ def test_notes_cli_exit_codes_formats_and_refresh(tmp_path, monkeypatch, capsys)
         ]
     )
     assert rc4 == 3
+
+
+def test_resolve_note_budget_scales_with_duration_and_detail():
+    from tattva.notes.prompts import resolve_note_budget
+
+    assert resolve_note_budget(600.0, "concise") == (5, 4)
+    assert resolve_note_budget(600.0, "standard") == (8, 6)
+    assert resolve_note_budget(600.0, "detailed") == (12, 8)
+    assert resolve_note_budget(2000.0, "standard") == (12, 8)
+    assert resolve_note_budget(5600.0, "concise") == (8, 6)
+    assert resolve_note_budget(5600.0, "standard") == (16, 10)
+    assert resolve_note_budget(5600.0, "detailed") == (24, 15)
+
+
+def test_generator_applies_duration_scaled_detail_budget_to_final_merge(tmp_path):
+    transcript = _make_transcript(num_segments=2, step_seconds=3000.0)
+    passages = PassageIndexer().build(transcript)
+    seen_merge_prompts: list[str] = []
+
+    def handler(messages, response_model, max_tokens):
+        if response_model is MergedNotePayload:
+            seen_merge_prompts.append(messages[0].content + "\n" + messages[1].content)
+        return _default_handler(messages, response_model, max_tokens)
+
+    gen = NotesGenerator(
+        CallbackLLMClient(handler),
+        checkpoint_store=SectionCheckpointStore(tmp_path),
+        default_detail="standard",
+    )
+    gen.generate(transcript, passages)
+    assert seen_merge_prompts
+    assert "up to 16 key_ideas and up to 10 claims" in seen_merge_prompts[0]
