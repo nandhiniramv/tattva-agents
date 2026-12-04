@@ -4,118 +4,115 @@
   "channel": "The Pragmatic Engineer",
   "canonical_url": "https://www.youtube.com/watch?v=i1tZN41VKcE",
   "duration_seconds": 2255.4,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": [],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Uber's speakers describe using AI to take on maintenance toil such as upgrades, migrations, and bug fixes.",
+      "start_seconds": 170.4,
+      "end_seconds": 236.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=170s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Uber centralizes tool access through MCP infrastructure with a registry, sandbox, telemetry, and logging.",
+      "start_seconds": 527.6,
+      "end_seconds": 663.24,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=527s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The platform centralizes provisioning and configuration of agent clients and discovery of registered tools.",
+      "start_seconds": 693.8,
+      "end_seconds": 753.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=693s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Background agents can run in parallel, with developer environments providing repositories and access to internal tooling.",
+      "start_seconds": 791.839,
+      "end_seconds": 899.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=791s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Minion accepts a task in the background and gives developers access to progress, outputs, and pull requests.",
+      "start_seconds": 955.92,
+      "end_seconds": 1082.8,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=955s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "As review work increases, Code Inbox prioritizes actionable reviews and helps assign reviewers.",
+      "start_seconds": 1126.44,
+      "end_seconds": 1228.16,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1126s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "U Review combines review signals and focuses reviewer attention on high-confidence findings.",
+      "start_seconds": 1291.08,
+      "end_seconds": 1399.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1291s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Auto Cover generates unit tests and uses a critic to check test quality.",
+      "start_seconds": 1459.96,
+      "end_seconds": 1549.52,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1459s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Maintenance campaigns automate repeated changes while supporting validation, tracking, and review.",
+      "start_seconds": 1563.76,
+      "end_seconds": 1734.92,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1563s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Uber discusses productivity and satisfaction metrics and plans to track feature delivery from design onward.",
+      "start_seconds": 2044.2,
+      "end_seconds": 2178.48,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2044s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "In the Minion demo, Slack announced task completion about seven minutes later.",
+      "start_seconds": 1026.52,
+      "end_seconds": 1062.76,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1026s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "Code Inbox uses factors including code ownership and reviewer availability to assign reviews.",
+      "start_seconds": 1166.52,
+      "end_seconds": 1224.08,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1166s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "Uber reports that about 5,000 Auto Cover tests were generated and merged per month at the time.",
+      "start_seconds": 1481.72,
+      "end_seconds": 1527.24,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1481s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The test validator can be used for tests created by people or by AI.",
+      "start_seconds": 1512.44,
+      "end_seconds": 1549.52,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1512s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "A speaker recalls four vice presidents landing code in 24 minutes during an adoption exercise.",
+      "start_seconds": 1955.68,
+      "end_seconds": 1981.72,
+      "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1955s"
     }
   ],
-  "notes": ""
+  "notes": "AI-assisted draft based on the bundled timestamped transcript. Pending human review."
 }

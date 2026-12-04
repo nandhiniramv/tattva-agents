@@ -4,118 +4,115 @@
   "channel": "Andrej Karpathy",
   "canonical_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
   "duration_seconds": 6981.8,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": ["Srividhya"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The demonstration builds a character-level vocabulary and encodes Tiny Shakespeare as integers.",
+      "start_seconds": 465.199,
+      "end_seconds": 581.6,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=465s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Training examples use chunks of text with next-token targets shifted by one position.",
+      "start_seconds": 857.079,
+      "end_seconds": 1075.6,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=857s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A bigram model provides a baseline by predicting the next token from the current token alone.",
+      "start_seconds": 1303.52,
+      "end_seconds": 1609.559,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1303s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Generation samples the next token from predicted probabilities and appends it to the sequence.",
+      "start_seconds": 1730.559,
+      "end_seconds": 1919.24,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1730s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The training loop samples batches and updates parameters, and loss is evaluated on both training and validation splits.",
+      "start_seconds": 2128.2,
+      "end_seconds": 2435.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2128s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A triangular mask demonstrates how tokens can aggregate past context without seeing future tokens.",
+      "start_seconds": 2643.559,
+      "end_seconds": 3326.359,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2643s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Self-attention learns data-dependent interactions through queries, keys, and values.",
+      "start_seconds": 3714.4,
+      "end_seconds": 4189.359,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3714s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Positional information gives tokens information about where they occur in the sequence.",
+      "start_seconds": 4290.76,
+      "end_seconds": 4416.12,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4290s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The model adds multiple attention heads, token-wise feed-forward processing, residual connections, normalization, and dropout.",
+      "start_seconds": 4948.88,
+      "end_seconds": 5930.8,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4948s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The implementation is decoder-only, using self-attention and feed-forward layers without an encoder or cross-attention.",
+      "start_seconds": 6146.36,
+      "end_seconds": 6196.84,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6146s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The first 90 percent of the data is used for training and the last 10 percent for validation.",
+      "start_seconds": 804.48,
+      "end_seconds": 841.16,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=804s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The demonstration increases the batch size from four to 32.",
+      "start_seconds": 2128.2,
+      "end_seconds": 2156.96,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2128s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The first token-embedding dimension chosen in this part of the implementation is 32.",
+      "start_seconds": 3527.96,
+      "end_seconds": 3570.76,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3527s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "Generation crops the input context to the configured block size.",
+      "start_seconds": 4849.0,
+      "end_seconds": 4901.32,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4849s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter describes the pretrained model as a document completer.",
+      "start_seconds": 6678.4,
+      "end_seconds": 6720.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6678s"
     }
   ],
-  "notes": ""
+  "notes": "Human Reviewed"
 }

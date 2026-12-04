@@ -4,118 +4,115 @@
   "channel": "StatQuest with Josh Starmer",
   "canonical_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk",
   "duration_seconds": 648.5,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": ["Srividhya"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Missing values can occur in the training data or in a new sample being classified.",
+      "start_seconds": 35.6,
+      "end_seconds": 63.44,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=35s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Initial estimates use the most common categorical value or median numeric value among samples in the same outcome group.",
+      "start_seconds": 63.44,
+      "end_seconds": 130.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=63s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A forest measures similarity by how often two samples reach the same terminal leaf.",
+      "start_seconds": 130.0,
+      "end_seconds": 193.599,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=130s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The proximity matrix counts shared leaves across trees and normalizes the counts by the number of trees.",
+      "start_seconds": 187.2,
+      "end_seconds": 289.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=187s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A missing category is updated by choosing the category with the greatest average proximity.",
+      "start_seconds": 287.199,
+      "end_seconds": 337.039,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=287s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A missing numeric value is updated with a proximity-weighted average of observed values.",
+      "start_seconds": 334.72,
+      "end_seconds": 397.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=334s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The estimates are updated iteratively until the imputed values stop changing.",
+      "start_seconds": 395.28,
+      "end_seconds": 424.08,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=395s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Subtracting normalized proximity from one gives a distance that can be used for clustering or a heat map.",
+      "start_seconds": 434.319,
+      "end_seconds": 503.199,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=434s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "For an unlabeled sample, the demonstration makes copies with different assumed outcome labels and imputes missing values for each.",
+      "start_seconds": 537.839,
+      "end_seconds": 593.2,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=537s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The assumed outcome with the most tree votes consistent with that outcome wins.",
+      "start_seconds": 588.64,
+      "end_seconds": 621.44,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=588s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The training example is missing the patient's blocked-artery status and weight.",
+      "start_seconds": 53.84,
+      "end_seconds": 65.84,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=53s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The worked proximity example divides counts by ten trees.",
+      "start_seconds": 278.56,
+      "end_seconds": 292.16,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=278s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The mean proximity for no blocked arteries is 0.45 in the worked example, compared with 0.1 for yes.",
+      "start_seconds": 302.0,
+      "end_seconds": 334.72,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=302s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter describes repeating the imputation process six or seven times until convergence.",
+      "start_seconds": 406.96,
+      "end_seconds": 424.08,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=406s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "All three illustrated trees vote yes for the assumed-yes copy, while one votes no for the assumed-no copy.",
+      "start_seconds": 593.2,
+      "end_seconds": 615.04,
+      "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=593s"
     }
   ],
-  "notes": ""
+  "notes": "Human Reviewed"
 }

@@ -5,117 +5,115 @@
   "canonical_url": "https://www.youtube.com/watch?v=aircAruvnKk",
   "duration_seconds": 1105.0,
   "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+"Srividhya"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The example encodes pixel brightness in input activations and gives each digit its own output neuron.",
+      "start_seconds": 149.0,
+      "end_seconds": 243.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=149s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A network passes activation patterns through hidden layers, and the highest output activation determines the chosen digit.",
+      "start_seconds": 243.0,
+      "end_seconds": 344.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=243s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "An illustrative hierarchy combines pixels into edges, edges into shapes, and shapes into digits.",
+      "start_seconds": 344.0,
+      "end_seconds": 473.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=344s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A neuron combines earlier activations by taking a weighted sum.",
+      "start_seconds": 548.0,
+      "end_seconds": 582.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=548s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Positive and negative weights can make a neuron sensitive to a contrast pattern such as an edge.",
+      "start_seconds": 582.0,
+      "end_seconds": 614.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=582s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The example uses a sigmoid to map arbitrary weighted sums into the range between zero and one.",
+      "start_seconds": 614.0,
+      "end_seconds": 649.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=614s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The bias shifts how large the weighted sum must be for a neuron to become meaningfully active.",
+      "start_seconds": 649.0,
+      "end_seconds": 711.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=649s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Learning means finding weights and biases that let the network solve the task.",
+      "start_seconds": 711.0,
+      "end_seconds": 806.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=711s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Layer calculations can be expressed compactly using a weight matrix, an activation vector, and a bias vector.",
+      "start_seconds": 806.0,
+      "end_seconds": 917.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=806s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The closing discussion introduces ReLU as the maximum of zero and its input.",
+      "start_seconds": 1035.0,
+      "end_seconds": 1105.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=1035s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "A 28-by-28 input image gives 784 input neurons in the example.",
+      "start_seconds": 172.0,
+      "end_seconds": 205.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=172s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The output layer has ten neurons, one for each digit.",
+      "start_seconds": 205.0,
+      "end_seconds": 243.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=205s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The example uses two hidden layers with sixteen neurons each.",
+      "start_seconds": 243.0,
+      "end_seconds": 273.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=243s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The first hidden layer has 784 times 16 weights and 16 biases.",
+      "start_seconds": 711.0,
+      "end_seconds": 738.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=711s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter describes the example network as having about 13,000 weights and biases.",
+      "start_seconds": 738.0,
+      "end_seconds": 770.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=738s"
     }
   ],
-  "notes": ""
+  "notes": "Human Reviewed"
 }

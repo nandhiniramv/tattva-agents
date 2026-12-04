@@ -5,117 +5,115 @@
   "canonical_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
   "duration_seconds": 1569.2,
   "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+"Srividhya"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Attention helps a transformer refine initially context-free word meanings using surrounding words.",
+      "start_seconds": 106.05,
+      "end_seconds": 202.229,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=106s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "A useful next-token prediction may require gathering information from far earlier in the input.",
+      "start_seconds": 219.458,
+      "end_seconds": 294.93,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=219s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Learned query and key projections supply vectors whose dot products measure relevance between positions.",
+      "start_seconds": 385.376,
+      "end_seconds": 520.244,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=385s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Softmax turns the relevance scores for a query into weights over the available keys.",
+      "start_seconds": 520.244,
+      "end_seconds": 627.428,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=520s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Causal masking blocks later tokens from influencing predictions at earlier positions.",
+      "start_seconds": 657.809,
+      "end_seconds": 751.298,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=657s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The attention grid grows quadratically with context length.",
+      "start_seconds": 757.377,
+      "end_seconds": 810.837,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=757s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Value vectors describe potential updates, and attention weights determine how to combine them.",
+      "start_seconds": 818.323,
+      "end_seconds": 938.29,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=818s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "The value projection can be factored into a lower-dimensional projection and a projection back into the embedding space.",
+      "start_seconds": 962.935,
+      "end_seconds": 1104.194,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=962s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Cross-attention connects queries from one sequence to keys and values from another sequence.",
+      "start_seconds": 1110.486,
+      "end_seconds": 1168.714,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1110s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Multi-head attention combines parallel heads' contributions and adds the resulting update to the original representation.",
+      "start_seconds": 1226.348,
+      "end_seconds": 1307.028,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1226s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The video illustrates context with mole as an animal, a unit of amount, and a skin lesion.",
+      "start_seconds": 120.14,
+      "end_seconds": 141.15,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=120s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "Masked scores are set to negative infinity before softmax so their weights become zero.",
+      "start_seconds": 709.43,
+      "end_seconds": 751.298,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=709s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter describes attention-grid size as the square of the context size.",
+      "start_seconds": 757.377,
+      "end_seconds": 788.32,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=757s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "Translation is an example the presenter gives for cross-attention.",
+      "start_seconds": 1112.3,
+      "end_seconds": 1164.674,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1112s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter estimates that attention heads account for about one third of GPT-3's 175 billion parameters.",
+      "start_seconds": 1447.88,
+      "end_seconds": 1490.975,
+      "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1447s"
     }
   ],
-  "notes": ""
+  "notes": "AI-assisted draft based on the bundled timestamped transcript. Pending human review."
 }
