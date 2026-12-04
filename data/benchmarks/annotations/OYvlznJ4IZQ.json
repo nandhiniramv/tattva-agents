@@ -4,118 +4,115 @@
   "channel": "Gaurav Sen",
   "canonical_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ",
   "duration_seconds": 2610.0,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": ["Nandhini"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Tokenization breaks text into units and embeddings represent those units numerically.",
+      "start_seconds": 77.0,
+      "end_seconds": 269.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=77s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Attention adjusts a token's representation using context, such as whether Apple means a company or a fruit.",
+      "start_seconds": 269.0,
+      "end_seconds": 405.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=269s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Self-supervised next-token training derives target answers from the underlyting structure - terms, pixels itself.",
+      "start_seconds": 461.0,
+      "end_seconds": 727.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=461s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Fine-tuning changes a model using examples, whereas few-shot prompting adds examples to the request.",
+      "start_seconds": 845.0,
+      "end_seconds": 1082.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=845s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Retrieval-augmented generation fetches relevant material and adds it to the context used for generation.",
+      "start_seconds": 1093.0,
+      "end_seconds": 1358.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1093s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "MCP provides a client-server interface for using external tools in a model-driven workflow.",
+      "start_seconds": 1397.0,
+      "end_seconds": 1570.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1397s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Context engineering manages information across interactions, including history, summaries, and user preferences.",
+      "start_seconds": 1590.0,
+      "end_seconds": 1739.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1590s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "An agent can coordinate calls to a language model, external systems, or other agents to address a request.",
+      "start_seconds": 1715.0,
+      "end_seconds": 1790.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1715s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Multimodal models can process or produce more than one type of data, such as text, images and videos.",
+      "start_seconds": 2201.0,
+      "end_seconds": 2298.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2201s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Distillation trains a small language model to mimic a large language model, while quantization lowers inference costs which is the cost of running a model.",
+      "start_seconds": 2424.0,
+      "end_seconds": 2561.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2424s"
     }
   ],
   "claims": [
     {
       "id": "gold-claim-1",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The presenter uses the word Et tu brutus to explain the Self-supervised training.",
+      "start_seconds": 461.0,
+      "end_seconds": 727.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=461s"
     },
     {
       "id": "gold-claim-2",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The video expands RAG as retrieval-augmented generation.",
+      "start_seconds": 1185.0,
+      "end_seconds": 1249.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1185s"
     },
     {
       "id": "gold-claim-3",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The illustrative sliding window retains the last 100 chats directly and summarizes earlier chats in five sentences.",
+      "start_seconds": 1590.0,
+      "end_seconds": 1655.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1590s"
     },
     {
       "id": "gold-claim-4",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "In the described distillation setup the student tries to mimic the teacher's output on the same input.",
+      "start_seconds": 2443.0,
+      "end_seconds": 2481.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2443s"
     },
     {
       "id": "gold-claim-5",
-      "claim": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "claim": "The quantization example contrasts 32-bit numbers with 8-bit numbers.",
+      "start_seconds": 2503.0,
+      "end_seconds": 2561.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2503s"
     }
   ],
-  "notes": ""
+  "notes": "human reviewed"
 }
