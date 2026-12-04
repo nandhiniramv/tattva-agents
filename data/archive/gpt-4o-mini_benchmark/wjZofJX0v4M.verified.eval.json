@@ -1,0 +1,453 @@
+{
+  "video_id": "wjZofJX0v4M",
+  "transcript_sha256": "5117c9e07022b4d94aabfd032d13af97fbe04f85ce6072e9535c197db65ba212",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Definition of GPT: GPT stands for Generative Pretrained Transformer, indicating that these models generate text and can be fine-tuned for specific tasks.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the definition of GPT as 'Generative Pretrained Transformer' and describes its function of generating text and the ability to fine-tune for specific tasks, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Text Generation Process: Transformers generate text by predicting the next word based on a probability distribution derived from the input text.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the passages, where transformers generate text by predicting the next word based on a probability distribution derived from the input text. The use of 'might' in the statement aligns with the hedging present in the transcript.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+        "wjZofJX0v4M-8292c001ff44a9ecb7934e020d69b3f4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Tokenization in Transformers: Input data is broken into tokens, which can represent words, parts of words, or even segments of images or sounds.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the content of the cited passage, which explains that input data is broken into tokens that can represent words, parts of words, or segments of images or sounds.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Word Embeddings and Context: Transformers use word embeddings that not only represent individual words but also encode contextual information, which can significantly alter their meaning.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1c71820df3dd8b78d75fb9367b382cdb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-d06edbc699a7518d657352af9ed65006",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that transformers use word embeddings to represent individual words and encode contextual information, which can alter their meaning, as noted in passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1c71820df3dd8b78d75fb9367b382cdb",
+        "wjZofJX0v4M-d06edbc699a7518d657352af9ed65006"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Softmax Function: The softmax function is used to convert arbitrary outputs into a valid probability distribution for predicting the next word.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-286cb71aa65dd6b23ca711895fad0454",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the purpose of the softmax function as described in the transcript, which states that it converts a sequence of numbers into a valid probability distribution for predicting the next word. The speaker uses hedging language when discussing the outputs, indicating uncertainty.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-286cb71aa65dd6b23ca711895fad0454"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Temperature in Sampling: The temperature parameter in softmax affects the distribution's uniformity, with higher temperatures leading to more uniform distributions.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that a larger temperature (T) leads to a more uniform distribution, as stated in passage E0. The speaker uses hedging language when discussing the effects of temperature, which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Efficiency in Prediction: Using the last embedding to make predictions can be efficient during training, but using all vectors simultaneously may also provide efficiency in making predictions for subsequent tokens.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's discussion about the efficiency of using the last embedding for predictions and acknowledges the potential efficiency of using all vectors simultaneously, as mentioned in passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+        "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Feed-forward Layer Functionality: In a feed-forward layer, vectors process through the same operation in parallel without interacting with each other.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's description of a feed-forward layer, where vectors process through the same operation in parallel without interacting, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The original transformer was introduced by Google in 2017 specifically for translating text between languages.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-8292c001ff44a9ecb7934e020d69b3f4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the original transformer was introduced by Google in 2017 for the specific use case of translating text between languages, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-8292c001ff44a9ecb7934e020d69b3f4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The process in transformers involves alternating between attention blocks and multi-layer perceptron blocks until the final vector encapsulates the essential meaning of the passage.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the transcript, where it mentions alternating between attention blocks and multi-layer perceptron blocks, culminating in a final vector that encapsulates the essential meaning of the passage.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "In deep learning, model parameters are referred to as weights, which interact with data through weighted sums.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the transcript, which states that in deep learning, model parameters are referred to as weights and interact with data through weighted sums. This is explicitly mentioned in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "GPT-3 was trained with a context size of 2048, limiting the amount of text it can incorporate for predictions.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the information in the cited passage E0, which states that GPT-3 was trained with a context size of 2048, limiting how much text it can incorporate for predictions.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The embedding matrix for a model like GPT-3 consists of approximately 617 million weights.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the information from the transcript, specifically that the embedding matrix for GPT-3 consists of about 617 million weights, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "When using softmax, if one input number is significantly larger than the others, it will dominate the output distribution.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-519af6820b8b169267deaf67ad946ad1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that if one input number is meaningfully larger than the others, it will dominate the output distribution, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-519af6820b8b169267deaf67ad946ad1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 14,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 16,
+  "valid_citations_count": 16,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "evaluated_at": "2026-12-02T11:20:42.923201Z"
+}

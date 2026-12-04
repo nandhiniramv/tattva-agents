@@ -1,0 +1,430 @@
+{
+  "video_id": "yC36gN-rqjo",
+  "transcript_sha256": "42acf3ff3f2d92c37584188e69f9a119ab05720f01e628fda83ecf98f73b6fcf",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Introduction of New Playlist: The speaker is starting a new playlist focused on Agentic AI using Lang Graphs.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-00b794e7b03521082e380100e9e7f99b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states they are starting a new playlist focused on Agentic AI using Lang Graphs, as mentioned in passage E0. There is no hedging in the statement, aligning with the speaker's confident announcement.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-00b794e7b03521082e380100e9e7f99b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Goals of the Playlist: The speaker has three goals for the playlist: to make it beginner-friendly, teach Lang Graph fundamentals, and provide conceptual understanding applicable to future frameworks.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-6d2e970172871deef0a55eaf93d65c38",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states three goals for the playlist: to make it beginner-friendly, teach Lang Graph fundamentals, and provide conceptual understanding applicable to future frameworks, as detailed in passage [E0].",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-6d2e970172871deef0a55eaf93d65c38"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Fundamentals of Lang Graphs: The tutorial will teach the fundamentals of Lang Graphs, including concepts like nodes, edges, and looping.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-0fd6509a0d47dae400d927af43c12d5c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's intention to teach the fundamentals of Lang Graphs, including nodes, edges, and looping, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-0fd6509a0d47dae400d927af43c12d5c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Building AI Agents: The tutorial will cover how to build various types of AI agents using Lang Graph concepts.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-7565670aca50b0fddeb1dce36ea6a364",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the content of the transcript, specifically that the tutorial will cover building various types of AI agents using Lang Graph concepts, as mentioned in passage E0.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-7565670aca50b0fddeb1dce36ea6a364"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Prerequisites for the Playlist: Viewers should be familiar with advanced Python concepts, LLMs, and Lang Chain to effectively follow the playlist.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-8c800e79332ad4df3b9544b13e483740",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the prerequisites mentioned in the transcript, including familiarity with advanced Python concepts, LLMs, and Lang Chain. The speaker uses hedging language, indicating that these prerequisites are important for effectively following the playlist.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-8c800e79332ad4df3b9544b13e483740"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Commitment to Quality: The speaker is committed to creating a high-quality LangGraph playlist over the next three to four months.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-9cf7b16e0915e689b207a0a2e10c6702",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker expresses a commitment to creating a high-quality LangGraph playlist over the next three to four months, stating they will put 100% into this playlist and hope the audience will love it. This is directly supported by passage [E0].",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-9cf7b16e0915e689b207a0a2e10c6702"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "First Module Focus: The first module of the playlist will cover the foundations of agentic AI, including its definition and differences from generative AI.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-592a78b2e9a093a259695071dd1a6992",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the content of the first module as described in passage E0, which mentions that it will cover the foundations of agentic AI, including its definition and differences from generative AI.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-592a78b2e9a093a259695071dd1a6992"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Encouragement to Engage: Viewers are encouraged to like, share, and subscribe to the channel for updates on the playlist.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-653b590b1cc54e5ef6e7bee92398a8d3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly encourages viewers to like the video, share it with friends, and subscribe to the channel in the cited passage [E0].",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-653b590b1cc54e5ef6e7bee92398a8d3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Now is the perfect time to study agentic AI due to its increasing visibility and hype in the industry.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-974304e922f58a5497e1fc315b0b6ceb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states that 'now is the perfect time to study agentic AI' due to its visibility and hype, which aligns with the statement. The use of 'I feel like' indicates hedging.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-974304e922f58a5497e1fc315b0b6ceb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "There is no comprehensive playlist on YouTube that provides complete end-to-end knowledge of building agentic applications with Lang Graphs.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-42ad4dc12777fed0d9c4d73a333ebf39",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states that they did not find any comprehensive playlist on YouTube that provides complete end-to-end knowledge of building agentic applications with Lang Graphs, which directly supports the claim.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-42ad4dc12777fed0d9c4d73a333ebf39"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "LangGraph provides advanced concepts such as persistence, memory, and human-in-the-loop that can help build industry-grade AI agents.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-39389fd7a0d81c438530f77e1e2b00f1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that LangGraph provides advanced concepts such as persistence, memory, and human-in-the-loop, which can help build industry-grade AI agents, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-39389fd7a0d81c438530f77e1e2b00f1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The playlist is estimated to contain between 35 and 50 videos due to the evolving nature of agentic AI.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-efcf1a75f0d58037eea187858e8921ac",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker estimates that there will be somewhere around 35 to 50 videos in the playlist, acknowledging the evolving nature of agentic AI, which aligns with the statement.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-efcf1a75f0d58037eea187858e8921ac"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The speaker aims to upload three videos per week, although this may vary due to personal circumstances.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-6902100702f4b30ae08f20df39cde71d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states they will try their best to upload three videos a week, acknowledging that personal circumstances may lead to fewer uploads, which aligns with the hedging in the statement.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-6902100702f4b30ae08f20df39cde71d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "To participate in the playlist, learners should have intermediate-level Python knowledge and familiarity with advanced concepts like OOP and Async IO.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "yC36gN-rqjo-e2f0c6772832b3054ea7aa50faed9cf0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker explicitly states that learners should know intermediate-level Python and mentions advanced concepts like OOP and Async IO as necessary for the playlist, aligning with the statement.",
+      "best_supporting_passage_ids": [
+        "yC36gN-rqjo-e2f0c6772832b3054ea7aa50faed9cf0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 14,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 14,
+  "valid_citations_count": 14,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "evaluated_at": "2026-12-02T11:50:36.426860Z"
+}

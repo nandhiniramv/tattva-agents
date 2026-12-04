@@ -1,0 +1,28 @@
+{
+  "video_id": "mIlw5j3WyVk",
+  "title": "StatQuest: Random Forests Part 2: Missing data and clustering",
+  "transcript_sha256": "4f50adfde373b0b209634ea054d9e8663c2b2e0a34f70f86a7ba43e11cc8df28",
+  "generator_model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "baseline_groundedness": 0.9231,
+  "verified_groundedness": 0.8462,
+  "groundedness_delta": -0.0769,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [],
+  "regressed_item_ids": [
+    "idea-6"
+  ],
+  "flagged_item_ids": [
+    "claim-4",
+    "idea-6"
+  ],
+  "compared_at": "2026-12-02T11:00:13.339876Z"
+}

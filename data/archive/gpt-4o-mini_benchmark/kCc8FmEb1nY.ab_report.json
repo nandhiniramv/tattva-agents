@@ -1,0 +1,32 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "title": "Let's build GPT: from scratch, in code, spelled out.",
+  "transcript_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972",
+  "generator_model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "baseline_groundedness": 0.4615,
+  "verified_groundedness": 0.7692,
+  "groundedness_delta": 0.3077,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "claim-1",
+    "claim-4",
+    "idea-3",
+    "idea-8"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "idea-2",
+    "idea-4",
+    "idea-7"
+  ],
+  "compared_at": "2026-12-02T10:48:56.851214Z"
+}

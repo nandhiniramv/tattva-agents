@@ -1,0 +1,218 @@
+{
+  "experiment": "followup_summary_retrieval_only",
+  "pilot": "pilot_2",
+  "video_id": "LPZh9BOjkQs",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_a_summary": "The video explains that a large language model is a function that predicts a probability distribution over the next word, and chatbots generate text by repeatedly applying it to a growing dialogue. It describes how parameters are learned through pre-training with backpropagation at enormous scale and refined with human feedback. It then outlines how transformers process all text in parallel using attention and feed-forward layers, and notes that the resulting behavior is emergent and hard to interpret.",
+  "old_retrieval": {
+    "passage_count": 5,
+    "passage_ids": [
+      "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+      "LPZh9BOjkQs-86e263b6ef8d0a6da1fc68581e58e177",
+      "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+      "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+      "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+    ],
+    "timestamps": [
+      [
+        236.9,
+        286.7
+      ],
+      [
+        1.1,
+        40.7
+      ],
+      [
+        28.4,
+        72.5
+      ],
+      [
+        199.6,
+        247.5
+      ],
+      [
+        382.5,
+        436.1
+      ]
+    ],
+    "topic_coverage": {
+      "backpropagation": false,
+      "feed_forward_layers": false,
+      "human_feedback": true,
+      "next_word_probability": true,
+      "emergent_behavior": true
+    }
+  },
+  "new_retrieval": {
+    "queries": [
+      "The video explains that a large language model is a function that predicts a probability distribution over the next word",
+      "chatbots generate text by repeatedly applying it to a growing dialogue",
+      "It describes how parameters are learned through pre-training with backpropagation at enormous scale and refined with human feedback",
+      "It then outlines how transformers process all text in parallel using attention and feed-forward layers",
+      "notes that the resulting behavior is emergent and hard to interpret"
+    ],
+    "passage_count": 9,
+    "passage_ids": [
+      "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2",
+      "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+      "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2",
+      "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+      "LPZh9BOjkQs-dec3dbcc8dda09539a8fda6fb8f9b07a",
+      "LPZh9BOjkQs-86e263b6ef8d0a6da1fc68581e58e177",
+      "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+      "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa",
+      "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+    ],
+    "timestamps": [
+      [
+        382.5,
+        436.1
+      ],
+      [
+        28.4,
+        72.5
+      ],
+      [
+        130.7,
+        175.0
+      ],
+      [
+        310.3,
+        360.5
+      ],
+      [
+        167.4,
+        209.3
+      ],
+      [
+        1.1,
+        40.7
+      ],
+      [
+        276.8,
+        321.7
+      ],
+      [
+        349.3,
+        392.8
+      ],
+      [
+        199.6,
+        247.5
+      ]
+    ],
+    "topic_coverage": {
+      "backpropagation": true,
+      "feed_forward_layers": true,
+      "human_feedback": true,
+      "next_word_probability": true,
+      "emergent_behavior": true
+    }
+  },
+  "rejudged_summary": {
+    "item_id": "summary",
+    "item_kind": "summary",
+    "statement": "The video explains that a large language model is a function that predicts a probability distribution over the next word, and chatbots generate text by repeatedly applying it to a growing dialogue. It describes how parameters are learned through pre-training with backpropagation at enormous scale and refined with human feedback. It then outlines how transformers process all text in parallel using attention and feed-forward layers, and notes that the resulting behavior is emergent and hard to interpret.",
+    "speaker_hedging": true,
+    "citation_checks": [],
+    "deterministic_citations_valid": true,
+    "citation_supports_statement": true,
+    "grounding_verdict": "supported",
+    "hedging_preserved": true,
+    "assertions": [
+      {
+        "assertion_id": "a1",
+        "assertion_text": "A large language model is a function that predicts a probability distribution over the next word.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E1 describes an LLM as a mathematical function that assigns a probability to all possible next words.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+        ]
+      },
+      {
+        "assertion_id": "a2",
+        "assertion_text": "Chatbots generate text by repeatedly applying the model to a growing dialogue.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E5 and E1 describe repeatedly predicting the next word with a growing script, which is what happens in a chatbot.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-86e263b6ef8d0a6da1fc68581e58e177",
+          "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+        ]
+      },
+      {
+        "assertion_id": "a3",
+        "assertion_text": "Parameters are learned through pre-training with backpropagation at enormous scale.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E2, E4 and E8 cover backpropagation, trillions of examples, mind-boggling compute, and name the process pre-training.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2",
+          "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+        ]
+      },
+      {
+        "assertion_id": "a4",
+        "assertion_text": "Parameters are refined with human feedback.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E8 describes chatbots undergoing reinforcement learning with human feedback.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+        ]
+      },
+      {
+        "assertion_id": "a5",
+        "assertion_text": "Transformers process all text in parallel using attention and feed-forward layers.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E6 says transformers soak in text all at once in parallel, and E3 describes attention and feed-forward networks.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+        ]
+      },
+      {
+        "assertion_id": "a6",
+        "assertion_text": "The resulting behavior is emergent and hard to interpret.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E0 calls the behavior an emergent phenomenon and says it is incredibly challenging to determine why the model makes its predictions.",
+        "supporting_passage_ids": [
+          "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+        ]
+      }
+    ],
+    "rationale": "Every part of the summary is backed by the transcript passages. No hedged claims are overstated.",
+    "best_supporting_passage_ids": [
+      "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+      "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+    ],
+    "suggested_fix": null,
+    "needs_revision": false,
+    "evaluation_error": null,
+    "ragas_faithfulness": null
+  },
+  "revised_summary_text": null,
+  "post_revision_summary_eval": null
+}

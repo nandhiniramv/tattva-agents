@@ -60,11 +60,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Evidence retrieval failed: {exc}", file=sys.stderr)
         return 2
 
-    judge_client = (
-        LiteLLMClient(model=args.judge_model)
-        if args.judge_model
-        else LiteLLMClient.from_env(role="judge")
-    )
+    try:
+        judge_client = (
+            LiteLLMClient(model=args.judge_model)
+            if args.judge_model
+            else LiteLLMClient.from_env(role="judge")
+        )
+    except ValueError as exc:
+        print(f"Model configuration error: {exc}", file=sys.stderr)
+        return 2
     ragas_fn = compute_ragas_faithfulness if args.ragas else None
     evaluator = NotesEvaluator(judge_client, ragas_scorer=ragas_fn, max_workers=args.max_workers)
 

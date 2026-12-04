@@ -1,0 +1,465 @@
+{
+  "video_id": "eMlx5fFNoYc",
+  "transcript_sha256": "6fc81569f9b9e064b6b4fd88ecb86f5c3f1c872bc6cf2d4f28cdc22e1ed4420e",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Transformers in AI: Transformers are key technologies in large language models and were introduced in the 2017 paper 'Attention is All You Need'.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-8a8e1af33fe0ae840e63c224262e64f6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that transformers are key technologies in large language models and were introduced in the 2017 paper 'Attention is All You Need', as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-8a8e1af33fe0ae840e63c224262e64f6"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Contextual Meaning in Embeddings: The aim of a transformer is to adjust embeddings to encode richer contextual meanings rather than just individual words.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-c1d9a2f2850ba1f5a30c73e61464c3bf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that the aim of a transformer is to adjust embeddings to encode richer contextual meanings rather than just individual words, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-c1d9a2f2850ba1f5a30c73e61464c3bf"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Attention Mechanism Functionality: The attention mechanism updates embeddings based on context and the initial embeddings also encode the position of the word, allowing for the encoding of multiple meanings for words.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-5eaf34a8cf86a7192cc37b7525002c03",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the attention mechanism updates embeddings based on context, as mentioned in passage E0. However, it does not fully capture that the initial embeddings encode the meaning of the word without context, as clarified in passage E1, which introduces a nuance that is missing in the statement.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+        "eMlx5fFNoYc-5eaf34a8cf86a7192cc37b7525002c03"
+      ],
+      "suggested_fix": "Clarify that initial embeddings encode the meaning of the word without context, and that they also encode the position of the word.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Normalization of Attention Values: Columns in the attention grid are normalized using softmax to ensure values range between 0 and 1 and sum to 1.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the normalization process described in the transcript, specifically that the values in the columns are normalized using softmax to ensure they range between 0 and 1 and sum to 1, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Updating Embeddings: The process of updating an embedding involves adding a weighted sum of value vectors to the original embedding to create a more contextually rich representation.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-29190173202b56e4e062536448ec0b26",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the passages, where a weighted sum of value vectors is added to the original embedding to create a more contextually rich representation. The speaker uses hedging language like 'hopefully' which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+        "eMlx5fFNoYc-29190173202b56e4e062536448ec0b26"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Cross-Attention Overview: Cross-attention involves models processing two distinct types of data, such as text in different languages or audio and transcription.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the definition of cross-attention as described in the transcript, which mentions processing two distinct types of data, such as text in different languages or audio and transcription.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Data Flow in Transformers: Data in transformers flows through multiple attention blocks and multi-layer perceptrons, allowing for nuanced embeddings influenced by context.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that data in transformers flows through multiple attention blocks and multi-layer perceptrons, as mentioned in passage E0. It also captures the idea of nuanced embeddings influenced by context, which is supported by the description of how embeddings are affected by their surroundings.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Parallelization Advantage: The attention mechanism's success is partly due to its parallelizable nature, allowing for efficient computation on GPUs.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's point that the attention mechanism's success is partly due to its parallelizable nature, which allows for efficient computation on GPUs, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Tokens in a transformer are often words or pieces of words, represented as high-dimensional vectors called embeddings.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-65b83fbe6d5302761b316bb589df52df",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that tokens are often words or pieces of words and that they are associated with high-dimensional vectors called embeddings, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-65b83fbe6d5302761b316bb589df52df"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The attention pattern is represented as a grid of normalized dot products between query and key vectors, which are derived from embeddings multiplied by query and key matrices.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the content of the transcript, specifically that the attention pattern is represented as a grid of normalized dot products between query and key vectors, which are derived from embeddings multiplied by query and key matrices, as mentioned in passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+        "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Each key and query matrix in the attention mechanism has 12,288 columns and 128 rows, contributing approximately 1.5 million parameters each.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the details from the transcript, specifically that the key and query matrices each have 12,288 columns and 128 rows, contributing approximately 1.5 million parameters each, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Each block of multi-headed attention in GPT-3 has around 600 million parameters due to its 96 attention heads.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that each block of multi-headed attention in GPT-3 has around 600 million parameters due to its 96 attention heads, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "GPT-3 has just under 58 billion distinct parameters devoted to attention heads, which is only about a third of the total 175 billion parameters in the network.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the information from the cited passage, which states that there are just under 58 billion distinct parameters for attention heads, constituting about a third of the total 175 billion parameters in GPT-3.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "A single attention head in a transformer model contains approximately 6.3 million parameters when accounting for all matrices involved.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the information from passage E0, which states that a single attention head has about 6.3 million parameters when accounting for all matrices involved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 13,
+  "partially_supported_count": 1,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 17,
+  "valid_citations_count": 17,
+  "groundedness": 0.9286,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-3"
+  ],
+  "evaluated_at": "2026-12-02T08:54:52.720373Z"
+}

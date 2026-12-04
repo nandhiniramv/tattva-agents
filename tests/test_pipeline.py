@@ -25,6 +25,7 @@ from tattva.pipeline import (
     run_ab_comparison,
 )
 from tattva.pipeline import cli as pipeline_cli
+from tattva.pipeline.graph import build_thread_id
 
 
 class _KeywordEmbedding(EmbeddingFunction[Documents]):
@@ -150,58 +151,63 @@ def _draft_handler(messages, response_model):
     raise AssertionError(f"Unexpected draft model {response_model}")
 
 
+def _revising_gen(messages, response_model):
+    if response_model is RevisedItemPayload:
+        return {
+            "title": "RAG",
+            "statement": "RAG usually uses vector databases for semantic search.",
+            "speaker_hedging": True,
+            "passage_ids": ["E0"],
+        }
+    return _draft_handler(messages, response_model)
+
+def _always_vs_usually_judge(messages, response_model):
+    user = messages[1].content
+    if "always requires" in user:
+        return {
+            "grounding_verdict": "partially_supported",
+            "citation_supports_statement": False,
+            "hedging_preserved": False,
+            "assertions": [
+                {
+                    "assertion_id": "a1",
+                    "assertion_text": "RAG always requires vector databases.",
+                    "status": "partially_supported",
+                    "citation_supports_assertion": False,
+                    "rationale": "Speaker said 'usually', not 'always requires'.",
+                    "supporting_passage_ids": ["E0"],
+                }
+            ],
+            "rationale": "Speaker said 'usually', not 'always requires'.",
+            "best_supporting_passage_ids": ["E0"],
+            "suggested_fix": "State that RAG usually uses vector databases.",
+        }
+    return {
+        "grounding_verdict": "supported",
+        "citation_supports_statement": True,
+        "hedging_preserved": True,
+        "assertions": [
+            {
+                "assertion_id": "a1",
+                "assertion_text": "Statement.",
+                "status": "supported",
+                "citation_supports_assertion": True,
+                "rationale": "Directly supported by E0.",
+                "supporting_passage_ids": ["E0"],
+            }
+        ],
+        "rationale": "Directly supported by E0.",
+        "best_supporting_passage_ids": ["E0"],
+        "suggested_fix": None,
+    }
+
+
+
 def test_pipeline_b_revises_once_and_passes_gate(tmp_path):
     t, store, passages = _setup_store(tmp_path)
     try:
-        def gen_or_revise(messages, response_model):
-            if response_model is RevisedItemPayload:
-                return {
-                    "title": "RAG",
-                    "statement": "RAG usually uses vector databases for semantic search.",
-                    "speaker_hedging": True,
-                    "passage_ids": ["E0"],
-                }
-            return _draft_handler(messages, response_model)
-
-        def judge(messages, response_model):
-            user = messages[1].content
-            if "always requires" in user:
-                return {
-                    "grounding_verdict": "partially_supported",
-                    "citation_supports_statement": False,
-                    "hedging_preserved": False,
-                    "assertions": [
-                        {
-                            "assertion_id": "a1",
-                            "assertion_text": "RAG always requires vector databases.",
-                            "status": "partially_supported",
-                            "citation_supports_assertion": False,
-                            "rationale": "Speaker said 'usually', not 'always requires'.",
-                            "supporting_passage_ids": ["E0"],
-                        }
-                    ],
-                    "rationale": "Speaker said 'usually', not 'always requires'.",
-                    "best_supporting_passage_ids": ["E0"],
-                    "suggested_fix": "State that RAG usually uses vector databases.",
-                }
-            return {
-                "grounding_verdict": "supported",
-                "citation_supports_statement": True,
-                "hedging_preserved": True,
-                "assertions": [
-                    {
-                        "assertion_id": "a1",
-                        "assertion_text": "Statement.",
-                        "status": "supported",
-                        "citation_supports_assertion": True,
-                        "rationale": "Directly supported by E0.",
-                        "supporting_passage_ids": ["E0"],
-                    }
-                ],
-                "rationale": "Directly supported by E0.",
-                "best_supporting_passage_ids": ["E0"],
-                "suggested_fix": None,
-            }
+        gen_or_revise = _revising_gen
+        judge = _always_vs_usually_judge
 
         gen_llm = ScriptedLLM(gen_or_revise)
         judge_llm = ScriptedLLM(judge, model="fake-judge")
@@ -237,6 +243,51 @@ def test_pipeline_b_revises_once_and_passes_gate(tmp_path):
             conn.close()
     finally:
         store.close()
+
+
+def test_pipeline_b_rerun_on_same_checkpointer_starts_from_fresh_state(tmp_path):
+    """Re-running a video must not inherit revision_count/evaluation from a prior run."""
+    t, store, passages = _setup_store(tmp_path)
+    checkpointer, conn = create_sqlite_checkpointer(tmp_path / "lg.sqlite")
+    try:
+        gen_llm = ScriptedLLM(_revising_gen)
+        pipeline = TattvaPipeline(
+            generator=NotesGenerator(gen_llm, checkpoint_store=SectionCheckpointStore(tmp_path)),
+            retriever=EvidenceRetriever(store, top_k=2),
+            evaluator=NotesEvaluator(ScriptedLLM(_always_vs_usually_judge, model="fake-judge")),
+            reviser=NoteReviser(gen_llm),
+            checkpointer=checkpointer,
+        )
+        draft = pipeline.run_baseline_a(t, passages)["draft"]
+
+        first = pipeline.run_pipeline_b(t, passages, initial_draft=draft)
+        second = pipeline.run_pipeline_b(t, passages, initial_draft=draft)
+
+        assert first["thread_id"] != second["thread_id"]
+        assert first["thread_id"].startswith(f"{t.video_id}:{t.content_sha256[:12]}:standard:")
+        for state in (first, second):
+            assert state["revision_count"] == 1
+            assert state["evaluation"].passed_gate is True
+            assert state["audit_log"].count("publish:done") == 1
+            assert "revise:idea-1" in state["audit_log"]
+            assert not any(entry.startswith("flag:") for entry in state["audit_log"])
+    finally:
+        conn.close()
+        store.close()
+
+
+def test_build_thread_id_slugs_models_and_includes_run_id():
+    tid = build_thread_id(
+        video_id="vid",
+        transcript_sha256="abcdef1234567890",
+        detail="concise",
+        generator_model="anthropic/claude-sonnet-5-5",
+        judge_model="anthropic/claude-opus-5-5",
+        run_id="run1",
+    )
+    assert tid == (
+        "vid:abcdef123456:concise:anthropic-claude-sonnet-5-5:anthropic-claude-opus-5-5:run1"
+    )
 
 
 def test_pipeline_b_enforces_max_one_retry_and_flags_uncertain(tmp_path):
@@ -392,6 +443,10 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
             "ab",
             "--chroma-dir",
             str(tmp_path / "chroma"),
+            "--max-words",
+            "10",
+            "--overlap-words",
+            "0",
             "--checkpoint-dir",
             str(tmp_path / "ckpts"),
             "--out-dir",
@@ -428,6 +483,10 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
                 "verified",
                 "--chroma-dir",
                 str(tmp_path / "chroma"),
+                "--max-words",
+                "10",
+                "--overlap-words",
+                "0",
                 "--checkpoint-dir",
                 str(tmp_path / "ckpts2"),
                 "--out-dir",
@@ -530,6 +589,10 @@ def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, 
             "2",
             "--chroma-dir",
             str(tmp_path / "chroma"),
+            "--max-words",
+            "10",
+            "--overlap-words",
+            "0",
             "--checkpoint-dir",
             str(tmp_path / "ckpts"),
             "--langgraph-db",
@@ -644,6 +707,10 @@ def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, 
             "concise",
             "--chroma-dir",
             str(tmp_path / "chroma"),
+            "--max-words",
+            "10",
+            "--overlap-words",
+            "0",
             "--checkpoint-dir",
             str(tmp_path / "ckpts_inc"),
             "--langgraph-db",
@@ -658,3 +725,125 @@ def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, 
     assert inc_meta["incomplete"] is True
     assert inc_meta["arms"]["baseline_a"]["evaluation_incomplete"] is True
     assert inc_meta["arms"]["pipeline_b"]["passed_gate"] is False
+
+
+def _scripted_factory(llm):
+    class _Factory:
+        def __new__(cls, model=None):
+            return llm
+
+        @classmethod
+        def from_env(cls, role="generator"):
+            return llm
+
+    return _Factory
+
+
+def test_benchmark_cli_runs_ab_records_failures_and_writes_combined_table(
+    tmp_path, monkeypatch
+):
+    import json
+
+    from tattva.pipeline import benchmark_cli
+
+    t = _transcript()
+    tdir = tmp_path / "transcripts"
+    tdir.mkdir()
+    (tdir / f"{t.video_id}.json").write_text(t.model_dump_json(), encoding="utf-8")
+    (tdir / "broken.json").write_text("{bad", encoding="utf-8")
+
+    orig_store_cls = benchmark_cli.ChromaPassageStore
+    monkeypatch.setattr(
+        benchmark_cli,
+        "ChromaPassageStore",
+        lambda path: orig_store_cls(path, embedding_function=_KeywordEmbedding()),
+    )
+
+    def handler(messages, response_model):
+        if response_model.__name__ == "JudgeItemPayload":
+            return _always_vs_usually_judge(messages, response_model)
+        return _revising_gen(messages, response_model)
+
+    monkeypatch.setattr(benchmark_cli, "LiteLLMClient", _scripted_factory(ScriptedLLM(handler)))
+
+    out_dir = tmp_path / "bench"
+    rc = benchmark_cli.main(
+        [str(tdir), "--out-dir", str(out_dir), "--max-words", "10", "--overlap-words", "0"]
+    )
+
+    assert rc == 1  # one transcript failed to load
+    assert (out_dir / "chroma").is_dir()
+    assert (out_dir / "langgraph.sqlite").is_file()
+    for suffix in ("baseline_a.json", "verified.json", "ab_report.json", "run_metadata.json"):
+        assert (out_dir / f"{t.video_id}.{suffix}").is_file()
+
+    summary = json.loads((out_dir / "benchmark_summary.json").read_text(encoding="utf-8"))
+    statuses = {r["video_id"]: r["status"] for r in summary["results"]}
+    assert statuses == {t.video_id: "completed", "broken": "failed"}
+
+    md = (out_dir / "benchmark_summary.md").read_text(encoding="utf-8")
+    assert "Operational reliability: 50.0%" in md
+    assert "Cross-video means" in md
+    assert "| `broken` | failed | load_transcript |" in md
+
+    meta = json.loads((out_dir / f"{t.video_id}.run_metadata.json").read_text(encoding="utf-8"))
+    assert meta["status"] == "completed"
+    assert meta["arms"]["pipeline_b"]["revision_count"] == 1
+    assert meta["langgraph_thread_id"].endswith(meta["run_id"])
+
+
+def test_tattva_run_ab_keeps_baseline_when_pipeline_b_fails(tmp_path, monkeypatch):
+    import json
+
+    t = _transcript()
+    t_path = tmp_path / "transcript.json"
+    t_path.write_text(t.model_dump_json(), encoding="utf-8")
+
+    orig_store_cls = pipeline_cli.ChromaPassageStore
+    monkeypatch.setattr(
+        pipeline_cli,
+        "ChromaPassageStore",
+        lambda path, collection_name="tattva_passages": orig_store_cls(
+            path, collection_name=collection_name, embedding_function=_KeywordEmbedding()
+        ),
+    )
+
+    def handler(messages, response_model):
+        if response_model.__name__ == "JudgeItemPayload":
+            return _always_vs_usually_judge(messages, response_model)
+        if response_model is RevisedItemPayload:
+            raise LLMError("reviser down")
+        return _draft_handler(messages, response_model)
+
+    monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _scripted_factory(ScriptedLLM(handler)))
+
+    out_dir = tmp_path / "out"
+    rc = pipeline_cli.main(
+        [
+            str(t_path),
+            "--mode",
+            "ab",
+            "--detail",
+            "standard",
+            "--chroma-dir",
+            str(tmp_path / "chroma"),
+            "--langgraph-db",
+            str(tmp_path / "lg.sqlite"),
+            "--checkpoint-dir",
+            str(tmp_path / "ckpts"),
+            "--max-words",
+            "10",
+            "--overlap-words",
+            "0",
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc == 3
+    assert (out_dir / f"{t.video_id}.baseline_a.json").is_file()
+    assert (out_dir / f"{t.video_id}.baseline_a.eval.json").is_file()
+    assert not (out_dir / f"{t.video_id}.verified.json").exists()
+    meta = json.loads((out_dir / f"{t.video_id}.run_metadata.json").read_text(encoding="utf-8"))
+    assert meta["status"] == "baseline_only"
+    assert meta["error_stage"] == "pipeline_b"
+    assert meta["incomplete"] is True

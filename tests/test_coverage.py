@@ -13,6 +13,7 @@ from tattva.evaluation import (
     coverage_cli,
     generate_annotation_templates,
 )
+from tattva.evaluation.coverage import build_annotation_template
 from tattva.gateway.models import CaptionTrack, Transcript, TranscriptSegment, VideoMetadata
 from tattva.llm.client import LLMMessage, LLMResponse
 from tattva.notes.models import AttributedClaim, Citation, KeyIdea, StructuredNote
@@ -182,3 +183,49 @@ def test_coverage_cli_init_and_score(tmp_path, monkeypatch, capsys):
     )
     assert rc == 0
     assert "coverage=100.0%" in capsys.readouterr().out
+
+
+def test_coverage_cli_score_dir_scores_both_arms_and_skips_blank(tmp_path, monkeypatch):
+    a_dir = tmp_path / "annotations"
+    notes_dir = tmp_path / "run"
+    a_dir.mkdir()
+    notes_dir.mkdir()
+
+    filled = build_annotation_template(_sample_transcript(), num_ideas=2)
+    filled.key_ideas[0].idea = "RAG retrieves transcript passages"
+    (a_dir / f"{EXAMPLE_ID}.json").write_text(filled.model_dump_json(), encoding="utf-8")
+    blank = filled.model_copy(update={"video_id": "blankVid001", "key_ideas": []})
+    (a_dir / "blankVid001.json").write_text(blank.model_dump_json(), encoding="utf-8")
+
+    note = _sample_note()
+    for arm in ("baseline_a", "verified"):
+        (notes_dir / f"{EXAMPLE_ID}.{arm}.json").write_text(
+            note.model_dump_json(), encoding="utf-8"
+        )
+    (notes_dir / "blankVid001.verified.json").write_text(
+        note.model_copy(update={"video_id": "blankVid001"}).model_dump_json(),
+        encoding="utf-8",
+    )
+
+    judge = _FakeCoverageJudge(
+        lambda msgs: {"captured": True, "matched_item_id": "idea-1", "rationale": "Match."}
+    )
+    monkeypatch.setattr(coverage_cli, "LiteLLMClient", lambda model=None: judge)
+
+    rc = coverage_cli.main(
+        [
+            "score-dir",
+            "--notes-dir",
+            str(notes_dir),
+            "--annotations-dir",
+            str(a_dir),
+            "--judge-model",
+            "fake",
+        ]
+    )
+    assert rc == 0
+    assert (notes_dir / f"{EXAMPLE_ID}.baseline_a.coverage.json").is_file()
+    assert (notes_dir / f"{EXAMPLE_ID}.verified.coverage.json").is_file()
+    summary = (notes_dir / "coverage_summary.md").read_text(encoding="utf-8")
+    assert f"| `{EXAMPLE_ID}` | 1/1 (100.0%) | 1/1 (100.0%) |" in summary
+    assert "Skipped (annotation not filled): `blankVid001`" in summary

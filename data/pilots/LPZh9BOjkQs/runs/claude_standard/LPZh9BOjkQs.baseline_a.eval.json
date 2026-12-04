@@ -1,0 +1,905 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.0",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video explains that a large language model is a function that predicts a probability distribution over the next word, and chatbots generate text by repeatedly applying it to a growing dialogue. It describes how parameters are learned through pre-training with backpropagation at enormous scale and refined with human feedback. It then outlines how transformers process all text in parallel using attention and feed-forward layers, and notes that the resulting behavior is emergent and hard to interpret.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A large language model is a function that predicts a probability distribution over the next word.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 calls an LLM a mathematical function that assigns a probability to all possible next words.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Chatbots generate text by repeatedly applying the model to a growing dialogue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 describe repeated next-word prediction over a growing script to complete the dialogue.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-86e263b6ef8d0a6da1fc68581e58e177",
+            "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Parameters are learned through pre-training with backpropagation at enormous scale.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 supports pre-training at enormous scale (well over 100 million years of computation), but none of the passages mention backpropagation.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Parameters are refined with human feedback.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E3 describe reinforcement learning with human feedback changing the model's parameters.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+            "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Transformers process all text in parallel using attention and feed-forward layers.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says transformers don't read text start to finish, in the context of parallelization, and E4 mentions attention, but feed-forward layers and the full mechanism are not in the passages.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+            "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The resulting behavior is emergent and hard to interpret.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 calls the behavior an emergent phenomenon and says it is incredibly challenging to determine why the model makes its predictions.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+          ]
+        }
+      ],
+      "rationale": "Most of the summary is grounded in the passages. However, backpropagation and feed-forward layers do not appear in them, and the parallel-processing detail is only partly shown.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+        "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+      ],
+      "suggested_fix": "Remove 'with backpropagation' and 'feed-forward layers', or retrieve passages that mention them; soften to 'transformers don't read text one word at a time, enabling parallelization, and use attention'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "LLMs predict next-word probabilities: A large language model is a mathematical function that assigns a probability to every possible next word for a piece of text, and a chatbot repeatedly uses these predictions to complete a dialogue between a user and a hypothetical AI assistant.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A large language model is a mathematical function that predicts the next word for a piece of text.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states an LLM is a sophisticated mathematical function that predicts what word comes next for any piece of text.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "An LLM assigns a probability to every possible next word rather than predicting one word with certainty.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that instead of predicting one word with certainty, it assigns a probability to all possible next words.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A chatbot repeatedly uses these predictions to complete a dialogue between a user and a hypothetical AI assistant.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes laying out text of an interaction between a user and a hypothetical AI assistant and having the model repeatedly predict the next word.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+            "LPZh9BOjkQs-86e263b6ef8d0a6da1fc68581e58e177"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly supported by the cited passage E0, with E1 providing additional context.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Parameters tuned by backpropagation: Parameters start random and are refined on training examples: the model predicts the last word given the preceding text, and backpropagation adjusts the parameters to make the true word more likely.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Parameters start random.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 state the parameters 'begin at random, meaning the model just outputs gibberish.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15",
+            "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Parameters are refined on training examples.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they are 'repeatedly refined based on many example pieces of text.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The model predicts the last word of a training example given the preceding text.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes passing in all but the last word and comparing the model's prediction with the true last word.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Backpropagation adjusts the parameters to make the true word more likely.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says backpropagation tweaks all parameters so the model is a little more likely to choose the true last word.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2",
+        "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "RLHF follows pre-training: Because autocompleting internet text differs from being a good assistant, chatbots get reinforcement learning with human feedback, where workers flag poor predictions and their corrections adjust the parameters.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "RLHF is another type of training that follows pre-training.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names the first stage pre-training, then says chatbots undergo another type of training called reinforcement learning with human feedback.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Auto-completing internet text is a different goal from being a good AI assistant.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the goal of auto-completing random internet text is very different from being a good AI assistant.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "In RLHF, workers flag unhelpful or problematic predictions and their corrections adjust the model's parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says workers flag unhelpful or problematic predictions and their corrections further change the model's parameters.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1. Paraphrasing 'unhelpful or problematic' as 'poor' is acceptable.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+        "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Parallel processing in transformers: Transformers do not read text from start to finish but take in all of it at once, in parallel.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Transformers do not read text from start to finish.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states transformers don't read text from the start to the finish.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Transformers take in all of the text at once, in parallel.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they soak it all in at once, in parallel.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+          ]
+        }
+      ],
+      "rationale": "Both assertions closely paraphrase the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Attention refines meaning from context: Attention lets the lists of numbers influence one another so their encoded meanings are refined by context, such as shifting 'bank' toward 'riverbank'.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": false,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Attention lets the lists of numbers influence one another (talk to one another).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says attention 'gives all of these lists of numbers a chance to talk to one another.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Through attention, the encoded meanings are refined based on context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the lists 'refine the meanings they encode based on the context around.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "For example, the encoding of 'bank' can shift toward 'riverbank' based on context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 gives this example but hedges it: the numbers 'might be changed' to 'somehow encode' riverbank. The note drops these hedges.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the statement. However, the speaker hedged the bank example ('might be changed', 'somehow encode'), and the note states it more definitively.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+      ],
+      "suggested_fix": "Keep the hedge, e.g. 'such as possibly shifting the encoding of bank toward the notion of a riverbank.'",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Emergent behavior and opacity: Researchers design the framework, but the specific behavior emerges from how hundreds of billions of parameters are tuned in training, making it very hard to explain particular predictions.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Researchers design the framework for how the model's steps work.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'researchers design the framework for how each of these steps work.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The specific behavior emerges from how hundreds of billions of parameters are tuned during training.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the specific behavior is 'an emergent phenomenon based on how those hundreds of billions of parameters are tuned during training.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This makes it very hard to explain why the model makes particular predictions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says this makes it 'incredibly challenging to determine why the model makes the exact predictions that it does.'",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0. 'Very hard' fairly paraphrases 'incredibly challenging.'",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Allowing the model to sometimes pick less likely words makes output look more natural, so the same prompt typically yields different answers even though the model itself is deterministic.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Allowing the model to sometimes pick less likely words at random makes output look more natural.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the output tends to look a lot more natural if less likely words are selected at random.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The same prompt typically yields different answers each time it is run.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a given prompt typically gives a different answer each time it's run.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The model itself is deterministic.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 explicitly says 'even though the model itself is deterministic'.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0. The qualifier 'typically' is preserved.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "GPT-3's training text would take a human over 2600 years to read non-stop.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Reading the amount of text used to train GPT-3 non-stop would take a standard human over 2600 years.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that a standard human reading non-stop 24-7 would take over 2600 years to read GPT-3's training text.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+            "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15"
+          ]
+        }
+      ],
+      "rationale": "The cited passage directly states the 2600+ year figure for reading GPT-3's training text non-stop.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Training the largest models at one billion operations per second would take well over 100 million years.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Performing all operations to train the largest language models at one billion additions and multiplications per second would take well over 100 million years.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that at one billion operations per second, training the largest language models would take 'well over 100 million years'; E2 sets up this hypothetical.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+            "LPZh9BOjkQs-dec3dbcc8dda09539a8fda6fb8f9b07a"
+          ]
+        }
+      ],
+      "rationale": "The cited passage directly states the hypothetical rate and the 'well over 100 million years' figure for training the largest language models.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+        "LPZh9BOjkQs-dec3dbcc8dda09539a8fda6fb8f9b07a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Each word is first associated with a long list of numbers, because training only works with continuous values, and these lists may somehow encode the word's meaning.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The first step (inside a transformer) is to associate each word with a long list of numbers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the very first step inside a transformer is to associate each word with a long list of numbers.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This is done because the training process only works with continuous values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the reason is that the training process only works with continuous values.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "These lists of numbers may somehow encode the meaning of the corresponding word.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says each list 'may somehow encode the meaning of the corresponding word', and the statement keeps that hedge.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+          ]
+        }
+      ],
+      "rationale": "Every assertion closely matches the cited passage E0, and the hedge 'may somehow' is preserved.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Transformers typically add feed-forward neural networks, which give the model extra capacity to store language patterns learned in training, and data passes through many iterations of both attention and feed-forward operations.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Transformers typically include feed-forward neural networks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says transformers typically also include a second type of operation known as a feed-forward neural network.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Feed-forward networks give the model extra capacity to store language patterns learned during training.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says this gives the model extra capacity to store more patterns about language learned during training.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Data passes through many iterations of both attention and feed-forward operations.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say data repeatedly flows through many different iterations of these two fundamental operations.",
+          "supporting_passage_ids": [
+            "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+            "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa"
+          ]
+        }
+      ],
+      "rationale": "All three assertions closely paraphrase the cited passage E0, with E1 reinforcing the claim about repeated iterations.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+        "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 12,
+  "supported_count": 11,
+  "partially_supported_count": 1,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 0,
+  "total_citations": 14,
+  "valid_citations_count": 14,
+  "groundedness": 0.9167,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "summary",
+    "idea-5"
+  ],
+  "expected_items": 12,
+  "scored_items_count": 12,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-04T05:20:57.428535Z"
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "video_id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "channel": "3Blue1Brown",
+  "source_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "summary": "The video explains that a large language model is a mathematical function that assigns probabilities to all possible next words, and that chatbots generate text by repeatedly predicting the next word over a growing dialogue. It describes pre-training at enormous computational scale, followed by reinforcement learning with human feedback that further changes the model's parameters. It then notes that transformers, introduced in 2017, don't read text from start to finish and use attention, and that the resulting behavior is emergent and hard to explain.\n\n[⚠️ Needs Verification: Most assertions are supported. The claim that transformers use attention is only implied by a passing mention in the provided passages.]",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "LLMs predict next-word probabilities",
+      "summary": "A large language model is a mathematical function that assigns a probability to every possible next word for a piece of text, and a chatbot repeatedly uses these predictions to complete a dialogue between a user and a hypothetical AI assistant.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+          "start_seconds": 28.368,
+          "end_seconds": 72.46,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=28s",
+          "quote": "To build a chatbot, what you do is lay out some text that describes an interaction between a user and a hypothetical AI assistant, you add"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Parameters tuned by backpropagation",
+      "summary": "Parameters start random and are refined on training examples: the model predicts the last word given the preceding text, and backpropagation adjusts the parameters to make the true word more likely.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15",
+          "start_seconds": 94.1,
+          "end_seconds": 142.643,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=94s",
+          "quote": "Changing those parameters will change the probabilities that the model gives for the next word on a given input."
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-bca7afc922d0de3102b656bcac30c1d2",
+          "start_seconds": 130.727,
+          "end_seconds": 175.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=130s",
+          "quote": "An algorithm called backpropagation is used to tweak all of the parameters in such a way that it makes the model a little more likely to"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "RLHF follows pre-training",
+      "summary": "Because autocompleting internet text differs from being a good assistant, chatbots get reinforcement learning with human feedback, where workers flag poor predictions and their corrections adjust the parameters.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+          "start_seconds": 199.6,
+          "end_seconds": 247.498,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=199s",
+          "quote": "The goal of auto-completing a random passage of text from the internet is very different from the goal of being a good AI assistant."
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+          "start_seconds": 236.88,
+          "end_seconds": 286.745,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=236s",
+          "quote": "Workers flag unhelpful or problematic predictions, and their corrections further change the model's parameters, making them more likely to"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Parallel processing in transformers",
+      "summary": "Transformers do not read text from start to finish but take in all of it at once, in parallel.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "start_seconds": 276.817,
+          "end_seconds": 321.684,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=276s",
+          "quote": "Transformers don't read text from the start to the finish, they soak it all in at once, in parallel."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Attention refines meaning from context",
+      "summary": "Attention gives the lists of numbers a chance to talk to one another and refine the meanings they encode based on context. For example, the numbers encoding 'bank' might be changed by the surrounding context to somehow encode the more specific notion of a riverbank.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "start_seconds": 310.28,
+          "end_seconds": 360.484,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=310s",
+          "quote": "For example, the numbers encoding the word bank might be changed based on the context surrounding it to somehow encode the more specific"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Emergent behavior and opacity",
+      "summary": "Researchers design the framework, but the specific behavior emerges from how hundreds of billions of parameters are tuned in training, making it very hard to explain particular predictions.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2",
+          "start_seconds": 382.48,
+          "end_seconds": 436.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=382s",
+          "quote": "Although researchers design the framework for how each of these steps work, it's important to understand that the specific behavior is an"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Allowing the model to sometimes pick less likely words makes output look more natural, so the same prompt typically yields different answers even though the model itself is deterministic.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+          "start_seconds": 62.04,
+          "end_seconds": 107.34,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=62s",
+          "quote": "So what this means is even though the model itself is deterministic, a given prompt typically gives a different answer each time it's run."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "GPT-3's training text would take a human over 2600 years to read non-stop.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+          "start_seconds": 62.04,
+          "end_seconds": 107.34,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=62s",
+          "quote": "For a standard human to read the amount of text that was used to train GPT-3, for example, if they read non-stop 24-7, it would take over"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Training the largest models at one billion operations per second would take well over 100 million years.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+          "start_seconds": 199.6,
+          "end_seconds": 247.498,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=199s",
+          "quote": "How long do you think it would take for you to do all of the operations involved in training the largest language models?"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Each word is first associated with a long list of numbers, because training only works with continuous values, and these lists may somehow encode the word's meaning.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "start_seconds": 276.817,
+          "end_seconds": 321.684,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=276s",
+          "quote": "The reason for this is that the training process only works with continuous values, so you have to somehow encode language using numbers,"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Transformers typically add feed-forward neural networks, which give the model extra capacity to store language patterns learned in training, and data passes through many iterations of both attention and feed-forward operations.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "start_seconds": 310.28,
+          "end_seconds": 360.484,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=310s",
+          "quote": "Transformers typically also include a second type of operation known as a feed-forward neural network, and this gives the model extra"
+        },
+        {
+          "passage_id": "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa",
+          "start_seconds": 349.28,
+          "end_seconds": 392.794,
+          "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=349s",
+          "quote": "data repeatedly flows through many different iterations of these two fundamental operations, and as it does so, the hope is that each list"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.1",
+  "pipeline_mode": "pipeline_b",
+  "revision_count": 1,
+  "generated_at": "2026-12-04T05:20:33.207013Z"
+}

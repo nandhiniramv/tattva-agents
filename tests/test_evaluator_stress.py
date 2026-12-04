@@ -875,6 +875,7 @@ def test_transient_retry_and_incomplete_eval_prevent_pass():
         _ScriptedJudgeLLM(flaky_then_ok),
         max_workers=3,
         max_transient_retries=1,
+        retry_backoff_seconds=0,
     ).evaluate(note, bundle, video_duration_seconds=5659.28)
     assert rep_retry.passed_gate is True
     assert rep_retry.judge_retry_count == 1

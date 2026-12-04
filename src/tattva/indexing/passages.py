@@ -37,6 +37,20 @@ class PassageStore(Protocol):
     def replace_video_passages(self, video_id: str, passages: Sequence[Passage]) -> None: ...
 
 
+class ReadablePassageStore(PassageStore, Protocol):
+    def get_video_passages(self, video_id: str) -> list[Passage]: ...
+
+
+def passages_match(stored: Sequence[Passage], expected: Sequence[Passage]) -> bool:
+    """True when stored passages are exactly the ones this transcript/chunking produces.
+
+    Passage IDs hash the video ID, transcript SHA-256, chunk settings and text, so an
+    ID-set match proves the stored passages come from the same transcript version and
+    chunking.
+    """
+    return bool(stored) and {p.id for p in stored} == {p.id for p in expected}
+
+
 def _trace_passage_inputs(inputs: Any) -> dict[str, Any]:
     if not isinstance(inputs, dict):
         return {}
@@ -118,6 +132,21 @@ class PassageIndexer:
                 break
             offset += stride
         return passages
+
+    def load_or_index(
+        self, transcript: Transcript, store: ReadablePassageStore
+    ) -> tuple[list[Passage], bool]:
+        """Reuse stored passages only if they match this transcript version and chunking.
+
+        Returns ``(passages, reindexed)``. Stale passages (another transcript SHA-256 or
+        other chunk settings) are replaced rather than silently reused.
+        """
+        expected = self.build(transcript)
+        stored = store.get_video_passages(transcript.video_id)
+        if passages_match(stored, expected):
+            return stored, False
+        store.replace_video_passages(transcript.video_id, expected)
+        return expected, True
 
     def index(self, transcript: Transcript, store: PassageStore) -> list[Passage]:
         """Build and replace one video's passages in the provided store."""

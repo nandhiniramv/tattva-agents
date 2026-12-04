@@ -1,0 +1,453 @@
+{
+  "video_id": "rhgwIhB58PA",
+  "transcript_sha256": "66483f018568b3701d426150ced6aee8fd3275a53934cb10d2402229d0ea985f",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Learning Styles Concept: There is a prevalent idea in education that everyone has a preferred learning style, such as visual, auditory, reading-writing, or kinesthetic.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-c75bca0a68aa301f03b073c18d1101eb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea presented in the transcript that everyone has a preferred learning style, specifically mentioning visual, auditory, reading-writing, and kinesthetic styles as part of the common understanding in education.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-c75bca0a68aa301f03b073c18d1101eb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Memory Strategies Over Learning Styles: Students who performed well in memory tasks likely used memory strategies rather than their preferred learning styles.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-f4ec4ead08a7058267d0593b278fb1df",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea that students performed well in memory tasks due to the use of memory strategies rather than their preferred learning styles, as stated in passage E0. The speaker's hedging is preserved in the phrasing 'likely used memory strategies.'",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-f4ec4ead08a7058267d0593b278fb1df"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Learning Styles Lack Evidence: There is no credible evidence that learning styles exist or improve learning outcomes.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-552613ba7ffdf2d422c4f82b1100dea0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "rhgwIhB58PA-fb770949c65ba53155c1d0e9d10ae2f4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The passages clearly state that there is no credible evidence supporting the existence or utility of learning styles, aligning with the statement. The speaker uses hedging language, such as 'it is likely' and 'remains to be demonstrated', which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-552613ba7ffdf2d422c4f82b1100dea0",
+        "rhgwIhB58PA-fb770949c65ba53155c1d0e9d10ae2f4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Active Engagement is Key: People learn best when they are actively thinking about the material and solving problems.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-f9dec239e68877a0ec65af7147e45724",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's assertion that people learn best when they are actively thinking about the material and solving problems, as stated in passage E0. The use of 'likely' in the context of learning styles indicates hedging.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-f9dec239e68877a0ec65af7147e45724"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Multimodal Learning Benefits Everyone: The best learning experiences involve multiple ways of understanding the same concept, benefiting all learners.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-21bd3d1f6cfebd0565a3bfe92ad26e3c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's assertion that the best learning experiences involve multiple ways of understanding a concept and that this approach benefits everyone, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-21bd3d1f6cfebd0565a3bfe92ad26e3c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Origins of VARK Model: The VARK model was developed to explain why some teachers are more effective than others, but lacks empirical support for distinct learning style groups.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-da5d3de96ff9c7377bde1808d1061bea",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the VARK model was developed to explain differences in teacher effectiveness and notes the lack of empirical support for distinct learning style groups, as indicated in passage E0 and E1.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-da5d3de96ff9c7377bde1808d1061bea",
+        "rhgwIhB58PA-ebe69c16c10bd5b20fa4cf3ede022cda"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Meaning Over Modality: Effective learning focuses on the meaning behind presentations rather than the specific modalities used.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-fb23a91e4af8d4976ec20a8b38cd825c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's emphasis on the importance of meaning over specific modalities in learning, as stated in passage E0. The speaker also uses hedging language when discussing the nuances of learning modalities.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-fb23a91e4af8d4976ec20a8b38cd825c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Effective Search Queries: A better approach to searching is to add terms like 'debunked' or 'false' to your query.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-ce42b7b3a96bfa1f4f4ed675b59910db",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's suggestion to add terms like 'debunked' or 'false' to search queries, as mentioned in passage E0. The speaker also uses hedging language, indicating that this is a better idea rather than an absolute certainty.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-ce42b7b3a96bfa1f4f4ed675b59910db"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "A survey found that over 90% of teachers believe individuals learn better when receiving information in their preferred learning style.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-1394fddfe16d5363431efe2c1ac1d7bf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement is directly supported by the cited passage [E0], which states that a survey found over 90% of teachers believe individuals learn better when receiving information in their preferred learning style.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-1394fddfe16d5363431efe2c1ac1d7bf"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Studies show that students' performance on tests does not improve when their preferred learning style matches the instructional method.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-b2aabdfc73b16ee2dc2f1f039d200775",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement is directly supported by the passage [E0], which states that students whose preferred learning style matched their instruction performed no better on tests than those whose instruction was mismatched. The hedging in the statement is preserved as it reflects the findings of studies rather than presenting them as absolute facts.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-b2aabdfc73b16ee2dc2f1f039d200775"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "A majority of students used study strategies that were incompatible with their identified learning styles without significant differences in performance.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-ebe69c16c10bd5b20fa4cf3ede022cda",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that an overwhelming majority of students used study strategies incompatible with their learning styles and that there were no significant performance differences, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-ebe69c16c10bd5b20fa4cf3ede022cda"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The multimedia effect suggests that learning is enhanced when words and pictures are presented together.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-0ebe39d2047d004a46df3fb2849cec82",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that learning is enhanced with multimodal approaches, specifically mentioning the multimedia effect where words and pictures are presented together. This is supported by the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-0ebe39d2047d004a46df3fb2849cec82"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Learning styles may actually hinder learning by causing unnecessary concerns for teachers and reluctance in students.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-f9dec239e68877a0ec65af7147e45724",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "rhgwIhB58PA-21bd3d1f6cfebd0565a3bfe92ad26e3c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that learning styles can hinder learning by causing unnecessary concerns for teachers and reluctance in students, as stated in the passages. The speaker uses hedging language like 'it is likely' which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-f9dec239e68877a0ec65af7147e45724",
+        "rhgwIhB58PA-21bd3d1f6cfebd0565a3bfe92ad26e3c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Google provides tools to evaluate the trustworthiness of information by allowing users to check the source details.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "rhgwIhB58PA-ce42b7b3a96bfa1f4f4ed675b59910db",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker mentions that Google makes it easy to get more detail about the source of information, allowing users to judge the trustworthiness of that information, which supports the statement.",
+      "best_supporting_passage_ids": [
+        "rhgwIhB58PA-ce42b7b3a96bfa1f4f4ed675b59910db"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 14,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 16,
+  "valid_citations_count": 16,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "evaluated_at": "2026-12-02T11:02:48.682765Z"
+}

@@ -1,0 +1,334 @@
+{
+  "experiment": "followup_summary_retrieval_only",
+  "pilot": "pilot_3",
+  "video_id": "s9Qh9fWeOAk",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_a_summary": "The video walks through 30 core system design concepts in a progression from web fundamentals (client-server, DNS, proxies, HTTP/APIs) to scaling application servers and databases (load balancing, indexing, replication, sharding, caching). It then covers distributed-systems building blocks (CAP theorem, blob storage, CDNs, WebSockets, microservices) and finishes with message queues, rate limiting, API gateways, and idempotency.",
+  "old_retrieval": {
+    "passage_count": 5,
+    "passage_ids": [
+      "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+      "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c",
+      "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+      "s9Qh9fWeOAk-bbc536fd0aac4e4914910eb3c8320e97",
+      "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+    ],
+    "timestamps": [
+      [
+        25.9,
+        66.1
+      ],
+      [
+        911.6,
+        953.0
+      ],
+      [
+        530.2,
+        572.0
+      ],
+      [
+        272.7,
+        315.2
+      ],
+      [
+        624.8,
+        665.8
+      ]
+    ],
+    "topic_coverage": {
+      "early_30_concepts": false,
+      "early_client_server": true,
+      "early_dns": false,
+      "early_proxies": false,
+      "early_rest_graphql": true,
+      "middle_load_balancing": true,
+      "middle_replication": true,
+      "middle_caching": false,
+      "late_cap_theorem": false,
+      "late_blob_s3_cdn": true,
+      "late_microservices": false,
+      "late_queues": false,
+      "late_rate_limiting": false,
+      "late_api_gateway": false
+    }
+  },
+  "new_retrieval": {
+    "queries": [
+      "The video walks through 30 core system design concepts in a progression from web fundamentals",
+      "client-server, DNS",
+      "proxies, HTTP/APIs",
+      "scaling application servers and databases",
+      "load balancing, indexing",
+      "replication, sharding",
+      "caching",
+      "It then covers distributed-systems building blocks",
+      "CAP theorem, blob storage",
+      "CDNs, WebSockets",
+      "microservices",
+      "finishes with message queues, rate limiting",
+      "API gateways, idempotency"
+    ],
+    "passage_count": 15,
+    "passage_ids": [
+      "s9Qh9fWeOAk-bbc536fd0aac4e4914910eb3c8320e97",
+      "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe",
+      "s9Qh9fWeOAk-5be5ec6fc76e2254a8a75aa39bdf89f1",
+      "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d",
+      "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+      "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b",
+      "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+      "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2",
+      "s9Qh9fWeOAk-fa483463205f4d24c544ca31edf3dff4",
+      "s9Qh9fWeOAk-7d08159f44910a49587f54ab023a2f21",
+      "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+      "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca",
+      "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+      "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930",
+      "s9Qh9fWeOAk-f359a3319c3026f719c13b3f1cb8c33d"
+    ],
+    "timestamps": [
+      [
+        272.7,
+        315.2
+      ],
+      [
+        55.8,
+        95.4
+      ],
+      [
+        239.7,
+        283.7
+      ],
+      [
+        624.8,
+        665.8
+      ],
+      [
+        530.2,
+        572.0
+      ],
+      [
+        753.6,
+        788.9
+      ],
+      [
+        844.6,
+        889.0
+      ],
+      [
+        879.8,
+        922.5
+      ],
+      [
+        942.5,
+        984.5
+      ],
+      [
+        1074.2,
+        1121.7
+      ],
+      [
+        1112.3,
+        1154.2
+      ],
+      [
+        1174.6,
+        1217.3
+      ],
+      [
+        25.9,
+        66.1
+      ],
+      [
+        115.8,
+        154.8
+      ],
+      [
+        1041.4,
+        1086.8
+      ]
+    ],
+    "topic_coverage": {
+      "early_30_concepts": false,
+      "early_client_server": true,
+      "early_dns": true,
+      "early_proxies": true,
+      "early_rest_graphql": true,
+      "middle_load_balancing": true,
+      "middle_replication": true,
+      "middle_caching": true,
+      "late_cap_theorem": true,
+      "late_blob_s3_cdn": true,
+      "late_microservices": true,
+      "late_queues": true,
+      "late_rate_limiting": true,
+      "late_api_gateway": true
+    }
+  },
+  "rejudged_summary": {
+    "item_id": "summary",
+    "item_kind": "summary",
+    "statement": "The video walks through 30 core system design concepts in a progression from web fundamentals (client-server, DNS, proxies, HTTP/APIs) to scaling application servers and databases (load balancing, indexing, replication, sharding, caching). It then covers distributed-systems building blocks (CAP theorem, blob storage, CDNs, WebSockets, microservices) and finishes with message queues, rate limiting, API gateways, and idempotency.",
+    "speaker_hedging": true,
+    "citation_checks": [],
+    "deterministic_citations_valid": true,
+    "citation_supports_statement": true,
+    "grounding_verdict": "partially_supported",
+    "hedging_preserved": true,
+    "assertions": [
+      {
+        "assertion_id": "a1",
+        "assertion_text": "The video walks through 30 core system design concepts.",
+        "status": "unsupported",
+        "citation_supports_assertion": false,
+        "qualifier_or_number_accurate": false,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "No passage states the number of concepts covered.",
+        "supporting_passage_ids": []
+      },
+      {
+        "assertion_id": "a2",
+        "assertion_text": "It starts with web fundamentals: client-server, DNS, proxies, HTTP/APIs.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E12, E1 and E13 cover client-server, IP/DNS and proxies, and E2 covers HTTP and APIs.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+          "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930"
+        ]
+      },
+      {
+        "assertion_id": "a3",
+        "assertion_text": "It then covers scaling application servers and databases: load balancing, indexing, replication, sharding, caching.",
+        "status": "partially_supported",
+        "citation_supports_assertion": false,
+        "qualifier_or_number_accurate": false,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "Load balancing (E4), replication (E3) and caching (E5) are present, but indexing and sharding are not named in the passages.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+          "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+        ]
+      },
+      {
+        "assertion_id": "a4",
+        "assertion_text": "It covers distributed-systems building blocks: CAP theorem, blob storage, CDNs, WebSockets, microservices.",
+        "status": "partially_supported",
+        "citation_supports_assertion": false,
+        "qualifier_or_number_accurate": false,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "CAP theorem (E6), blob storage (E7), CDNs (E8) and microservices (E9) are present, but WebSockets is only implied by E8's real-time setup and never named.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+          "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2"
+        ]
+      },
+      {
+        "assertion_id": "a5",
+        "assertion_text": "It finishes with message queues, rate limiting, API gateways, and idempotency.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "E9, E10 and E11 cover these topics in sequence, and E11 is the latest passage.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+          "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+        ]
+      }
+    ],
+    "rationale": "Most of the topic progression is backed, but the count of 30 concepts and the named topics indexing, sharding and WebSockets are not evidenced in the passages.",
+    "best_supporting_passage_ids": [
+      "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+      "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+    ],
+    "suggested_fix": "Remove '30', or support it with evidence. Also drop or verify indexing, sharding and WebSockets, or describe WebSockets more generally as real-time communication.",
+    "needs_revision": true,
+    "evaluation_error": null,
+    "ragas_faithfulness": null
+  },
+  "revised_summary_text": "The video walks through core system design concepts, starting with web fundamentals (client-server architecture, IP addresses/DNS, proxies, HTTP and APIs) and moving to scaling application servers and databases (load balancing, replication, caching). It then covers distributed-systems building blocks (CAP theorem, blob storage, CDNs, real-time communication beyond HTTP's request-response model, microservices) and finishes with message queues, rate limiting, API gateways, and idempotency.",
+  "post_revision_summary_eval": {
+    "item_id": "summary",
+    "item_kind": "summary",
+    "statement": "The video walks through core system design concepts, starting with web fundamentals (client-server architecture, IP addresses/DNS, proxies, HTTP and APIs) and moving to scaling application servers and databases (load balancing, replication, caching). It then covers distributed-systems building blocks (CAP theorem, blob storage, CDNs, real-time communication beyond HTTP's request-response model, microservices) and finishes with message queues, rate limiting, API gateways, and idempotency.",
+    "speaker_hedging": true,
+    "citation_checks": [],
+    "deterministic_citations_valid": true,
+    "citation_supports_statement": true,
+    "grounding_verdict": "partially_supported",
+    "hedging_preserved": true,
+    "assertions": [
+      {
+        "assertion_id": "a1",
+        "assertion_text": "The video starts with web fundamentals: client-server architecture, IP addresses/DNS, proxies, HTTP and APIs.",
+        "status": "partially_supported",
+        "citation_supports_assertion": false,
+        "qualifier_or_number_accurate": false,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "Client-server architecture (E10), IP addresses (E1), and HTTP and APIs (E11, E2) are covered. DNS is only implied (E1) and proxies never appear in the passages.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+          "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe"
+        ]
+      },
+      {
+        "assertion_id": "a2",
+        "assertion_text": "The video moves to scaling application servers and databases, covering load balancing, replication and caching.",
+        "status": "unsupported",
+        "citation_supports_assertion": false,
+        "qualifier_or_number_accurate": false,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "None of the passages discuss load balancing, replication of databases, or caching. E3 only hints at a database storage/update trade-off.",
+        "supporting_passage_ids": []
+      },
+      {
+        "assertion_id": "a3",
+        "assertion_text": "It covers distributed-systems building blocks: CAP theorem, blob storage, CDNs, real-time communication beyond HTTP request-response, and microservices.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "These topics are covered in order: CAP theorem (E3), blob storage (E4), CDNs (E12), real-time communication beyond request-response (E5), and microservices (E13, E6).",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+          "s9Qh9fWeOAk-fa483463205f4d24c544ca31edf3dff4"
+        ]
+      },
+      {
+        "assertion_id": "a4",
+        "assertion_text": "It finishes with message queues, rate limiting, API gateways, and idempotency.",
+        "status": "supported",
+        "citation_supports_assertion": true,
+        "qualifier_or_number_accurate": true,
+        "speaker_attribution_accurate": true,
+        "modality_accurate": true,
+        "rationale": "Message queues (E6, E7), rate limiting (E14), API gateways (E14, E8), and idempotency (E8) appear in sequence.",
+        "supporting_passage_ids": [
+          "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+          "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+        ]
+      }
+    ],
+    "rationale": "Most topics are grounded in the passages, but proxies, DNS details, load balancing, replication and caching are not present in the provided evidence.",
+    "best_supporting_passage_ids": [
+      "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+      "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+    ],
+    "suggested_fix": "Remove or verify proxies, load balancing, replication and caching, or add transcript evidence covering those segments.",
+    "needs_revision": true,
+    "evaluation_error": null,
+    "ragas_faithfulness": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "pilot": "pilot_2",
+  "video_id": "LPZh9BOjkQs",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "frozen_annotation": "outputs/pilot_2_LPZh9BOjkQs_standard/LPZh9BOjkQs.annotation.frozen.json",
+  "reference_ideas_count": 10,
+  "mode": "ab",
+  "detail": "standard",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "generator_reasoning_effort": null,
+  "judge_reasoning_effort": "low",
+  "generator_prompt_version": "2.1",
+  "judge_prompt_version": "2.0",
+  "merge_settings": {
+    "target_duration_seconds": 300.0,
+    "synthesis_input_tokens": 2600,
+    "synthesis_output_tokens": 1800,
+    "max_items_per_section": 5,
+    "section_output_tokens": 1024
+  },
+  "judge_settings": {
+    "max_workers": 3,
+    "max_transient_retries": 1,
+    "top_k": 3
+  },
+  "langgraph_db": "data/cache/langgraph_checkpoints_pilot2_LPZh9BOjkQs.sqlite",
+  "langgraph_thread_id": "LPZh9BOjkQs:5c29662d85a1",
+  "last_completed_stage": "error",
+  "interrupted_stage": "live_llm_call",
+  "incomplete": true,
+  "arms": {
+    "baseline_a": {
+      "note_json": "outputs/pilot_2_LPZh9BOjkQs_standard/LPZh9BOjkQs.baseline_a.json",
+      "markdown": "outputs/pilot_2_LPZh9BOjkQs_standard/LPZh9BOjkQs.baseline_a.md",
+      "eval_json": "outputs/pilot_2_LPZh9BOjkQs_standard/LPZh9BOjkQs.baseline_a.eval.json",
+      "evaluation_incomplete": false,
+      "scored_items_count": 12,
+      "expected_items": 12,
+      "failed_items_count": 0,
+      "passed_gate": false
+    }
+  },
+  "error": "Model 'anthropic/claude-sonnet-5-5' truncated RevisedItemPayload JSON (max_tokens=450): Unterminated string starting at: line 3 column 16 (char 34)"
+}

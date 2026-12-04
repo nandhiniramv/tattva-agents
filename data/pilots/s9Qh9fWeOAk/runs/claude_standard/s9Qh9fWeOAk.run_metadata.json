@@ -1,0 +1,61 @@
+{
+  "pilot": "pilot_3",
+  "video_id": "s9Qh9fWeOAk",
+  "transcript_path": "data/cache/transcripts/s9Qh9fWeOAk.json",
+  "transcript_sha256": "d477c8a77841f60d9ca9b66046aac1d73f7b8cd773b73068002878c58d26fd6f",
+  "annotation_draft": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.annotation.draft.json",
+  "annotation_status": "AI-assisted (pending human review)",
+  "mode": "ab",
+  "detail": "standard",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "generator_reasoning_effort": null,
+  "judge_reasoning_effort": "low",
+  "generator_prompt_version": "2.1",
+  "judge_prompt_version": "2.0",
+  "reviser_max_tokens": 900,
+  "merge_settings": {
+    "target_duration_seconds": 300.0,
+    "synthesis_input_tokens": 2600,
+    "synthesis_output_tokens": 1800,
+    "max_items_per_section": 5,
+    "section_output_tokens": 1024
+  },
+  "judge_settings": {
+    "max_workers": 3,
+    "max_transient_retries": 1,
+    "top_k": 3
+  },
+  "langgraph_db": "data/cache/langgraph_checkpoints_pilot3_s9Qh9fWeOAk.sqlite",
+  "langgraph_thread_id": "s9Qh9fWeOAk:d477c8a77841",
+  "last_completed_stage": "full_rescore_complete",
+  "interrupted_stage": null,
+  "incomplete": false,
+  "arms": {
+    "baseline_a": {
+      "note_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.baseline_a.json",
+      "markdown": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.baseline_a.md",
+      "eval_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.baseline_a.eval.json",
+      "evaluation_incomplete": false,
+      "scored_items_count": 21,
+      "expected_items": 21,
+      "failed_items_count": 0,
+      "passed_gate": false
+    },
+    "pipeline_b": {
+      "note_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.verified.json",
+      "markdown": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.verified.md",
+      "eval_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.verified.eval.json",
+      "ab_report_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.ab_report.json",
+      "evaluation_incomplete": false,
+      "scored_items_count": 21,
+      "expected_items": 21,
+      "failed_items_count": 0,
+      "passed_gate": true,
+      "revision_count": 1,
+      "full_rescore_eval_json": "outputs/pilot_3_s9Qh9fWeOAk_standard/s9Qh9fWeOAk.verified.full_rescore.eval.json",
+      "full_rescore_incomplete": false
+    }
+  },
+  "wall_clock_seconds": 172.66
+}

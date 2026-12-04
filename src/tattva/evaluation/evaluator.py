@@ -7,6 +7,7 @@ the drafting prompt used in Component 3.
 from __future__ import annotations
 
 import re
+import time
 from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 
@@ -234,6 +235,7 @@ class NotesEvaluator:
         ragas_scorer: RagasScorerFn | None = None,
         max_workers: int = 3,
         max_transient_retries: int = 1,
+        retry_backoff_seconds: float = 5.0,
     ):
         if max_workers < 1:
             raise ValueError("max_workers must be at least 1")
@@ -245,6 +247,8 @@ class NotesEvaluator:
         self.ragas_scorer = ragas_scorer
         self.max_workers = max_workers
         self.max_transient_retries = max_transient_retries
+        # Exponential backoff between transient judge retries (e.g. 429 rate limits).
+        self.retry_backoff_seconds = max(0.0, retry_backoff_seconds)
 
     @traceable(name="evaluation.evaluate", run_type="chain")
     def evaluate(
@@ -471,6 +475,8 @@ class NotesEvaluator:
                 last_exc = exc
                 if attempt < self.max_transient_retries:
                     retries_used += 1
+                    if self.retry_backoff_seconds:
+                        time.sleep(self.retry_backoff_seconds * (2**attempt))
                     continue
                 break
             except (ValidationError, ValueError) as exc:

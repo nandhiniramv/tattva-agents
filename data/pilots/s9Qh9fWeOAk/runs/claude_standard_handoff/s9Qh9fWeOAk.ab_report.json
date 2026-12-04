@@ -1,0 +1,28 @@
+{
+  "video_id": "s9Qh9fWeOAk",
+  "title": "System Design was HARD until I Learned these 30 Concepts",
+  "transcript_sha256": "d477c8a77841f60d9ca9b66046aac1d73f7b8cd773b73068002878c58d26fd6f",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.8571,
+  "verified_groundedness": 0.9524,
+  "groundedness_delta": 0.0953,
+  "baseline_attribution": 0.8235,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.1765,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "idea-10",
+    "idea-12",
+    "idea-5",
+    "idea-8"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-04T06:37:36.404956Z"
+}

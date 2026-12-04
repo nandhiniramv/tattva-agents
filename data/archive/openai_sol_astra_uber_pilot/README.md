@@ -1,8 +1,10 @@
-# Uber Pilot (`MDUYSMJmi8A`) — Archived Evaluation Artifacts
+# Archived: Uber pilot (`MDUYSMJmi8A`) on `openai/gpt-6.2-sol` + `gpt-6.2-astra`
+
+> **Archived.** These runs used the OpenAI pair until the project hit its spend limit (`429`) mid-run in `v6`. Tattva then switched to `anthropic/claude-sonnet-5-5` (generator) + `anthropic/claude-opus-5-5` (judge); current pilot results live in [`data/pilots/`](../../pilots/).
 
 **Scope:** Single-video pilot ([*Uber’s AI infra, from the inside*](https://www.youtube.com/watch?v=MDUYSMJmi8A), `MDUYSMJmi8A`). Kept **separate from the 10-video benchmark** under [`data/benchmarks/`](../../benchmarks/).
 
-- [`annotation.json`](annotation.json) — 9 fixed, source-annotated reference key ideas (`VideoAnnotation` JSON) for `tattva-coverage score`.
+- [`annotation.json`](../../pilots/MDUYSMJmi8A/annotation.json) — 9 fixed, source-annotated reference key ideas (`VideoAnnotation` JSON) for `tattva-coverage score`.
 - [`manifest.json`](manifest.json) — Machine-readable index of all 6 pilot runs, configurations, status (`completed` vs. `incomplete`), present artifacts, and missing legacy files.
 
 ## Pilot Runs

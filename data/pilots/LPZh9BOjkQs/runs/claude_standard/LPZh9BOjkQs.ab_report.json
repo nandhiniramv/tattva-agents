@@ -1,0 +1,25 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.9167,
+  "verified_groundedness": 0.9167,
+  "groundedness_delta": 0.0,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "idea-5"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-04T05:27:03.617273Z"
+}

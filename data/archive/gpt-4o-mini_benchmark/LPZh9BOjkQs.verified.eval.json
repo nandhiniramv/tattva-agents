@@ -1,0 +1,314 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Function of Large Language Models: Large language models predict the next word in a text by assigning probabilities to all possible next words.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the function of large language models as described in the transcript, specifically that they predict the next word by assigning probabilities to all possible next words, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-b568917f71aa9948e0638651c8f7e0d5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Parameters in Language Models: The behavior of a language model is determined by many parameters or weights that are adjusted during training.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the behavior of a language model is determined by many parameters or weights, as mentioned in the passage: 'the way that a language model behaves is entirely determined by these many different continuous values, usually called parameters or weights.'",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-37febf52e484144e0ba10fd917fa4e15"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Reinforcement Learning: Chatbots undergo reinforcement learning with human feedback to improve their predictions based on user preferences.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that chatbots undergo reinforcement learning with human feedback to improve predictions based on user preferences, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-3ff45a3ed1457907790edb9794fed31a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Transformers Process Text in Parallel: Transformers do not read text sequentially but instead soak it all in at once, in parallel.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the transcript, which states that transformers do not read text sequentially but instead soak it all in at once, in parallel, as mentioned in passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-0a6a75952fdd38ddc048bf794279335f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Training a model like GPT-3 would take a human over 2600 years of non-stop reading.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the transcript, which states that it would take over 2600 years for a human to read the amount of text used to train GPT-3 if they read non-stop 24-7.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-98cc7776b950576551f4877d207e6f09"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Training the largest language models involves over 100 million years of computational operations.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that training the largest language models takes well over 100 million years of computational operations, as stated in passage E0. The speaker uses hedging language by asking how long it might take, indicating uncertainty.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-fe97aa95d486c9c5a45cb72aac3a9a9f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The attention operation allows lists of numbers to refine their meanings based on surrounding context.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation of the attention operation, which allows lists of numbers to refine their meanings based on surrounding context, as stated in passage E0. The hedging is preserved as the statement does not assert absolute certainty.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Transformers typically include a feed-forward neural network to enhance their capacity for storing language patterns.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that transformers typically include a feed-forward neural network, which enhances their capacity to store language patterns, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-18d1622b2fbead0ab52c5692c02732cb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The model's predictions are probabilities for every possible next word based on enriched contextual information.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the model's predictions are probabilities for every possible next word based on enriched contextual information, as stated in passage E0. The speaker uses hedging language when discussing the emergent behavior of the model's predictions.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-caf49b2bb81b843f47198c973da095fa"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "The specific behavior of the model's predictions is an emergent phenomenon influenced by the tuning of its parameters during training.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea that the specific behavior of the model's predictions is an emergent phenomenon influenced by the tuning of its parameters during training, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "LPZh9BOjkQs-16ef4a50fed9bb71b7a84857fb1304b2"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 10,
+  "supported_count": 10,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 10,
+  "valid_citations_count": 10,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "evaluated_at": "2026-12-02T08:33:00.937319Z"
+}

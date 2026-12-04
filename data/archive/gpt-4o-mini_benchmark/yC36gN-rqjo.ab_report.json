@@ -1,0 +1,23 @@
+{
+  "video_id": "yC36gN-rqjo",
+  "title": "Agentic AI using LangGraph | New Playlist | LangGraph Tutorial",
+  "transcript_sha256": "42acf3ff3f2d92c37584188e69f9a119ab05720f01e628fda83ecf98f73b6fcf",
+  "generator_model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "baseline_groundedness": 1.0,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.0,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": true,
+  "verified_passed_gate": true,
+  "revision_count": 0,
+  "fixed_item_ids": [],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-02T11:50:36.429439Z"
+}

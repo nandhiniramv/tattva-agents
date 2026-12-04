@@ -10,7 +10,9 @@ Enforces the design's strict one-retry limit:
 from __future__ import annotations
 
 import os
+import re
 import sqlite3
+import uuid
 from pathlib import Path
 from typing import Any, Literal
 
@@ -32,6 +34,43 @@ from tattva.publishing.gdrive import DrivePublishResult, GoogleDrivePublisher
 from tattva.publishing.markdown import MarkdownPublisher
 
 DEFAULT_LANGGRAPH_DB = "data/cache/langgraph_checkpoints.sqlite"
+
+
+def new_run_id() -> str:
+    """Return a short unique run ID used to isolate LangGraph threads per run."""
+    return uuid.uuid4().hex[:12]
+
+
+def build_thread_id(
+    *,
+    video_id: str,
+    transcript_sha256: str,
+    detail: str,
+    generator_model: str,
+    judge_model: str,
+    run_id: str,
+) -> str:
+    """Build a LangGraph thread ID that is unique per run.
+
+    ``revision_count`` and ``audit_log`` use additive reducers, so reusing a thread
+    across runs (a retry, or concise after standard) would carry the previous run's
+    revision count and stale evaluation forward and skip revision. Including the
+    run ID guarantees every ``tattva-run`` starts from empty state.
+    """
+
+    def _slug(value: str) -> str:
+        return re.sub(r"[^A-Za-z0-9._-]+", "-", value)
+
+    return ":".join(
+        [
+            video_id,
+            transcript_sha256[:12],
+            detail,
+            _slug(generator_model),
+            _slug(judge_model),
+            run_id,
+        ]
+    )
 
 
 def create_sqlite_checkpointer(
@@ -307,6 +346,7 @@ class TattvaPipeline:
         *,
         initial_draft: StructuredNote | None = None,
         thread_id: str | None = None,
+        run_id: str | None = None,
     ) -> TattvaState:
         """Full LangGraph Pipeline B with bounded 1-retry revision and flagging."""
         resolved_passages = (
@@ -323,7 +363,16 @@ class TattvaPipeline:
             transcript=transcript,
             passages=resolved_passages,
         )
+        resolved_thread = thread_id or build_thread_id(
+            video_id=transcript.video_id,
+            transcript_sha256=transcript.content_sha256,
+            detail=str(getattr(self.generator, "default_detail", "standard")),
+            generator_model=self.generator.llm_client.model,
+            judge_model=self.evaluator.llm_client.model,
+            run_id=run_id or new_run_id(),
+        )
         initial_state: TattvaState = {
+            "thread_id": resolved_thread,
             "video_id": transcript.video_id,
             "transcript_sha256": transcript.content_sha256,
             "duration_seconds": transcript.duration_seconds,
@@ -333,11 +382,6 @@ class TattvaPipeline:
         if initial_draft is not None:
             initial_state["draft"] = initial_draft
 
-        resolved_thread = (
-            thread_id
-            if thread_id is not None
-            else f"{transcript.video_id}:{transcript.content_sha256[:12]}"
-        )
         config = build_run_config(
             video_id=transcript.video_id,
             pipeline_mode="pipeline_b",

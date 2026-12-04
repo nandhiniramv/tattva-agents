@@ -2,7 +2,7 @@
 
 from tattva.indexing.chroma import ChromaPassageStore
 from tattva.indexing.models import Passage, PassageMatch
-from tattva.indexing.passages import PassageIndexer, normalize_text
+from tattva.indexing.passages import PassageIndexer, normalize_text, passages_match
 
 __all__ = [
     "ChromaPassageStore",
@@ -10,4 +10,5 @@ __all__ = [
     "PassageIndexer",
     "PassageMatch",
     "normalize_text",
+    "passages_match",
 ]

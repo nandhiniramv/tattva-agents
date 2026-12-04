@@ -1,0 +1,23 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "transcript_sha256": "5c29662d85a1605898784bd76b5ccd8abce220af3ea979c15259ee14185b1907",
+  "generator_model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "baseline_groundedness": 1.0,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.0,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": true,
+  "verified_passed_gate": true,
+  "revision_count": 0,
+  "fixed_item_ids": [],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-02T08:33:00.939316Z"
+}

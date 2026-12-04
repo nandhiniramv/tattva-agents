@@ -1,0 +1,74 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 9,
+  "captured_count": 7,
+  "key_idea_coverage": 0.7778,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "plat-1",
+      "golden_idea": "Uber's earlier developer and service infrastructure laid the groundwork for AI agents.",
+      "captured": true,
+      "matched_item_id": "summary",
+      "rationale": "The summary states that Uber's long-running developer platform investments underpin its AI infrastructure and that its agent tooling was built on existing systems, which matches the gold idea; claim-5 adds support with the reuse of Dev Pods for Minions."
+    },
+    {
+      "golden_id": "aiguard-2",
+      "golden_idea": "AI Guard middleware on Model Gateway checks requests/responses for sensitive content.",
+      "captured": true,
+      "matched_item_id": "claim-1",
+      "rationale": "Claim-1 states that AI Guard security models run on every request and response passing through the Model Gateway, which is the core of the gold idea."
+    },
+    {
+      "golden_id": "tiers-3",
+      "golden_idea": "Model Gateway tracks caller attribution and enforces project/user token spend tiers.",
+      "captured": true,
+      "matched_item_id": "claim-1",
+      "rationale": "Claim-1 states that the gateway tracks attribution, audit and billing and applies spend tiers, which matches the gold idea of caller attribution and token spend tiers."
+    },
+    {
+      "golden_id": "harness-4",
+      "golden_idea": "Shared skill marketplace updates configuration across agent harnesses automatically.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 describes a central cross-harness skills monorepo where skills are updated in one place and the marketplace is auto-installed for everyone, matching the gold idea of a shared skill marketplace that automatically updates configuration across agent harnesses."
+    },
+    {
+      "golden_id": "minion-5",
+      "golden_idea": "Around 15% of production PRs went through Minion at the time, including Slack-to-PR.",
+      "captured": true,
+      "matched_item_id": "claim-3",
+      "rationale": "Claim-3 states that around 15% of production PRs go through Minion V2, including work initiated from Slack, which matches the gold idea."
+    },
+    {
+      "golden_id": "review-6",
+      "golden_idea": "Engineers must review every merge today; auto-landing low-risk PRs is only proposed.",
+      "captured": true,
+      "matched_item_id": "idea-11",
+      "rationale": "idea-11 says an engineer still reviews every PR and that auto-landing low-risk PRs is only a possibility pending confidence, which matches the gold idea."
+    },
+    {
+      "golden_id": "testing-7",
+      "golden_idea": "Slate routes test accounts, Match Guard checks live-request combos, Capri replays events.",
+      "captured": true,
+      "matched_item_id": "idea-9",
+      "rationale": "Idea-8 covers Slate routing test-account traffic, and idea-9 covers Capri capture/replay plus match guard validating production-derived request combinations, together conveying the gold idea."
+    },
+    {
+      "golden_id": "delivery-8",
+      "golden_idea": "AI groups related work and fills missing tags to measure end-to-end feature delivery.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Idea-14 mentions measuring feature velocity, but no note item says AI groups related work or fills in missing tags to measure end-to-end feature delivery."
+    },
+    {
+      "golden_id": "support-9",
+      "golden_idea": "Policy conversion cut from weeks to days; synthetic evals aid verification.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "No note item mentions cutting policy conversion time from weeks to days or synthetic evals aiding verification."
+    }
+  ]
+}

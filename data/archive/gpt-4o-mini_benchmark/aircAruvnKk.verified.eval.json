@@ -1,0 +1,411 @@
+{
+  "video_id": "aircAruvnKk",
+  "transcript_sha256": "fe2eb2e176ee65ab5b8ef02ec598cb47e97b2350931c430e44e4deef88aa0af9",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Recognition of Digits: Neural networks can recognize different representations of the same digit despite variations in pixel values.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker discusses how the brain can recognize different representations of the same digit despite variations in pixel values, stating that different images can still be recognized as the same digit. This aligns with the statement about neural networks recognizing different representations of digits.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Structure of Neural Networks: Neural networks consist of input, hidden, and output layers, where activations influence subsequent layers.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-b75382410b99bc2a9db534e3b6bb2785",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's description of neural networks, specifically that activations in one layer influence the next layer, as mentioned in passage E0. The speaker also uses hedging language regarding the structure of neural networks, which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-b75382410b99bc2a9db534e3b6bb2785"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Layered Structure of Neural Networks: Each layer's activations in a neural network influence the outputs of the next layer.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea that activations from one layer influence the next, as indicated in passage E0 where it describes how activations in one layer cause specific patterns in the subsequent layers.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Weights in Neural Networks: Weights can be visualized as a grid, with positive and negative weights represented by different colors.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's description of weights being visualized as a grid with positive weights in green and negative weights in red, as mentioned in passage E0. The speaker uses hedging language when referring to the visualization as 'helpful to think of these weights' which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-390480b7e8317475a2d0818fae0b253f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Role of Bias: A bias determines the threshold at which a neuron activates based on the weighted sum.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the explanation that a bias determines how high the weighted sum needs to be for a neuron to activate, as mentioned in passage E0. The speaker uses hedging language like 'maybe' and 'want' which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Matrix Representation in Neural Networks: Weights can be organized as a matrix, with rows representing connections between layers.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that weights can be organized as a matrix, with each row corresponding to connections between layers, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-161d8b26782739951d9e248a8587766b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Activation Functions: The sigmoid function squashes inputs into a range between 0 and 1, though ReLU is often preferred in modern networks.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-495c5796769c99f199094ff8c750f400",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the sigmoid function squashes inputs into a range between 0 and 1, as mentioned in passage E0. It also correctly notes that ReLU is often preferred in modern networks, which is supported by the discussion in both E0 and E1.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-495c5796769c99f199094ff8c750f400"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Neural networks are inspired by the brain and consist of neurons that hold numbers representing pixel values.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that neural networks are inspired by the brain and consist of neurons that hold numbers representing pixel values, as mentioned in passage E0. The speaker uses hedging language when discussing the limitations and hopes for neural networks.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "A simple neural network for recognizing handwritten digits consists of 784 input neurons.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that there are 784 neurons in the input layer of the neural network, each corresponding to a pixel's grayscale value, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The output layer of the neural network has 10 neurons, each representing a digit from 0 to 9.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the output layer has 10 neurons, each representing one of the digits, as stated in passage E1. The speaker's language is definitive regarding the structure of the output layer.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Each neuron in a neural network can be thought of as a function that outputs a number between 0 and 1 based on inputs from the previous layer.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-141adc9d775eecf15704240917217cd0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's description of neurons as functions that output numbers between 0 and 1 based on inputs from the previous layer, as stated in passage E0. The hedging is preserved as the speaker discusses the concept in a general sense.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-141adc9d775eecf15704240917217cd0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "A neural network discussed has almost exactly 13,000 total weights and biases.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement is directly supported by passage E0, which states that the network has 'almost exactly 13,000 total weights and biases.'",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "ReLU, or rectified linear unit, is easier to train than the sigmoid function and is commonly used in deep neural networks.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-989ba83241f582dbf30486ff6cccab39",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that ReLU is considered easier to train than the sigmoid function, as indicated in the passages where it mentions that 'ReLU seems to be much easier to train' and that 'using sigmoids didn't help training or it was very difficult to train'.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-989ba83241f582dbf30486ff6cccab39"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 13,
+  "supported_count": 13,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 14,
+  "valid_citations_count": 14,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "evaluated_at": "2026-12-02T08:37:55.850871Z"
+}

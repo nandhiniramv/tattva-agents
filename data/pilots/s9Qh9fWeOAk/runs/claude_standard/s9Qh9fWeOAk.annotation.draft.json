@@ -1,0 +1,120 @@
+{
+  "video_id": "s9Qh9fWeOAk",
+  "title": "System Design was HARD until I Learned these 30 Concepts",
+  "channel": "Ashish Pratap Singh",
+  "canonical_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk",
+  "duration_seconds": 1244.88,
+  "annotators": [
+    "AI-assisted (pending human review)"
+  ],
+  "key_ideas": [
+    {
+      "id": "ki_1",
+      "idea": "Client-server architecture separates request-sending clients from backend servers that process requests and return responses.",
+      "start_seconds": 34.0,
+      "end_seconds": 68.3,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=34s"
+    },
+    {
+      "id": "ki_2",
+      "idea": "DNS resolves human-readable domain names to IP addresses, while proxies hide client identity and reverse proxies intercept client requests to forward them to backend servers.",
+      "start_seconds": 99.5,
+      "end_seconds": 168.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=99s"
+    },
+    {
+      "id": "ki_3",
+      "idea": "HTTPS encrypts HTTP traffic with SSL/TLS, and APIs commonly choose between stateless REST endpoints and GraphQL queries that fetch exact fields in a single request.",
+      "start_seconds": 200.1,
+      "end_seconds": 367.5,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=200s"
+    },
+    {
+      "id": "ki_4",
+      "idea": "SQL databases enforce strict predefined schemas and ACID properties for strong consistency, whereas NoSQL databases offer flexible schemas across key-value, document, graph, and wide-column models for high scalability.",
+      "start_seconds": 398.1,
+      "end_seconds": 497.4,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=398s"
+    },
+    {
+      "id": "ki_5",
+      "idea": "Vertical scaling hits hardware limits and single-point-of-failure risks, so systems scale horizontally across multiple servers using load balancers with algorithms such as round robin, least connections, and IP hashing.",
+      "start_seconds": 495.7,
+      "end_seconds": 562.6,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=495s"
+    },
+    {
+      "id": "ki_6",
+      "idea": "Database scaling combines indexing (faster reads, slower writes), replication (primary for writes, replicas for reads and failover), horizontal sharding by a sharding key, and vertical partitioning by columns.",
+      "start_seconds": 593.6,
+      "end_seconds": 763.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=593s"
+    },
+    {
+      "id": "ki_7",
+      "idea": "In-memory caching with the cache-aside pattern and TTL reduces database load while preventing stale data, and denormalization trades storage and write complexity to avoid expensive joins.",
+      "start_seconds": 762.6,
+      "end_seconds": 861.5,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=762s"
+    },
+    {
+      "id": "ki_8",
+      "idea": "The CAP theorem requires distributed systems to choose between consistency (CP) and availability (AP) during network partitions, while blob storage and CDNs serve static media from the closest edge server.",
+      "start_seconds": 859.5,
+      "end_seconds": 960.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=859s"
+    },
+    {
+      "id": "ki_9",
+      "idea": "WebSockets maintain persistent two-way connections for real-time updates without HTTP polling, and webhooks deliver event-driven server-to-server HTTP POST notifications.",
+      "start_seconds": 991.5,
+      "end_seconds": 1093.1,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=991s"
+    },
+    {
+      "id": "ki_10",
+      "idea": "Microservices use message queues for asynchronous producer-consumer decoupling, API gateways as a single entry point for routing and auth, rate limiting to control traffic, and idempotency keys to prevent duplicate retries.",
+      "start_seconds": 1091.1,
+      "end_seconds": 1225.5,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1091s"
+    }
+  ],
+  "claims": [
+    {
+      "id": "cl_1",
+      "claim": "GraphQL was introduced in 2015 by Facebook to let clients request exact fields in a single query, though it is harder to cache than REST.",
+      "start_seconds": 267.0,
+      "end_seconds": 367.5,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=267s"
+    },
+    {
+      "id": "cl_2",
+      "claim": "In database replication, a single primary database handles writes while read replicas handle read traffic and provide failover.",
+      "start_seconds": 593.6,
+      "end_seconds": 763.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=593s"
+    },
+    {
+      "id": "cl_3",
+      "claim": "Horizontal partitioning (sharding) splits database rows across servers using a sharding key such as user ID, whereas vertical partitioning splits tables by columns.",
+      "start_seconds": 593.6,
+      "end_seconds": 763.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=593s"
+    },
+    {
+      "id": "cl_4",
+      "claim": "Amazon S3 is cited as an example of blob storage used alongside a CDN to deliver static and media content from the closest edge server.",
+      "start_seconds": 859.5,
+      "end_seconds": 960.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=859s"
+    },
+    {
+      "id": "cl_5",
+      "claim": "Rate limiting algorithms mentioned include fixed window, sliding window, and token bucket, while idempotency uses a unique request ID to prevent duplicate processing on retries.",
+      "start_seconds": 1091.1,
+      "end_seconds": 1225.5,
+      "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1091s"
+    }
+  ],
+  "notes": "AI-assisted draft generated from the normalized s9Qh9fWeOAk transcript prior to note generation; pending human review before coverage scoring."
+}

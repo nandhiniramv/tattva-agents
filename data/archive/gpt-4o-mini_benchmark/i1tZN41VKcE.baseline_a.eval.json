@@ -1,0 +1,446 @@
+{
+  "video_id": "i1tZN41VKcE",
+  "transcript_sha256": "c12a635f517c200a850e8e422a5652d3483e43f8d9801614d4b8d3b180d7f897",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Agentic AI Motivation: Uber's push into agentic AI aims to enhance productivity and impact.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-2a4b81e035f52c9c677fb25dd5a18ba7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement captures the essence of Uber's motivation for agentic AI, which is to enhance productivity and impact, as indicated by the speaker's mention of AI enabling people to become 'superhumans' in terms of productivity. However, the specific phrase 'Uber's push into agentic AI' is not directly quoted in the passages, leading to a slight distortion.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-9d0a1d1946cead420aa460d557a3df44",
+        "i1tZN41VKcE-a16f7315740480e22be135ccaf784e60"
+      ],
+      "suggested_fix": "Revise to clarify that Uber's motivation for agentic AI is to enhance productivity and impact, but avoid implying that this is the only aim or that it is explicitly termed as 'Uber's push into agentic AI.'",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Generative AI Integration: Uber seeks to integrate generative AI into all tasks to augment human productivity.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's intent to integrate generative AI into all tasks at Uber to augment human productivity, as stated in passage E0. The hedging is preserved as the speaker emphasizes the importance of not automating all human roles.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-a3f979a03f582376046b072853932951"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Peer Programming Shift: Uber is transitioning to peer programming, utilizing tools like GitHub Copilot.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-ca186895579168ce326c31c2a63ffbe2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement about Uber transitioning to peer programming is supported, but the mention of utilizing tools like GitHub Copilot is not explicitly confirmed in the cited passage. The speaker hedges by referencing the past and the novelty of GitHub Copilot, indicating uncertainty about its current role.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-ca186895579168ce326c31c2a63ffbe2"
+      ],
+      "suggested_fix": "Clarify that while Uber is transitioning to peer programming, the specific use of GitHub Copilot as a tool is not explicitly confirmed in the evidence.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Engineering Enablement: Uber emphasizes enabling engineers through experimentation and a learning culture.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-c577b7dd7f40ba289ee66f6b9215e438",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the emphasis on enabling engineers through experimentation and a learning culture as mentioned in the transcript, particularly in passage E0 where it discusses enabling engineers to experiment and fostering a learning culture.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-c577b7dd7f40ba289ee66f6b9215e438"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Background Agents in Engineering Workflows: Engineers are increasingly using multiple background agents to enhance productivity.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-478d60375da63a007787fb43c805e2db",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's mention of engineers using multiple background agents to enhance productivity, as indicated in passage E0 where the speaker discusses engineers running several agents at once to improve their workflow. The hedging language 'might as well' and 'I think' is preserved in the context of the statement.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-478d60375da63a007787fb43c805e2db"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Improving Comment Quality: Uber has implemented a system to minimize low-value comments during code reviews.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-972de39be9b46d98e103b3901dc41a04",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement captures the essence of improving comment quality through a system aimed at minimizing low-value comments, as indicated in passages E0 and E1. However, the phrase 'has implemented' suggests certainty that is not fully supported by the hedged language used by the speaker.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f",
+        "i1tZN41VKcE-972de39be9b46d98e103b3901dc41a04"
+      ],
+      "suggested_fix": "Change 'Uber has implemented' to 'Uber might have implemented' to preserve hedging.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Shepherd Platform Development: The Shepherd platform was built to manage migration processes effectively.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-f299053657962275730993ee499fdc47",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the Shepherd platform was built to manage migration processes effectively, as indicated by the speaker discussing the need to track PRs and notify developers during migration processes.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-f299053657962275730993ee499fdc47"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Cost Management in Development: High GPU and memory costs necessitate responsible token usage and model selection.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's discussion about high GPU and memory costs necessitating responsible token usage and model selection, as stated in passage E0. The speaker uses hedging language when discussing the necessity of these practices.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "AI has been part of Uber's fares and matching platforms for years, distinguishing it from competitors.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-a16f7315740480e22be135ccaf784e60",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that AI has been part of Uber's fares and matching platforms for years and distinguishes it from competitors, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-a16f7315740480e22be135ccaf784e60"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "70% of the workflows pushed into the agentic system by developers were toil tasks.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that 70% of the workflows pushed into the agentic system by developers were toil tasks, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Minion is Uber's formal background agent platform built on existing infrastructure.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that Minion is described as Uber's formal background agent platform built on existing infrastructure, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Developers are spending more time on planning and code review due to an increase in generated code.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-fa6e2cef8d2b80fa9952396cded266ec",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that developers are spending more time in planning and code review due to an increase in generated code, as stated in passage E0. The use of 'probably' indicates hedging, which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-fa6e2cef8d2b80fa9952396cded266ec"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The cost of AI technology at Uber has increased significantly, rising at least 6x since 2024.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that costs have increased at least 6x since 2024, as stated in passage E0. The speaker also uses hedging language by saying 'at least', which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Uber continuously evaluates and adjusts its infrastructure to optimize costs as new technologies are introduced.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's assertion that Uber continuously evaluates and adjusts its infrastructure to optimize costs, especially as new technologies are introduced, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 11,
+  "partially_supported_count": 3,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 15,
+  "valid_citations_count": 15,
+  "groundedness": 0.7857,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-1",
+    "idea-3",
+    "idea-6"
+  ],
+  "evaluated_at": "2026-12-02T08:55:33.885768Z"
+}

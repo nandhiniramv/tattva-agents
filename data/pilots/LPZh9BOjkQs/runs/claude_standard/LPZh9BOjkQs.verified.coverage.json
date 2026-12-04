@@ -1,0 +1,81 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 8,
+  "key_idea_coverage": 0.8,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "A chatbot generates a reply by repeatedly predicting the next word and extending the conversation with the generated text.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "Idea-1 states that a chatbot repeatedly uses next-word predictions to complete a growing dialogue, which matches the gold idea of iteratively predicting and extending the conversation."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Pretraining tunes model weights using large amounts of text. Changing the weights changes the probabilities assigned to possible next words.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 describes training on text examples that adjusts parameters so the true next word becomes more likely, which conveys that tuning weights changes next-word probabilities, even without the explicit 'large amounts of text' framing."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "Training compares the predicted next word with the actual word in an example. Backpropagation guides weight updates that make the actual word more likely.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "idea-2 describes the model predicting the last word of a training example and backpropagation adjusting parameters to make the true word more likely, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "The video distinguishes next-word pretraining from reinforcement learning with human feedback, which steers chatbot responses toward outputs users prefer.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 separates RLHF from next-word pre-training, noting that autocompleting internet text differs from being a good assistant and that human feedback adjusts the parameters toward better responses."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "GPUs make large-scale pretraining practical by performing many operations in parallel.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "The note covers the enormous computational scale of training and the parallel processing in transformers, but it never says that GPUs make large-scale pretraining practical by running many operations in parallel."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "Attention lets numerical representations of words exchange information and refine their meanings using surrounding context.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 states that attention lets the lists of numbers representing words talk to one another and refine their meanings based on context, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Researchers design the model architecture, while specific behavior emerges from learned weights, making individual predictions difficult to explain.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "Idea-6 states that researchers design the framework while specific behavior emerges from tuned parameters, making particular predictions hard to explain, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Randomly sampling next words can produce different replies to the same prompt even when the model itself is deterministic.",
+      "captured": true,
+      "matched_item_id": "claim-1",
+      "rationale": "Claim-1 states that letting the model sometimes pick less likely words means the same prompt yields different answers even though the model is deterministic, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Transformers can process input positions in parallel and represent words as numerical vectors.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "idea-4 states that transformers process all the text at once in parallel, and claim-4 covers representing words as lists of numbers, so together the note captures the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Typical transformers repeatedly apply attention and feed-forward operations. The final vector at the last input position is used to predict the next word.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "claim-5 covers the repeated attention and feed-forward operations, but no item says the final vector at the last position is used to predict the next word, so only half of the idea is present."
+    }
+  ]
+}

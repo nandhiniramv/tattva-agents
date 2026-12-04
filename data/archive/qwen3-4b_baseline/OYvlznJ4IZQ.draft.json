@@ -1,0 +1,565 @@
+{
+  "schema_version": "1.0",
+  "video_id": "OYvlznJ4IZQ",
+  "title": "20 AI Concepts Explained in 40 Minutes",
+  "channel": "Gaurav Sen",
+  "source_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ",
+  "transcript_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af",
+  "summary": "This 40-minute video explains core AI concepts in large language models, from foundational processes like tokenization and attention to advanced techniques such as retrieval-augmented generation and multimodal capabilities. It covers how models learn through self-supervised training, evolve via reinforcement learning with human feedback, and are optimized for efficient deployment using distillation and quantization.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Tokenization and Contextual Vectorization",
+      "summary": "Large language models break input text into tokens and map them into an n-dimensional space where semantically similar words are clustered together, enabling contextual meaning derivation.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-1adbc480f591c123b79dc7245e1821aa",
+          "start_seconds": 77.0,
+          "end_seconds": 127.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=77s",
+          "quote": "For example, if all that glitters is passed into a large language model, the first thing it's going to do is break this into discrete"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+          "start_seconds": 155.0,
+          "end_seconds": 210.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=155s",
+          "quote": "If the large language model can map a two dimensional or a n dimensional space."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1c405159c228ccb31ee2d7cf1e13c1d2",
+          "start_seconds": 191.0,
+          "end_seconds": 255.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=191s",
+          "quote": "The end result of this is that large language models know the inherent meaning of all the words that are in the English vocabulary, and"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Attention Mechanism for Contextual Meaning",
+      "summary": "Large language models use attention to adjust word vectors based on surrounding context, resolving ambiguities and enabling nuanced understanding of linguistic relationships.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-119c86756082caecfdea97d3a3c5785f",
+          "start_seconds": 232.0,
+          "end_seconds": 294.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=232s",
+          "quote": "Okay, so now you have large language models which can tokenize input text, convert them into vectors."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5",
+          "start_seconds": 367.0,
+          "end_seconds": 414.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=367s",
+          "quote": "If you perform the attention mechanism of these two vectors, then it's going to push the vector of apple to banana, chiku and guava."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1",
+          "start_seconds": 735.0,
+          "end_seconds": 793.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=735s",
+          "quote": "Being run through an attention block, which is then forwarded to a neural network, a feedforward neural network, and then you have a bunch"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-06b413d605db99adb0a98cf41628d064",
+          "start_seconds": 776.0,
+          "end_seconds": 836.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=776s",
+          "quote": "And then you have another feedforward neural network and so on."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Self-Supervised Training and Prediction Tasks",
+      "summary": "Large language models are trained via self-supervised learning by predicting missing parts of text, with multiple prediction tasks (e.g., after 'two' or 'Brutus') leading to targeted weight updates.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "start_seconds": 435.0,
+          "end_seconds": 505.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=435s",
+          "quote": "Self-supervised learning means that instead of telling the model exactly what it needs to do, the structure of the input data is such that"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-36a20886b24d44623d591ff9c1067b27",
+          "start_seconds": 497.0,
+          "end_seconds": 557.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=497s",
+          "quote": "Yes, most of you guessed one because we went in the sequence five, four, three, two, one."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+          "start_seconds": 537.0,
+          "end_seconds": 601.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=537s",
+          "quote": "Now, the standard way to train such a model would be called supervised learning, where you would have a human being say that if the input"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+          "start_seconds": 586.0,
+          "end_seconds": 636.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=586s",
+          "quote": "Two Brutus okay, no, humans are involved."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+          "start_seconds": 621.0,
+          "end_seconds": 674.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=621s",
+          "quote": "In the second task you have at two, if the model makes the prediction of Brutus, then you tell the model that this is great."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Retrieval-Augmented Generation and Vector Databases",
+      "summary": "Retrieval augmented generation (RAG) retrieves relevant documents using vector databases to perform semantic similarity searches, allowing AI to generate responses grounded in real-world context.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201",
+          "start_seconds": 1056.0,
+          "end_seconds": 1125.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1056s",
+          "quote": "In fact, the AI space is moving so quickly that people are saying rank or retrieval augmented generation is already dead."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+          "start_seconds": 1112.0,
+          "end_seconds": 1164.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1112s",
+          "quote": "So in real time the server goes fetches the most relevant documents."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-420b82ce967108df87ea7ccf5ee96f2e",
+          "start_seconds": 1147.0,
+          "end_seconds": 1192.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1147s",
+          "quote": "Okay, with all of this, the large language model tends to give very high quality responses."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+          "start_seconds": 1179.0,
+          "end_seconds": 1228.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1179s",
+          "quote": "But I mean it is easier to find relevant documents because you just do a similarity search."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977",
+          "start_seconds": 1208.0,
+          "end_seconds": 1268.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1208s",
+          "quote": "We just mentioned vector database is something which is used to find relevant documents for an incoming query."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-95cff67e826568c50af23a9976c3ea0f",
+          "start_seconds": 1257.0,
+          "end_seconds": 1309.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1257s",
+          "quote": "You could search for all documents where the word upset exists, but maybe you do not have it in your company policy."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-77941cc4c1a0de99c80ec4040797a4dc",
+          "start_seconds": 1286.0,
+          "end_seconds": 1348.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1286s",
+          "quote": "Vectors can encapsulate semantic meaning, which means documents which store similar words are going to be similar or close in distance."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Context Engineering and Agent-Based Systems",
+      "summary": "Context engineering integrates retrieval, prompting, and external data access to enable dynamic, evolving interactions, with agent systems using reinforcement learning to improve responses over time.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-c490414d738a82a6c2719d5520d5da2c",
+          "start_seconds": 1327.0,
+          "end_seconds": 1384.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1327s",
+          "quote": "You're going to find which document is closest to the query and add that to the large language models context."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-ccff4a79ef235f42458a6d1ab521e7c9",
+          "start_seconds": 1376.0,
+          "end_seconds": 1438.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1376s",
+          "quote": "So you can store internal company documents and information in a vector database to get context for a large language model."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bdef01a038c1d002c0315cfb67e693bf",
+          "start_seconds": 1416.0,
+          "end_seconds": 1484.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1416s",
+          "quote": "The client gets to know of this and connects with external MCP servers."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-0fcbcf59acfc916b967a0b15f5df9f33",
+          "start_seconds": 1467.0,
+          "end_seconds": 1518.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1467s",
+          "quote": "Once you have the details, you can forward it to the alum saying that hey, along with the user query and along with whatever system from"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3fffdaf03515ec64f7f37ba1a24c2e96",
+          "start_seconds": 1502.0,
+          "end_seconds": 1557.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1502s",
+          "quote": "You see that the user is no longer just able to get data up."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+          "start_seconds": 1543.0,
+          "end_seconds": 1624.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1543s",
+          "quote": "And using them to add context to a query and using model context protocol to hit external servers."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-41ce1de3e07d3a9be16ef2796188cb89",
+          "start_seconds": 1590.0,
+          "end_seconds": 1662.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1590s",
+          "quote": "The idea is to get context summarization this way when you get a document, you again summarize it first and"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3b92ea45d794f4528285c75d8f408e14",
+          "start_seconds": 1655.0,
+          "end_seconds": 1697.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1655s",
+          "quote": "But context engineering evolves as per the user's declared preferences and also the previous chat history similar to what it was"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-c87377c43b9608d36182f93d349e3a0b",
+          "start_seconds": 1686.0,
+          "end_seconds": 1740.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1686s",
+          "quote": "context engineering evolves as per the user's declared preferences and also the previous chat history similar to what it was earlier, but"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bd62691e27091992dbf7451154e06ff5",
+          "start_seconds": 1721.0,
+          "end_seconds": 1783.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1721s",
+          "quote": "It can also query external systems."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1e31e268ad4d92a2d7609a56a9b69203",
+          "start_seconds": 1771.0,
+          "end_seconds": 1821.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1771s",
+          "quote": "So, for example, if you give a query a user query to the model, the model can generate two responses response one and response two."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-cec53ce002df6d8bbea94c77b53e1d46",
+          "start_seconds": 1803.0,
+          "end_seconds": 1860.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1803s",
+          "quote": "You went from here to here to here."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Token Scoring in Language Models",
+      "summary": "The model assigns negative, positive, and neutral scores to token sequences, creating a vector space where certain paths are discouraged and others are favored.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-04b50b05fd03cdc0187b5df86877fffb",
+          "start_seconds": 1839.0,
+          "end_seconds": 1908.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1839s",
+          "quote": "So what you're doing is you have a space where you have negative scores, positive scores and neutral scores."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+          "start_seconds": 1888.0,
+          "end_seconds": 1928.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1888s",
+          "quote": "So what you're doing is you have a space where you have negative scores, positive scores and neutral scores."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Multimodal AI Capabilities",
+      "summary": "Multimodal models can accept and generate images and videos, enabling tasks like counting apples in images or modifying visuals, with better performance than text-only models.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+          "start_seconds": 2205.0,
+          "end_seconds": 2261.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2205s",
+          "quote": "But what about models which can accept and create images, generate images."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f",
+          "start_seconds": 2243.0,
+          "end_seconds": 2298.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2243s",
+          "quote": "It turns out that their performance is better than models which are just trained on text."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Cost-Effective Model Deployment via Distillation and Quantization",
+      "summary": "Smaller language models trained via distillation and quantization reduce inference costs by up to 75% in memory usage, enabling faster, cheaper deployment in real-time applications.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065",
+          "start_seconds": 2401.0,
+          "end_seconds": 2465.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2401s",
+          "quote": "So in this way, smaller language models are being trained by companies on their specific data, on the proprietary data to come up with"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+          "start_seconds": 2451.0,
+          "end_seconds": 2503.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2451s",
+          "quote": "and it also tries to predict the output."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "start_seconds": 2489.0,
+          "end_seconds": 2548.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2489s",
+          "quote": "So during runtime, during production inference time when you get a query, this is going to be much faster at responding as compared to this"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "start_seconds": 2531.0,
+          "end_seconds": 2581.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2531s",
+          "quote": "Then 75% of your memory is expected to be saved."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Reinforcement learning with human feedback uses +1 or -1 labels to reinforce desirable outputs and penalize undesirable ones, inspired by Pavlov's dog experiments.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25",
+          "start_seconds": 1916.0,
+          "end_seconds": 1967.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1916s",
+          "quote": "Human feedback is telling you whether it is a plus 1 or -1, and the feedback is helping you reinforce good outputs."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "The model optimizes its outputs by moving through a vector space, similar to hill climbing, seeking to maximize positive scores and avoid negative ones.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+          "start_seconds": 1888.0,
+          "end_seconds": 1928.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1888s",
+          "quote": "So what you're doing is you have a space where you have negative scores, positive scores and neutral scores."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Multimodal models can accept and generate images and videos, enabling tasks like counting apples in images or modifying visuals, with better performance than text-only models.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+          "start_seconds": 2205.0,
+          "end_seconds": 2261.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2205s",
+          "quote": "But what about models which can accept and create images, generate images."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f",
+          "start_seconds": 2243.0,
+          "end_seconds": 2298.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2243s",
+          "quote": "It turns out that their performance is better than models which are just trained on text."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Smaller language models trained via distillation and quantization reduce inference costs by up to 75% in memory usage, enabling faster, cheaper deployment in real-time applications.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065",
+          "start_seconds": 2401.0,
+          "end_seconds": 2465.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2401s",
+          "quote": "So in this way, smaller language models are being trained by companies on their specific data, on the proprietary data to come up with"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+          "start_seconds": 2451.0,
+          "end_seconds": 2503.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2451s",
+          "quote": "and it also tries to predict the output."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "start_seconds": 2489.0,
+          "end_seconds": 2548.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2489s",
+          "quote": "So during runtime, during production inference time when you get a query, this is going to be much faster at responding as compared to this"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "start_seconds": 2531.0,
+          "end_seconds": 2581.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=2531s",
+          "quote": "Then 75% of your memory is expected to be saved."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Large language models are trained via self-supervised learning by predicting missing parts of text, with multiple prediction tasks (e.g., after 'two' or 'Brutus') leading to targeted weight updates.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "start_seconds": 435.0,
+          "end_seconds": 505.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=435s",
+          "quote": "Self-supervised learning means that instead of telling the model exactly what it needs to do, the structure of the input data is such that"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-36a20886b24d44623d591ff9c1067b27",
+          "start_seconds": 497.0,
+          "end_seconds": 557.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=497s",
+          "quote": "Yes, most of you guessed one because we went in the sequence five, four, three, two, one."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+          "start_seconds": 537.0,
+          "end_seconds": 601.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=537s",
+          "quote": "Now, the standard way to train such a model would be called supervised learning, where you would have a human being say that if the input"
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+          "start_seconds": 586.0,
+          "end_seconds": 636.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=586s",
+          "quote": "Two Brutus okay, no, humans are involved."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+          "start_seconds": 621.0,
+          "end_seconds": 674.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=621s",
+          "quote": "In the second task you have at two, if the model makes the prediction of Brutus, then you tell the model that this is great."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "Retrieval augmented generation (RAG) retrieves relevant documents using vector databases to perform semantic similarity searches, allowing AI to generate responses grounded in real-world context.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201",
+          "start_seconds": 1056.0,
+          "end_seconds": 1125.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1056s",
+          "quote": "In fact, the AI space is moving so quickly that people are saying rank or retrieval augmented generation is already dead."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+          "start_seconds": 1112.0,
+          "end_seconds": 1164.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1112s",
+          "quote": "So in real time the server goes fetches the most relevant documents."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-420b82ce967108df87ea7ccf5ee96f2e",
+          "start_seconds": 1147.0,
+          "end_seconds": 1192.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1147s",
+          "quote": "Okay, with all of this, the large language model tends to give very high quality responses."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+          "start_seconds": 1179.0,
+          "end_seconds": 1228.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1179s",
+          "quote": "But I mean it is easier to find relevant documents because you just do a similarity search."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977",
+          "start_seconds": 1208.0,
+          "end_seconds": 1268.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1208s",
+          "quote": "We just mentioned vector database is something which is used to find relevant documents for an incoming query."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-95cff67e826568c50af23a9976c3ea0f",
+          "start_seconds": 1257.0,
+          "end_seconds": 1309.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1257s",
+          "quote": "You could search for all documents where the word upset exists, but maybe you do not have it in your company policy."
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-77941cc4c1a0de99c80ec4040797a4dc",
+          "start_seconds": 1286.0,
+          "end_seconds": 1348.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=OYvlznJ4IZQ&t=1286s",
+          "quote": "Vectors can encapsulate semantic meaning, which means documents which store similar words are going to be similar or close in distance."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+  "prompt_version": "2.0",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-01T13:44:13.860797Z"
+}

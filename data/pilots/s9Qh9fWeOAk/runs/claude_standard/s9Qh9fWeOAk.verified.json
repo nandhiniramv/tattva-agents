@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0",
+  "video_id": "s9Qh9fWeOAk",
+  "title": "System Design was HARD until I Learned these 30 Concepts",
+  "channel": "Ashish Pratap Singh",
+  "source_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk",
+  "transcript_sha256": "d477c8a77841f60d9ca9b66046aac1d73f7b8cd773b73068002878c58d26fd6f",
+  "summary": "The video gives a high-level overview of system design concepts, starting with client-server architecture and API styles (REST and GraphQL). It then covers scaling application servers with load balancing and moves on to database scaling, including replication with a primary and read replicas. It also covers blob storage for streaming media and CDNs, which deliver content faster based on user location.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Client-server architecture",
+      "summary": "Most web apps have a client send requests to an always-running server, which processes them and returns a response.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+          "start_seconds": 25.92,
+          "end_seconds": 66.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=25s",
+          "quote": "And on the other side, you have a server, a machine that runs continuously waiting to handle incoming request."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "IP addresses and DNS",
+      "summary": "Clients find servers by IP address, and DNS maps human-friendly domain names to those addresses.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe",
+          "start_seconds": 55.84,
+          "end_seconds": 95.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=55s",
+          "quote": "It needs an address to locate and communicate with it."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-8b3888cb3e6152497e068d5dc680604e",
+          "start_seconds": 86.479,
+          "end_seconds": 125.439,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=86s",
+          "quote": "Instead of relying on hard to remember IP addresses, we use something much more human friendly, domain names."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Proxy vs. reverse proxy",
+      "summary": "A proxy sits in front of the client and hides its IP, while a reverse proxy intercepts client requests and forwards them to backend servers by predefined rules.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930",
+          "start_seconds": 115.84,
+          "end_seconds": 154.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=115s",
+          "quote": "When you request a web page, the proxy forwards your request to the target server, retrieves the response, and sends it back to you."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1",
+          "start_seconds": 144.64,
+          "end_seconds": 185.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=144s",
+          "quote": "It intercepts the client request and forwards them to the back end server based on predefined rules."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "REST and GraphQL APIs",
+      "summary": "REST is stateless, resource-oriented, and uses standard HTTP methods, while GraphQL lets clients fetch exactly the fields they need.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca",
+          "start_seconds": 303.759,
+          "end_seconds": 349.039,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=303s",
+          "quote": "It uses standard HTTP methods like get to retrieve data, post to create new data, put to update existing data, and delete to remove data."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f",
+          "start_seconds": 338.24,
+          "end_seconds": 379.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=338s",
+          "quote": "Unlike REST, GraphQL lets client ask for exactly what they need."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "SQL vs NoSQL",
+      "summary": "SQL offers strict schemas and ACID guarantees for strong consistency, while NoSQL offers scalability and flexible schemas; many applications use both.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed",
+          "start_seconds": 400.319,
+          "end_seconds": 445.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=400s",
+          "quote": "Because of these guarantees, SQL databases are ideal for applications that require strong consistency and structured relationships such as"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-38954e851189052b3879921dc31b6461",
+          "start_seconds": 435.28,
+          "end_seconds": 477.68,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=435s",
+          "quote": "Many modern applications use both SQL and NoSQL together."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Horizontal scaling with load balancers",
+      "summary": "Load is spread across multiple servers, with a load balancer routing requests via round robin, least connections, or IP hashing and redirecting traffic on failure.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-0eb4de86638e0400ac1d9ff7d7009c6c",
+          "start_seconds": 499.36,
+          "end_seconds": 541.519,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=499s",
+          "quote": "A load balancer sits between clients and backend servers acting as a traffic manager that distributes request across multiple servers."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+          "start_seconds": 530.16,
+          "end_seconds": 572.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=530s",
+          "quote": "It is a load balancing algorithm such as roundroin, least connections and IP hashing."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Indexing trade-off",
+      "summary": "Indexes speed reads through lookup tables but slow writes, so only frequently accessed columns should be indexed.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-6453d2947aaa7141ebf3dcdc07bc805f",
+          "start_seconds": 562.56,
+          "end_seconds": 601.68,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=562s",
+          "quote": "Indexes are typically created on columns that are frequently queried such"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-ca971f097bd69425f49d8b8cd5b558a5",
+          "start_seconds": 591.76,
+          "end_seconds": 634.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=591s",
+          "quote": "While indexes speed up reads, they slow down rights since the index needs to be updated whenever data changes."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Replication, sharding, and partitioning",
+      "summary": "Replication uses a primary database for all writes and read replicas for reads, and a read replica can take over as primary if it fails. Sharding distributes data across servers based on a sharding key such as user ID, which splits data by rows (horizontal partitioning), while vertical partitioning splits the database by columns.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d",
+          "start_seconds": 624.8,
+          "end_seconds": 665.839,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=624s",
+          "quote": "This also improves availability since if the primary replica fails, a read replica can take over as the new primary."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-7b5b9b380ac036c448191dd2da79037f",
+          "start_seconds": 686.16,
+          "end_seconds": 729.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=686s",
+          "quote": "Singing is also referred to as horizontal partitioning since it splits data by rows."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Cache-aside with TTL",
+      "summary": "The app checks the cache first, falls back to the database on a miss and stores the result, using a TTL to avoid stale data.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b",
+          "start_seconds": 753.6,
+          "end_seconds": 788.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=753s",
+          "quote": "Caching is used to optimize the performance of a system by storing frequently access data in memory instead of repeatedly fetching it from"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b",
+          "start_seconds": 780.48,
+          "end_seconds": 823.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=780s",
+          "quote": "It stores it in the C for future request and returns it to the user."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Blob storage and CDNs",
+      "summary": "Blob storage like Amazon S3 holds large unstructured files, while CDNs serve content from the location closest to the user to cut load times.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2",
+          "start_seconds": 879.839,
+          "end_seconds": 922.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=879s",
+          "quote": "We use blob storage like Amazon S3."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c",
+          "start_seconds": 911.6,
+          "end_seconds": 953.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=911s",
+          "quote": "But streaming the video file directly from blob storage can be slow, especially if the data is stored in a distant location."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "WebSockets vs polling",
+      "summary": "WebSockets keep a persistent two-way connection so servers can push updates, avoiding the load and wasted bandwidth of frequent HTTP polling.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-991cbd731146a3c7553fe1d4df07fb94",
+          "start_seconds": 974.56,
+          "end_seconds": 1019.759,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=974s",
+          "quote": "As most responses are empty when there is no new data, webockets solve this problem by allowing continuous two-way communication between"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3",
+          "start_seconds": 1010.639,
+          "end_seconds": 1051.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1010s",
+          "quote": "The server can push updates to the client at any time without waiting for a request."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Microservices, queues, gateways, and idempotency",
+      "summary": "Microservices communicate using APIs or message queues, with queues enabling asynchronous communication. An API gateway acts as a centralized single entry point for all client requests, handling concerns like authentication, rate limiting, logging, and monitoring. Idempotency ensures repeated requests produce the same result as a single request.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca",
+          "start_seconds": 1174.64,
+          "end_seconds": 1217.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1174s",
+          "quote": "Instead of exposing each service directly, an API gateway acts as a single entry point for all client request."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-7d08159f44910a49587f54ab023a2f21",
+          "start_seconds": 1074.24,
+          "end_seconds": 1121.679,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1074s",
+          "quote": "communicates with other microservices using APIs or message cues."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Latency is the round-trip delay caused largely by physical distance, and it can be reduced by deploying across multiple data centers worldwide so users connect to the nearest one.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1",
+          "start_seconds": 144.64,
+          "end_seconds": 185.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=144s",
+          "quote": "For example, if our server is in New York, but a user in India sends a request, the data has to travel halfway across the world and then"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-b6e16f4d44eb61b8b2806fbc53069319",
+          "start_seconds": 172.239,
+          "end_seconds": 214.799,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=172s",
+          "quote": "One way to reduce latency is by deploying our service across multiple data centers worldwide."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "HTTP sends data in plain text, so HTTPS encrypts it using SSL/TLS.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-13293fb229e8f78bc74de02280eb50e1",
+          "start_seconds": 204.8,
+          "end_seconds": 250.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=204s",
+          "quote": "HTTPS encrypts all data using SSL or TLS protocol ensuring that even if someone intercepts the request, they can't read or alter it."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "GraphQL, introduced by Facebook in 2015, requires more server-side processing and is harder to cache than REST.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f",
+          "start_seconds": 338.24,
+          "end_seconds": 379.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=338s",
+          "quote": "It requires more processing on the server side, and it isn't as easy to cast as REST."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Vertical scaling hits a maximum capacity, becomes exponentially more expensive, and leaves a single point of failure.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091",
+          "start_seconds": 467.759,
+          "end_seconds": 509.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=467s",
+          "quote": "This approach is called vertical scaling or scaling up which makes a single machine more powerful."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Denormalization combines related data into one table to avoid joins and speed reads, at the cost of more storage and more complex updates.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b",
+          "start_seconds": 780.48,
+          "end_seconds": 823.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=780s",
+          "quote": "It stores it in the C for future request and returns it to the user."
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01",
+          "start_seconds": 813.44,
+          "end_seconds": 855.92,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=813s",
+          "quote": "Denormalization reduces the number of joints by combining related data into a single table, even if it means some data gets duplicated."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "Under the CAP theorem, a distributed system cannot achieve consistency, availability, and partition tolerance at once, so because network failures are inevitable one must pick consistency or availability.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+          "start_seconds": 844.56,
+          "end_seconds": 889.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=844s",
+          "quote": "Since network failures are inevitable, we must choose between consistency plus partition tolerance or availability plus partition tolerance."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "Rate limiting gives each user or IP a quota (e.g., 100 requests per minute) and blocks excess requests with an error.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+          "start_seconds": 1112.28,
+          "end_seconds": 1154.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1112s",
+          "quote": "Rate limiting restricts the number of requests a"
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1",
+          "start_seconds": 1143.039,
+          "end_seconds": 1185.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1143s",
+          "quote": "Every user or IP address is assigned a request kota, for example, 100 requests per minute."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "Popular rate limiting algorithms include fixed window, sliding window, and token bucket.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1",
+          "start_seconds": 1143.039,
+          "end_seconds": 1185.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=s9Qh9fWeOAk&t=1143s",
+          "quote": "Some of the popular ones are fix window, sliding window, and token bucket."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.1",
+  "pipeline_mode": "pipeline_b",
+  "revision_count": 1,
+  "generated_at": "2026-12-04T05:54:22.923653Z"
+}

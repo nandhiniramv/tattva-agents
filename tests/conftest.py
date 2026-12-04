@@ -7,6 +7,15 @@ from tattva.gateway.gateway import TranscriptGateway
 from tattva.gateway.metadata import NullMetadataClient
 from tattva.gateway.models import CaptionTrack
 
+
+@pytest.fixture(autouse=True)
+def _no_judge_retry_backoff(monkeypatch):
+    """Keep offline tests fast: skip the real sleep between transient judge retries."""
+    import tattva.evaluation.evaluator as evaluator_module
+
+    monkeypatch.setattr(evaluator_module.time, "sleep", lambda _seconds: None)
+
+
 EXAMPLE_URL = "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp"
 EXAMPLE_ID = "i1tZN41VKcE"
 

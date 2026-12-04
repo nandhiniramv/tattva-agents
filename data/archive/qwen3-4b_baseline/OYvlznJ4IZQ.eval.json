@@ -1,0 +1,903 @@
+{
+  "video_id": "OYvlznJ4IZQ",
+  "transcript_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "openai/gpt-6.2-sol",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Tokenization and Contextual Vectorization: Large language models break input text into tokens and map them into an n-dimensional space where semantically similar words are clustered together, enabling contextual meaning derivation.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-1adbc480f591c123b79dc7245e1821aa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1c405159c228ccb31ee2d7cf1e13c1d2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "E0–E2 support tokenization and the clustering of semantically similar words in an n-dimensional vector space. E3–E4 distinguish the inherent meaning captured by vectors from contextual meaning, which the speaker attributes to attention to nearby words.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+        "OYvlznJ4IZQ-1c405159c228ccb31ee2d7cf1e13c1d2"
+      ],
+      "suggested_fix": "Large language models break input text into tokens and represent them as vectors in an n-dimensional space where words with similar meanings are close together. Attention adds context by looking at nearby words to clarify ambiguous tokens.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Attention Mechanism for Contextual Meaning: Large language models use attention to adjust word vectors based on surrounding context, resolving ambiguities and enabling nuanced understanding of linguistic relationships.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-119c86756082caecfdea97d3a3c5785f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-06b413d605db99adb0a98cf41628d064",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "E1 shows how attention shifts the vector for 'Apple' toward a company or a fruit depending on context. E2 says attention disambiguates terms and may identify more complex relationships, which the note describes as a capability rather than a guaranteed outcome.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5",
+        "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Self-Supervised Training and Prediction Tasks: Large language models are trained via self-supervised learning by predicting missing parts of text, with multiple prediction tasks (e.g., after 'two' or 'Brutus') leading to targeted weight updates.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-36a20886b24d44623d591ff9c1067b27",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "E0 describes self-supervised next-token prediction, and E3 gives multiple examples, including predicting what comes after 'two' and after the prefix ending in 'Brutus.' E4 explains that incorrect predictions increase loss and trigger weight updates.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+        "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Retrieval-Augmented Generation and Vector Databases: Retrieval augmented generation (RAG) retrieves relevant documents using vector databases to perform semantic similarity searches, allowing AI to generate responses grounded in real-world context.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-420b82ce967108df87ea7ccf5ee96f2e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-95cff67e826568c50af23a9976c3ea0f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-77941cc4c1a0de99c80ec4040797a4dc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "rationale": "E4 and E6 support retrieving semantically relevant documents to give the model context for its response. But E3 says vector databases are usually used and explicitly mentions alternatives, while the statement presents them as required.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+        "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977"
+      ],
+      "suggested_fix": "RAG retrieves relevant documents and gives them to the model as context for its response. A common way to find those documents is to run a semantic similarity search in a vector database.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Context Engineering and Agent-Based Systems: Context engineering integrates retrieval, prompting, and external data access to enable dynamic, evolving interactions, with agent systems using reinforcement learning to improve responses over time.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-c490414d738a82a6c2719d5520d5da2c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-ccff4a79ef235f42458a6d1ab521e7c9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bdef01a038c1d002c0315cfb67e693bf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-0fcbcf59acfc916b967a0b15f5df9f33",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3fffdaf03515ec64f7f37ba1a24c2e96",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-41ce1de3e07d3a9be16ef2796188cb89",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3b92ea45d794f4528285c75d8f408e14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-c87377c43b9608d36182f93d349e3a0b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bd62691e27091992dbf7451154e06ff5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1e31e268ad4d92a2d7609a56a9b69203",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-cec53ce002df6d8bbea94c77b53e1d46",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "E5 and E7 describe context engineering as combining prompting, retrieval, and external access, with context evolving based on user preferences and chat history. E9–E11 describe reinforcement learning as a way to train models using feedback on responses, but do not say that deployed agents themselves learn from interactions over time.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+        "OYvlznJ4IZQ-bd62691e27091992dbf7451154e06ff5"
+      ],
+      "suggested_fix": "Context engineering combines prompting, retrieval, and external data access, with context evolving based on user preferences and chat history. In the discussion of agents, the speaker describes reinforcement learning as a way to train models using feedback on their responses.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Token Scoring in Language Models: The model assigns negative, positive, and neutral scores to token sequences, creating a vector space where certain paths are discouraged and others are favored.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-04b50b05fd03cdc0187b5df86877fffb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "rationale": "E0 illustrates negative, positive, and neutral scores, and E1 describes avoiding negative regions and favoring positive ones. But the speaker says the vector space emerges only “if you do this enough,” while the note presents it as an unconditional result of the model assigning scores.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-04b50b05fd03cdc0187b5df86877fffb",
+        "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b"
+      ],
+      "suggested_fix": "The speaker illustrates a scoring process in which token paths can receive negative, positive, or neutral scores. If the process is repeated enough, it yields a vector space where paths through positive regions are favored and paths through negative regions are avoided.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Multimodal AI Capabilities: Multimodal models can accept and generate images and videos, enabling tasks like counting apples in images or modifying visuals, with better performance than text-only models.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "E0 describes models that accept and generate images and videos, giving apple counting and image modification as examples. E1 explicitly says multimodal models perform better than models trained only on text.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+        "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Cost-Effective Model Deployment via Distillation and Quantization: Smaller language models trained via distillation and quantization reduce inference costs by up to 75% in memory usage, enabling faster, cheaper deployment in real-time applications.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "rationale": "E2 supports faster inference and easier hosting for distilled models, but E3 says quantization happens after training and cautions that the expected 75% memory savings from reducing weights from 32 to 8 bits does not translate directly to overall model memory. Neither passage specifically mentions real-time applications.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+      ],
+      "suggested_fix": "Distillation can make smaller models faster at inference and easier to host. Post-training quantization from 32-bit to 8-bit weights is expected to reduce memory for those weights by 75%, though overall model memory savings may differ; it reduces inference costs, not training costs.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Reinforcement learning with human feedback uses +1 or -1 labels to reinforce desirable outputs and penalize undesirable ones, inspired by Pavlov's dog experiments.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "E0 describes +1 or -1 human feedback that reinforces good outputs, and E2 illustrates reward and punishment. E0 and E1 use Pavlov’s dog as an analogy for reinforcement, not as the historical inspiration for the technique.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25",
+        "OYvlznJ4IZQ-78bb5429d10d127ef1a992993e517ce5"
+      ],
+      "suggested_fix": "The speaker describes reinforcement learning with human feedback as using +1 or -1 feedback to reinforce desirable outputs and penalize undesirable ones, and uses Pavlov’s dog as an analogy.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The model optimizes its outputs by moving through a vector space, similar to hill climbing, seeking to maximize positive scores and avoid negative ones.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "E0 explicitly compares optimizing a path through a vector space to hill climbing, favoring higher positive scores and avoiding negatively scored regions.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Multimodal models can accept and generate images and videos, enabling tasks like counting apples in images or modifying visuals, with better performance than text-only models.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "E0 describes accepting and generating images and videos, with counting apples and modifying images as examples. E1 explicitly says multimodal models perform better than models trained only on text.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+        "OYvlznJ4IZQ-fdcd247f35ce53ace5830d5d809f293f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Smaller language models trained via distillation and quantization reduce inference costs by up to 75% in memory usage, enabling faster, cheaper deployment in real-time applications.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "rationale": "E2 supports faster inference and easier hosting for distilled models. E2–E3 describe 75% as an expected memory saving from converting 32-bit weights to 8 bits, caution that it does not translate directly to the whole model, and place quantization after training; they do not establish a 75% reduction in overall inference costs or specifically address real-time deployment.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+      ],
+      "suggested_fix": "Distilled smaller language models can respond faster and be easier to host. Applying 8-bit quantization to 32-bit weights after training is expected to save 75% of the memory for those weights, though the savings do not translate directly to the whole model. Quantization is intended to reduce inference costs, not training costs.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Large language models are trained via self-supervised learning by predicting missing parts of text, with multiple prediction tasks (e.g., after 'two' or 'Brutus') leading to targeted weight updates.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-36a20886b24d44623d591ff9c1067b27",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "E2 and E3 describe creating several next-token prediction tasks from existing text, including predicting what follows 'two' and the phrase ending in 'Brutus.' E4 says incorrect predictions increase loss and trigger weight updates, but does not say the updates target specific weights.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-fb71c6f4cbdd3f5db620a274ac84ac11",
+        "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562"
+      ],
+      "suggested_fix": "Large language models use self-supervised learning to predict the next token at multiple positions in existing text, such as after 'two' or 'Brutus.' Incorrect predictions increase the loss and lead to updates to the model's weights.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Retrieval augmented generation (RAG) retrieves relevant documents using vector databases to perform semantic similarity searches, allowing AI to generate responses grounded in real-world context.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-420b82ce967108df87ea7ccf5ee96f2e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-95cff67e826568c50af23a9976c3ea0f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-77941cc4c1a0de99c80ec4040797a4dc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "rationale": "E3 describes vector databases as the usual choice for similarity search, not a requirement, and explicitly mentions other retrieval methods. E4 and E6 support the rest of the claim: semantic similarity helps retrieve relevant documents that give the model context for its response.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+        "OYvlznJ4IZQ-77941cc4c1a0de99c80ec4040797a4dc"
+      ],
+      "suggested_fix": "Retrieval augmented generation (RAG) retrieves relevant documents, often through semantic similarity searches in a vector database, and gives them to the model as context for its response.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 5,
+  "partially_supported_count": 9,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 59,
+  "valid_citations_count": 14,
+  "groundedness": 0.3571,
+  "attribution_accuracy": 0.2373,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-1",
+    "idea-4",
+    "idea-5",
+    "idea-6",
+    "idea-8",
+    "claim-1",
+    "claim-4",
+    "claim-5",
+    "claim-6"
+  ],
+  "evaluated_at": "2026-12-02T07:14:55.694329Z"
+}

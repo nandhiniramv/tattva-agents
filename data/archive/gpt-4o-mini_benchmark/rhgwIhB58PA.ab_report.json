@@ -1,0 +1,25 @@
+{
+  "video_id": "rhgwIhB58PA",
+  "title": "The Biggest Myth In Education",
+  "transcript_sha256": "66483f018568b3701d426150ced6aee8fd3275a53934cb10d2402229d0ea985f",
+  "generator_model": "openai/gpt-4o-mini",
+  "judge_model": "openai/gpt-4o-mini",
+  "baseline_groundedness": 0.9286,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.0714,
+  "baseline_attribution": 1.0,
+  "verified_attribution": 1.0,
+  "attribution_delta": 0.0,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": true,
+  "revision_count": 0,
+  "fixed_item_ids": [
+    "idea-6"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [],
+  "compared_at": "2026-12-02T11:02:48.685328Z"
+}

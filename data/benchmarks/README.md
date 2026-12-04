@@ -1,33 +1,41 @@
-# Tattva Benchmark & Golden Annotations
+# Tattva benchmark & golden annotations
 
-This directory holds the frozen benchmark assets used to evaluate Tattva reproducibly:
+- `transcripts/`: the 10 frozen English YouTube transcripts (`Transcript` JSON).
+- `annotations/`: human golden key ideas (`VideoAnnotation` JSON), one per video.
 
-- `transcripts/` — the 10 frozen English YouTube transcripts (`Transcript` JSONs).
-- `annotations/` — human-annotated golden key ideas (`VideoAnnotation` JSONs), one per video.
+## How to annotate (`annotations/<video_id>.json`)
 
-## How to Annotate (`annotations/<video_id>.json`)
-
+Annotate **before** reading any model output, so the gold set isn't biased by it.
 See [`annotations/LPZh9BOjkQs.json`](annotations/LPZh9BOjkQs.json) for a filled example.
 
-1. Open your assigned `<video_id>.json` and watch its `canonical_url` video.
-2. Fill **`key_ideas`** (~7–10 core concepts per video):
-   - `"idea"`: 1 concise sentence describing the concept in your own words.
-   - `"start_seconds"` / `"end_seconds"`: **total seconds** (e.g., `6m 28s` = `388`, not `6.28`).
-   - `"timestamp_url"`: YouTube link at that timestamp (e.g., `https://youtu.be/...&t=388`).
-   - Delete any unused `"gold-idea-..."` placeholder entries, or add more if needed.
-3. Leave **`claims`** empty — `tattva-coverage score` only evaluates `key_ideas`.
-4. Commit and push your updated `data/benchmarks/annotations/<video_id>.json` file(s).
+1. Open your `<video_id>.json` and watch its `canonical_url`.
+2. Set `annotators` to the people who actually annotated this file.
+3. Fill **`key_ideas`** (~7–10 core concepts):
+   - `idea`: one sentence in your own words.
+   - `start_seconds` / `end_seconds`: **total seconds** (`6m 28s` = `388`).
+   - `timestamp_url`: YouTube link at that time (`https://youtu.be/<id>?t=388`).
+   - Delete unused `gold-idea-…` placeholders, or add more.
+4. Leave `claims` empty. Coverage scoring only uses `key_ideas`.
+5. Commit the updated file.
 
-## Running Benchmark & Coverage Scoring
+## Run the benchmark
 
 ```bash
 set -a && source .env && set +a
 
-# Run Baseline A vs. Pipeline B on the frozen benchmark transcripts
-.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/benchmark
+# A/B on all 10 videos. State (Chroma, LangGraph SQLite, section checkpoints) is fresh per --out-dir.
+.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 \
+  --detail standard --judge-workers 3 \
+  --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
 
-# Score Key-idea coverage (target >= 85%) against filled annotations
-.venv/bin/tattva-coverage score \
-  --notes-dir outputs/benchmark \
-  --annotations-dir data/benchmarks/annotations
+# Resume after an interruption (skips videos that already have <id>.ab_report.json)
+.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 --skip-existing \
+  --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
+
+# Key-idea coverage for both arms (skips videos whose annotation is still blank)
+.venv/bin/tattva-coverage score-dir --notes-dir outputs/bench_v1 \
+  --annotations-dir data/benchmarks/annotations --judge-model anthropic/claude-opus-5-5
 ```
+
+Outputs: per-video A/B files plus `benchmark_summary.{md,json}` (combined table, cross-video
+means, operational reliability, failures) and `coverage_summary.md`.

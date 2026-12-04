@@ -1,0 +1,414 @@
+{
+  "video_id": "mIlw5j3WyVk",
+  "transcript_sha256": "4f50adfde373b0b209634ea054d9e8663c2b2e0a34f70f86a7ba43e11cc8df28",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Handling Missing Data: Random forests consider two types of missing data: in the original dataset and in new samples to categorize.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that random forests consider missing data in both the original dataset and in new samples, as stated in passage E0. The speaker's hedging about the initial guess being possibly bad is preserved in the context of handling missing data.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Determining Similarity: Similarity in random forests is defined by samples ending up in the same leaf node after running down the trees.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the definition of similarity in random forests as described in the transcript, where samples are considered similar if they end up in the same leaf node after running down the trees.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Updating Proximity Matrix: The proximity matrix is updated by adding one for any pair of samples that end up in the same leaf node across multiple trees.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the transcript, where one is added for any pair of samples that end up in the same leaf node across multiple trees, as mentioned in passage E0.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Using Proximity Values for Missing Data: Proximity values can be used to make better guesses about missing data by comparing averages for different outcomes.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the use of proximity values to make better guesses about missing data, as mentioned in passage E0, where it discusses comparing average proximities for different outcomes.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Convergence of Missing Values: Missing values are recalculated multiple times until they converge and no longer change.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that missing values are recalculated multiple times until they converge and no longer change, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Distance Matrix from Proximity Values: A proximity matrix can be transformed into a distance matrix, where a value of one indicates samples are very close.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that a proximity matrix can be transformed into a distance matrix, where a value of one indicates that samples are very close, as stated in passage E0. The speaker explains that 'one in the proximity matrix means the samples are as close as close can be.'",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Visualization of Sample Relationships: Heat maps and MDS plots can be created to visualize how samples are related based on proximity values.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker mentions that heat maps and MDS plots can be drawn to show how samples are related based on a distance matrix, which aligns with the statement about visualizing sample relationships.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Iterative Method for Guesses: An iterative method is used to make educated guesses about the missing values in the dataset.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's mention of using an iterative method to make educated guesses about missing values in the dataset, as stated in passage E0. The hedging is preserved as the speaker discusses making guesses rather than stating certainties.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The initial guess for missing values is based on the most common value or the median from similar samples.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation that the initial guess for missing values is based on the most common value for blocked arteries and the median for weight, as stated in passages [E0] and [E1]. The speaker uses hedging language like 'could be bad' and 'hopefully a good guess'.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+        "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "A proximity matrix is used to keep track of similar samples based on their leaf node outcomes.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the use of a proximity matrix to track similar samples based on their leaf node outcomes, as described in the passages. Specifically, it mentions how samples that end up in the same leaf node contribute to the proximity matrix.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The weighted average of weights calculated from proximities results in a specific value, which in this case is 198.5.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's claim that the weighted average of weight is 198.5, which is directly supported by the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The option that was correctly labeled yes in all three trees was chosen because it had a higher correct labeling rate than the other option.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement captures the essence of the speaker's claim that the option was correctly labeled yes in all three trees and had a higher correct labeling rate, but it does not explicitly mention that the other option was labeled no in one tree, which is a key detail.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367"
+      ],
+      "suggested_fix": "Clarify that the other option was only correctly labeled no in one tree to fully support the statement.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The classification process involves running the two samples down the trees in the forest to determine which is labeled correctly more often.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the transcript, where the speaker mentions running two samples down the trees in the forest to see which is correctly labeled more often. The hedging is preserved as the speaker discusses making guesses and determining correct labels.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 13,
+  "supported_count": 12,
+  "partially_supported_count": 1,
+  "unsupported_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 0,
+  "total_citations": 14,
+  "valid_citations_count": 14,
+  "groundedness": 0.9231,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "claim-4"
+  ],
+  "evaluated_at": "2026-12-02T10:50:20.497290Z"
+}

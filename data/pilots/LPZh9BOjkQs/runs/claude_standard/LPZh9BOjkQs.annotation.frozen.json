@@ -1,0 +1,118 @@
+{
+  "video_id": "LPZh9BOjkQs",
+  "title": "Large Language Models explained briefly",
+  "channel": "3Blue1Brown",
+  "canonical_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs",
+  "duration_seconds": 456.9,
+  "annotators": ["Nandhini"],
+  "key_ideas": [
+    {
+      "id": "gold-idea-1",
+      "idea": "A chatbot generates a reply by repeatedly predicting the next word and extending the conversation with the generated text.",
+      "start_seconds": 51.62,
+      "end_seconds": 72.46,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=51s"
+    },
+    {
+      "id": "gold-idea-2",
+      "idea": "Pretraining tunes model weights using large amounts of text. Changing the weights changes the probabilities assigned to possible next words.",
+      "start_seconds": 88.04,
+      "end_seconds": 127.18,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=88s"
+    },
+    {
+      "id": "gold-idea-3",
+      "idea": "Training compares the predicted next word with the actual word in an example. Backpropagation guides weight updates that make the actual word more likely.",
+      "start_seconds": 154.496,
+      "end_seconds": 175.0,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=154s"
+    },
+    {
+      "id": "gold-idea-4",
+      "idea": "The video distinguishes next-word pretraining from reinforcement learning with human feedback, which steers chatbot responses toward outputs users prefer.",
+      "start_seconds": 227.54,
+      "end_seconds": 254.78,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=227s"
+    },
+    {
+      "id": "gold-idea-5",
+      "idea": "GPUs make large-scale pretraining practical by performing many operations in parallel.",
+      "start_seconds": 254.78,
+      "end_seconds": 267.26,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=254s"
+    },
+    {
+      "id": "gold-idea-6",
+      "idea": "Attention lets numerical representations of words exchange information and refine their meanings using surrounding context.",
+      "start_seconds": 310.28,
+      "end_seconds": 326.56,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=310s"
+    },
+    {
+      "id": "gold-idea-7",
+      "idea": "Researchers design the model architecture, while specific behavior emerges from learned weights, making individual predictions difficult to explain.",
+      "start_seconds": 388.56,
+      "end_seconds": 407.92,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=388s"
+    },
+    {
+      "id": "gold-idea-8",
+      "idea": "Randomly sampling next words can produce different replies to the same prompt even when the model itself is deterministic.",
+      "start_seconds": 73.08,
+      "end_seconds": 87.1,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=73s"
+    },
+    {
+      "id": "gold-idea-9",
+      "idea": "Transformers can process input positions in parallel and represent words as numerical vectors.",
+      "start_seconds": 283.3,
+      "end_seconds": 310.28,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=283s"
+    },
+    {
+      "id": "gold-idea-10",
+      "idea": "Typical transformers repeatedly apply attention and feed-forward operations. The final vector at the last input position is used to predict the next word.",
+      "start_seconds": 337.28,
+      "end_seconds": 387.36,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=337s"
+    }
+  ],
+  "claims": [
+    {
+      "id": "gold-claim-1",
+      "claim": "The narrator estimates that reading GPT-3’s training text continuously would take a person more than 2,600 years.",
+      "start_seconds": 94.1,
+      "end_seconds": 104.36,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=94s"
+    },
+    {
+      "id": "gold-claim-2",
+      "claim": "The narrator says large language models can have hundreds of billions of parameters.",
+      "start_seconds": 127.86,
+      "end_seconds": 133.82,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=127s"
+    },
+    {
+      "id": "gold-claim-3",
+      "claim": "In the narrator’s illustrative calculation, at one billion additions and multiplications per second, doing the operations needed to train the largest language models would take well over 100 million years.",
+      "start_seconds": 199.6,
+      "end_seconds": 223.9,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=199s"
+    },
+    {
+      "id": "gold-claim-4",
+      "claim": "The video credits a team of Google researchers with introducing the transformer.",
+      "start_seconds": 272.08,
+      "end_seconds": 282.44,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=272s"
+    },
+    {
+      "id": "gold-claim-5",
+      "claim": "The video uses “bank” as an example of a word whose representation can shift toward the meaning “riverbank” based on surrounding context.",
+      "start_seconds": 327.4,
+      "end_seconds": 336.18,
+      "timestamp_url": "https://www.youtube.com/watch?v=LPZh9BOjkQs&t=327s"
+    }
+  ],
+  "notes": "human reviewed"
+}

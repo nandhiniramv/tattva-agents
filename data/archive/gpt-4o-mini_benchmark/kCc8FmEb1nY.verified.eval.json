@@ -1,0 +1,525 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "transcript_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "ChatGPT and Transformer Architecture: ChatGPT functions as a probabilistic language model based on the Transformer architecture, predicting word sequences using prior context.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-a67d074efe412c47628573159ca500cc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-3de5db018f98de073546a3dfe13abc35",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that ChatGPT functions as a probabilistic language model based on the Transformer architecture, as indicated in passages E1 and E2, which discuss the Transformer architecture and its role in ChatGPT. The hedging in the statement is preserved with the use of 'probably' in the transcript.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-3de5db018f98de073546a3dfe13abc35",
+        "kCc8FmEb1nY-77e01c5cb230022e27ae4d8b7fc9e7d7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Data Preparation for Training: The dataset is divided into training and validation sets, with data processed in batches to optimize GPU usage.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-db51c19b2942ebd45bf27753b8298436",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d7041ef5cc2805cc4d4f44a772da4114",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the division of the dataset into training and validation sets as mentioned in passage E0, but it does not explicitly mention the processing of data in batches, which is discussed in passage E1. The speaker uses hedging language regarding the processing, which is preserved in the statement.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-db51c19b2942ebd45bf27753b8298436",
+        "kCc8FmEb1nY-d7041ef5cc2805cc4d4f44a772da4114"
+      ],
+      "suggested_fix": "Clarify that data is processed in batches for efficiency, as mentioned in the transcript.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Tokenization Strategies: Tokenization can involve character-level encoding, subword tokenization, and byte pair encoding, which are methods used to convert text into sequences of integers.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-685f293d2f41812dadeb52587b04139a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-31b61022a49fabc362ef9bbb902f73eb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's discussion of tokenization methods, including character-level encoding, subword tokenization, and byte pair encoding, as mentioned in passages E1 and E2.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-31b61022a49fabc362ef9bbb902f73eb",
+        "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Model Training and Optimization: Training might be essential for reducing randomness in outputs, and the Adam optimizer is often chosen for its effectiveness.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-03b56719c13d66081451193c1d223291",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-547cd398d19eca09eec8c09a030a6fd0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea that training is important for reducing randomness in outputs, as mentioned in passage E0. However, while the Adam optimizer is mentioned as effective, the statement does not capture the speaker's hedging about the learning rates, which are described as 'roughly' and 'probably'.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-03b56719c13d66081451193c1d223291",
+        "kCc8FmEb1nY-547cd398d19eca09eec8c09a030a6fd0"
+      ],
+      "suggested_fix": "Clarify that the effectiveness of the Adam optimizer is mentioned with some hedging regarding learning rates.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Self-Attention Mechanism: The self-attention mechanism enables tokens to gather information in a data-dependent manner using queries and keys.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the explanation of the self-attention mechanism, which enables tokens to gather information in a data-dependent manner using queries and keys, as described in passages E1 and E2.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129",
+        "kCc8FmEb1nY-c358c63a668eca1fcca680b142fedb97"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Multi-Head Attention: Multi-head attention applies several attention mechanisms in parallel, enhancing the model's ability to capture diverse token relationships.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-76f3c1fee8b5b7a2ac7c722d833044d1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation of multi-head attention as applying multiple attentions in parallel, which enhances the model's ability to capture diverse relationships, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-76f3c1fee8b5b7a2ac7c722d833044d1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Layer Normalization and Dropout: Layer normalization is typically applied before transformations, while dropout is applied at specific points in the network, such as before residual connections, to randomly deactivate some neurons during training, effectively creating an ensemble of sub-networks.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-39eb19f73731f657b77a32711b030788",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-2a76d1d7023254651e8898302b37169d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-8282afe35a082088fd72ba2ea6ce4e1f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the application of layer normalization and dropout as discussed in the passages, but it lacks the nuance that layer normalization is now more commonly applied before transformations, which is a slight departure from earlier practices. The hedging in the statement is preserved as it does not assert absolute certainty.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-39eb19f73731f657b77a32711b030788",
+        "kCc8FmEb1nY-2a76d1d7023254651e8898302b37169d"
+      ],
+      "suggested_fix": "Clarify that layer normalization is now more commonly applied before transformations, reflecting the speaker's mention of a shift from original practices.",
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Two Stages of Training: Training ChatGPT consists of a pre-training stage on a large dataset followed by a fine-tuning stage that involves collecting specific training data to align the model's behavior.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-35178ce1c1017ff20775f48e1dabc1d4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the two stages of training ChatGPT as described in the passages, specifically mentioning the pre-training stage on a large dataset and the fine-tuning stage involving specific training data collection.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89",
+        "kCc8FmEb1nY-35178ce1c1017ff20775f48e1dabc1d4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Matrix multiplication might be a mathematical trick to improve efficiency in averaging tokens and computing affinities in self-attention mechanisms.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-46d498e605bb3db3ae15755689105c17",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-6a31567c8bbce0733f6916ead56b0cc9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker mentions that matrix multiplication is a mathematical trick to improve efficiency in averaging tokens and computing affinities in self-attention mechanisms, which aligns with the statement's claim.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-46d498e605bb3db3ae15755689105c17"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Residual connections improve gradient flow during backpropagation, aiding in the optimization of deep neural networks.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-d572a40440ae059a23f1196167978d96",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation of how residual connections aid in gradient flow during backpropagation, which is mentioned in passages E1 and E2. The speaker discusses how addition distributes gradients and helps with optimization.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-3af845580cf1c2a584fe266fc9126637",
+        "kCc8FmEb1nY-1d76ef8c447ba28fc7f236206d3756c9"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The model was trained for about 15 minutes on an A100 GPU, indicating that CPU training would not be feasible.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-9504b7d3a7bc49e63e1c794934ebe8b0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The speaker mentions that the model was trained for about 15 minutes on an A100 GPU and states that training on a CPU would not be feasible, which aligns with the claim.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-9504b7d3a7bc49e63e1c794934ebe8b0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Different Raiders rank responses as part of a multi-step process to train a reward model that helps predict desirable candidate responses.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-b0180afb15b2cd914b355c032c8a887b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-a2d0a73eb156a44f4faea461f93a03da",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the process described in the passages, where different Raiders rank responses to train a reward model for predicting desirable candidate responses. This is supported by passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-b0180afb15b2cd914b355c032c8a887b",
+        "kCc8FmEb1nY-a2d0a73eb156a44f4faea461f93a03da"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Scaling the attention mechanism by the square root of the head size is crucial to maintain variance during initialization.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the importance of scaling the attention mechanism by the square root of the head size to control variance during initialization, as mentioned in passage E0 and E2.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997",
+        "kCc8FmEb1nY-8d101b7ad9b6db8fb05bbc06a52562de"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 13,
+  "supported_count": 10,
+  "partially_supported_count": 3,
+  "unsupported_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 0,
+  "total_citations": 24,
+  "valid_citations_count": 24,
+  "groundedness": 0.7692,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-2",
+    "idea-4",
+    "idea-7"
+  ],
+  "evaluated_at": "2026-12-02T10:48:56.842735Z"
+}

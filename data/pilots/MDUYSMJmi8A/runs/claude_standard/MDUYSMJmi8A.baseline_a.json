@@ -1,0 +1,465 @@
+{
+  "schema_version": "1.0",
+  "video_id": "MDUYSMJmi8A",
+  "title": "Uber’s AI infra, from the inside",
+  "channel": "The Pragmatic Engineer",
+  "source_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A",
+  "transcript_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b",
+  "summary": "The Pragmatic Engineer interviews Uber about how its long-running developer platform investments underpin its AI infrastructure. Dev pods, a unified Model Gateway, an MCP Gateway, a skills monorepo, a context graph and the Minion background agent were built on existing systems. Testing environments (Slate, Capri) and migration and bug-fix pipelines support agents, while humans still review every PR.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Hyper-growth drove custom infrastructure",
+      "summary": "Uber's growth from two services to thousands of microservices, at a scale with few off-the-shelf options, led it to build its own tooling like M3DB, Michelangelo and Cadence, several later open sourced.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+          "start_seconds": 390.919,
+          "end_seconds": 433.64,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=390s",
+          "quote": "And that created a boom cycle of a lot of uh we went from like two services to order of thousands of services."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-c37a81e2955cdc435c8baa57b03107e6",
+          "start_seconds": 586.6,
+          "end_seconds": 625.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=586s",
+          "quote": "I think um like in those days, given the way in which we were scaling, there's not many off-the-shelf products that we could tap into and"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Dev pods extended for AI agents",
+      "summary": "Cloud dev pods tied to per-language mono repos were extended into a mega pod with all repositories and preinstalled tools like Claude Code, Codex and OpenCode so agents can make cross-repo PRs.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0",
+          "start_seconds": 1061.16,
+          "end_seconds": 1105.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1061s",
+          "quote": "got to the AI era, like even need the similar workspaces and cloud boxes and we are able to kind of latch on to that and we also created"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-a238ca09ec2aa2bdb54b01a598776049",
+          "start_seconds": 1094.68,
+          "end_seconds": 1131.64,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1094s",
+          "quote": "So, this made it really easy even for non-engineers in the company to create a dev pod and start playing with cloud code, start playing"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Unified Model Gateway",
+      "summary": "A single OpenAI- or Anthropic-compatible gateway built on Michelangelo GenAI fronts all open and closed vendor models, keeping Uber agnostic to fast-changing models and harnesses.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-f52a0cbd6e246efeea111e771960b8b9",
+          "start_seconds": 1180.4,
+          "end_seconds": 1227.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1180s",
+          "quote": "So, we had a model gateway back then, which would expose an OpenAI compatible API or Anthropic compatible >> so like this is 2023, 2024,"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230",
+          "start_seconds": 1363.08,
+          "end_seconds": 1405.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1363s",
+          "quote": "So, and all of the models across all the vendors open weight or closed weight, they're all behind behind this gateway."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "MCP Gateway with config-only enablement",
+      "summary": "The MCP Gateway generates LLM-optimized API descriptions, lets teams enable MCPs via config and security policy changes alone, serves internal and vendor tools the same way, and projects MCPs as CLIs.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a",
+          "start_seconds": 1905.36,
+          "end_seconds": 1952.68,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1905s",
+          "quote": "generate LLM-optimized descriptions for the APIs and fields so that we can like we don't like we are we saw some tools with like 3,000,"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac",
+          "start_seconds": 1939.16,
+          "end_seconds": 1984.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1939s",
+          "quote": "Like so, I could install any of the tools in the same manner whether it's internal MCP tools or external MCP tools."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Central cross-harness skills monorepo",
+      "summary": "A skills monorepo with portable plugins, skills and quality gates lets Uber update skills in one place, move them to the token-efficient CLI pattern, and auto-install the marketplace for everyone.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2",
+          "start_seconds": 2067.399,
+          "end_seconds": 2106.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=2067s",
+          "quote": "Since we already have this notion of mono repos, we created a skill mono repo in some sense that has all of the core skills that central"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0023f52e48fd25c2d6803919c9949b2b",
+          "start_seconds": 2253.84,
+          "end_seconds": 2304.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=2253s",
+          "quote": "change exposed the CLI projection for all of our MCPs, just couple of engineers using AI, they were they updated all of the skills in this"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Context graph as default grounding",
+      "summary": "A graph linking people and assets such as PRs, design docs, tables and queries is navigated by agents first, cutting turns and often improving quality, cost and latency, and also powers the permission-preserving Cortana assistant.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127",
+          "start_seconds": 2412.44,
+          "end_seconds": 2450.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=2412s",
+          "quote": "And what this allows us is um now the same assistant I talked about, it has the context graph as the default grounding."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd",
+          "start_seconds": 2471.32,
+          "end_seconds": 2519.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=2471s",
+          "quote": ">> So, so then the nodes are about people, but they're also assets."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Standardized validation and post-PR workflow",
+      "summary": "Humans and agents share one build/test path, CI checks are shifted left behind a single validate command, and self-healing CI and a code inbox ease review bottlenecks as PR volume grows.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-01b9558b05470cdbc649d835fe63dcd7",
+          "start_seconds": 3285.52,
+          "end_seconds": 3322.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3285s",
+          "quote": "It's one single way to build any module and then anyone knows this command."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7",
+          "start_seconds": 3371.2,
+          "end_seconds": 3410.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3371s",
+          "quote": "first thing that we did was we took a whole bunch of like simple CI jobs that used to run once you create the PR and we moved it to inner"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Slate end-to-end environments for agents",
+      "summary": "Slate deploys a branch to its own instance and routes a pinned test account's traffic to it via Jaeger baggage and service-mesh routing, and agents deploy Slate through MCP to run A/B comparisons and produce before/after PR reports.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-dfcc755e5515c5b07876fd809931c8c1",
+          "start_seconds": 3677.44,
+          "end_seconds": 3718.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3677s",
+          "quote": "And when it touches the service under test, then it will go to your slate instance."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-84b01a12e0c1e808882ab5091649f82f",
+          "start_seconds": 3929.76,
+          "end_seconds": 3969.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3929s",
+          "quote": "mesh knows this baggage and then it can say, \"Oh, I want to route this request not to this environment but to the Slate environment.\" So"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Capri capture/replay and match guard",
+      "summary": "Production traffic is captured with request, response and downstream-call metadata, so rule-derived combinations can be validated pre-deploy in CI/CD, replayed on Slate, and used by agents in fix-and-verify loops.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+          "start_seconds": 4080.76,
+          "end_seconds": 4126.64,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=4080s",
+          "quote": "And once you have all the requests and all the dimensions, you can in some sense generate the full set of live dimensions and live"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1",
+          "start_seconds": 4312.8,
+          "end_seconds": 4346.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=4312s",
+          "quote": "Can I compose request of that type on my Slate instance and see did it fix or did it not fix?"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Capri simplifies capture and replay",
+      "summary": "Capri makes capturing and replaying sessions far easier than the earlier tools Deputy and Cerebro, helping reproduce bugs and verify fixes.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+          "start_seconds": 5513.44,
+          "end_seconds": 5555.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5513s",
+          "quote": "Back in my time at Uber between 2016 and 2020, we had two tools called Deputy and Cerebro that could do some but it wasn't"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af",
+          "start_seconds": 5542.56,
+          "end_seconds": 5583.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5542s",
+          "quote": "With Capri, it's far more trivial to capture sessions and replay them, and this works really well to reproduce bugs and also to test that a"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Cautious human review with possible auto-landing",
+      "summary": "Because incidents are costly, an engineer still reviews every PR, though Uber might auto-land some low-risk PRs once risk scoring and AI review earn enough confidence.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4",
+          "start_seconds": 3550.44,
+          "end_seconds": 3595.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3550s",
+          "quote": "Um, so even with all of this tooling, we like right now we still require an engineer to review every PR that that goes that goes in."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0c495398494c52e847550a17ecac830a",
+          "start_seconds": 3582.24,
+          "end_seconds": 3624.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3582s",
+          "quote": "And the more confidence we have in our AI code reviews, then maybe for some class of low-risk uh, PRs, we could enable uh, we call it green"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Code review shifting to AI-assisted triage",
+      "summary": "With Code Inbox, humans still approve every PR, but automated and AI checks signal risk and quality so engineers decide which PRs need in-depth review and which are safe for an LGTM.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7",
+          "start_seconds": 5573.12,
+          "end_seconds": 5611.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5573s",
+          "quote": "And so in the end, it's a lot easier for engineers to decide which PRs they should spend time looking at it in depth versus ones that are"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-13",
+      "title": "Automated migrations, code improvement and bug-fix pipelines",
+      "summary": "Shepherd campaigns generate per-module migration PRs (now agentic), Fox opts services into weekly agent-skill PRs, and employee bug reports flow through Debugger Assist to Minion PRs with replayable network responses.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-692097625c5a171abb460ef2231f2e14",
+          "start_seconds": 4498.04,
+          "end_seconds": 4538.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=4498s",
+          "quote": "And if you see JUnit 4 to JUnit 5, there will be a YAML file with the policy and you'll see a whole bunch of PRs created for each module"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-fd4b2327fd57dcdefcf08922120a7b95",
+          "start_seconds": 4784.32,
+          "end_seconds": 4818.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=4784s",
+          "quote": "If someone updated the root cause on the comments or like create a new PR, again all of that is data that we can then figure out okay, how"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-14",
+      "title": "Shift to context engineering and feature velocity",
+      "summary": "With a capability overhang in models, Uber measures feature velocity rather than raw code throughput, and engineering work shifts toward context engineering, multitasking, fast verification and setting up agents to build and verify.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+          "start_seconds": 4934.88,
+          "end_seconds": 4974.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=4934s",
+          "quote": "And there's a lot of discussion of, you know, this concept called capability overhang where feel like even right now, like there's so many"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-b86556c0960a116154e270603a2bb59f",
+          "start_seconds": 5292.88,
+          "end_seconds": 5329.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5292s",
+          "quote": "a new primitive is is we used to like build software thinking, how do I build the software and how do I verify it?"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-15",
+      "title": "Platform teams predict AI benefit",
+      "summary": "The host observes that companies gaining the most from AI seem to be those that had developer platform teams before AI, at least in Uber's case.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41",
+          "start_seconds": 5631.96,
+          "end_seconds": 5659.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5631s",
+          "quote": "So it feels like companies that are getting some of the most benefit from AI are the ones that have had developer platform teams pre-AI as"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Because all model requests pass through the gateway, Uber runs AI Guard security models on each request and response, tracks attribution, audit and billing, and uses spend tiers with simple manager approval plus a cost check plugin.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-714ddec5328533b79f59b3a70ea24755",
+          "start_seconds": 1394.2,
+          "end_seconds": 1435.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1394s",
+          "quote": "And security team had ability to like, you know, then they could iterate on all of the AI guard specific models, whether it's on content,"
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-22143c01ab7489eada942281247dea73",
+          "start_seconds": 1607.0,
+          "end_seconds": 1654.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1607s",
+          "quote": "Once you Once you're close to that tier, then then you can raise request to go to the to the next tier and you you just need a simple"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Starting around April 2025, Uber built an MCP Gateway as the single gateway for all tools, auto-generating MCP servers and tools from the central Thrift and Protobuf IDL registry for any service.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c",
+          "start_seconds": 1800.8,
+          "end_seconds": 1846.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1800s",
+          "quote": "So around April of 2025, we started working on like MCP Gateway, like, you know, similar to model gateway."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-415fa393a642d32036757743ec16dada",
+          "start_seconds": 1836.28,
+          "end_seconds": 1879.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=1836s",
+          "quote": "But whether they are in Thrift or Proto, like we we would have we since we have all of the ideals in the in one single registry, we could"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Around 15% of Uber's production PRs go through Minion V2, which works cross-repo from web or Slack and runs on pre-warmed dev pods that spin up in seconds.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-ba2efc5d991b21c903060e0ecadbf360",
+          "start_seconds": 3038.6,
+          "end_seconds": 3085.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3038s",
+          "quote": "Um So, around 15% of all of the production PRs go through go through Minion right now."
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-18afeb6b7ca59ad918776dd1cd650307",
+          "start_seconds": 3223.0,
+          "end_seconds": 3263.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=3223s",
+          "quote": "But, for interactive, like it will create a dev pod and within a matter of seconds, um you will um you will you will have that running and"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Ten years ago Uber had about 5,000 services with about 2,000 engineers; today it has roughly 4,500 to 5,000 services that are better sized rather than more micro.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+          "start_seconds": 5513.44,
+          "end_seconds": 5555.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5513s",
+          "quote": "Uber was known for having about 5,000 services with about 2,000 engineers 10 years ago."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Uber reused almost all of its 2017 cloud development environment (Dev Pods) infrastructure to build its Minions cloud agents, and agents can use existing validation and rollout systems as tools or feedback loops.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+          "start_seconds": 5601.28,
+          "end_seconds": 5641.92,
+          "timestamp_url": "https://www.youtube.com/watch?v=MDUYSMJmi8A&t=5601s",
+          "quote": ">> >> The same is true for existing systems to validate software to safely roll them out, and now agents can use these as tools or as"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.1",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-04T04:57:06.015861Z"
+}

@@ -155,3 +155,38 @@ def test_chroma_get_video_passages_orders_and_isolates_videos(tmp_path):
         # Replacing with empty passages (e.g. noise-only transcript) clears stale passages cleanly
         store.replace_video_passages(t2.video_id, [])
         assert store.get_video_passages(t2.video_id) == []
+
+
+def test_load_or_index_reuses_only_matching_passages(tmp_path):
+    ef = _FakeEmbeddingFunction()
+    original = make_transcript(["alpha one two three", "beta four five six"])
+    updated = make_transcript(["alpha one two three", "beta four five SEVEN"])
+    assert original.content_sha256 != updated.content_sha256
+
+    with ChromaPassageStore(tmp_path, embedding_function=ef) as store:
+        first, reindexed = PassageIndexer(max_words=4, overlap_words=0).load_or_index(
+            original, store
+        )
+        assert reindexed is True
+
+        again, reindexed = PassageIndexer(max_words=4, overlap_words=0).load_or_index(
+            original, store
+        )
+        assert reindexed is False
+        assert [p.id for p in again] == [p.id for p in first]
+
+        # Different chunking -> stale, rebuilt
+        rechunked, reindexed = PassageIndexer(max_words=3, overlap_words=0).load_or_index(
+            original, store
+        )
+        assert reindexed is True
+        assert {p.id for p in rechunked} != {p.id for p in first}
+
+        # Different transcript version -> stale, rebuilt and old passages removed
+        fresh, reindexed = PassageIndexer(max_words=4, overlap_words=0).load_or_index(
+            updated, store
+        )
+        assert reindexed is True
+        stored = store.get_video_passages(updated.video_id)
+        assert {p.id for p in stored} == {p.id for p in fresh}
+        assert all(p.transcript_sha256 == updated.content_sha256 for p in stored)

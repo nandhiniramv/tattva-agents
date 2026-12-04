@@ -44,6 +44,13 @@ def test_litellm_client_defaults_to_local_ollama(monkeypatch):
     assert client.api_base == DEFAULT_OLLAMA_BASE
 
 
+def test_judge_role_requires_explicit_model(monkeypatch):
+    monkeypatch.setenv("TATTVA_LLM_MODEL", "anthropic/claude-sonnet-5-5")
+    monkeypatch.delenv("TATTVA_JUDGE_MODEL", raising=False)
+    with pytest.raises(ValueError, match="TATTVA_JUDGE_MODEL"):
+        LiteLLMClient.from_env(role="judge")
+
+
 def test_litellm_client_role_override(monkeypatch):
     monkeypatch.setenv("TATTVA_LLM_MODEL", "ollama/qwen2.5:7b-instruct")
     monkeypatch.setenv("TATTVA_JUDGE_MODEL", "gemini/gemini-2.5-flash")

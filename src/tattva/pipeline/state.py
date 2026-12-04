@@ -11,6 +11,9 @@ from tattva.publishing.gdrive import DrivePublishResult
 
 
 class TattvaState(TypedDict, total=False):
+    # Unique per run (see graph.build_thread_id); never reused across runs
+    thread_id: str
+
     # Lightweight provenance & routing keys (no raw Transcript/Passage blobs in state)
     video_id: str
     transcript_sha256: str

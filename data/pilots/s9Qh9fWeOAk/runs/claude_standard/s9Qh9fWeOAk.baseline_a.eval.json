@@ -1,0 +1,1690 @@
+{
+  "video_id": "s9Qh9fWeOAk",
+  "transcript_sha256": "d477c8a77841f60d9ca9b66046aac1d73f7b8cd773b73068002878c58d26fd6f",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.0",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video walks through 30 core system design concepts in a progression from web fundamentals (client-server, DNS, proxies, HTTP/APIs) to scaling application servers and databases (load balancing, indexing, replication, sharding, caching). It then covers distributed-systems building blocks (CAP theorem, blob storage, CDNs, WebSockets, microservices) and finishes with message queues, rate limiting, API gateways, and idempotency.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video walks through 30 core system design concepts.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage states the number of concepts covered.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "It covers web fundamentals: client-server, DNS, proxies, HTTP/APIs.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 covers client-server architecture and E3 covers APIs (REST, GraphQL), but DNS, proxies, and HTTP are not in the passages.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+            "s9Qh9fWeOAk-bbc536fd0aac4e4914910eb3c8320e97"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "It covers scaling application servers and databases: load balancing, indexing, replication, sharding, caching.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 covers load balancing and the move from application servers to database scaling, and E4 covers replication, but indexing, sharding, and caching are absent.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+            "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "It covers distributed-systems building blocks: CAP theorem, blob storage, CDNs, WebSockets, microservices.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 covers blob storage and CDNs, but the CAP theorem, WebSockets, and microservices are not mentioned.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "It finishes with message queues, rate limiting, API gateways, and idempotency.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "None of these topics appear in the passages.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "The passages confirm the early-to-later progression and several topics (client-server, APIs, load balancing, replication, blob storage, CDN). However, the count of 30 and many listed topics, including the final ones, are not evidenced.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+        "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+      ],
+      "suggested_fix": "Remove the '30 concepts' count and limit the topic list to those evidenced (client-server, APIs, load balancing, replication, blob storage, CDNs), or retrieve passages that cover the remaining topics.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Client-server architecture: Most web apps have a client send requests to an always-running server, which processes them and returns a response.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Most web apps are built on client-server architecture.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Almost every web application that you use is built on this simple yet powerful concept called client server architecture'; 'most' is a weaker but consistent paraphrase.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In this architecture, a client sends requests to a server.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'The client sends a request to store, retrieve or modify data.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The server is always running.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the server as 'a machine that runs continuously waiting to handle incoming request.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The server processes requests and returns a response.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the server 'receives the request, processes it, performs the necessary operations, and sends back a response.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0. The only wording change, 'most' for 'almost every', is a slightly weaker but accurate paraphrase.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-99c5ae532c5968f0723c5853429b74a7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "IP addresses and DNS: Clients find servers by IP address, and DNS maps human-friendly domain names to those addresses.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-8b3888cb3e6152497e068d5dc680604e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Clients find/communicate with servers by IP address.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a client needs an address, computers identify each other using IP addresses, and requests must be sent to the correct IP address.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "DNS maps human-friendly domain names to their corresponding IP addresses.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says DNS maps easy-to-remember domain names to their corresponding IP addresses.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-8b3888cb3e6152497e068d5dc680604e"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly stated in the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-e17b2f04de44fa25a68d8ad8e81d26fe",
+        "s9Qh9fWeOAk-8b3888cb3e6152497e068d5dc680604e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Proxy vs. reverse proxy: A proxy sits in front of the client and hides its IP, while a reverse proxy intercepts client requests and forwards them to backend servers by predefined rules.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A proxy sits in front of the client (acts as a middleman between the device and the internet).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a proxy server acts as a middleman between your device and the internet and forwards your requests, which reasonably paraphrases sitting in front of the client.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A proxy hides the client's IP address.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states a proxy server hides your IP address.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A reverse proxy intercepts client requests and forwards them to backend servers based on predefined rules.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states it intercepts the client request and forwards to the back end server based on predefined rules.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-97f5bf087b715a9a3fc81ec8f7c7a930",
+        "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "REST and GraphQL APIs: REST is stateless, resource-oriented, and uses standard HTTP methods, while GraphQL lets clients fetch exactly the fields they need.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "REST is stateless.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'REST is stateless. Every request is independent.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "REST is resource-oriented.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Everything is created as a resource' (users, orders, products).",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "REST uses standard HTTP methods.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists GET, POST, PUT, DELETE as the standard HTTP methods REST uses.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "GraphQL lets clients fetch exactly the fields they need.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says GraphQL lets clients ask for exactly what they need, and the server responds with only the requested fields.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+          ]
+        }
+      ],
+      "rationale": "All four assertions are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-05c9ae8764b1f7f958113cd47ff694ca",
+        "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "SQL vs NoSQL: SQL offers strict schemas and ACID guarantees for strong consistency, while NoSQL offers scalability and flexible schemas; many applications use both.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-38954e851189052b3879921dc31b6461",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "SQL databases offer strict schemas.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states SQL databases store data in tables with a strict predefined schema.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "SQL databases offer ACID guarantees for strong consistency.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says SQL follows 'ACIT' (ASR for ACID) properties, and these guarantees make it ideal for strong consistency.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "NoSQL databases offer scalability and flexible schemas.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say NoSQL is designed for high scalability, does not require a fixed schema, and suits flexible-schema needs.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed",
+            "s9Qh9fWeOAk-38954e851189052b3879921dc31b6461"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Many applications use both SQL and NoSQL.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'many modern applications' use both, and the statement drops the 'modern' qualifier.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-38954e851189052b3879921dc31b6461"
+          ]
+        }
+      ],
+      "rationale": "The SQL and NoSQL characteristics are fully supported by the cited passages E0 and E1. The final clause drops the speaker's 'modern' qualifier.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-fbf6d73f8245cba438dc142b963b6eed",
+        "s9Qh9fWeOAk-38954e851189052b3879921dc31b6461"
+      ],
+      "suggested_fix": "Change 'many applications use both' to 'many modern applications use both'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Horizontal scaling with load balancers: Load is spread across multiple servers, with a load balancer routing requests via round robin, least connections, or IP hashing and redirecting traffic on failure.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-0eb4de86638e0400ac1d9ff7d7009c6c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Horizontal scaling spreads load across multiple servers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 defines horizontal scaling as distributing the workload across multiple machines.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-0eb4de86638e0400ac1d9ff7d7009c6c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A load balancer routes requests to servers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 describe the load balancer as a traffic manager that distributes requests across servers.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-0eb4de86638e0400ac1d9ff7d7009c6c",
+            "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Load balancing algorithms include round robin, least connections, and IP hashing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists 'roundroin' (an ASR spelling of round robin), least connections, and IP hashing.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The load balancer redirects traffic to another server when one fails.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that if a server crashes, the load balancer redirects traffic to another healthy server.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-0eb4de86638e0400ac1d9ff7d7009c6c",
+        "s9Qh9fWeOAk-ddc5f8ccd3313dd424f07ca097bc5b5e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Indexing trade-off: Indexes speed reads through lookup tables but slow writes, so only frequently accessed columns should be indexed.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-6453d2947aaa7141ebf3dcdc07bc805f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-ca971f097bd69425f49d8b8cd5b558a5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Indexes speed up reads by acting as lookup tables.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 calls an index 'a super efficient lookup table' and says indexing speeds up database read queries.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-6453d2947aaa7141ebf3dcdc07bc805f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Indexes slow down writes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'they slow down rights [writes] since the index needs to be updated whenever data changes.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ca971f097bd69425f49d8b8cd5b558a5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Only frequently accessed columns should be indexed.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'we should only index the most frequently accessed columns'; the note drops 'most', which is a minor softening that does not change the meaning.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ca971f097bd69425f49d8b8cd5b558a5"
+          ]
+        }
+      ],
+      "rationale": "Every part of the trade-off appears in the cited passages E0 and E1: lookup tables speed up reads, writes are slowed, and only frequently accessed columns should be indexed.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-ca971f097bd69425f49d8b8cd5b558a5",
+        "s9Qh9fWeOAk-6453d2947aaa7141ebf3dcdc07bc805f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Replication, sharding, and partitioning: Replication uses a primary for writes and read replicas for reads and failover, while sharding splits rows across servers by key and vertical partitioning splits columns.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-193367a532f7e8992b226d129728c146",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Replication uses a primary database for writes and read replicas for reads.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the primary handles all write operations and read replicas handle read queries.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Read replicas support failover.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that if the primary fails, a read replica can take over as the new primary.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Sharding splits rows across servers by key.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes splitting data across servers, but only the retrieved passage E2 states distribution by sharding key and splitting by rows.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-193367a532f7e8992b226d129728c146",
+            "s9Qh9fWeOAk-7b5b9b380ac036c448191dd2da79037f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Vertical partitioning splits the database by columns.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E2 states that vertical partitioning splits the database by columns.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-7b5b9b380ac036c448191dd2da79037f"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript. However, the sharding-key and vertical-partitioning details appear only in the retrieved passage E2, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-d03f9616cd5e212fce6d3e6964b6320d",
+        "s9Qh9fWeOAk-7b5b9b380ac036c448191dd2da79037f"
+      ],
+      "suggested_fix": "Add citation [E2] (11:26-12:09) for the sharding key and vertical partitioning details.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Cache-aside with TTL: The app checks the cache first, falls back to the database on a miss and stores the result, using a TTL to avoid stale data.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the cache-aside pattern, the application checks the cache first.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that when a user requests data, the application first checks the cache (ASR renders it as 'C').",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "On a cache miss, the application falls back to the database and stores the result in the cache.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say that if the data is not in the cache, the application retrieves it from the database and stores it in the cache for future requests.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b",
+            "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A TTL is used to avoid serving stale data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that to prevent outdated data from being served, a time to live value (TTL) is used.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b"
+          ]
+        }
+      ],
+      "rationale": "Every part of the cache-aside description, including the TTL, is directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-ea31c34e37b00025ad740705bae1ba8b",
+        "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Blob storage and CDNs: Blob storage like Amazon S3 holds large unstructured files, while CDNs serve content from the location closest to the user to cut load times.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Blob storage like Amazon S3 holds large unstructured files.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says traditional databases can't efficiently store large unstructured files, so 'we use blob storage like Amazon S3' for images, videos, and documents.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "CDNs serve content from the location closest to the user to cut load times.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 (cited) says a CDN delivers content faster to users based on their location, and E2 adds that content is served from the closest CDN server, giving faster load times.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c",
+            "s9Qh9fWeOAk-fa483463205f4d24c544ca31edf3dff4"
+          ]
+        }
+      ],
+      "rationale": "Both assertions match the transcript. The cited passages E0 and E1 directly support blob storage and location-based CDN delivery, and E2 confirms the 'closest server' detail.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-855580dc6020dd44dd237c66f2246bf2",
+        "s9Qh9fWeOAk-353ca5f3829f60e1dca062837a7d0f4c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "WebSockets vs polling: WebSockets keep a persistent two-way connection so servers can push updates, avoiding the load and wasted bandwidth of frequent HTTP polling.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-991cbd731146a3c7553fe1d4df07fb94",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "WebSockets keep a persistent two-way connection between client and server.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says WebSockets allow continuous two-way communication over a single persistent connection, and E1 says the connection remains open.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-991cbd731146a3c7553fe1d4df07fb94",
+            "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "With WebSockets, servers can push updates to clients.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the server can push updates to the client at any time without waiting for a request.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "WebSockets avoid the server load and wasted bandwidth of frequent HTTP polling.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says polling increases server load and wastes bandwidth, and E1 says WebSockets eliminate the need for polling.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-991cbd731146a3c7553fe1d4df07fb94",
+            "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-991cbd731146a3c7553fe1d4df07fb94",
+        "s9Qh9fWeOAk-f3120a57704fc415e79bc1c016183cf3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Microservices, queues, gateways, and idempotency: Microservices communicate asynchronously via message queues, an API gateway centralizes cross-cutting concerns as a single entry point, and idempotency keys let duplicate requests be ignored safely.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Microservices communicate asynchronously via message queues.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says queues let requests be processed without blocking and decouple services. E2 says a message queue enables services to communicate asynchronously, though it notes microservices may also use APIs.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+            "s9Qh9fWeOAk-7d08159f44910a49587f54ab023a2f21"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "An API gateway centralizes cross-cutting concerns as a single entry point.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes the gateway as a centralized service handling authentication, rate limiting, logging, and similar concerns, acting as a single entry point for all client requests.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Idempotency keys let duplicate requests be ignored safely.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 only says idempotency makes repeated requests produce the same result as a single request; it never mentions idempotency keys or ignoring duplicates.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca"
+          ]
+        }
+      ],
+      "rationale": "The queue and gateway claims are grounded in the cited passages. The idempotency claim adds 'keys' and 'ignored', which the transcript does not state.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-5bfdf52c458a088cbba291629ef2f0ca",
+        "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea"
+      ],
+      "suggested_fix": "Rephrase the idempotency part to: 'idempotency ensures repeated requests (e.g., duplicate payments) produce the same result as a single request.' Optionally note that microservices may also communicate via APIs [E2].",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Latency is the round-trip delay caused largely by physical distance, and it can be reduced by deploying across multiple data centers worldwide so users connect to the nearest one.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-b6e16f4d44eb61b8b2806fbc53069319",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Latency is the round-trip delay between client and server.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'This roundtrip delay is called latency.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Latency is caused largely by physical distance.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'One of the biggest cause of this delay is physical distance,' which matches 'largely'.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Latency can be reduced by deploying across multiple data centers worldwide so users connect to the nearest server.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says deploying across multiple data centers worldwide lets users connect to the nearest server.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-b6e16f4d44eb61b8b2806fbc53069319"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-c3a9fa583f59be2e4b07769b678f5fa1",
+        "s9Qh9fWeOAk-b6e16f4d44eb61b8b2806fbc53069319"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "HTTP sends data in plain text, so HTTPS encrypts it using SSL/TLS.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-13293fb229e8f78bc74de02280eb50e1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "HTTP sends data in plain text.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states HTTP has a major security flaw: it sends data in plain text.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-13293fb229e8f78bc74de02280eb50e1"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "HTTPS encrypts data using SSL/TLS.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states HTTPS encrypts all data using SSL or TLS protocol.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-13293fb229e8f78bc74de02280eb50e1"
+          ]
+        }
+      ],
+      "rationale": "Both facts are directly stated in the cited passage E0. The 'so' framing loosely matches the transcript's presentation of HTTPS as the response to HTTP's plain-text flaw.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-13293fb229e8f78bc74de02280eb50e1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "GraphQL, introduced by Facebook in 2015, requires more server-side processing and is harder to cache than REST.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GraphQL was introduced by Facebook in 2015.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'GraphQL was introduced in 2015 by Facebook.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "GraphQL requires more server-side processing than REST.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists as a trade-off that 'It requires more processing on the server side.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "GraphQL is harder to cache than REST.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'it isn't as easy to cast as REST', an ASR rendering of 'cache'.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+          ]
+        }
+      ],
+      "rationale": "All three assertions are directly stated in the cited passage E0, allowing for the ASR 'cast' vs 'cache' difference.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-e2983a23b8b866981dc0d56ce1b0dc9f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Vertical scaling hits a maximum capacity, becomes exponentially more expensive, and leaves a single point of failure.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Vertical scaling hits a maximum capacity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says every machine has a maximum capacity and you can't keep upgrading a server forever.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Vertical scaling becomes exponentially more expensive.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states more powerful servers become exponentially more expensive.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Vertical scaling leaves a single point of failure.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says if this one server crashes, the entire system goes down, which is a single point of failure.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091"
+          ]
+        }
+      ],
+      "rationale": "All three limitations of vertical scaling are stated directly in the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-2e752a4aaea0c38580c4cbd68efd6091"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Denormalization combines related data into one table to avoid joins and speed reads, at the cost of more storage and more complex updates.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Denormalization combines related data into one table.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says denormalization works 'by combining related data into a single table.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Denormalization avoids joins.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say it 'reduces the number of joins' and that the example query needs no join operation.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b",
+            "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Denormalization speeds reads.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 cites 'faster queries and better read performance.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Denormalization costs more storage and makes updates more complex.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the downside is 'increased storage and more complex update request.'",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01"
+          ]
+        }
+      ],
+      "rationale": "All parts of the claim are directly stated in cited passage E1, with E0 providing context on joins.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-19036d5f3a6c6b9461aa88e1e84b3d01",
+        "s9Qh9fWeOAk-dddbeadf269bf8df0a07f5a9a3d0f95b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Under the CAP theorem, a distributed system cannot achieve consistency, availability, and partition tolerance at once, so because network failures are inevitable one must pick consistency or availability.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Under the CAP theorem, a distributed system cannot achieve consistency, availability, and partition tolerance at the same time.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the CAP theorem says no distributed system can achieve all three of consistency, availability, and partition tolerance at the same time.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Because network failures are inevitable, one must choose between consistency and availability.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that since network failures are inevitable, one must choose between C+P or A+P, which is equivalent to choosing between consistency and availability.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly stated in the cited passage E0. The paraphrase of 'C+P or A+P' as 'consistency or availability' preserves the meaning.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-66a334d2cd2de50074706a855d9d66ea"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "Rate limiting gives each user or IP a quota (e.g., 100 requests per minute) and blocks excess requests with an error.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-6234fb95e744eb3f30f54f0ce3b1caea",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Rate limiting assigns each user or IP address a request quota, e.g., 100 requests per minute.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states every user or IP address is assigned a request quota, for example 100 requests per minute.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Requests exceeding the quota are blocked and an error is returned.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says if they exceed the limit, the server temporarily blocks additional requests and returns an error.",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1"
+          ]
+        }
+      ],
+      "rationale": "Both parts of the claim are directly stated in cited passage E1. Omitting 'temporarily' is a minor simplification that does not distort the meaning.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "Popular rate limiting algorithms include fixed window, sliding window, and token bucket.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Popular rate limiting algorithms include fixed window, sliding window, and token bucket.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'Some of the popular ones are fix window, sliding window, and token bucket' ('fix' is an ASR variant of 'fixed').",
+          "supporting_passage_ids": [
+            "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly lists fixed window, sliding window, and token bucket as popular rate limiting algorithms.",
+      "best_supporting_passage_ids": [
+        "s9Qh9fWeOAk-2c46f74aedaa9018847e23c4bc206ee1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 18,
+  "partially_supported_count": 3,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 34,
+  "valid_citations_count": 30,
+  "groundedness": 0.8571,
+  "attribution_accuracy": 0.8824,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "summary",
+    "idea-5",
+    "idea-8",
+    "idea-12"
+  ],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-04T05:55:03.119699Z"
+}

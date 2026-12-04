@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from tattva.gateway.models import Transcript, format_timestamp
 from tattva.indexing.chroma import ChromaPassageStore
 from tattva.indexing.models import Passage
+from tattva.indexing.passages import PassageIndexer, passages_match
 from tattva.llm.client import LiteLLMClient, LLMError
 from tattva.notes.checkpoints import DEFAULT_CHECKPOINT_DIR, SectionCheckpointStore
 from tattva.notes.generator import NotesGenerator
@@ -18,16 +19,24 @@ from tattva.notes.sections import SectionConfig
 
 
 def _load_chroma_passages(
-    video_id: str,
+    transcript: Transcript,
     *,
     chroma_dir: Path,
     collection: str,
 ) -> list[Passage] | None:
+    video_id = transcript.video_id
     if not chroma_dir.is_dir():
         return None
     try:
         with ChromaPassageStore(chroma_dir, collection_name=collection) as store:
             passages = store.get_video_passages(video_id)
+            if passages and not passages_match(passages, PassageIndexer().build(transcript)):
+                print(
+                    f"Warning: stored Chroma passages for {video_id} come from another "
+                    "transcript version or chunking; rebuilding with PassageIndexer.",
+                    file=sys.stderr,
+                )
+                return None
             return passages or None
     except (OSError, ValueError) as exc:
         print(
@@ -80,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     passages = _load_chroma_passages(
-        transcript.video_id,
+        transcript,
         chroma_dir=args.chroma_dir,
         collection=args.collection,
     )

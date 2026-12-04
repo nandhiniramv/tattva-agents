@@ -148,8 +148,17 @@ class LiteLLMClient:
 
     @classmethod
     def from_env(cls, *, role: Literal["generator", "judge"] = "generator") -> LiteLLMClient:
-        env_var = "TATTVA_JUDGE_MODEL" if role == "judge" else "TATTVA_LLM_MODEL"
-        model = os.getenv(env_var) or os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
+        if role == "judge":
+            model = (os.getenv("TATTVA_JUDGE_MODEL") or "").strip()
+            if not model:
+                # Never fall back to the generator model: a self-judging model would
+                # silently bias groundedness scores.
+                raise ValueError(
+                    "TATTVA_JUDGE_MODEL is not set; set it in .env or pass --judge-model "
+                    "(use a different model from the generator)."
+                )
+        else:
+            model = os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
         effort_var = (
             "TATTVA_JUDGE_REASONING_EFFORT" if role == "judge" else "TATTVA_REASONING_EFFORT"
         )

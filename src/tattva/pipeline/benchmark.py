@@ -90,6 +90,21 @@ def compare_evaluations(
     )
 
 
+def flagged_item_ids(verified_state: dict) -> list[str]:
+    """IDs flagged as uncertain in Pipeline B's final note, including the summary."""
+    final_note = verified_state["final_note"]
+    ids = [item.id for item in (*final_note.key_ideas, *final_note.claims) if item.flagged]
+    was_flagged = any(
+        entry.startswith("flag:") for entry in verified_state.get("audit_log") or []
+    )
+    evaluation = verified_state.get("evaluation")
+    if was_flagged and evaluation is not None:
+        summary_ev = next((it for it in evaluation.items if it.item_id == "summary"), None)
+        if summary_ev is not None and summary_ev.needs_revision:
+            ids.insert(0, "summary")
+    return ids
+
+
 def run_ab_comparison(
     pipeline: TattvaPipeline,
     transcript: Transcript,
@@ -103,12 +118,7 @@ def run_ab_comparison(
         initial_draft=baseline_state["draft"],
     )
 
-    final_note = verified_state["final_note"]
-    flagged_ids = [
-        item.id
-        for item in (*final_note.key_ideas, *final_note.claims)
-        if item.flagged
-    ]
+    flagged_ids = flagged_item_ids(dict(verified_state))
     report = compare_evaluations(
         video_id=transcript.video_id,
         title=transcript.metadata.title,

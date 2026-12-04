@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from pydantic import ValidationError
 
-from tattva.evaluation.evaluator import JUDGE_PROMPT_VERSION, NotesEvaluator
+from tattva.evaluation.evaluator import NotesEvaluator
 from tattva.evaluation.retriever import EvidenceRetriever
 from tattva.gateway.models import Transcript
 from tattva.indexing.chroma import ChromaPassageStore
@@ -17,55 +16,16 @@ from tattva.indexing.passages import PassageIndexer
 from tattva.llm.client import LiteLLMClient, LLMError
 from tattva.notes.checkpoints import DEFAULT_CHECKPOINT_DIR, SectionCheckpointStore
 from tattva.notes.generator import NotesGenerator
-from tattva.notes.prompts import PROMPT_VERSION, NoteDetailLevel, resolve_note_budget
-from tattva.pipeline.benchmark import render_ab_summary_markdown, run_ab_comparison
+from tattva.notes.prompts import NoteDetailLevel, resolve_note_budget
 from tattva.pipeline.graph import (
     DEFAULT_LANGGRAPH_DB,
     TattvaPipeline,
     create_sqlite_checkpointer,
 )
 from tattva.pipeline.reviser import NoteReviser
+from tattva.pipeline.runner import run_video_ab, write_arm, write_run_metadata
 from tattva.publishing.gdrive import DrivePublishError, GoogleDrivePublisher
 from tattva.publishing.markdown import MarkdownPublisher
-
-
-def _write_run_metadata(
-    out_dir: Path,
-    *,
-    transcript: Transcript,
-    mode: str,
-    detail: NoteDetailLevel,
-    pipeline: TattvaPipeline,
-    arms: dict[str, dict[str, object]],
-    incomplete: bool,
-) -> None:
-    cfg = pipeline.generator.section_config
-    payload = {
-        "video_id": transcript.video_id,
-        "transcript_sha256": transcript.content_sha256,
-        "mode": mode,
-        "detail": detail,
-        "generator_model": pipeline.generator.llm_client.model,
-        "judge_model": pipeline.evaluator.llm_client.model,
-        "generator_prompt_version": PROMPT_VERSION,
-        "judge_prompt_version": JUDGE_PROMPT_VERSION,
-        "merge_settings": {
-            "target_duration_seconds": cfg.target_duration_seconds,
-            "synthesis_input_tokens": cfg.synthesis_input_tokens,
-            "synthesis_output_tokens": cfg.synthesis_output_tokens,
-            "max_items_per_section": cfg.max_items_per_section,
-        },
-        "judge_settings": {
-            "max_workers": pipeline.evaluator.max_workers,
-            "max_transient_retries": pipeline.evaluator.max_transient_retries,
-            "top_k": pipeline.retriever.top_k,
-        },
-        "incomplete": incomplete,
-        "arms": arms,
-    }
-    (out_dir / f"{transcript.video_id}.run_metadata.json").write_text(
-        json.dumps(payload, indent=2), encoding="utf-8"
-    )
 
 
 def _prompt_detail_level(duration_seconds: float) -> NoteDetailLevel:
@@ -113,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--langgraph-db", type=Path, default=Path(DEFAULT_LANGGRAPH_DB))
     parser.add_argument("--model", default=None, help="generator model override")
     parser.add_argument("--judge-model", default=None, help="judge model override")
+    parser.add_argument("--max-words", type=int, default=120, help="passage chunk size")
+    parser.add_argument("--overlap-words", type=int, default=20, help="passage chunk overlap")
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--judge-workers", type=int, default=3, help="concurrent judge workers")
     parser.add_argument("--out-dir", type=Path, default=Path("outputs"))
@@ -137,12 +99,25 @@ def main(argv: list[str] | None = None) -> int:
 
     detail: NoteDetailLevel = args.detail or _prompt_detail_level(transcript.duration_seconds)
 
-    gen_client = LiteLLMClient(model=args.model) if args.model else LiteLLMClient.from_env()
-    judge_client = (
-        LiteLLMClient(model=args.judge_model)
-        if args.judge_model
-        else LiteLLMClient.from_env(role="judge")
+    try:
+        gen_client = LiteLLMClient(model=args.model) if args.model else LiteLLMClient.from_env()
+        judge_client = (
+            LiteLLMClient(model=args.judge_model)
+            if args.judge_model
+            else LiteLLMClient.from_env(role="judge")
+        )
+    except ValueError as exc:
+        print(f"Model configuration error: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"generator={gen_client.model} judge={judge_client.model} detail={detail}",
+        file=sys.stderr,
     )
+    if gen_client.model == judge_client.model:
+        print(
+            "Warning: generator and judge use the same model; scores may be self-biased.",
+            file=sys.stderr,
+        )
 
     gdrive_pub = GoogleDrivePublisher.from_env() if args.publish_gdrive else None
     publisher = MarkdownPublisher()
@@ -152,9 +127,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         checkpointer, conn = create_sqlite_checkpointer(args.langgraph_db)
         with ChromaPassageStore(args.chroma_dir, collection_name=args.collection) as store:
-            passages = store.get_video_passages(transcript.video_id)
-            if not passages:
-                passages = PassageIndexer().index(transcript, store)
+            passages, reindexed = PassageIndexer(
+                max_words=args.max_words, overlap_words=args.overlap_words
+            ).load_or_index(transcript, store)
+            if reindexed:
+                print(
+                    f"Indexed {len(passages)} passages for {transcript.video_id} "
+                    f"(sha256={transcript.content_sha256[:12]}) in {args.chroma_dir}",
+                    file=sys.stderr,
+                )
 
             pipeline = TattvaPipeline(
                 generator=NotesGenerator(
@@ -171,140 +152,53 @@ def main(argv: list[str] | None = None) -> int:
             )
 
             vid = transcript.video_id
-            if args.mode == "baseline":
-                state_a = pipeline.run_baseline_a(transcript, passages)
-                (args.out_dir / f"{vid}.baseline_a.json").write_text(
-                    state_a["final_note"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.baseline_a.md").write_text(
-                    state_a["published_markdown"], encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.baseline_a.eval.json").write_text(
-                    state_a["evaluation"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                ev = state_a["evaluation"]
-                _write_run_metadata(
+            chunking = {"max_words": args.max_words, "overlap_words": args.overlap_words}
+            if args.mode in ("baseline", "verified"):
+                if args.mode == "baseline":
+                    arm, state = "baseline_a", pipeline.run_baseline_a(transcript, passages)
+                else:
+                    arm, state = "pipeline_b", pipeline.run_pipeline_b(transcript, passages)
+                record = write_arm(args.out_dir, transcript, arm, dict(state))
+                ev = state["evaluation"]
+                write_run_metadata(
                     args.out_dir,
                     transcript=transcript,
                     mode=args.mode,
                     detail=detail,
                     pipeline=pipeline,
                     incomplete=ev.evaluation_incomplete,
-                    arms={
-                        "baseline_a": {
-                            "note_json": f"{vid}.baseline_a.json",
-                            "eval_json": f"{vid}.baseline_a.eval.json",
-                            "markdown": f"{vid}.baseline_a.md",
-                            "evaluation_incomplete": ev.evaluation_incomplete,
-                            "scored_items_count": ev.scored_items_count,
-                            "expected_items": ev.expected_items,
-                            "failed_items_count": ev.failed_items_count,
-                            "passed_gate": ev.passed_gate,
-                        }
-                    },
+                    arms={arm: record},
+                    chunking=chunking,
+                    extra={"langgraph_thread_id": state.get("thread_id")},
+                )
+                label = "Baseline A" if arm == "baseline_a" else "Pipeline B"
+                revisions = (
+                    f"revisions={state['revision_count']}, " if arm == "pipeline_b" else ""
                 )
                 print(
-                    f"[Baseline A] {vid}: groundedness={ev.groundedness:.1%}, "
+                    f"[{label}] {vid}: {revisions}groundedness={ev.groundedness:.1%}, "
                     f"attribution={ev.attribution_accuracy:.1%}, gate={ev.passed_gate}"
                 )
-            elif args.mode == "verified":
-                state_b = pipeline.run_pipeline_b(transcript, passages)
-                (args.out_dir / f"{vid}.verified.json").write_text(
-                    state_b["final_note"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.verified.md").write_text(
-                    state_b["published_markdown"], encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.verified.eval.json").write_text(
-                    state_b["evaluation"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                ev = state_b["evaluation"]
-                _write_run_metadata(
-                    args.out_dir,
-                    transcript=transcript,
-                    mode=args.mode,
-                    detail=detail,
-                    pipeline=pipeline,
-                    incomplete=ev.evaluation_incomplete,
-                    arms={
-                        "pipeline_b": {
-                            "note_json": f"{vid}.verified.json",
-                            "eval_json": f"{vid}.verified.eval.json",
-                            "markdown": f"{vid}.verified.md",
-                            "evaluation_incomplete": ev.evaluation_incomplete,
-                            "scored_items_count": ev.scored_items_count,
-                            "expected_items": ev.expected_items,
-                            "failed_items_count": ev.failed_items_count,
-                            "passed_gate": ev.passed_gate,
-                        }
-                    },
-                )
-                print(
-                    f"[Pipeline B] {vid}: revisions={state_b['revision_count']}, "
-                    f"groundedness={ev.groundedness:.1%}, "
-                    f"attribution={ev.attribution_accuracy:.1%}, gate={ev.passed_gate}"
-                )
-                if state_b.get("gdrive_result") is not None:
-                    gd = state_b["gdrive_result"]
+                if state.get("gdrive_result") is not None:
+                    gd = state["gdrive_result"]
                     print(f"[Google Drive] {gd.action}: {gd.title} ({gd.file_id})")
             else:
-                state_a, state_b, ab = run_ab_comparison(pipeline, transcript, passages)
-                (args.out_dir / f"{vid}.baseline_a.json").write_text(
-                    state_a["final_note"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.baseline_a.md").write_text(
-                    state_a["published_markdown"], encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.baseline_a.eval.json").write_text(
-                    state_a["evaluation"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.verified.json").write_text(
-                    state_b["final_note"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.verified.md").write_text(
-                    state_b["published_markdown"], encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.verified.eval.json").write_text(
-                    state_b["evaluation"].model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.ab_report.json").write_text(
-                    ab.model_dump_json(indent=2), encoding="utf-8"
-                )
-                (args.out_dir / f"{vid}.ab_summary.md").write_text(
-                    render_ab_summary_markdown([ab]), encoding="utf-8"
-                )
-                ev_a = state_a["evaluation"]
-                ev_b = state_b["evaluation"]
-                _write_run_metadata(
+                result = run_video_ab(
+                    pipeline,
+                    transcript,
+                    passages,
                     args.out_dir,
-                    transcript=transcript,
-                    mode=args.mode,
                     detail=detail,
-                    pipeline=pipeline,
-                    incomplete=ev_a.evaluation_incomplete or ev_b.evaluation_incomplete,
-                    arms={
-                        "baseline_a": {
-                            "note_json": f"{vid}.baseline_a.json",
-                            "eval_json": f"{vid}.baseline_a.eval.json",
-                            "markdown": f"{vid}.baseline_a.md",
-                            "evaluation_incomplete": ev_a.evaluation_incomplete,
-                            "scored_items_count": ev_a.scored_items_count,
-                            "expected_items": ev_a.expected_items,
-                            "failed_items_count": ev_a.failed_items_count,
-                            "passed_gate": ev_a.passed_gate,
-                        },
-                        "pipeline_b": {
-                            "note_json": f"{vid}.verified.json",
-                            "eval_json": f"{vid}.verified.eval.json",
-                            "markdown": f"{vid}.verified.md",
-                            "evaluation_incomplete": ev_b.evaluation_incomplete,
-                            "scored_items_count": ev_b.scored_items_count,
-                            "expected_items": ev_b.expected_items,
-                            "failed_items_count": ev_b.failed_items_count,
-                            "passed_gate": ev_b.passed_gate,
-                        },
-                    },
+                    chunking=chunking,
                 )
+                if result.ab is None:
+                    saved = " (Baseline A saved)" if result.status == "baseline_only" else ""
+                    print(
+                        f"Pipeline failed at {result.error_stage}: {result.error}{saved}",
+                        file=sys.stderr,
+                    )
+                    return 3
+                ab = result.ab
                 print(
                     f"[A/B] {vid}: groundedness {ab.baseline_groundedness:.1%} -> "
                     f"{ab.verified_groundedness:.1%} ({ab.groundedness_delta:+.1%}) | "
@@ -313,9 +207,6 @@ def main(argv: list[str] | None = None) -> int:
                     f"fixed={len(ab.fixed_item_ids)} regressed={len(ab.regressed_item_ids)} "
                     f"flagged={len(ab.flagged_item_ids)}"
                 )
-                if state_b.get("gdrive_result") is not None:
-                    gd = state_b["gdrive_result"]
-                    print(f"[Google Drive] {gd.action}: {gd.title} ({gd.file_id})")
     except (LLMError, DrivePublishError, ValueError) as exc:
         print(f"Pipeline failed: {exc}", file=sys.stderr)
         return 3

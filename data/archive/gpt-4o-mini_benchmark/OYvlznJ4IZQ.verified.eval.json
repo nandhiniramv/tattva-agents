@@ -1,0 +1,456 @@
+{
+  "video_id": "OYvlznJ4IZQ",
+  "transcript_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "openai/gpt-4o-mini",
+  "judge_prompt_version": "1.0",
+  "items": [
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Large Language Model Definition: A large language model is a neural network trained to predict the next term of an input sequence.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-c105533b902be325d574830aed169c25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the definition provided in the transcript, where a large language model is described as a neural network trained to predict the next term of an input sequence.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-c105533b902be325d574830aed169c25"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Tokenization Process: Tokenization is the process of breaking input text into discrete tokens for processing by a large language model.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-1adbc480f591c123b79dc7245e1821aa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the definition of tokenization as described in the transcript, where it is stated that tokenization involves breaking input text into discrete tokens for processing by a large language model.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-1adbc480f591c123b79dc7245e1821aa"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Self-Supervised Learning: Self-supervised learning enables models to understand input data structure without explicit instructions.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the concept of self-supervised learning as described in the passages, where models understand input data structure without explicit instructions. The speaker uses hedging language, indicating that this understanding might not be absolute.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Transformers and Large Language Models: A transformer is a specific algorithm used to predict the next token in a sequence and is a fundamental component of large language models, which also predict the next token using this method.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that a transformer is a specific algorithm used to predict the next token in a sequence, which is also the method used by large language models, as stated in passage E0.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Fine Tuning Process: The fine tuning process involves training a model with a series of questions and answers to ensure it provides expected responses.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-1acdb0df413892c5a38c27d3d8d7d15f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the fine tuning process as described in the passages, which involve training a model with questions and answers to ensure expected responses. The speaker's hedging is preserved as the statement does not assert absolute certainty.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-1acdb0df413892c5a38c27d3d8d7d15f",
+        "OYvlznJ4IZQ-a8a64dde18fb1a6dce898fe432d013ab"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Vector Databases: Vector databases are commonly used to find relevant documents for incoming queries through similarity searches.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-1d238ed7c76762df95f0a31b3ed386ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the information in the passages, particularly in E2, which states that vector databases are used to find relevant documents for incoming queries. E1 also supports this by mentioning that vector databases help perform similarity searches efficiently.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-f1dc09b5e99f2bc8b273dc3eca74b977"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Context Engineering: Context engineering encompasses techniques like retrieval-augmented generation and model context protocols to enhance LLM capabilities.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's discussion of context engineering, including retrieval-augmented generation and model context protocols as techniques to enhance LLM capabilities, as mentioned in passage E0.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Multimodal Models: Multimodal models can accept and create various types of data, including images and videos.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's discussion about multimodal models that can accept and create images and videos, as mentioned in passage E0. The speaker also uses hedging language when discussing the capabilities of these models.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-9bc844041b798c95bde101f77bca3167"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The attention mechanism in language models allows for the adjustment of word vectors based on context.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's explanation of the attention mechanism allowing for the adjustment of word vectors based on context, as indicated in passages E0 and E3. The speaker discusses how the attention mechanism helps derive contextual meaning.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5",
+        "OYvlznJ4IZQ-a8a5c06d3387c507667e61c810b47d7b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The quality of responses from large language models improved after the introduction of self-supervised learning in 2017, and while it is noted that the quality far exceeds earlier models, the significance of this improvement is not explicitly stated.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-a8a5c06d3387c507667e61c810b47d7b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects that the quality of responses from large language models improved after the introduction of self-supervised learning in 2017, as mentioned in passages E1 and E0. However, the significance of this improvement is not explicitly stated in the passages, which aligns with the hedging present in the statement.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-a8a5c06d3387c507667e61c810b47d7b",
+        "OYvlznJ4IZQ-66bde24b4422c3b3e4862e7bcc7dead1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": true,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Most AI models are moving towards self-supervised learning techniques.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-2f819194442cb4fd147a67e711fa6217",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement is directly supported by the passage E0, which states that 'most AI models now are moving to self-supervised learning.' The hedging is preserved as the speaker uses 'might' in the context of self-supervised learning.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-2f819194442cb4fd147a67e711fa6217"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Reinforcement learning with human feedback helps models learn to produce outputs that make users happy.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the idea presented in passage E0 that reinforcement learning with human feedback is aimed at optimizing outputs to make users happy. The speaker explicitly states that the model is trained to make users happy based on human feedback.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "The process of building small language models typically involves distillation from a larger model.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the content of passage E0, which describes the process of building small language models as typically involving distillation from a larger model, with the larger model acting as a teacher.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Quantization can reduce memory usage by condensing neural network weights from 32 bits to 8 bits, with around 75% of memory expected to be saved, although the training cost remains the same.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "rationale": "The statement accurately reflects the speaker's points about quantization reducing neural network weights from 32 bits to 8 bits and saving around 75% of memory, while also noting that the training cost remains the same, as stated in passages [E0] and [E1].",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 14,
+  "supported_count": 13,
+  "partially_supported_count": 1,
+  "unsupported_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 16,
+  "valid_citations_count": 16,
+  "groundedness": 0.9286,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "claim-2"
+  ],
+  "evaluated_at": "2026-12-02T08:36:09.354757Z"
+}

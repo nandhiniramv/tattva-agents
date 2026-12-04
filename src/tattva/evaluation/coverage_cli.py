@@ -1,4 +1,4 @@
-"""CLI: ``tattva-coverage init`` and ``tattva-coverage score``."""
+"""CLI: ``tattva-coverage init``, ``score`` (one note) and ``score-dir`` (a benchmark run)."""
 
 from __future__ import annotations
 
@@ -33,6 +33,16 @@ def main(argv: list[str] | None = None) -> int:
     score_p.add_argument("--format", choices=["summary", "json"], default="summary")
     score_p.add_argument("--out", type=Path, default=None)
 
+    dir_p = sub.add_parser(
+        "score-dir",
+        help="score every <id>.baseline_a.json / <id>.verified.json in a run directory",
+    )
+    dir_p.add_argument("--notes-dir", type=Path, required=True)
+    dir_p.add_argument(
+        "--annotations-dir", type=Path, default=Path("data/benchmarks/annotations")
+    )
+    dir_p.add_argument("--judge-model", default=None)
+
     args = parser.parse_args(argv)
 
     if args.command == "init":
@@ -44,6 +54,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Created {len(written)} annotation template(s) in {args.out_dir}")
         return 0
 
+    if args.command == "score-dir":
+        return _score_dir(args)
+
     try:
         note = StructuredNote.model_validate_json(args.note.read_text(encoding="utf-8"))
         annotation = VideoAnnotation.model_validate_json(
@@ -53,11 +66,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Unable to load note or annotation JSON: {exc}", file=sys.stderr)
         return 2
 
-    judge = (
-        LiteLLMClient(model=args.judge_model)
-        if args.judge_model
-        else LiteLLMClient.from_env(role="judge")
-    )
+    try:
+        judge = (
+            LiteLLMClient(model=args.judge_model)
+            if args.judge_model
+            else LiteLLMClient.from_env(role="judge")
+        )
+    except ValueError as exc:
+        print(f"Model configuration error: {exc}", file=sys.stderr)
+        return 2
     evaluator = KeyIdeaCoverageEvaluator(judge)
     try:
         report = evaluator.evaluate(note, annotation)
@@ -95,6 +112,71 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(output)
     return 0
+
+
+def _score_dir(args: argparse.Namespace) -> int:
+    """Score both arms per video; skip videos whose annotation has no filled key ideas."""
+    try:
+        judge = (
+            LiteLLMClient(model=args.judge_model)
+            if args.judge_model
+            else LiteLLMClient.from_env(role="judge")
+        )
+    except ValueError as exc:
+        print(f"Model configuration error: {exc}", file=sys.stderr)
+        return 2
+    evaluator = KeyIdeaCoverageEvaluator(judge)
+
+    rows: list[str] = []
+    skipped: list[str] = []
+    failed = 0
+    for ann_path in sorted(args.annotations_dir.glob("*.json")):
+        annotation = VideoAnnotation.model_validate_json(ann_path.read_text(encoding="utf-8"))
+        vid = annotation.video_id
+        arms = {
+            arm: args.notes_dir / f"{vid}.{arm}.json" for arm in ("baseline_a", "verified")
+        }
+        if not any(p.is_file() for p in arms.values()):
+            continue
+        if not any(g.idea.strip() for g in annotation.key_ideas):
+            skipped.append(vid)
+            continue
+        cells: list[str] = []
+        for arm, note_path in arms.items():
+            if not note_path.is_file():
+                cells.append("—")
+                continue
+            try:
+                note = StructuredNote.model_validate_json(note_path.read_text(encoding="utf-8"))
+                report = evaluator.evaluate(note, annotation)
+            except (LLMError, ValidationError, ValueError) as exc:
+                print(f"{vid} {arm}: coverage failed: {exc}", file=sys.stderr)
+                cells.append("error")
+                failed += 1
+                continue
+            out = args.notes_dir / f"{vid}.{arm}.coverage.json"
+            out.write_text(report.model_dump_json(indent=2), encoding="utf-8")
+            cells.append(
+                f"{report.captured_count}/{report.total_golden_ideas} "
+                f"({report.key_idea_coverage:.1%})"
+            )
+        rows.append(f"| `{vid}` | {cells[0]} | {cells[1]} |")
+
+    lines = [
+        "# Key-idea coverage",
+        "",
+        f"Judge: `{judge.model}`",
+        "",
+        "| Video | Baseline A | Pipeline B |",
+        "|---|---:|---:|",
+        *rows,
+    ]
+    if skipped:
+        lines += ["", "Skipped (annotation not filled): " + ", ".join(f"`{v}`" for v in skipped)]
+    summary = args.notes_dir / "coverage_summary.md"
+    summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote {summary} ({len(rows)} scored, {len(skipped)} skipped)")
+    return 3 if failed else 0
 
 
 if __name__ == "__main__":

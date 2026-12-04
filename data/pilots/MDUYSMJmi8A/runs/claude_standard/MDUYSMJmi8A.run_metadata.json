@@ -1,0 +1,57 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "transcript_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b",
+  "mode": "ab",
+  "detail": "standard",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "generator_reasoning_effort": null,
+  "judge_reasoning_effort": "low",
+  "generator_prompt_version": "2.1",
+  "judge_prompt_version": "2.0",
+  "merge_settings": {
+    "target_duration_seconds": 300.0,
+    "synthesis_input_tokens": 2600,
+    "synthesis_output_tokens": 1800,
+    "max_items_per_section": 5,
+    "section_output_tokens": 1024
+  },
+  "judge_settings": {
+    "max_workers": 3,
+    "max_transient_retries": 1,
+    "top_k": 3
+  },
+  "langgraph_db": "data/cache/langgraph_checkpoints_v7_std.sqlite",
+  "langgraph_thread_id": "MDUYSMJmi8A:f6e14beed968",
+  "last_completed_stage": "full_rescore_complete",
+  "interrupted_stage": null,
+  "incomplete": false,
+  "arms": {
+    "baseline_a": {
+      "note_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.baseline_a.json",
+      "markdown": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.baseline_a.md",
+      "eval_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.baseline_a.eval.json",
+      "evaluation_incomplete": false,
+      "scored_items_count": 21,
+      "expected_items": 21,
+      "failed_items_count": 0,
+      "passed_gate": false,
+      "coverage_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.baseline_a.coverage.json"
+    },
+    "pipeline_b": {
+      "note_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.verified.json",
+      "markdown": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.verified.md",
+      "eval_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.verified.eval.json",
+      "ab_report_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.ab_report.json",
+      "evaluation_incomplete": false,
+      "scored_items_count": 21,
+      "expected_items": 21,
+      "failed_items_count": 0,
+      "passed_gate": false,
+      "revision_count": 1,
+      "coverage_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.verified.coverage.json",
+      "full_rescore_eval_json": "outputs/pilot_uber_v7_standard/MDUYSMJmi8A.verified.full_rescore.eval.json"
+    }
+  },
+  "wall_clock_seconds": 423.74
+}
