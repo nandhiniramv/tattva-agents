@@ -90,9 +90,12 @@ Saved files:
 
 | Video | Groundedness A → B | Citation accuracy A → B | B full re-score (grounded / citations) | Unsupported assertions A → B (B full) | Fixed / regressed / flagged | Coverage A → B |
 |---|---:|---:|---:|---:|---:|---:|
-| `MDUYSMJmi8A` (94 min) | 9/21 → 16/21 (42.9% → 76.2%) | 14/36 → 22/38 (38.9% → 57.9%) | 57.1% / 57.9% | 12.9% → 2.6% (2.5%) | 5 / 1 / 8 | 7/9 → 6/9 |
+| `MDUYSMJmi8A` (94 min) | 9/21 → 16/21 (42.9% → 76.2%) | 14/36 → 22/38 (38.9% → 57.9%) | 57.1%¹ / 57.9% | 12.9% → 2.6% (2.5%) | 5 / 1 / 8 | 7/9 → 6/9 |
 | `s9Qh9fWeOAk` | 18/21 → 21/21 (85.7% → 100%) | 30/34 → 34/34 (88.2% → 100%) | 95.2% / 94.1% | 3.1% → 0.0% (0.0%) | 4 / 0 / 0 | not annotated |
 | `LPZh9BOjkQs` | 11/12 → 11/12 (91.7%) | 14/14 → 14/14 (100%) | 91.7% / 100% | 0.0% → 0.0% (0.0%) | 1 / 0 / 0 | 8/10 → 8/10 |
+
+¹ Judged with B's 8 flagged items capped at "partially supported"; see the re-score below. The
+other two pilots had no flagged items.
 
 *Unsupported assertions* = unsupported or contradicted atomic assertions ÷ all judged assertions,
 across summary, key ideas and claims (`tattva-assertion-metrics`). Counting partially supported
@@ -107,21 +110,20 @@ Both Uber arms re-judged in full by `tattva-rejudge` with the same judge (Opus 5
 
 | `MDUYSMJmi8A` (94 min) | Baseline A | Pipeline B | Change |
 |---|---:|---:|---:|
-| Groundedness | 9/21 (42.9%) | 12/21 (57.1%) | +14.3 pts |
+| Groundedness | 9/21 (42.9%) | 15/21 (71.4%) | +28.6 pts |
 | Citation accuracy | 14/36 (38.9%) | 22/38 (57.9%) | +19.0 pts |
-| Unsupported assertions | 10/95 (10.5%) | 2/84 (2.4%) | −8.1 pts |
-| Not fully supported assertions | 26.3% | 8.3% | −18.0 pts |
+| Unsupported assertions | 10/95 (10.5%) | 2/82 (2.4%) | −8.1 pts |
+| Not fully supported assertions | 26.3% | 8.5% | −17.8 pts |
 | Flagged items / quality gate | 14 / fail | 9 / fail | −5 |
 
 With key-idea evidence, Baseline A's summary went from 3 unsupported assertions to none (dev
 pods, Model Gateway, skills monorepo and human PR review are now confirmed). Pipeline B's
-carry-forward 76.2% overstated it; the full re-score gives 57.1%. That figure is itself too
-low: this re-score judged B's saved, already-flagged note, and the evaluator caps flagged items
-at "partially supported". The judge rated 3 flagged items (`idea-2`, `idea-6`, `idea-9`)
-supported, which would give 15/21 (71.4%); the summary was also judged with its flag note
-attached. `tattva-rejudge` now strips flags first, so benchmark re-scores are not affected.
-Re-judging the same notes changed 10–19% of item verdicts, and B's summary is narrower than
-A's, so read this as one video's estimate, not a result.
+carry-forward score (76.2%) overstated it; the full re-score gives 71.4%. A first re-score
+reported 57.1% because it judged B's saved, already-flagged note, and the evaluator caps flagged
+items at "partially supported". `tattva-rejudge` now strips the pipeline's flags first; only
+`idea-2`, `idea-6` and `idea-9` changed. Re-judging the same notes changed 10–19% of item
+verdicts, and B's summary is narrower than A's, so read this as one video's estimate, not a
+result.
 
 **So far:** one bounded revision improved grounding and citation accuracy on two of the three
 pilots. The largest gain was on the long, dense Uber episode; `LPZh9BOjkQs` was already high and
