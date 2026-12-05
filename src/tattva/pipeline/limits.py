@@ -56,11 +56,12 @@ def estimate_ab_run(
     words = sum(len(s.text.split()) for s in transcript.segments)
 
     generator_calls = sections + merges + items  # sections, merges, revise each item once
-    judge_calls = 2 * items  # Baseline A in full, then re-judge every revised item
+    # Baseline A in full, Pipeline B's first pass in full, then every revised item again.
+    judge_calls = 3 * items
     gen_tokens = words * _TOKENS_PER_WORD + generator_calls * _PROMPT_OVERHEAD_TOKENS
     judge_item = _PROMPT_OVERHEAD_TOKENS + (top_k + 2) * _PASSAGE_TOKENS
     judge_summary = _PROMPT_OVERHEAD_TOKENS + _SUMMARY_EVIDENCE_PASSAGES * _PASSAGE_TOKENS
-    judge_tokens = 2 * ((items - 1) * judge_item + judge_summary)
+    judge_tokens = 3 * ((items - 1) * judge_item + judge_summary)
     return RunEstimate(
         video_id=transcript.video_id,
         minutes=round(duration / 60.0, 1),

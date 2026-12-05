@@ -75,7 +75,7 @@ correction bounded rather than giving the agent unrestricted tool use.
 | Prompt injection | Transcript text, titles and channel names are untrusted. Every generator, judge and reviser prompt fences them in `<untrusted_video_content>` and treats them as data, not instructions. A warn-only scan records instruction-like phrases in `run_metadata.json` (`injection_scan`). |
 | Length and cost | `tattva-run` and `tattva-benchmark` refuse videos over `--max-minutes` (default 120) before any LLM call, and print an upper-bound estimate of calls and tokens. `--force` overrides. |
 | Grounding | Deterministic citation checks, an assertion-level judge from a separate model, one bounded revision, and `⚠️ Needs Verification` callouts for anything still unsupported. |
-| Publish safeguard | Items the judge could not score are flagged as unverified, the note gets an "Evaluation incomplete" banner, and it is never uploaded to Google Drive. |
+| Publish safeguard | Items the judge could not score (e.g. after a `429`) are re-judged unchanged in Pipeline B rather than revised blind; any still unscored are flagged as unverified, the note gets an "Evaluation incomplete" banner, and it is never uploaded to Google Drive. |
 
 **Observability:** set `LANGSMITH_TRACING=true` to trace LLM calls (model, time to first token,
 token usage, finish reason), indexing and tool spans, plus the run's thread ID.
