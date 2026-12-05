@@ -7,6 +7,7 @@ B never loses A's outputs, and records which stage failed for reliability report
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 from typing import Any, Literal
@@ -16,6 +17,7 @@ from pydantic import BaseModel, Field
 from tattva.evaluation.evaluator import JUDGE_PROMPT_VERSION
 from tattva.gateway.models import Transcript
 from tattva.indexing.models import Passage
+from tattva.llm.untrusted import find_injection_patterns
 from tattva.notes.prompts import PROMPT_VERSION
 from tattva.pipeline.benchmark import (
     ABComparisonReport,
@@ -69,6 +71,15 @@ def write_arm(out_dir: Path, transcript: Transcript, arm: ArmName, state: dict) 
     return record
 
 
+def scan_transcript_for_injection(transcript: Transcript) -> dict[str, Any]:
+    """Warn-only scan of title, channel and captions for instruction-like phrases."""
+    meta = transcript.metadata
+    texts = [("title", meta.title or ""), ("channel", meta.channel or "")]
+    texts += [(f"segment {seg.index} @ {seg.start:.0f}s", seg.text) for seg in transcript.segments]
+    hits = find_injection_patterns(texts)
+    return {"hits": len(hits), "examples": [h.model_dump() for h in hits[:5]]}
+
+
 def write_run_metadata(
     out_dir: Path,
     *,
@@ -114,6 +125,8 @@ def write_run_metadata(
         },
         "incomplete": incomplete,
         "arms": arms,
+        # Prompt-injection guardrail: content is fenced in prompts; this scan only reports.
+        "injection_scan": scan_transcript_for_injection(transcript),
     }
     if extra:
         payload.update(extra)
@@ -140,6 +153,13 @@ def run_video_ab(
     out_dir.mkdir(parents=True, exist_ok=True)
     rid = run_id or new_run_id()
     started = time.perf_counter()
+    scan = scan_transcript_for_injection(transcript)
+    if scan["hits"]:
+        print(
+            f"WARNING {transcript.video_id}: {scan['hits']} instruction-like phrase(s) in the "
+            "transcript (fenced as data; see injection_scan in run_metadata.json)",
+            file=sys.stderr,
+        )
     arms: dict[str, dict[str, Any]] = {}
     state_a: dict | None = None
     state_b: dict | None = None

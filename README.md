@@ -67,6 +67,16 @@ The **YouTube MCP server** (`tattva-youtube-mcp`, stdio) exposes `check_english_
 interactive use and annotation. The pipeline itself calls the gateway directly, which keeps
 correction bounded rather than giving the agent unrestricted tool use.
 
+**Guardrails:**
+
+| Guardrail | What it does |
+|---|---|
+| Input scope | English captions only, never translated; out-of-scope videos fail with a stable `ErrorCode`. |
+| Prompt injection | Transcript text, titles and channel names are untrusted. Every generator, judge and reviser prompt fences them in `<untrusted_video_content>` and treats them as data, not instructions. A warn-only scan records instruction-like phrases in `run_metadata.json` (`injection_scan`). |
+| Length and cost | `tattva-run` and `tattva-benchmark` refuse videos over `--max-minutes` (default 120) before any LLM call, and print an upper-bound estimate of calls and tokens. `--force` overrides. |
+| Grounding | Deterministic citation checks, an assertion-level judge from a separate model, one bounded revision, and `⚠️ Needs Verification` callouts for anything still unsupported. |
+| Publish safeguard | Items the judge could not score are flagged as unverified, the note gets an "Evaluation incomplete" banner, and it is never uploaded to Google Drive. |
+
 **Observability:** set `LANGSMITH_TRACING=true` to trace LLM calls (model, time to first token,
 token usage, finish reason), indexing and tool spans, plus the run's thread ID.
 
@@ -158,6 +168,10 @@ bound.
 - **Thinking headroom:** with an effort set, LiteLLM enables adaptive thinking, whose tokens
   count against `max_tokens`. The judge's 1800-token answer budget truncated a long summary at
   effort `medium`, so the client now adds 4k / 8k / 16k tokens for `low` / `medium` / `high`.
+- **Guardrails before the benchmark:** transcript text goes straight into every prompt, so a
+  video could try to instruct the judge; it is now fenced as data (generator prompt `2.2`,
+  judge prompt `2.1`). Runs refuse videos over 120 minutes unless forced, and notes with
+  unscored items are flagged, bannered and kept off Google Drive.
 - **Ragas dropped:** Ragas `Faithfulness` duplicates the assertion-level judge without its
   partial-support, hedging or citation checks, and expects question–answer pairs rather than note
   items, so it is not run (`ragas_faithfulness` stays `null`; the `[eval]` adapter remains

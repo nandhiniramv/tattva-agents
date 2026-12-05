@@ -22,6 +22,7 @@ from tattva.pipeline.graph import (
     TattvaPipeline,
     create_sqlite_checkpointer,
 )
+from tattva.pipeline.limits import DEFAULT_MAX_MINUTES, RunLimitError, check_length, estimate_ab_run
 from tattva.pipeline.reviser import NoteReviser
 from tattva.pipeline.runner import run_video_ab, write_arm, write_run_metadata
 from tattva.publishing.gdrive import DrivePublishError, GoogleDrivePublisher
@@ -85,6 +86,13 @@ def main(argv: list[str] | None = None) -> int:
         help="note length preset scaled by video duration (prompts interactively if omitted)",
     )
     parser.add_argument(
+        "--max-minutes",
+        type=float,
+        default=DEFAULT_MAX_MINUTES,
+        help="refuse longer videos before any LLM call (cost guardrail; 0 disables)",
+    )
+    parser.add_argument("--force", action="store_true", help="run even over --max-minutes")
+    parser.add_argument(
         "--publish-gdrive",
         action="store_true",
         help="upload the final Markdown note as a native Google Doc (uses .env credentials)",
@@ -97,7 +105,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Unable to load transcript JSON: {exc}", file=sys.stderr)
         return 2
 
+    try:
+        check_length(transcript, max_minutes=args.max_minutes, force=args.force)
+    except RunLimitError as exc:
+        print(f"Refusing to run: {exc}", file=sys.stderr)
+        return 2
+
     detail: NoteDetailLevel = args.detail or _prompt_detail_level(transcript.duration_seconds)
+    estimate = estimate_ab_run(transcript, detail=detail, top_k=args.top_k)
+    print(f"estimate (A+B upper bound): {estimate.line()}", file=sys.stderr)
 
     try:
         gen_client = LiteLLMClient.from_env(model=args.model)
@@ -182,6 +198,12 @@ def main(argv: list[str] | None = None) -> int:
                 if state.get("gdrive_result") is not None:
                     gd = state["gdrive_result"]
                     print(f"[Google Drive] {gd.action}: {gd.title} ({gd.file_id})")
+                elif "publish:gdrive_skipped_incomplete_evaluation" in state.get("audit_log", []):
+                    print(
+                        "[Google Drive] skipped: some items could not be checked by the judge; "
+                        "re-run before sharing.",
+                        file=sys.stderr,
+                    )
             else:
                 result = run_video_ab(
                     pipeline,

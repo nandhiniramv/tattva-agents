@@ -8,6 +8,7 @@ from tattva.evaluation.models import EvaluationReport, EvidenceBundle, EvidenceI
 from tattva.gateway.models import format_timestamp
 from tattva.gateway.url import timestamp_url
 from tattva.llm.client import LLMClient, LLMMessage
+from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.generator import _extract_exact_quote
 from tattva.notes.models import AttributedClaim, Citation, KeyIdea, StructuredNote
 from tattva.observability import traceable
@@ -34,7 +35,7 @@ Rules (STRICT):
   "statement": "Revised grounded statement.",
   "speaker_hedging": true | false,
   "passage_ids": ["E0"]
-}"""
+}""" + UNTRUSTED_CONTENT_RULE
 
 
 class RevisedItemPayload(BaseModel):
@@ -235,7 +236,7 @@ class NoteReviser:
                     f"{assertions_block}"
                     f"{fix_line}"
                     f"{best_line}\n"
-                    "Transcript passages:\n" + "\n\n".join(blocks)
+                    "Transcript passages:\n" + fence("\n\n".join(blocks))
                 ),
             ),
         ]

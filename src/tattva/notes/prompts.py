@@ -11,10 +11,11 @@ from typing import Literal
 from tattva.gateway.models import Transcript, format_timestamp
 from tattva.indexing.models import Passage
 from tattva.llm.client import LLMMessage
+from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.models import SectionNote
 from tattva.notes.sections import PassageSection, format_passage_line
 
-PROMPT_VERSION = "2.1"
+PROMPT_VERSION = "2.2"  # 2.2: untrusted-content fencing
 
 NoteDetailLevel = Literal["concise", "standard", "detailed"]
 
@@ -77,7 +78,7 @@ Rules:
       "passage_ids": ["P1"]
     }}
   ]
-}}"""
+}}""" + UNTRUSTED_CONTENT_RULE.replace("{", "{{").replace("}", "}}")
 
 _GROUP_MERGE_SYSTEM_PROMPT = """You are Tattva, an evidence-grounded technical note editor.
 Merge the provided section notes from contiguous parts of a YouTube video into one compact
@@ -101,7 +102,7 @@ Rules:
       "passage_ids": ["<exact passage_id from input>"]
     }}
   ]
-}}"""
+}}""" + UNTRUSTED_CONTENT_RULE.replace("{", "{{").replace("}", "}}")
 
 _FINAL_MERGE_SYSTEM_PROMPT = """You are Tattva, an evidence-grounded technical note editor.
 Synthesize the provided section notes from a single English YouTube video into one final
@@ -141,7 +142,7 @@ Rules:
       "passage_ids": ["<exact passage_id from input>"]
     }}
   ]
-}}"""
+}}""" + UNTRUSTED_CONTENT_RULE.replace("{", "{{").replace("}", "}}")
 
 
 def format_passages_for_prompt(passages: Sequence[Passage]) -> str:
@@ -157,11 +158,12 @@ def build_section_messages(
     title = transcript.metadata.title or transcript.video_id
     span = f"{format_timestamp(section.start_seconds)}-{format_timestamp(section.end_seconds)}"
     user_prompt = (
-        f"Video title: {title}\n"
         f"Section: {section.section_id} ({span})\n"
         f"Extract up to {max_items} concise ideas/claims.\n\n"
-        "Passages:\n"
-        f"{format_passages_for_prompt(section.passages)}"
+        "Video content:\n"
+        + fence(
+            f"Video title: {title}\n\nPassages:\n{format_passages_for_prompt(section.passages)}"
+        )
     )
     return [
         LLMMessage(role="system", content=_SECTION_SYSTEM_PROMPT.format(max_items=max_items)),
@@ -196,9 +198,11 @@ def build_group_merge_messages(
 ) -> list[LLMMessage]:
     title = transcript.metadata.title or transcript.video_id
     user_prompt = (
-        f"Video title: {title}\n"
         f"Merge these {len(section_notes)} section notes into at most {max_items} items.\n\n"
-        f"{format_section_notes_for_merge(section_notes, id_to_alias=id_to_alias)}"
+        + fence(
+            f"Video title: {title}\n\n"
+            f"{format_section_notes_for_merge(section_notes, id_to_alias=id_to_alias)}"
+        )
     )
     return [
         LLMMessage(role="system", content=_GROUP_MERGE_SYSTEM_PROMPT.format(max_items=max_items)),
@@ -217,11 +221,11 @@ def build_final_merge_messages(
     title = transcript.metadata.title or transcript.video_id
     channel = transcript.metadata.channel or "Unknown channel"
     user_prompt = (
-        f"Video title: {title}\n"
-        f"Channel: {channel}\n"
         f"Synthesize up to {max_ideas} key_ideas and up to {max_claims} claims.\n\n"
-        "Section notes:\n"
-        f"{format_section_notes_for_merge(section_notes, id_to_alias=id_to_alias)}"
+        + fence(
+            f"Video title: {title}\nChannel: {channel}\n\nSection notes:\n"
+            f"{format_section_notes_for_merge(section_notes, id_to_alias=id_to_alias)}"
+        )
     )
     return [
         LLMMessage(

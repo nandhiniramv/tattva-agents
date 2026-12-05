@@ -45,6 +45,10 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
   score, which overstates B. Unsupported rate is assertion-level, not item-level.
 - **One revision only**, bounded; only revised items are re-judged inside the pipeline.
 - **Ragas dropped**; judge independence is checked with human labels and a second judge.
+- **Guardrails:** untrusted video content is fenced in every prompt (`tattva/llm/untrusted.py`);
+  runs refuse videos over `--max-minutes` 120 (`pipeline/limits.py`); unscored items are
+  flagged and incomplete notes never go to Google Drive. New LLM prompts must use `fence()` and
+  `UNTRUSTED_CONTENT_RULE`.
 
 ## Conventions
 
@@ -65,6 +69,8 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
   for the answer only.
 - LangGraph thread IDs are unique per run, and Chroma passage IDs hash the transcript SHA and
   chunking. Don't reuse `--out-dir` state across different settings; `--skip-existing` resumes.
+- Changing a prompt means bumping `PROMPT_VERSION` (generator, now `2.2`) or
+  `JUDGE_PROMPT_VERSION` (now `2.1`); runs with different versions are not comparable.
 - Pilots ran with judge effort `low` and `top_k=3`, so their numbers are not comparable with
   benchmark runs; the Uber re-score in `data/pilots/MDUYSMJmi8A/runs/rescore_medium_summary_ctx/`
   uses current settings.
