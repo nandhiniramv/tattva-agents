@@ -650,7 +650,7 @@ def test_summary_evidence_adds_key_idea_citations_across_the_talk(tmp_path):
             store, top_k=1, summary_max_passages=2, summary_idea_max_passages=0
         ).retrieve_for_note(note).by_item_id()["summary"]
         assert off.idea_context_passage_ids == []
-        assert passages[11].id not in [p.id for p in off.evidence_passages]
+        assert len(off.evidence_passages) <= 2  # retrieval cap only, no idea passages added
 
 
 def test_revised_summary_merge_keeps_retrieval_cap_and_readds_idea_passages(tmp_path):
@@ -660,8 +660,13 @@ def test_revised_summary_merge_keeps_retrieval_cap_and_readds_idea_passages(tmp_
         base = retriever.retrieve_for_statement(
             t.video_id, "Token generation.", item_id="summary", item_kind="summary"
         )
-        fresh = retriever.with_idea_passages(base, [passages[10], passages[11]])
-        prev = retriever.with_idea_passages(base, [passages[3]])
+        # Filler passages embed identically, so retrieval ties are arbitrary: pick idea and
+        # stale passages that this retrieval did not return.
+        retrieved = {p.id for p in base.evidence_passages}
+        spare = [p for p in passages if p.id not in retrieved]
+        new_ctx, stale = spare[:2], spare[2]
+        fresh = retriever.with_idea_passages(base, new_ctx)
+        prev = retriever.with_idea_passages(base, [stale])
 
         merged = retriever.merge_revised_summary_evidence(
             fresh_item=fresh,
@@ -670,7 +675,7 @@ def test_revised_summary_merge_keeps_retrieval_cap_and_readds_idea_passages(tmp_
             revised_summary="Token generation.",
         )
         ids = [p.id for p in merged.evidence_passages]
-        assert passages[10].id in ids and passages[11].id in ids
-        assert passages[3].id not in ids  # stale idea context from before revision is dropped
-        assert merged.idea_context_passage_ids == [passages[10].id, passages[11].id]
+        assert new_ctx[0].id in ids and new_ctx[1].id in ids
+        assert stale.id not in ids  # stale idea context from before revision is dropped
+        assert merged.idea_context_passage_ids == [new_ctx[0].id, new_ctx[1].id]
         assert len([i for i in ids if i not in merged.idea_context_passage_ids]) <= 2

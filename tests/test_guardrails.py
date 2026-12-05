@@ -221,3 +221,39 @@ def test_unscored_items_are_flagged_bannered_and_not_shared(tmp_path):
     md = state["published_markdown"]
     assert "Evaluation incomplete" in md and "claim-1" in md
     assert "Unsupported Assertions" in md
+
+
+def test_unscored_item_is_rejudged_not_revised(tmp_path):
+    """A transient judge failure re-judges the item unchanged instead of rewriting it blind."""
+    t, store, passages = _setup_store(tmp_path)
+    checkpointer, conn = create_sqlite_checkpointer(tmp_path / "lg.sqlite")
+    claim_calls = {"n": 0}
+
+    def judge(messages, response_model):
+        if "Statement to verify:\nPost-training quantization" in messages[1].content:  # claim-1
+            claim_calls["n"] += 1
+            if claim_calls["n"] in (2, 3):  # Pipeline B's first pass and its one retry
+                raise LLMError("judge unavailable (simulated 429)")
+        return _always_vs_usually_judge(messages, response_model)
+
+    try:
+        gen = ScriptedLLM(_revising_gen)
+        pipeline = TattvaPipeline(
+            generator=NotesGenerator(gen, checkpoint_store=SectionCheckpointStore(tmp_path)),
+            retriever=EvidenceRetriever(store, top_k=2),
+            evaluator=NotesEvaluator(ScriptedLLM(judge, model="fake-judge")),
+            reviser=NoteReviser(gen),
+            checkpointer=checkpointer,
+        )
+        draft = pipeline.run_baseline_a(t, passages)["draft"]
+        state = pipeline.run_pipeline_b(t, passages, initial_draft=draft)
+    finally:
+        conn.close()
+        store.close()
+
+    assert "rejudge_unscored:claim-1" in state["audit_log"]
+    assert gen.calls.count("RevisedItemPayload") == 1  # only idea-1 was rewritten
+    assert state["final_note"].claims[0].statement == draft.claims[0].statement
+    final = {it.item_id: it for it in state["evaluation"].items}
+    assert final["claim-1"].evaluation_error is None  # scored on the re-judge
+    assert not state["evaluation"].evaluation_incomplete

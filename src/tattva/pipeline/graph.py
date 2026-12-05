@@ -214,13 +214,34 @@ def build_tattva_graph(
 
     def revise_node(state: TattvaState) -> dict:
         prev_eval = state["evaluation"]
-        revised_ids = [it.item_id for it in prev_eval.items if it.needs_revision]
-        revised = reviser.revise(state["draft"], state["evidence"], prev_eval)
+        # Items the judge could not score (e.g. a 429) have no feedback to revise from, so
+        # they keep their text and are only re-judged; judged failures are revised.
+        unscored_ids = [it.item_id for it in prev_eval.items if it.evaluation_error is not None]
+        revise_ids = [
+            it.item_id
+            for it in prev_eval.items
+            if it.needs_revision and it.evaluation_error is None
+        ]
+        reviser_eval = prev_eval.model_copy(
+            update={
+                "items": [
+                    it.model_copy(update={"needs_revision": False})
+                    if it.evaluation_error is not None
+                    else it
+                    for it in prev_eval.items
+                ]
+            }
+        )
+        revised = reviser.revise(state["draft"], state["evidence"], reviser_eval)
+        audit = [f"revise:{','.join(revise_ids)}"]
+        if unscored_ids:
+            audit.append(f"rejudge_unscored:{','.join(unscored_ids)}")
         return {
             "draft": revised,
             "revision_count": 1,  # operator.add reducer increments total
-            "revised_item_ids": revised_ids,
-            "audit_log": [f"revise:{','.join(revised_ids)}"],
+            # Items to re-judge next: the revised ones plus the unscored ones.
+            "revised_item_ids": revise_ids + unscored_ids,
+            "audit_log": audit,
         }
 
     def flag_uncertain_node(state: TattvaState) -> dict:
