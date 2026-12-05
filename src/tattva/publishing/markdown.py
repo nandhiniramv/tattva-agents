@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tattva.evaluation.assertion_metrics import compute_assertion_metrics
 from tattva.evaluation.models import EvaluationReport
 from tattva.gateway.models import format_timestamp
 from tattva.notes.models import Citation, StructuredNote
@@ -37,12 +38,24 @@ class MarkdownPublisher:
         ]
         if evaluation is not None:
             gate = "PASS" if evaluation.passed_gate else "FLAGGED"
+            unsupported = compute_assertion_metrics(evaluation.items).unsupported_assertion_rate
             lines.append(
                 f"**Quality Gate:** `{gate}` | "
                 f"**Groundedness:** {evaluation.groundedness:.1%} | "
                 f"**Attribution Accuracy:** {evaluation.attribution_accuracy:.1%} | "
-                f"**Unsupported Claims:** {evaluation.unsupported_claim_rate:.1%}"
+                f"**Unsupported Assertions:** {unsupported:.1%}"
             )
+            if evaluation.evaluation_incomplete:
+                unscored = [it.item_id for it in evaluation.items if it.evaluation_error]
+                lines.extend(
+                    [
+                        "",
+                        f"> ⚠️ **Evaluation incomplete:** {len(unscored)} of "
+                        f"{evaluation.total_items} item(s) could not be checked by the judge "
+                        f"({', '.join(unscored)}). Treat them as unverified; this note did not "
+                        "pass the quality gate.",
+                    ]
+                )
             if evaluation.ragas_faithfulness is not None:
                 lines.append(f"**Ragas Faithfulness:** {evaluation.ragas_faithfulness:.4f}")
 

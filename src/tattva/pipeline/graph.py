@@ -19,7 +19,7 @@ from typing import Any, Literal
 from langgraph.graph import END, START, StateGraph
 
 from tattva.evaluation.evaluator import JUDGE_PROMPT_VERSION, NotesEvaluator
-from tattva.evaluation.models import EvaluationReport
+from tattva.evaluation.models import EvaluationReport, ItemEvaluation
 from tattva.evaluation.retriever import EvidenceRetriever
 from tattva.gateway.models import Transcript
 from tattva.indexing.models import Passage
@@ -89,15 +89,24 @@ def flag_uncertain_items(
     note: StructuredNote,
     evaluation: EvaluationReport,
 ) -> StructuredNote:
-    """Explicitly flag any items that still fail after bounded revision."""
+    """Explicitly flag any items that still fail after bounded revision.
+
+    Items the judge could not score (``evaluation_error``) are flagged as unverified rather
+    than published silently.
+    """
     eval_by_id = {it.item_id: it for it in evaluation.items}
+
+    def reason(ev: ItemEvaluation) -> str:
+        if ev.evaluation_error is not None:
+            return "Not verified: the judge could not score this item; check it against the video."
+        return ev.rationale
 
     flagged_ideas = []
     for idea in note.key_ideas:
         ev = eval_by_id.get(idea.id)
         if ev is not None and ev.needs_revision:
             flagged_ideas.append(
-                idea.model_copy(update={"flagged": True, "flag_reason": ev.rationale})
+                idea.model_copy(update={"flagged": True, "flag_reason": reason(ev)})
             )
         else:
             flagged_ideas.append(idea)
@@ -107,7 +116,7 @@ def flag_uncertain_items(
         ev = eval_by_id.get(claim.id)
         if ev is not None and ev.needs_revision:
             flagged_claims.append(
-                claim.model_copy(update={"flagged": True, "flag_reason": ev.rationale})
+                claim.model_copy(update={"flagged": True, "flag_reason": reason(ev)})
             )
         else:
             flagged_claims.append(claim)
@@ -115,7 +124,7 @@ def flag_uncertain_items(
     flagged_summary = note.summary
     summary_ev = eval_by_id.get("summary")
     if summary_ev is not None and summary_ev.needs_revision:
-        flagged_summary = f"{note.summary}\n\n[⚠️ Needs Verification: {summary_ev.rationale}]"
+        flagged_summary = f"{note.summary}\n\n[⚠️ Needs Verification: {reason(summary_ev)}]"
 
     return note.model_copy(
         update={
@@ -227,7 +236,11 @@ def build_tattva_graph(
         evaluation = state["evaluation"]
         md = md_publisher.render(final_note, evaluation)
         gdrive_res: DrivePublishResult | None = None
-        if gdrive_publisher is not None:
+        audit = ["publish:done"]
+        if gdrive_publisher is not None and evaluation.evaluation_incomplete:
+            # Guardrail: never share a note externally when some items were not checked.
+            audit.append("publish:gdrive_skipped_incomplete_evaluation")
+        elif gdrive_publisher is not None:
             desc = (
                 f"mode={final_note.pipeline_mode} | "
                 f"sha256={final_note.transcript_sha256[:12]} | "
@@ -244,7 +257,7 @@ def build_tattva_graph(
             "final_note": final_note,
             "published_markdown": md,
             "gdrive_result": gdrive_res,
-            "audit_log": ["publish:done"],
+            "audit_log": audit,
         }
 
     def quality_gate(state: TattvaState) -> Literal["publish", "revise", "flag_uncertain"]:

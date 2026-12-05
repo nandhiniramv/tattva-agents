@@ -29,10 +29,11 @@ from tattva.gateway.models import format_timestamp
 from tattva.gateway.url import timestamp_url
 from tattva.indexing.models import Passage
 from tattva.llm.client import LLMClient, LLMError, LLMMessage, LLMTruncatedError
+from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.models import Citation, StructuredNote
 from tattva.observability import traceable
 
-JUDGE_PROMPT_VERSION = "2.0"
+JUDGE_PROMPT_VERSION = "2.1"  # 2.1: untrusted-content fencing
 
 _WS_RE = re.compile(r"\s+")
 
@@ -98,7 +99,7 @@ Rules:
   "rationale": "1-2 concise sentences summarizing the item verdict.",
   "best_supporting_passage_ids": ["E0"],
   "suggested_fix": null
-}"""
+}""" + UNTRUSTED_CONTENT_RULE
 
 
 def _norm(text: str) -> str:
@@ -210,7 +211,7 @@ def build_judge_messages(
         f"Speaker hedging flagged in note: {speaker_hedging}\n"
         f"Statement to verify:\n{statement}\n"
         f"{missing_note}\n\n"
-        f"Transcript evidence:\n{evidence_text}"
+        f"Transcript evidence:\n{fence(evidence_text)}"
     )
     return (
         [

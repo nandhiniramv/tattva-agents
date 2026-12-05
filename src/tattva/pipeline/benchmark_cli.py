@@ -27,6 +27,7 @@ from tattva.notes.generator import NotesGenerator
 from tattva.notes.prompts import NoteDetailLevel
 from tattva.pipeline.benchmark import render_ab_summary_markdown
 from tattva.pipeline.graph import TattvaPipeline, create_sqlite_checkpointer, new_run_id
+from tattva.pipeline.limits import DEFAULT_MAX_MINUTES, RunLimitError, check_length, estimate_ab_run
 from tattva.pipeline.reviser import NoteReviser
 from tattva.pipeline.runner import VideoRunResult, run_video_ab
 from tattva.publishing.markdown import MarkdownPublisher
@@ -123,6 +124,13 @@ def main(argv: list[str] | None = None) -> int:
         help="section-note checkpoints (default: <out-dir>/section_checkpoints)",
     )
     parser.add_argument(
+        "--max-minutes",
+        type=float,
+        default=DEFAULT_MAX_MINUTES,
+        help="refuse the run if any video is longer (checked before any LLM call; 0 disables)",
+    )
+    parser.add_argument("--force", action="store_true", help="run even over --max-minutes")
+    parser.add_argument(
         "--skip-existing",
         action="store_true",
         help="skip videos whose <id>.ab_report.json already exists in --out-dir (resume)",
@@ -133,6 +141,31 @@ def main(argv: list[str] | None = None) -> int:
     if not files:
         print("No transcript JSON files found.", file=sys.stderr)
         return 2
+
+    # Cost guardrail: check every video's length and print the run's size before spending.
+    over_limit: list[str] = []
+    total_gen = total_judge = total_tokens = 0
+    for path in files:
+        try:
+            t = Transcript.model_validate_json(path.read_text(encoding="utf-8"))
+        except (OSError, ValidationError, ValueError):
+            continue  # reported as a load failure in the main loop
+        est = estimate_ab_run(t, detail=args.detail, top_k=args.top_k)
+        total_gen += est.generator_calls
+        total_judge += est.judge_calls
+        total_tokens += est.approx_input_tokens
+        try:
+            check_length(t, max_minutes=args.max_minutes, force=args.force)
+        except RunLimitError as exc:
+            over_limit.append(str(exc))
+    if over_limit:
+        print("Refusing to run:\n  " + "\n  ".join(over_limit), file=sys.stderr)
+        return 2
+    print(
+        f"estimate (A+B upper bound, {len(files)} file(s)): ≤{total_gen} generator + "
+        f"≤{total_judge} judge calls · ~{total_tokens / 1e6:.1f}M input tokens",
+        file=sys.stderr,
+    )
 
     try:
         gen_client = LiteLLMClient.from_env(model=args.model)
@@ -167,6 +200,7 @@ def main(argv: list[str] | None = None) -> int:
         "judge_workers": args.judge_workers,
         "top_k": args.top_k,
         "chunking": chunking,
+        "max_minutes": None if args.force else args.max_minutes,
         "chroma_dir": str(chroma_dir),
         "langgraph_db": str(langgraph_db),
         "checkpoint_dir": str(checkpoint_dir),
