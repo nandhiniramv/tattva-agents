@@ -107,6 +107,10 @@ def write_run_metadata(
             "max_workers": pipeline.evaluator.max_workers,
             "max_transient_retries": pipeline.evaluator.max_transient_retries,
             "top_k": pipeline.retriever.top_k,
+            "summary_max_passages": getattr(pipeline.retriever, "summary_max_passages", None),
+            "summary_idea_max_passages": getattr(
+                pipeline.retriever, "summary_idea_max_passages", None
+            ),
         },
         "incomplete": incomplete,
         "arms": arms,

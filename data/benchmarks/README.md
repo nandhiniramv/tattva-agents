@@ -6,7 +6,7 @@
 ## How to annotate (`annotations/<video_id>.json`)
 
 Annotate **before** reading any model output, so the gold set isn't biased by it.
-See [`annotations/LPZh9BOjkQs.json`](annotations/LPZh9BOjkQs.json) for a filled example.
+See [`annotations/i1tZN41VKcE.json`](annotations/i1tZN41VKcE.json) for a filled example.
 
 1. Open your `<video_id>.json` and watch its `canonical_url`.
 2. Set `annotators` to the people who actually annotated this file.
@@ -34,6 +34,14 @@ set -a && source .env && set +a
 .venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 --skip-existing \
   --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
 
+# Full re-score: re-judge every Pipeline B item (the number to report; ~1 judge call per item)
+.venv/bin/tattva-rejudge outputs/bench_v1 --skip-existing
+# Second judge on both arms (writes <id>.<arm>.rejudge_<model>.eval.json; originals untouched)
+.venv/bin/tattva-rejudge outputs/bench_v1 --arms verified baseline_a --judge-model <second-judge>
+
+# Assertion-level unsupported rates from saved .eval.json files (offline, read-only)
+.venv/bin/tattva-assertion-metrics outputs/bench_v1 --out outputs/bench_v1/assertion_metrics.md
+
 # Retrieval recall@k against the gold spans (local embeddings, no LLM calls)
 .venv/bin/tattva-retrieval-eval --out-dir outputs/retrieval_eval
 
@@ -43,4 +51,4 @@ set -a && source .env && set +a
 ```
 
 Outputs: per-video A/B files plus `benchmark_summary.{md,json}` (combined table, cross-video
-means, operational reliability, failures) and `coverage_summary.md`.
+means, operational reliability, failures), `rejudge_*_summary.md` and `coverage_summary.md`.

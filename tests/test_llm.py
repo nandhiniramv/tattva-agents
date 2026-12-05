@@ -234,3 +234,31 @@ def test_observability_helpers(monkeypatch):
     assert cfg["metadata"]["judge_prompt_version"] == "1.0"
     assert cfg["metadata"]["embedding_model"]
     assert cfg["metadata"]["git_sha"]
+
+
+def test_reasoning_effort_adds_thinking_headroom_to_max_tokens(monkeypatch):
+    captured: dict = {}
+    chunk = SimpleNamespace(
+        model="m",
+        choices=[SimpleNamespace(delta=SimpleNamespace(content="{}"), finish_reason="stop")],
+        usage=None,
+    )
+
+    class FakeLiteLLM:
+        drop_params = False
+
+        @staticmethod
+        def completion(**kwargs):
+            captured.update(kwargs)
+            return iter([chunk])
+
+    monkeypatch.setitem(sys.modules, "litellm", FakeLiteLLM)
+    msgs = [LLMMessage(role="user", content="hi")]
+
+    LiteLLMClient(model="anthropic/x", reasoning_effort="medium").complete(msgs, max_tokens=1800)
+    assert captured["max_tokens"] == 1800 + 8000
+    assert captured["reasoning_effort"] == "medium"
+
+    captured.clear()
+    LiteLLMClient(model="anthropic/x").complete(msgs, max_tokens=1800)
+    assert captured["max_tokens"] == 1800  # no effort -> no thinking -> no headroom

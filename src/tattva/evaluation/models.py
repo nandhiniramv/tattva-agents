@@ -25,6 +25,9 @@ class EvidenceItem(BaseModel):
     evidence_passages: list[Passage] = Field(default_factory=list)
     citation_in_top_k: bool = False
     low_confidence: bool = False
+    # Summary only: passages cited by the note's key ideas, added to the retrieved pool so
+    # a summary of a long video is judged against evidence from across the whole talk.
+    idea_context_passage_ids: list[str] = Field(default_factory=list)
 
 
 class EvidenceBundle(BaseModel):
@@ -131,6 +134,13 @@ class EvaluationReport(BaseModel):
     groundedness: float = Field(ge=0.0, le=1.0)
     attribution_accuracy: float = Field(ge=0.0, le=1.0)
     unsupported_claim_rate: float = Field(ge=0.0, le=1.0)
+    # Assertion-level rates (see evaluation.assertion_metrics); default 0 for older files.
+    total_assertions: int = Field(default=0, ge=0)
+    partially_supported_assertions_count: int = Field(default=0, ge=0)
+    unsupported_assertions_count: int = Field(default=0, ge=0)
+    contradicted_assertions_count: int = Field(default=0, ge=0)
+    unsupported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
+    not_fully_supported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     passed_gate: bool
     failing_item_ids: list[str] = Field(default_factory=list)

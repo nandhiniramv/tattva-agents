@@ -19,6 +19,11 @@ from tattva.observability import traceable
 DEFAULT_LLM_MODEL = "ollama/qwen2.5:7b-instruct"
 DEFAULT_OLLAMA_BASE = "http://localhost:11434"
 DEFAULT_OLLAMA_NUM_CTX = 8192
+# With a reasoning effort set, LiteLLM enables adaptive thinking, and thinking tokens count
+# against max_tokens. Callers size max_tokens for the answer only, so add room for
+# thinking on top (billed only when used).
+THINKING_HEADROOM_TOKENS = {"low": 4000, "medium": 8000, "high": 16000}
+DEFAULT_THINKING_HEADROOM = 32000
 
 TModel = TypeVar("TModel", bound=BaseModel)
 
@@ -125,6 +130,13 @@ def extract_json_object(raw_text: str) -> str:
     return text
 
 
+def thinking_headroom(reasoning_effort: str | None) -> int:
+    """Extra output tokens reserved for thinking at ``reasoning_effort`` (0 when unset)."""
+    if not reasoning_effort:
+        return 0
+    return THINKING_HEADROOM_TOKENS.get(reasoning_effort, DEFAULT_THINKING_HEADROOM)
+
+
 class LiteLLMClient:
     """LiteLLM wrapper defaulting to local Ollama/Qwen."""
 
@@ -204,7 +216,7 @@ class LiteLLMClient:
             "timeout": self.timeout,
         }
         if max_tokens is not None:
-            kwargs["max_tokens"] = max_tokens
+            kwargs["max_tokens"] = max_tokens + thinking_headroom(self.reasoning_effort)
         if self.reasoning_effort:
             kwargs["reasoning_effort"] = self.reasoning_effort
         if self.api_base:

@@ -40,6 +40,8 @@ tattva-coverage = "tattva.evaluation.coverage_cli:main"
 tattva-run = "tattva.pipeline.cli:main"
 tattva-benchmark = "tattva.pipeline.benchmark_cli:main"
 tattva-retrieval-eval = "tattva.evaluation.retrieval_eval:main"
+tattva-assertion-metrics = "tattva.evaluation.assertion_metrics:main"
+tattva-rejudge = "tattva.evaluation.rejudge:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tattva"]

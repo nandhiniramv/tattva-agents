@@ -8,7 +8,7 @@ Older OpenAI/Qwen runs are archived in [`../archive/`](../archive).
 | Video | Run folder | Transcript | Annotation |
 |---|---|---|---|
 | `MDUYSMJmi8A` (Uber AI infra, 94 min) | [`MDUYSMJmi8A/runs/claude_standard`](MDUYSMJmi8A/runs/claude_standard) | [`transcript.json`](MDUYSMJmi8A/transcript.json) | [`annotation.json`](MDUYSMJmi8A/annotation.json) (9 ideas) |
-| `LPZh9BOjkQs` | [`LPZh9BOjkQs/runs/claude_standard`](LPZh9BOjkQs/runs/claude_standard) | [benchmark copy](../benchmarks/transcripts/LPZh9BOjkQs.json) | [benchmark annotation](../benchmarks/annotations/LPZh9BOjkQs.json) (10 ideas) |
+| `LPZh9BOjkQs` | [`LPZh9BOjkQs/runs/claude_standard`](LPZh9BOjkQs/runs/claude_standard) | [`transcript.json`](LPZh9BOjkQs/transcript.json) | [`annotation.json`](LPZh9BOjkQs/annotation.json) (10 ideas; removed from the benchmark) |
 | `s9Qh9fWeOAk` (system design) | [`s9Qh9fWeOAk/runs/claude_standard`](s9Qh9fWeOAk/runs/claude_standard), [`claude_standard_handoff`](s9Qh9fWeOAk/runs/claude_standard_handoff) | [`transcript.json`](s9Qh9fWeOAk/transcript.json) | draft only (not human-reviewed) |
 
 Each run folder holds `<id>.{baseline_a,verified}.{json,md,eval.json}`, `<id>.ab_report.json`,

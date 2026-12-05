@@ -13,6 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from pydantic import ValidationError
 
+from tattva.evaluation.assertion_metrics import compute_assertion_metrics
 from tattva.evaluation.models import (
     AssertionEvaluation,
     CitationCheckResult,
@@ -714,6 +715,8 @@ class NotesEvaluator:
             round(unsupported_claims_count / total_claims, 4) if total_claims else 0.0
         )
 
+        assertion_metrics = compute_assertion_metrics(item_evals)
+
         failing_item_ids = [it.item_id for it in item_evals if it.needs_revision]
         passed_gate = (
             groundedness >= self.thresholds.min_groundedness
@@ -742,6 +745,16 @@ class NotesEvaluator:
             groundedness=groundedness,
             attribution_accuracy=attribution_accuracy,
             unsupported_claim_rate=unsupported_claim_rate,
+            total_assertions=assertion_metrics.total_assertions,
+            partially_supported_assertions_count=(
+                assertion_metrics.partially_supported_assertions_count
+            ),
+            unsupported_assertions_count=assertion_metrics.unsupported_assertions_count,
+            contradicted_assertions_count=assertion_metrics.contradicted_assertions_count,
+            unsupported_assertion_rate=assertion_metrics.unsupported_assertion_rate,
+            not_fully_supported_assertion_rate=(
+                assertion_metrics.not_fully_supported_assertion_rate
+            ),
             ragas_faithfulness=ragas_overall,
             passed_gate=passed_gate,
             failing_item_ids=failing_item_ids,

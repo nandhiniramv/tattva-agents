@@ -78,6 +78,7 @@ class EvidenceRetriever:
         top_k: int = 5,
         max_distance: float | None = 0.90,
         summary_max_passages: int = 15,
+        summary_idea_max_passages: int = 25,
     ):
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
@@ -85,10 +86,14 @@ class EvidenceRetriever:
             raise ValueError("max_distance must be > 0")
         if summary_max_passages < 1:
             raise ValueError("summary_max_passages must be at least 1")
+        if summary_idea_max_passages < 0:
+            raise ValueError("summary_idea_max_passages must be >= 0")
         self.store = store
         self.top_k = top_k
         self.max_distance = max_distance
         self.summary_max_passages = summary_max_passages
+        # Key-idea citations added to the summary's evidence (0 disables).
+        self.summary_idea_max_passages = summary_idea_max_passages
 
     @traceable(name="evaluation.retrieve", run_type="retriever")
     def retrieve_for_note(
@@ -113,14 +118,15 @@ class EvidenceRetriever:
 
         items: list[EvidenceItem] = []
         if note.summary.strip():
+            summary_item = self._retrieve_summary(
+                video_id=note.video_id,
+                item_id="summary",
+                statement=note.summary,
+                per_query_k=min(max(k, 3), len(video_passages)),
+                pool_cap=min(self.summary_max_passages, len(video_passages)),
+            )
             items.append(
-                self._retrieve_summary(
-                    video_id=note.video_id,
-                    item_id="summary",
-                    statement=note.summary,
-                    per_query_k=min(max(k, 3), len(video_passages)),
-                    pool_cap=min(self.summary_max_passages, len(video_passages)),
-                )
+                self.with_idea_passages(summary_item, self.idea_citation_passages(note, by_id))
             )
         for idea in note.key_ideas:
             query = f"{idea.title}: {idea.summary}"
@@ -311,6 +317,54 @@ class EvidenceRetriever:
             return overlap >= 1
         return (overlap / len(a_tokens)) >= 0.4 or overlap >= 2
 
+    def idea_citation_passages(
+        self, note: StructuredNote, by_id: dict[str, Passage]
+    ) -> list[Passage]:
+        """Passages cited by the note's key ideas: round-robin across ideas, deduplicated.
+
+        A summary condenses the key ideas, so the passages they cite span the talk far
+        better than retrieval on abstract summary sentences (15 passages is ~8% of a
+        94-minute video). Only transcript passages are passed, never the ideas' wording.
+        """
+        cap = self.summary_idea_max_passages
+        if cap == 0:
+            return []
+        per_idea = [
+            [by_id[c.passage_id] for c in idea.citations if c.passage_id in by_id]
+            for idea in note.key_ideas
+        ]
+        out: list[Passage] = []
+        seen: set[str] = set()
+        for rank in range(max((len(x) for x in per_idea), default=0)):
+            for passages in per_idea:
+                if rank < len(passages) and passages[rank].id not in seen:
+                    seen.add(passages[rank].id)
+                    out.append(passages[rank])
+                    if len(out) >= cap:
+                        return out
+        return out
+
+    @staticmethod
+    def with_idea_passages(item: EvidenceItem, idea_passages: Sequence[Passage]) -> EvidenceItem:
+        """Replace the summary's idea-context passages; keep its retrieved ones.
+
+        The combined pool is sorted by time so the judge reads evidence in talk order.
+        """
+        old_ids = set(item.idea_context_passage_ids)
+        merged: dict[str, Passage] = {
+            p.id: p for p in item.evidence_passages if p.id not in old_ids
+        }
+        for p in idea_passages:
+            merged.setdefault(p.id, p)
+        evidence = sorted(merged.values(), key=lambda p: (p.start_seconds, p.id))
+        return item.model_copy(
+            update={
+                "evidence_passages": evidence,
+                "idea_context_passage_ids": [p.id for p in idea_passages],
+                "low_confidence": not evidence,
+            }
+        )
+
     def merge_revised_summary_evidence(
         self,
         *,
@@ -319,7 +373,48 @@ class EvidenceRetriever:
         previous_evaluation: ItemEvaluation | None,
         revised_summary: str,
     ) -> EvidenceItem:
-        """Preserve pre-revision passages for retained assertions within the summary cap."""
+        """Preserve pre-revision passages for retained assertions within the summary cap.
+
+        The retrieval cap applies to retrieved passages only; the fresh key-idea context
+        passages are added back on top.
+        """
+        idea_ids = set(fresh_item.idea_context_passage_ids)
+        idea_passages = [p for p in fresh_item.evidence_passages if p.id in idea_ids]
+        if not idea_ids:
+            return self._merge_retrieved_summary_evidence(
+                fresh_item=fresh_item,
+                previous_item=previous_item,
+                previous_evaluation=previous_evaluation,
+                revised_summary=revised_summary,
+            )
+
+        def strip(item: EvidenceItem | None) -> EvidenceItem | None:
+            if item is None:
+                return None
+            ids = set(item.idea_context_passage_ids)
+            return item.model_copy(
+                update={
+                    "evidence_passages": [p for p in item.evidence_passages if p.id not in ids],
+                    "idea_context_passage_ids": [],
+                }
+            )
+
+        core = self._merge_retrieved_summary_evidence(
+            fresh_item=strip(fresh_item),  # type: ignore[arg-type]
+            previous_item=strip(previous_item),
+            previous_evaluation=previous_evaluation,
+            revised_summary=revised_summary,
+        )
+        return self.with_idea_passages(core, idea_passages)
+
+    def _merge_retrieved_summary_evidence(
+        self,
+        *,
+        fresh_item: EvidenceItem,
+        previous_item: EvidenceItem | None,
+        previous_evaluation: ItemEvaluation | None,
+        revised_summary: str,
+    ) -> EvidenceItem:
         if previous_item is None or not previous_item.evidence_passages:
             return fresh_item
 

@@ -41,6 +41,7 @@ LiteLLM model (Ollama, OpenAI, Gemini) works without code changes.
 # 3. 10-video benchmark + coverage (see data/benchmarks/README.md)
 .venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 \
   --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
+.venv/bin/tattva-rejudge outputs/bench_v1          # full re-score of Pipeline B
 .venv/bin/tattva-coverage score-dir --notes-dir outputs/bench_v1
 ```
 
@@ -56,7 +57,7 @@ to the [Tattva Google Drive folder](https://drive.google.com/drive/folders/1Q8AO
 | 1 | Transcript gateway | Resolves any YouTube URL and accepts English captions only (manual preferred, never translated). Returns a frozen `Transcript` with stable segment indices, deep links and `content_sha256`. Out-of-scope input raises `UnsupportedInputError` with a stable `ErrorCode`. Cached in `data/cache/transcripts/`. | `gateway/` |
 | 2 | Passage indexer | Strips non-speech cues and builds 120-word passages (20-word overlap) that keep their timestamps. Stores them in local Chroma. Passage IDs hash the transcript SHA and the chunk settings, so stale passages are re-indexed instead of reused. | `indexing/` |
 | 3 | Notes generator | Sections of about 5 minutes (token-budgeted), checkpointed per section and merged hierarchically into a `StructuredNote` (summary, key ideas, attributed claims). Timestamps and quotes are resolved in code, not by the model. | `notes/` |
-| 4 | Evidence retriever | Resolves cited passages and adds the top-*k* (5) nearest passages from the same video. | `evaluation/retriever.py` |
+| 4 | Evidence retriever | Resolves cited passages and adds the top-*k* (5) nearest passages from the same video. The summary, which has no citations, is checked against up to 15 retrieved passages plus up to 25 passages cited by the note's key ideas. | `evaluation/retriever.py` |
 | 5 | Notes evaluator | Deterministic citation checks (passage exists, within duration, span alignment, URL, verbatim quote) plus an assertion-level grounding judge from a separate model. | `evaluation/evaluator.py` |
 | 6 | Quality gate + revision | LangGraph flow `generate → retrieve → evaluate → gate → (revise once → retrieve → evaluate \| flag_uncertain) → publish`. Hard cap of one revision; only revised items are re-judged. Each run gets its own thread ID. | `pipeline/` |
 | 7 | Publisher | Markdown with clickable timestamps, `⚠️ Needs Verification` callouts and provenance footers. Optionally publishes a native Google Doc. | `publishing/` |
@@ -77,11 +78,16 @@ with generator effort at the model default (`high`), judge effort `low` and retr
 Saved files:
 [`data/pilots/`](data/pilots).
 
-| Video | Groundedness A → B | Citation accuracy A → B | B full re-score (grounded / citations) | Fixed / regressed / flagged | Coverage A → B |
-|---|---:|---:|---:|---:|---:|
-| `MDUYSMJmi8A` (94 min) | 9/21 → 16/21 (42.9% → 76.2%) | 14/36 → 22/38 (38.9% → 57.9%) | 57.1% / 57.9% | 5 / 1 / 8 | 7/9 → 6/9 |
-| `s9Qh9fWeOAk` | 18/21 → 21/21 (85.7% → 100%) | 30/34 → 34/34 (88.2% → 100%) | 95.2% / 94.1% | 4 / 0 / 0 | not annotated |
-| `LPZh9BOjkQs` | 11/12 → 11/12 (91.7%) | 14/14 → 14/14 (100%) | 91.7% / 100% | 1 / 0 / 0 | 8/10 → 8/10 |
+| Video | Groundedness A → B | Citation accuracy A → B | B full re-score (grounded / citations) | Unsupported assertions A → B (B full) | Fixed / regressed / flagged | Coverage A → B |
+|---|---:|---:|---:|---:|---:|---:|
+| `MDUYSMJmi8A` (94 min) | 9/21 → 16/21 (42.9% → 76.2%) | 14/36 → 22/38 (38.9% → 57.9%) | 57.1% / 57.9% | 12.9% → 2.6% (2.5%) | 5 / 1 / 8 | 7/9 → 6/9 |
+| `s9Qh9fWeOAk` | 18/21 → 21/21 (85.7% → 100%) | 30/34 → 34/34 (88.2% → 100%) | 95.2% / 94.1% | 3.1% → 0.0% (0.0%) | 4 / 0 / 0 | not annotated |
+| `LPZh9BOjkQs` | 11/12 → 11/12 (91.7%) | 14/14 → 14/14 (100%) | 91.7% / 100% | 0.0% → 0.0% (0.0%) | 1 / 0 / 0 | 8/10 → 8/10 |
+
+*Unsupported assertions* = unsupported or contradicted atomic assertions ÷ all judged assertions,
+across summary, key ideas and claims (`tattva-assertion-metrics`). Counting partially supported
+assertions too (the stricter "not fully supported" rate), Uber goes from 30.6% to 7.7% (7.4% on
+full re-score).
 
 **So far:** one bounded revision improved grounding and citation accuracy on two of the three
 pilots. The largest gain was on the long, dense Uber episode; `LPZh9BOjkQs` was already high and
@@ -117,6 +123,21 @@ bound.
   the default moved to k=5. The weakest video was the 116-minute coding walkthrough
   (`kCc8FmEb1nY`, 66.7% at k=3). The 0.90 distance cut-off never triggered (closest matches
   ranged 0.22–0.75), so it is kept only as a safety net.
+- **Unsupported-claim rate → assertion level:** the original metric counted only attributed
+  claims whose whole-item verdict was unsupported or contradicted. The judge rarely gives a whole
+  item that verdict, so it read 0% for every note and could not separate the arms (Uber Baseline A
+  had 11 unsupported assertions and still scored 0%). The rate is now computed over every judged
+  assertion; the old field is kept only so older files load.
+- **Summary evidence → key-idea citations:** the summary cites nothing, so it was judged only
+  against 15 retrieved passages: all of an 8-minute video but about 8% of the 94-minute Uber
+  episode. Abstract summary sentences also retrieve poorly. On Uber, Baseline A's summary had
+  3 assertions marked unsupported (dev pods, migration pipelines, human PR review) that its
+  own key ideas cite, and revision "fixed" the summary by deleting them. The summary is now
+  judged against the retrieved passages plus up to 25 passages its key ideas cite (transcript
+  text only, in talk order).
+- **Thinking headroom:** with an effort set, LiteLLM enables adaptive thinking, whose tokens
+  count against `max_tokens`. The judge's 1800-token answer budget truncated a long summary at
+  effort `medium`, so the client now adds 4k / 8k / 16k tokens for `low` / `medium` / `high`.
 - **Ragas dropped:** Ragas `Faithfulness` duplicates the assertion-level judge without its
   partial-support, hedging or citation checks, and expects question–answer pairs rather than note
   items, so it is not run (`ragas_faithfulness` stays `null`; the `[eval]` adapter remains

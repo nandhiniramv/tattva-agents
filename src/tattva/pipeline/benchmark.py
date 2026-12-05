@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 
 from pydantic import BaseModel, Field
 
+from tattva.evaluation.assertion_metrics import compute_assertion_metrics
 from tattva.evaluation.models import EvaluationReport
 from tattva.gateway.models import Transcript
 from tattva.indexing.models import Passage
@@ -32,6 +33,17 @@ class ABComparisonReport(BaseModel):
     baseline_unsupported_claim_rate: float
     verified_unsupported_claim_rate: float
     unsupported_claim_delta: float
+
+    # Assertion-level: (unsupported + contradicted) / assertions, and the stricter rate that
+    # also counts partially supported assertions. Default 0 for older reports.
+    baseline_unsupported_assertion_rate: float = 0.0
+    verified_unsupported_assertion_rate: float = 0.0
+    unsupported_assertion_delta: float = 0.0
+    baseline_not_fully_supported_assertion_rate: float = 0.0
+    verified_not_fully_supported_assertion_rate: float = 0.0
+    not_fully_supported_assertion_delta: float = 0.0
+    baseline_total_assertions: int = 0
+    verified_total_assertions: int = 0
 
     baseline_passed_gate: bool
     verified_passed_gate: bool
@@ -61,6 +73,9 @@ def compare_evaluations(
 
     fixed = sorted(base_failing - ver_failing)
     regressed = sorted(ver_failing - base_failing)
+    # Recomputed from items so reports saved before these fields existed also work.
+    base_am = compute_assertion_metrics(baseline.items)
+    ver_am = compute_assertion_metrics(verified.items)
 
     return ABComparisonReport(
         video_id=video_id,
@@ -81,6 +96,20 @@ def compare_evaluations(
         unsupported_claim_delta=round(
             verified.unsupported_claim_rate - baseline.unsupported_claim_rate, 4
         ),
+        baseline_unsupported_assertion_rate=base_am.unsupported_assertion_rate,
+        verified_unsupported_assertion_rate=ver_am.unsupported_assertion_rate,
+        unsupported_assertion_delta=round(
+            ver_am.unsupported_assertion_rate - base_am.unsupported_assertion_rate, 4
+        ),
+        baseline_not_fully_supported_assertion_rate=base_am.not_fully_supported_assertion_rate,
+        verified_not_fully_supported_assertion_rate=ver_am.not_fully_supported_assertion_rate,
+        not_fully_supported_assertion_delta=round(
+            ver_am.not_fully_supported_assertion_rate
+            - base_am.not_fully_supported_assertion_rate,
+            4,
+        ),
+        baseline_total_assertions=base_am.total_assertions,
+        verified_total_assertions=ver_am.total_assertions,
         baseline_passed_gate=baseline.passed_gate,
         verified_passed_gate=verified.passed_gate,
         revision_count=revision_count,
@@ -137,9 +166,10 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
     lines = [
         "# Tattva A/B Evaluation Summary (Baseline A vs. Pipeline B)",
         "",
-        "| Video | Groundedness (A → B) | Attribution (A → B) | Unsupported Claims (A → B) "
+        "| Video | Groundedness (A → B) | Attribution (A → B) "
+        "| Unsupported assertions (A → B) | Not fully supported (A → B) "
         "| Fixed | Regressed | Flagged | Gate (B) |",
-        "|---|---|---|---|---:|---:|---:|---|",
+        "|---|---|---|---|---|---:|---:|---:|---|",
     ]
     for r in reports:
         gate = "PASS" if r.verified_passed_gate else "FLAGGED"
@@ -149,7 +179,10 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
             f"({r.groundedness_delta:+.1%}) | "
             f"{r.baseline_attribution:.1%} → {r.verified_attribution:.1%} "
             f"({r.attribution_delta:+.1%}) | "
-            f"{r.baseline_unsupported_claim_rate:.1%} → {r.verified_unsupported_claim_rate:.1%} | "
+            f"{r.baseline_unsupported_assertion_rate:.1%} → "
+            f"{r.verified_unsupported_assertion_rate:.1%} | "
+            f"{r.baseline_not_fully_supported_assertion_rate:.1%} → "
+            f"{r.verified_not_fully_supported_assertion_rate:.1%} | "
             f"{len(r.fixed_item_ids)} | {len(r.regressed_item_ids)} | "
             f"{len(r.flagged_item_ids)} | {gate} |"
         )

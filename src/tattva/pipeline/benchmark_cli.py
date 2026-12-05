@@ -72,9 +72,12 @@ def render_benchmark_markdown(results: list[VideoRunResult], config: dict) -> st
             f"| {_pct(mean(r.verified_groundedness for r in reports))} |",
             f"| Citation accuracy | {_pct(mean(r.baseline_attribution for r in reports))} "
             f"| {_pct(mean(r.verified_attribution for r in reports))} |",
-            "| Unsupported-claim rate "
-            f"| {_pct(mean(r.baseline_unsupported_claim_rate for r in reports))} "
-            f"| {_pct(mean(r.verified_unsupported_claim_rate for r in reports))} |",
+            "| Unsupported assertions "
+            f"| {_pct(mean(r.baseline_unsupported_assertion_rate for r in reports))} "
+            f"| {_pct(mean(r.verified_unsupported_assertion_rate for r in reports))} |",
+            "| Not fully supported assertions "
+            f"| {_pct(mean(r.baseline_not_fully_supported_assertion_rate for r in reports))} "
+            f"| {_pct(mean(r.verified_not_fully_supported_assertion_rate for r in reports))} |",
             f"| Quality gate pass | {sum(r.baseline_passed_gate for r in reports)}/{len(reports)} "
             f"| {sum(r.verified_passed_gate for r in reports)}/{len(reports)} |",
             "",

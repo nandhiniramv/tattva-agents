@@ -587,3 +587,90 @@ def test_pilot2_summary_regression_control(tmp_path):
         joined = " ".join(p.text.lower() for p in ev.evidence_passages)
         for kw in ("token", "backpropagation", "attention", "emergent"):
             assert kw in joined
+
+
+def _idea(idea_id: str, video_id: str, passages) -> KeyIdea:
+    return KeyIdea(
+        id=idea_id,
+        title=idea_id,
+        summary=f"{idea_id} summary.",
+        citations=[
+            Citation(
+                passage_id=p.id,
+                start_seconds=p.start_seconds,
+                end_seconds=p.end_seconds,
+                timestamp_url=p.timestamp_url,
+            )
+            for p in passages
+        ],
+    )
+
+
+def _long_video(tmp_path, store):
+    texts = [f"Filler talk number {i} with no keywords at all here." for i in range(12)]
+    texts[0] = "Token token token generation basics."
+    t = _make_transcript("longVid0001", texts)
+    passages = PassageIndexer(max_words=10, overlap_words=0).index(t, store)
+    assert len(passages) == 12
+    return t, passages
+
+
+def test_summary_evidence_adds_key_idea_citations_across_the_talk(tmp_path):
+    with ChromaPassageStore(tmp_path, embedding_function=_KeywordEmbedding()) as store:
+        t, passages = _long_video(tmp_path, store)
+        note = _make_note(t.video_id, t.content_sha256, passages[0].id).model_copy(
+            update={
+                "summary": "The talk covers token generation.",
+                "key_ideas": [
+                    _idea("idea-1", t.video_id, [passages[11], passages[5]]),
+                    _idea("idea-2", t.video_id, [passages[8], passages[5]]),
+                ],
+                "claims": [],
+            }
+        )
+        retriever = EvidenceRetriever(store, top_k=1, summary_max_passages=2)
+        summary = retriever.retrieve_for_note(note).by_item_id()["summary"]
+
+        ids = [p.id for p in summary.evidence_passages]
+        # Late passages no summary query would retrieve are now in the judge's evidence.
+        for p in (passages[5], passages[8], passages[11]):
+            assert p.id in ids
+        assert len(ids) == len(set(ids))
+        assert summary.idea_context_passage_ids == [passages[11].id, passages[8].id, passages[5].id]
+        starts = [p.start_seconds for p in summary.evidence_passages]
+        assert starts == sorted(starts)  # talk order
+        assert summary.cited_passage_ids == []  # attribution checks are unaffected
+
+        capped = EvidenceRetriever(
+            store, top_k=1, summary_max_passages=2, summary_idea_max_passages=2
+        ).retrieve_for_note(note).by_item_id()["summary"]
+        assert capped.idea_context_passage_ids == [passages[11].id, passages[8].id]
+
+        off = EvidenceRetriever(
+            store, top_k=1, summary_max_passages=2, summary_idea_max_passages=0
+        ).retrieve_for_note(note).by_item_id()["summary"]
+        assert off.idea_context_passage_ids == []
+        assert passages[11].id not in [p.id for p in off.evidence_passages]
+
+
+def test_revised_summary_merge_keeps_retrieval_cap_and_readds_idea_passages(tmp_path):
+    with ChromaPassageStore(tmp_path, embedding_function=_KeywordEmbedding()) as store:
+        t, passages = _long_video(tmp_path, store)
+        retriever = EvidenceRetriever(store, top_k=1, summary_max_passages=2)
+        base = retriever.retrieve_for_statement(
+            t.video_id, "Token generation.", item_id="summary", item_kind="summary"
+        )
+        fresh = retriever.with_idea_passages(base, [passages[10], passages[11]])
+        prev = retriever.with_idea_passages(base, [passages[3]])
+
+        merged = retriever.merge_revised_summary_evidence(
+            fresh_item=fresh,
+            previous_item=prev,
+            previous_evaluation=None,
+            revised_summary="Token generation.",
+        )
+        ids = [p.id for p in merged.evidence_passages]
+        assert passages[10].id in ids and passages[11].id in ids
+        assert passages[3].id not in ids  # stale idea context from before revision is dropped
+        assert merged.idea_context_passage_ids == [passages[10].id, passages[11].id]
+        assert len([i for i in ids if i not in merged.idea_context_passage_ids]) <= 2
