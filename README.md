@@ -115,9 +115,13 @@ Both Uber arms re-judged in full by `tattva-rejudge` with the same judge (Opus 5
 
 With key-idea evidence, Baseline A's summary went from 3 unsupported assertions to none (dev
 pods, Model Gateway, skills monorepo and human PR review are now confirmed). Pipeline B's
-carry-forward 76.2% overstated it; the full re-score gives 57.1%. Re-judging the same notes
-changed 10–19% of item verdicts, and B's summary is narrower than A's, so read this as one
-video's upper bound.
+carry-forward 76.2% overstated it; the full re-score gives 57.1%. That figure is itself too
+low: this re-score judged B's saved, already-flagged note, and the evaluator caps flagged items
+at "partially supported". The judge rated 3 flagged items (`idea-2`, `idea-6`, `idea-9`)
+supported, which would give 15/21 (71.4%); the summary was also judged with its flag note
+attached. `tattva-rejudge` now strips flags first, so benchmark re-scores are not affected.
+Re-judging the same notes changed 10–19% of item verdicts, and B's summary is narrower than
+A's, so read this as one video's estimate, not a result.
 
 **So far:** one bounded revision improved grounding and citation accuracy on two of the three
 pilots. The largest gain was on the long, dense Uber episode; `LPZh9BOjkQs` was already high and

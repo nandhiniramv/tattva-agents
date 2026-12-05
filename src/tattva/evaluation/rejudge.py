@@ -72,6 +72,31 @@ def output_label(judge_model: str, original_judge: str | None) -> str:
     return f"rejudge_{slug(judge_model)}"
 
 
+_FLAG_NOTE_RE = re.compile(r"\s*\[⚠️ Needs Verification:.*\]\s*$", re.DOTALL)
+
+
+def strip_pipeline_flags(note: StructuredNote) -> StructuredNote:
+    """Remove Pipeline B's ``⚠️ Needs Verification`` flags before re-judging.
+
+    The flags are the pipeline's own output, not part of what the speaker said. Left in,
+    the evaluator forces every flagged item to at best ``partially_supported`` and the judge
+    reads the flag note as part of the summary, which biases the full re-score against B.
+    """
+    return note.model_copy(
+        update={
+            "summary": _FLAG_NOTE_RE.sub("", note.summary),
+            "key_ideas": [
+                i.model_copy(update={"flagged": False, "flag_reason": None})
+                for i in note.key_ideas
+            ],
+            "claims": [
+                c.model_copy(update={"flagged": False, "flag_reason": None})
+                for c in note.claims
+            ],
+        }
+    )
+
+
 def find_note_files(paths: Sequence[Path], arms: Sequence[str]) -> list[Path]:
     """``<id>.<arm>.json`` notes under the given files or directories (recursive)."""
     suffixes = tuple(f".{arm}.json" for arm in arms)
@@ -137,7 +162,9 @@ def rejudge_note(
     skip_existing: bool,
 ) -> RejudgeRow | str:
     """Re-judge one saved note. Returns a row, or a skip/error message."""
-    note = StructuredNote.model_validate_json(note_path.read_text(encoding="utf-8"))
+    note = strip_pipeline_flags(
+        StructuredNote.model_validate_json(note_path.read_text(encoding="utf-8"))
+    )
     vid = note.video_id
     arm = note_path.name[len(vid) + 1 : -len(".json")]
     original_path = note_path.with_name(f"{vid}.{arm}.eval.json")

@@ -85,7 +85,7 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
    `tattva-judge-agreement sample outputs/bench_v1 --n 50`, label `sheet.csv` blind (don't open
    `key.json`), then `tattva-judge-agreement score`. Copy the filled sheet, key and
    `agreement.{md,json}` into `data/` before citing. The tool rebuilds the judge's verdict from
-   its assertions, so the full re-score's flag downgrade (flagged B items forced to
-   `partially_supported`) doesn't count against the judge; that downgrade still skews the
-   re-score itself.
+   its assertions, so the evaluator's flag downgrade (flagged items forced to
+   `partially_supported`) doesn't count against the judge. `tattva-rejudge` now strips
+   Pipeline B's flags before re-judging, so the full re-score is no longer skewed by it.
 4. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.

@@ -123,3 +123,36 @@ def test_missing_transcript_is_reported_as_failure(tmp_path, monkeypatch):
     )
     assert rc == 1
     assert rejudge.main([str(tmp_path / "empty_dir_missing")]) == 2
+
+
+def test_full_rescore_ignores_pipeline_flags(tmp_path, monkeypatch):
+    """Flags are pipeline output: a re-score must not downgrade flagged items or judge the
+    summary's flag note."""
+    t, tdir, out_dir = _benchmark_run(tmp_path, monkeypatch)
+    vid = t.video_id
+    note_path = out_dir / f"{vid}.verified.json"
+    note = json.loads(note_path.read_text(encoding="utf-8"))
+    for item in note["key_ideas"] + note["claims"]:
+        item["flagged"], item["flag_reason"] = True, "pipeline flag"
+    note["summary"] += "\n\n[⚠️ Needs Verification: pipeline flag]"
+    note_path.write_text(json.dumps(note), encoding="utf-8")
+
+    seen: list[str] = []
+
+    def judge(messages, response_model):
+        seen.append(messages[1].content)
+        return _handler(messages, response_model)
+
+    _patch_store(monkeypatch, rejudge)
+    monkeypatch.setattr(rejudge, "LiteLLMClient", _scripted_factory(ScriptedLLM(judge)))
+    assert rejudge.main(
+        [str(out_dir), "--transcripts-dir", str(tdir), "--chroma-dir", str(tmp_path / "rc")]
+    ) == 0
+
+    assert seen and not any("Needs Verification" in s.split("Transcript evidence")[0] for s in seen)
+    rescored = EvaluationReport.model_validate_json(
+        (out_dir / f"{vid}.verified.full_rescore.eval.json").read_text(encoding="utf-8")
+    )
+    # The scripted judge supports everything except "always requires" statements, so with
+    # flags ignored at least one flagged item must now score as supported.
+    assert rescored.supported_count >= 1
