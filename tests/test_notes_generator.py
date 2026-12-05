@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from conftest import EXAMPLE_ID, EXAMPLE_URL
+from conftest import EXAMPLE_ID, EXAMPLE_URL, fixed_client_factory
 from tattva.gateway.models import CaptionTrack, Transcript, TranscriptSegment, VideoMetadata
 from tattva.indexing.models import Passage
 from tattva.indexing.passages import PassageIndexer
@@ -542,7 +542,7 @@ def test_notes_cli_exit_codes_formats_and_refresh(tmp_path, monkeypatch, capsys)
     out_json = tmp_path / "out.json"
 
     fake_client = CallbackLLMClient(_default_handler)
-    monkeypatch.setattr(notes_cli, "LiteLLMClient", lambda model=None: fake_client)
+    monkeypatch.setattr(notes_cli, "LiteLLMClient", fixed_client_factory(fake_client))
 
     rc = notes_cli.main(
         [
@@ -607,7 +607,7 @@ def test_notes_cli_exit_codes_formats_and_refresh(tmp_path, monkeypatch, capsys)
         raise LLMTimeoutError("boom")
 
     monkeypatch.setattr(
-        notes_cli, "LiteLLMClient", lambda model=None: CallbackLLMClient(failing_handler)
+        notes_cli, "LiteLLMClient", fixed_client_factory(CallbackLLMClient(failing_handler))
     )
     rc4 = notes_cli.main(
         [

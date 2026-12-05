@@ -100,17 +100,17 @@ def main(argv: list[str] | None = None) -> int:
     detail: NoteDetailLevel = args.detail or _prompt_detail_level(transcript.duration_seconds)
 
     try:
-        gen_client = LiteLLMClient(model=args.model) if args.model else LiteLLMClient.from_env()
-        judge_client = (
-            LiteLLMClient(model=args.judge_model)
-            if args.judge_model
-            else LiteLLMClient.from_env(role="judge")
-        )
+        gen_client = LiteLLMClient.from_env(model=args.model)
+        judge_client = LiteLLMClient.from_env(role="judge", model=args.judge_model)
     except ValueError as exc:
         print(f"Model configuration error: {exc}", file=sys.stderr)
         return 2
+    gen_effort = getattr(gen_client, "reasoning_effort", None)
+    judge_effort = getattr(judge_client, "reasoning_effort", None)
     print(
-        f"generator={gen_client.model} judge={judge_client.model} detail={detail}",
+        f"generator={gen_client.model} (effort={gen_effort or 'default'}) "
+        f"judge={judge_client.model} (effort={judge_effort or 'default'}) "
+        f"detail={detail}",
         file=sys.stderr,
     )
     if gen_client.model == judge_client.model:

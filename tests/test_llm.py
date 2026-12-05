@@ -51,6 +51,21 @@ def test_judge_role_requires_explicit_model(monkeypatch):
         LiteLLMClient.from_env(role="judge")
 
 
+def test_model_override_keeps_role_effort(monkeypatch):
+    monkeypatch.setenv("TATTVA_REASONING_EFFORT", "high")
+    monkeypatch.setenv("TATTVA_JUDGE_REASONING_EFFORT", "medium")
+    monkeypatch.delenv("TATTVA_JUDGE_MODEL", raising=False)
+
+    gen = LiteLLMClient.from_env(model="anthropic/claude-sonnet-5-5")
+    judge = LiteLLMClient.from_env(role="judge", model="anthropic/claude-opus-5-5")
+    assert (gen.model, gen.reasoning_effort) == ("anthropic/claude-sonnet-5-5", "high")
+    assert (judge.model, judge.reasoning_effort) == ("anthropic/claude-opus-5-5", "medium")
+
+    # The judge never inherits the generator's effort; unset means the model default.
+    monkeypatch.delenv("TATTVA_JUDGE_REASONING_EFFORT")
+    assert LiteLLMClient.from_env(role="judge", model="x/judge").reasoning_effort is None
+
+
 def test_litellm_client_role_override(monkeypatch):
     monkeypatch.setenv("TATTVA_LLM_MODEL", "ollama/qwen2.5:7b-instruct")
     monkeypatch.setenv("TATTVA_JUDGE_MODEL", "gemini/gemini-2.5-flash")

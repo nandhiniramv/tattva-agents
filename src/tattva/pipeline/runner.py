@@ -89,6 +89,11 @@ def write_run_metadata(
         "detail": detail,
         "generator_model": pipeline.generator.llm_client.model,
         "judge_model": pipeline.evaluator.llm_client.model,
+        # None means the model's own default effort was used.
+        "generator_reasoning_effort": getattr(
+            pipeline.generator.llm_client, "reasoning_effort", None
+        ),
+        "judge_reasoning_effort": getattr(pipeline.evaluator.llm_client, "reasoning_effort", None),
         "generator_prompt_version": PROMPT_VERSION,
         "judge_prompt_version": JUDGE_PROMPT_VERSION,
         "merge_settings": {

@@ -94,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
         collection=args.collection,
     )
 
-    client = LiteLLMClient(model=args.model) if args.model else LiteLLMClient.from_env()
+    client = LiteLLMClient.from_env(model=args.model)
     generator = NotesGenerator(
         client,
         section_config=section_config,

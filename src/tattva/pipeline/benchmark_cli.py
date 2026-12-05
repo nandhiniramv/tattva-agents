@@ -51,8 +51,11 @@ def render_benchmark_markdown(results: list[VideoRunResult], config: dict) -> st
     lines = [
         "# Tattva benchmark: Baseline A vs. Pipeline B",
         "",
-        f"- Generator: `{config['generator_model']}` · Judge: `{config['judge_model']}` "
-        f"· Detail: `{config['detail']}` · Run: `{config['run_id']}`",
+        f"- Generator: `{config['generator_model']}` "
+        f"(effort `{config.get('generator_reasoning_effort') or 'default'}`) · "
+        f"Judge: `{config['judge_model']}` "
+        f"(effort `{config.get('judge_reasoning_effort') or 'default'}`) · "
+        f"Detail: `{config['detail']}` · Run: `{config['run_id']}`",
         f"- Videos: {total} · Completed A/B: {len(completed)} "
         f"· Operational reliability: {_pct(len(completed) / total) if total else 'n/a'}",
         "",
@@ -129,15 +132,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        gen_client = LiteLLMClient(model=args.model) if args.model else LiteLLMClient.from_env()
-        judge_client = (
-            LiteLLMClient(model=args.judge_model)
-            if args.judge_model
-            else LiteLLMClient.from_env(role="judge")
-        )
+        gen_client = LiteLLMClient.from_env(model=args.model)
+        judge_client = LiteLLMClient.from_env(role="judge", model=args.judge_model)
     except ValueError as exc:
         print(f"Model configuration error: {exc}", file=sys.stderr)
         return 2
+    gen_effort = getattr(gen_client, "reasoning_effort", None)
+    judge_effort = getattr(judge_client, "reasoning_effort", None)
     if gen_client.model == judge_client.model:
         print(
             "Warning: generator and judge use the same model; scores may be self-biased.",
@@ -157,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         "started_at": datetime.now(UTC).isoformat(),
         "generator_model": gen_client.model,
         "judge_model": judge_client.model,
+        "generator_reasoning_effort": gen_effort,
+        "judge_reasoning_effort": judge_effort,
         "detail": detail,
         "judge_workers": args.judge_workers,
         "top_k": args.top_k,
@@ -167,7 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     }
     print(
         f"[benchmark {run_id}] {len(files)} video(s) · generator={gen_client.model} "
-        f"judge={judge_client.model} detail={detail} -> {out_dir}",
+        f"(effort={gen_effort or 'default'}) judge={judge_client.model} "
+        f"(effort={judge_effort or 'default'}) detail={detail} -> {out_dir}",
         file=sys.stderr,
     )
 

@@ -22,6 +22,8 @@ See [`annotations/LPZh9BOjkQs.json`](annotations/LPZh9BOjkQs.json) for a filled 
 
 ```bash
 set -a && source .env && set +a
+# Effort comes from .env (TATTVA_REASONING_EFFORT=high, TATTVA_JUDGE_REASONING_EFFORT=medium)
+# and is kept when --model/--judge-model are passed. Check the first log line shows both.
 
 # A/B on all 10 videos. State (Chroma, LangGraph SQLite, section checkpoints) is fresh per --out-dir.
 .venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 \

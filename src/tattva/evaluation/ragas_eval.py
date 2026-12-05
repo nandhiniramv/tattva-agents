@@ -30,7 +30,7 @@ def compute_ragas_faithfulness(
 
     from tattva.llm.client import LiteLLMClient
 
-    client = LiteLLMClient(model=model_name) if model_name else LiteLLMClient.from_env(role="judge")
+    client = LiteLLMClient.from_env(role="judge", model=model_name)
     llm = LangchainLLMWrapper(ChatLiteLLM(model=client.model, temperature=0.0))
 
     samples: list[SingleTurnSample] = []

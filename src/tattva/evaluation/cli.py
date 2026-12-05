@@ -61,11 +61,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        judge_client = (
-            LiteLLMClient(model=args.judge_model)
-            if args.judge_model
-            else LiteLLMClient.from_env(role="judge")
-        )
+        judge_client = LiteLLMClient.from_env(role="judge", model=args.judge_model)
     except ValueError as exc:
         print(f"Model configuration error: {exc}", file=sys.stderr)
         return 2

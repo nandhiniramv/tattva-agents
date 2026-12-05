@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from conftest import EXAMPLE_ID
+from conftest import EXAMPLE_ID, fixed_client_factory
 from tattva.evaluation import (
     GoldenClaim,
     GoldenKeyIdea,
@@ -164,7 +164,7 @@ def test_coverage_cli_init_and_score(tmp_path, monkeypatch, capsys):
     judge = _FakeCoverageJudge(
         lambda msgs: {"captured": True, "matched_item_id": "idea-1", "rationale": "Match."}
     )
-    monkeypatch.setattr(coverage_cli, "LiteLLMClient", lambda model=None: judge)
+    monkeypatch.setattr(coverage_cli, "LiteLLMClient", fixed_client_factory(judge))
 
     out_file = tmp_path / "cov.json"
     rc = coverage_cli.main(
@@ -210,7 +210,7 @@ def test_coverage_cli_score_dir_scores_both_arms_and_skips_blank(tmp_path, monke
     judge = _FakeCoverageJudge(
         lambda msgs: {"captured": True, "matched_item_id": "idea-1", "rationale": "Match."}
     )
-    monkeypatch.setattr(coverage_cli, "LiteLLMClient", lambda model=None: judge)
+    monkeypatch.setattr(coverage_cli, "LiteLLMClient", fixed_client_factory(judge))
 
     rc = coverage_cli.main(
         [

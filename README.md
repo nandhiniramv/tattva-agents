@@ -19,9 +19,12 @@ cp .env.example .env                     # set ANTHROPIC_API_KEY (and LANGSMITH_
 set -a && source .env && set +a
 ```
 
-Models: `anthropic/claude-sonnet-5-5` generates and `anthropic/claude-opus-5-5` judges. The two
-are set by `TATTVA_LLM_MODEL` / `TATTVA_JUDGE_MODEL` or by `--model` / `--judge-model`. The judge
-must be set explicitly; Tattva never falls back to using the generator as its own judge. Any
+Models: `anthropic/claude-sonnet-5-5` generates at effort `high` and `anthropic/claude-opus-5-5`
+judges at effort `medium`. Models are set by `TATTVA_LLM_MODEL` / `TATTVA_JUDGE_MODEL` or by
+`--model` / `--judge-model`; effort by `TATTVA_REASONING_EFFORT` / `TATTVA_JUDGE_REASONING_EFFORT`
+(kept when `--model` overrides the model, and recorded in each `run_metadata.json`). The judge
+must be a different, at-least-as-capable model; Tattva never falls back to using the generator
+as its own judge. Any
 LiteLLM model (Ollama, OpenAI, Gemini) works without code changes.
 
 ## Quick start
@@ -69,7 +72,8 @@ token usage, finish reason), indexing and tool spans, plus the run's thread ID.
 ## Results: Claude pilots
 
 The two arms start from the same draft. *Carry-forward* re-judges only revised items. *Full
-re-score* re-judges every Pipeline B item and is the stricter number. Saved files:
+re-score* re-judges every Pipeline B item and is the stricter number. Pilots ran
+with generator effort at the model default (`high`) and judge effort `low`. Saved files:
 [`data/pilots/`](data/pilots).
 
 | Video | Groundedness A → B | Citation accuracy A → B | B full re-score (grounded / citations) | Fixed / regressed / flagged | Coverage A → B |

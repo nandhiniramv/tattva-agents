@@ -147,8 +147,14 @@ class LiteLLMClient:
         self.reasoning_effort = reasoning_effort
 
     @classmethod
-    def from_env(cls, *, role: Literal["generator", "judge"] = "generator") -> LiteLLMClient:
-        if role == "judge":
+    def from_env(
+        cls,
+        *,
+        role: Literal["generator", "judge"] = "generator",
+        model: str | None = None,
+    ) -> LiteLLMClient:
+        """Build a client from .env; ``model`` overrides the model but keeps the role's effort."""
+        if not model and role == "judge":
             model = (os.getenv("TATTVA_JUDGE_MODEL") or "").strip()
             if not model:
                 # Never fall back to the generator model: a self-judging model would
@@ -157,12 +163,13 @@ class LiteLLMClient:
                     "TATTVA_JUDGE_MODEL is not set; set it in .env or pass --judge-model "
                     "(use a different model from the generator)."
                 )
-        else:
+        elif not model:
             model = os.getenv("TATTVA_LLM_MODEL", DEFAULT_LLM_MODEL)
         effort_var = (
             "TATTVA_JUDGE_REASONING_EFFORT" if role == "judge" else "TATTVA_REASONING_EFFORT"
         )
-        raw_effort = os.getenv(effort_var) or os.getenv("TATTVA_REASONING_EFFORT") or ""
+        # Each role reads only its own effort; unset means the model's default.
+        raw_effort = os.getenv(effort_var) or ""
         return cls(model=model, reasoning_effort=raw_effort.strip() or None)
 
     @traceable(

@@ -67,11 +67,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     try:
-        judge = (
-            LiteLLMClient(model=args.judge_model)
-            if args.judge_model
-            else LiteLLMClient.from_env(role="judge")
-        )
+        judge = LiteLLMClient.from_env(role="judge", model=args.judge_model)
     except ValueError as exc:
         print(f"Model configuration error: {exc}", file=sys.stderr)
         return 2
@@ -117,11 +113,7 @@ def main(argv: list[str] | None = None) -> int:
 def _score_dir(args: argparse.Namespace) -> int:
     """Score both arms per video; skip videos whose annotation has no filled key ideas."""
     try:
-        judge = (
-            LiteLLMClient(model=args.judge_model)
-            if args.judge_model
-            else LiteLLMClient.from_env(role="judge")
-        )
+        judge = LiteLLMClient.from_env(role="judge", model=args.judge_model)
     except ValueError as exc:
         print(f"Model configuration error: {exc}", file=sys.stderr)
         return 2

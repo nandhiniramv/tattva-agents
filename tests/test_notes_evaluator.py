@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 from chromadb.api.types import Documents, EmbeddingFunction, Embeddings
 
-from conftest import EXAMPLE_ID
+from conftest import EXAMPLE_ID, fixed_client_factory
 from tattva.evaluation import (
     EvaluationReport,
     EvaluationThresholds,
@@ -502,7 +502,7 @@ def test_eval_cli_end_to_end_and_error_codes(tmp_path, monkeypatch, capsys):
             "suggested_fix": None,
         }
     )
-    monkeypatch.setattr(eval_cli, "LiteLLMClient", lambda model=None: judge)
+    monkeypatch.setattr(eval_cli, "LiteLLMClient", fixed_client_factory(judge))
 
     out_eval = tmp_path / "eval.json"
     rc = eval_cli.main(
@@ -529,7 +529,7 @@ def test_eval_cli_end_to_end_and_error_codes(tmp_path, monkeypatch, capsys):
     def boom(*args, **kwargs):
         raise LLMError("judge down")
 
-    monkeypatch.setattr(eval_cli, "LiteLLMClient", lambda model=None: FakeJudgeClient(boom))
+    monkeypatch.setattr(eval_cli, "LiteLLMClient", fixed_client_factory(FakeJudgeClient(boom)))
     rc_err = eval_cli.main(
         [str(note_path), "--chroma-dir", str(chroma_dir), "--judge-model", "fake"]
     )

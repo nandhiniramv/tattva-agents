@@ -430,7 +430,7 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
             return clean_llm
 
         @classmethod
-        def from_env(cls, role="generator"):
+        def from_env(cls, role="generator", model=None):
             return clean_llm
 
     monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _ClientFactory)
@@ -471,7 +471,7 @@ def test_tattva_run_cli_ab_mode_and_error_codes(tmp_path, monkeypatch):
             return failing_llm
 
         @classmethod
-        def from_env(cls, role="generator"):
+        def from_env(cls, role="generator", model=None):
             return failing_llm
 
     monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _FailingFactory)
@@ -571,7 +571,7 @@ def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, 
             return mock_llm
 
         @classmethod
-        def from_env(cls, role="generator"):
+        def from_env(cls, role="generator", model=None):
             return mock_llm
 
     monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _ClientFactory)
@@ -693,7 +693,7 @@ def test_ab_cli_exports_structured_notes_metadata_and_scores_coverage(tmp_path, 
             return inc_llm
 
         @classmethod
-        def from_env(cls, role="generator"):
+        def from_env(cls, role="generator", model=None):
             return inc_llm
 
     monkeypatch.setattr(pipeline_cli, "LiteLLMClient", _IncFactory)
@@ -733,7 +733,7 @@ def _scripted_factory(llm):
             return llm
 
         @classmethod
-        def from_env(cls, role="generator"):
+        def from_env(cls, role="generator", model=None):
             return llm
 
     return _Factory
@@ -790,6 +790,7 @@ def test_benchmark_cli_runs_ab_records_failures_and_writes_combined_table(
     assert meta["status"] == "completed"
     assert meta["arms"]["pipeline_b"]["revision_count"] == 1
     assert meta["langgraph_thread_id"].endswith(meta["run_id"])
+    assert "generator_reasoning_effort" in meta and "judge_reasoning_effort" in meta
 
 
 def test_tattva_run_ab_keeps_baseline_when_pipeline_b_fails(tmp_path, monkeypatch):

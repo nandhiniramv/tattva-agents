@@ -16,6 +16,20 @@ def _no_judge_retry_backoff(monkeypatch):
     monkeypatch.setattr(evaluator_module.time, "sleep", lambda _seconds: None)
 
 
+def fixed_client_factory(client):
+    """Stand-in for ``LiteLLMClient`` that always returns ``client`` (constructor or from_env)."""
+
+    class _Factory:
+        def __new__(cls, model=None, **_kwargs):
+            return client
+
+        @classmethod
+        def from_env(cls, role="generator", model=None):
+            return client
+
+    return _Factory
+
+
 EXAMPLE_URL = "https://youtu.be/i1tZN41VKcE?si=OWGYp9Lotz-r_gTp"
 EXAMPLE_ID = "i1tZN41VKcE"
 
