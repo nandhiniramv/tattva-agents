@@ -1,0 +1,80 @@
+# CLAUDE.md
+
+Tattva turns an English-captioned YouTube video into timestamp-linked notes and checks every
+statement against the transcript before publishing. It is a capstone project: the deliverable
+is a Baseline A vs Pipeline B comparison on a 10-video benchmark. Start with `README.md`
+(components, results, design pivots) and `data/benchmarks/README.md` (benchmark commands).
+
+## Setup and checks
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+cp .env.example .env            # ANTHROPIC_API_KEY; models and efforts are set here
+set -a && source .env && set +a
+.venv/bin/pytest                # offline: fake LLM + fake embeddings, no API calls
+.venv/bin/ruff check src tests  # line length 100
+```
+
+Run both before every commit. `pytest -m live` hits real YouTube; never needed for code changes.
+
+## Layout
+
+- `src/tattva/gateway/` transcript fetch (English captions only, cache-first)
+- `src/tattva/indexing/` 120/20-word passages in local Chroma
+- `src/tattva/notes/` sectioned notes generator (map-reduce, section checkpoints)
+- `src/tattva/evaluation/` retriever, assertion-level judge, coverage, metrics, re-judge
+- `src/tattva/pipeline/` LangGraph flow, A/B runner, `tattva-benchmark`
+- `src/tattva/publishing/` Markdown / Google Docs; `src/tattva/mcp/` YouTube MCP server
+- `data/benchmarks/` the 10 frozen transcripts + golden annotations (always exactly 10 videos)
+- `data/pilots/` Claude pilot runs (Uber `MDUYSMJmi8A`, `s9Qh9fWeOAk`, `LPZh9BOjkQs`)
+- `data/archive/` older OpenAI/Qwen runs (do not cite)
+- `outputs/` local runs, gitignored
+
+CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`, `tattva-run`,
+`tattva-benchmark`, `tattva-rejudge`, `tattva-assertion-metrics`, `tattva-retrieval-eval`,
+`tattva-coverage`, `tattva-eval`, `tattva-youtube-mcp`.
+
+## Decisions already made (don't re-litigate without a reason)
+
+- **Models:** generator `anthropic/claude-sonnet-5-5` at effort `high`; judge
+  `anthropic/claude-opus-5-5` at effort `medium`. The judge must be a different,
+  at-least-as-capable model; the code refuses to run without an explicit judge.
+- **Retrieval:** `top_k=5` (recall@5 94.7% on gold spans). The summary has no citations, so it
+  is judged against 15 retrieved passages plus up to 25 passages cited by its key ideas.
+- **Metrics:** report the **full re-score** (`tattva-rejudge`), not Pipeline B's carry-forward
+  score, which overstates B. Unsupported rate is assertion-level, not item-level.
+- **One revision only**, bounded; only revised items are re-judged inside the pipeline.
+- **Ragas dropped**; judge independence is checked with human labels and a second judge.
+
+## Conventions
+
+- Every number in a README must come from a saved file in `data/` (copy finished runs out of
+  `outputs/` before citing them). Keep READMEs crisp; record changes of direction as a bullet
+  under "Design pivots".
+- Never overwrite saved eval files; re-judging writes new `*.full_rescore.eval.json` /
+  `*.rejudge_<model>.eval.json` files.
+- New metrics and CLIs get offline tests (see `tests/test_pipeline.py` helpers: `ScriptedLLM`,
+  `_KeywordEmbedding`, `_scripted_factory`).
+- Anything that calls a real model costs money: say roughly how many calls before running.
+- Never commit `.env` or anything under `outputs/`. Work on a branch and open a PR.
+
+## Gotchas
+
+- With an effort set, LiteLLM turns on adaptive thinking and thinking tokens count against
+  `max_tokens`; `LiteLLMClient` adds 4k/8k/16k headroom for low/medium/high. Size `max_tokens`
+  for the answer only.
+- LangGraph thread IDs are unique per run, and Chroma passage IDs hash the transcript SHA and
+  chunking. Don't reuse `--out-dir` state across different settings; `--skip-existing` resumes.
+- Pilots ran with judge effort `low` and `top_k=3`, so their numbers are not comparable with
+  benchmark runs; the Uber re-score in `data/pilots/MDUYSMJmi8A/runs/rescore_medium_summary_ctx/`
+  uses current settings.
+
+## Pending work
+
+1. Human review of `hX140a5klW0` (draft in `outputs/annotation_drafts/`, local only) into
+   `data/benchmarks/annotations/hX140a5klW0.json`; then refresh `tattva-retrieval-eval`.
+2. Smoke run on one benchmark video, then the 10-video `tattva-benchmark`, then
+   `tattva-rejudge` for the full re-score and `tattva-coverage score-dir`.
+3. Judge–human agreement: sample ~50 judged items from both arms into a labelling sheet,
+   compute agreement (Cohen's kappa). Not built yet.
+4. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.
