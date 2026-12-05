@@ -75,7 +75,7 @@ class EvidenceRetriever:
         self,
         store: EvidenceStore,
         *,
-        top_k: int = 3,
+        top_k: int = 5,
         max_distance: float | None = 0.90,
         summary_max_passages: int = 15,
     ):

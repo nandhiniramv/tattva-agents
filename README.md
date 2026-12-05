@@ -56,7 +56,7 @@ to the [Tattva Google Drive folder](https://drive.google.com/drive/folders/1Q8AO
 | 1 | Transcript gateway | Resolves any YouTube URL and accepts English captions only (manual preferred, never translated). Returns a frozen `Transcript` with stable segment indices, deep links and `content_sha256`. Out-of-scope input raises `UnsupportedInputError` with a stable `ErrorCode`. Cached in `data/cache/transcripts/`. | `gateway/` |
 | 2 | Passage indexer | Strips non-speech cues and builds 120-word passages (20-word overlap) that keep their timestamps. Stores them in local Chroma. Passage IDs hash the transcript SHA and the chunk settings, so stale passages are re-indexed instead of reused. | `indexing/` |
 | 3 | Notes generator | Sections of about 5 minutes (token-budgeted), checkpointed per section and merged hierarchically into a `StructuredNote` (summary, key ideas, attributed claims). Timestamps and quotes are resolved in code, not by the model. | `notes/` |
-| 4 | Evidence retriever | Resolves cited passages and adds the top-*k* (3) nearest passages from the same video. | `evaluation/retriever.py` |
+| 4 | Evidence retriever | Resolves cited passages and adds the top-*k* (5) nearest passages from the same video. | `evaluation/retriever.py` |
 | 5 | Notes evaluator | Deterministic citation checks (passage exists, within duration, span alignment, URL, verbatim quote) plus an assertion-level grounding judge from a separate model. | `evaluation/evaluator.py` |
 | 6 | Quality gate + revision | LangGraph flow `generate → retrieve → evaluate → gate → (revise once → retrieve → evaluate \| flag_uncertain) → publish`. Hard cap of one revision; only revised items are re-judged. Each run gets its own thread ID. | `pipeline/` |
 | 7 | Publisher | Markdown with clickable timestamps, `⚠️ Needs Verification` callouts and provenance footers. Optionally publishes a native Google Doc. | `publishing/` |
@@ -73,7 +73,8 @@ token usage, finish reason), indexing and tool spans, plus the run's thread ID.
 
 The two arms start from the same draft. *Carry-forward* re-judges only revised items. *Full
 re-score* re-judges every Pipeline B item and is the stricter number. Pilots ran
-with generator effort at the model default (`high`) and judge effort `low`. Saved files:
+with generator effort at the model default (`high`), judge effort `low` and retrieval `top_k=3`.
+Saved files:
 [`data/pilots/`](data/pilots).
 
 | Video | Groundedness A → B | Citation accuracy A → B | B full re-score (grounded / citations) | Fixed / regressed / flagged | Coverage A → B |
@@ -110,6 +111,17 @@ bound.
   full re-score alongside.
 - **Merge budget:** raising `synthesis_input_tokens` to 5200 skipped group merges and lowered
   coverage, so it was reverted to 2600 with at most 5 items per section.
+- **Retrieval top-k 3 → 5:** `tattva-retrieval-eval` queries Chroma with each of the 150 gold
+  ideas and claims and counts a hit when a returned passage overlaps the annotated span (no LLM
+  calls). Recall was 71.3% at k=1, 90.0% at k=3, 94.7% at k=5 and 98.7% at k=10 (MRR 0.815), so
+  the default moved to k=5. The weakest video was the 116-minute coding walkthrough
+  (`kCc8FmEb1nY`, 66.7% at k=3). The 0.90 distance cut-off never triggered (closest matches
+  ranged 0.22–0.75), so it is kept only as a safety net.
+- **Ragas dropped:** Ragas `Faithfulness` duplicates the assertion-level judge without its
+  partial-support, hedging or citation checks, and expects question–answer pairs rather than note
+  items, so it is not run (`ragas_faithfulness` stays `null`; the `[eval]` adapter remains
+  optional). The judge's independence is tested instead with human-label agreement and a second
+  judge model.
 - **Pre-benchmark fixes:** LangGraph thread IDs are now unique per run. Before this, a re-run of
   the same video inherited `revision_count = 1` and skipped revision. Chroma passages are checked
   against the transcript SHA and chunking before reuse. The judge model must be explicit. Judge

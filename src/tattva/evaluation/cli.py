@@ -29,7 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         help="optional cached Transcript JSON (used for exact video_duration_seconds)",
     )
     parser.add_argument("--judge-model", default=None, help="LiteLLM judge model override")
-    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--max-workers", type=int, default=3, help="concurrent judge workers")
     parser.add_argument(
         "--ragas",

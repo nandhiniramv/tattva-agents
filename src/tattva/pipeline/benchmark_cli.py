@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         "--judge-model", default=None, help="judge model (default: TATTVA_JUDGE_MODEL)"
     )
     parser.add_argument("--judge-workers", type=int, default=3)
-    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--max-words", type=int, default=120)
     parser.add_argument("--overlap-words", type=int, default=20)
     parser.add_argument("--chroma-dir", type=Path, default=None, help="default: <out-dir>/chroma")

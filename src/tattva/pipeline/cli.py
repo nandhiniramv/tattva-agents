@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--judge-model", default=None, help="judge model override")
     parser.add_argument("--max-words", type=int, default=120, help="passage chunk size")
     parser.add_argument("--overlap-words", type=int, default=20, help="passage chunk overlap")
-    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--judge-workers", type=int, default=3, help="concurrent judge workers")
     parser.add_argument("--out-dir", type=Path, default=Path("outputs"))
     parser.add_argument(

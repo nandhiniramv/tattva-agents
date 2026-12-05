@@ -34,6 +34,9 @@ set -a && source .env && set +a
 .venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 --skip-existing \
   --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
 
+# Retrieval recall@k against the gold spans (local embeddings, no LLM calls)
+.venv/bin/tattva-retrieval-eval --out-dir outputs/retrieval_eval
+
 # Key-idea coverage for both arms (skips videos whose annotation is still blank)
 .venv/bin/tattva-coverage score-dir --notes-dir outputs/bench_v1 \
   --annotations-dir data/benchmarks/annotations --judge-model anthropic/claude-opus-5-5
