@@ -42,7 +42,9 @@ LiteLLM model (Ollama, OpenAI, Gemini) works without code changes.
 ```
 
 `--mode` is `baseline` (A), `verified` (B) or `ab`. In `ab` mode, Baseline A is saved before
-Pipeline B starts. Add `--publish-gdrive` to upload the verified note as a versioned Google Doc.
+Pipeline B starts. Add `--publish-gdrive` to upload the verified note as a versioned Google Doc
+to the [Tattva Google Drive folder](https://drive.google.com/drive/folders/1Q8AOLq2vAqk_2sedFwcsO9jeOmpGily7)
+(`TATTVA_GDRIVE_FOLDER_ID`; credentials via `GOOGLE_OAUTH_TOKEN_JSON` or a service account).
 
 ## Components
 
@@ -82,9 +84,9 @@ did not change. The full re-score is lower than the
 carry-forward score. Unchanged items drift when re-judged, so the full re-score is the number to
 report. Revision did not improve key-idea coverage.
 
-**Pending before the final report:** the 10-video run with `tattva-benchmark`; golden annotations
-for 9 of 10 benchmark videos; agreement between the judge and human labels on 40–60 items; and
-re-judging both arms with a second judge model. Pipeline B is graded by the same judge whose
+**Pending before the final report:** the 10-video run with `tattva-benchmark` (all 10 golden
+annotations are now in `data/benchmarks/annotations/`); agreement between the judge and human
+labels on 40–60 items; and re-judging both arms with a second judge model. Pipeline B is graded by the same judge whose
 suggested fixes drove its revision, so until these checks are done, treat B's scores as an upper
 bound.
 
