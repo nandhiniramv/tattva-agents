@@ -67,6 +67,8 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
 - With an effort set, LiteLLM turns on adaptive thinking and thinking tokens count against
   `max_tokens`; `LiteLLMClient` adds 4k/8k/16k headroom for low/medium/high. Size `max_tokens`
   for the answer only.
+- Account-level LLM errors (credit, key, permission) raise `LLMFatalError` (`llm/client.py`): no retries,
+  and batch CLIs stop and print a `--skip-existing` resume hint. Don't catch them as ordinary `LLMError`.
 - LangGraph thread IDs are unique per run, and Chroma passage IDs hash the transcript SHA and
   chunking. Don't reuse `--out-dir` state across different settings; `--skip-existing` resumes.
 - Changing a prompt means bumping `PROMPT_VERSION` (generator, now `2.2`) or

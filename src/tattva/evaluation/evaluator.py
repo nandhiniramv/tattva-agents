@@ -28,7 +28,13 @@ from tattva.evaluation.models import (
 from tattva.gateway.models import format_timestamp
 from tattva.gateway.url import timestamp_url
 from tattva.indexing.models import Passage
-from tattva.llm.client import LLMClient, LLMError, LLMMessage, LLMTruncatedError
+from tattva.llm.client import (
+    LLMClient,
+    LLMError,
+    LLMFatalError,
+    LLMMessage,
+    LLMTruncatedError,
+)
 from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.models import Citation, StructuredNote
 from tattva.observability import traceable
@@ -447,10 +453,15 @@ class NotesEvaluator:
                     )
                     for task in pending_tasks
                 ]
-                for idx, future in futures:
-                    ev_item, retries = future.result()
-                    ordered_slots[idx] = ev_item
-                    total_retries += retries
+                try:
+                    for idx, future in futures:
+                        ev_item, retries = future.result()
+                        ordered_slots[idx] = ev_item
+                        total_retries += retries
+                except LLMFatalError:
+                    # Don't send the queued calls: they would all fail the same way.
+                    pool.shutdown(wait=False, cancel_futures=True)
+                    raise
 
         item_evals = [slot for slot in ordered_slots if slot is not None]
 
@@ -497,6 +508,8 @@ class NotesEvaluator:
             except LLMTruncatedError as exc:
                 last_exc = exc
                 break
+            except LLMFatalError:
+                raise  # account-level failure: stop the whole evaluation, don't retry
             except LLMError as exc:
                 last_exc = exc
                 if attempt < self.max_transient_retries:

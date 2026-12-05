@@ -42,6 +42,43 @@ class LLMTruncatedError(LLMError):
     """Raised when the LLM output was cut off before completing valid JSON."""
 
 
+class LLMFatalError(LLMError):
+    """Account-level failure (no credit, bad key, no permission, quota used up).
+
+    Retrying cannot succeed until a person acts, so callers stop instead of retrying.
+    Rate limits (429 "rate_limit") are not fatal: they clear and are retried with backoff.
+    """
+
+
+_FATAL_ERROR_TYPES = {"AuthenticationError", "PermissionDeniedError"}
+_FATAL_MESSAGE_MARKERS = (
+    "credit balance is too low",
+    "insufficient_quota",
+    "exceeded your current quota",
+    "invalid x-api-key",
+    "invalid api key",
+    "incorrect api key",
+    "authentication_error",
+    "permission_error",
+)
+
+
+def is_fatal_llm_error(exc: BaseException | None) -> bool:
+    """True if ``exc`` or anything in its cause chain is an account-level LLM failure."""
+    seen: set[int] = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, LLMFatalError):
+            return True
+        if type(exc).__name__ in _FATAL_ERROR_TYPES:
+            return True
+        text = str(exc).lower()
+        if any(marker in text for marker in _FATAL_MESSAGE_MARKERS):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
+
+
 class LLMMessage(BaseModel):
     role: Literal["system", "user", "assistant"]
     content: str
@@ -201,6 +238,9 @@ class LiteLLMClient:
         import litellm
 
         litellm.drop_params = True
+        # Our own errors say what failed; LiteLLM's "Give Feedback / Get Help" banner on every
+        # failed call only floods the logs.
+        litellm.suppress_debug_info = True
         is_ollama = self.model.startswith(("ollama/", "ollama_chat/"))
         # Prefer Ollama's /api/chat endpoint so chat stop tokens work reliably.
         litellm_model = (
@@ -273,6 +313,8 @@ class LiteLLMClient:
             )
             msg = f"LLM call to {self.model!r} failed: {exc}{hint}"
             is_timeout = isinstance(exc, TimeoutError) or "timeout" in type(exc).__name__.lower()
+            if is_fatal_llm_error(exc):
+                raise LLMFatalError(msg) from exc
             if is_timeout or "timed out" in str(exc).lower():
                 raise LLMTimeoutError(msg) from exc
             raise LLMError(msg) from exc

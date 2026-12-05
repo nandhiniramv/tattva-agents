@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from tattva.evaluation.evaluator import JUDGE_PROMPT_VERSION
 from tattva.gateway.models import Transcript
 from tattva.indexing.models import Passage
+from tattva.llm.client import is_fatal_llm_error
 from tattva.llm.untrusted import find_injection_patterns
 from tattva.notes.prompts import PROMPT_VERSION
 from tattva.pipeline.benchmark import (
@@ -42,6 +43,8 @@ class VideoRunResult(BaseModel):
     thread_id: str | None = None
     wall_clock_seconds: float = Field(ge=0)
     ab: ABComparisonReport | None = None
+    # Account-level LLM failure (no credit, bad key): later videos would fail the same way.
+    fatal: bool = False
 
 
 def write_arm(out_dir: Path, transcript: Transcript, arm: ArmName, state: dict) -> dict[str, Any]:
@@ -166,6 +169,7 @@ def run_video_ab(
     ab: ABComparisonReport | None = None
     stage = "baseline_a"
     error: str | None = None
+    fatal = False
 
     try:
         state_a = dict(pipeline.run_baseline_a(transcript, passages))
@@ -200,6 +204,7 @@ def run_video_ab(
         stage = "done"
     except Exception as exc:  # noqa: BLE001 - recorded, never swallowed silently
         error = f"{type(exc).__name__}: {exc}"
+        fatal = is_fatal_llm_error(exc)
 
     if error is None:
         status: Literal["completed", "baseline_only", "failed"] = "completed"
@@ -220,6 +225,7 @@ def run_video_ab(
         thread_id=(state_b or {}).get("thread_id"),
         wall_clock_seconds=round(time.perf_counter() - started, 2),
         ab=ab,
+        fatal=fatal,
     )
     write_run_metadata(
         out_dir,
@@ -236,6 +242,7 @@ def run_video_ab(
             "status": result.status,
             "error_stage": result.error_stage,
             "error": result.error,
+            "fatal_error": result.fatal,
             "wall_clock_seconds": result.wall_clock_seconds,
         },
     )

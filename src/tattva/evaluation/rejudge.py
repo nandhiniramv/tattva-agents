@@ -33,7 +33,7 @@ from tattva.evaluation.retriever import EvidenceRetriever
 from tattva.gateway.models import Transcript
 from tattva.indexing.chroma import ChromaPassageStore
 from tattva.indexing.passages import PassageIndexer
-from tattva.llm.client import LiteLLMClient, LLMClient
+from tattva.llm.client import LiteLLMClient, LLMClient, is_fatal_llm_error
 from tattva.notes.models import StructuredNote
 
 ARMS = ("verified", "baseline_a")
@@ -328,6 +328,14 @@ def main(argv: list[str] | None = None) -> int:
                 )
             except Exception as exc:  # noqa: BLE001 - keep going, report at the end
                 result = f"{note_path}: {type(exc).__name__}: {exc}"
+                if is_fatal_llm_error(exc):
+                    failures.append(result)
+                    print(
+                        f"FAILED {result}\nStopping: account-level error (credit, API key or "
+                        "permission). Fix it, then rerun with --skip-existing to resume.",
+                        file=sys.stderr,
+                    )
+                    break
             if isinstance(result, str):
                 failures.append(result)
                 print(f"FAILED {result}", file=sys.stderr)

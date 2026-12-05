@@ -259,6 +259,23 @@ def main(argv: list[str] | None = None) -> int:
                     run_id=f"{run_id}-{vid}",
                 )
                 results.append(result)
+                if result.fatal:
+                    done = sorted(
+                        p.name.removesuffix(".ab_report.json")
+                        for p in out_dir.glob("*.ab_report.json")
+                    )
+                    not_done = [f.stem for f in files[i - 1 :] if f.stem not in done]
+                    print(
+                        f"[{i}/{len(files)}] {vid}: stopped at {result.error_stage}: "
+                        f"{result.error}\n\nStopping the benchmark: this is an account-level "
+                        "error (credit, API key or permission), so the remaining videos would "
+                        f"fail the same way.\n  Completed: {', '.join(done) or 'none'}\n"
+                        f"  Not finished: {', '.join(not_done)}\n"
+                        "  Fix the account, then rerun the same command with --skip-existing "
+                        "to resume.",
+                        file=sys.stderr,
+                    )
+                    break
                 if result.ab is not None:
                     ab = result.ab
                     print(
