@@ -102,6 +102,30 @@ Rules:
 }""" + UNTRUSTED_CONTENT_RULE
 
 
+def rollup_verdict(assertions: Sequence[AssertionEvaluation]) -> GroundingVerdict:
+    """Item verdict from its atomic assertions, so a compound statement cannot false-pass.
+
+    This is the judge's own verdict; the evaluator may further downgrade items already
+    flagged in the note, which ``judge_agreement`` deliberately does not apply.
+    """
+    statuses = [a.status for a in assertions]
+    has_nuance_error = any(
+        not (
+            a.qualifier_or_number_accurate
+            and a.speaker_attribution_accurate
+            and a.modality_accurate
+        )
+        for a in assertions
+    )
+    if "contradicted" in statuses:
+        return "contradicted"
+    if statuses and all(s == "unsupported" for s in statuses):
+        return "unsupported"
+    if "unsupported" in statuses or "partially_supported" in statuses or has_nuance_error:
+        return "partially_supported"
+    return "supported"
+
+
 def _norm(text: str) -> str:
     return _WS_RE.sub(" ", text).strip().lower()
 
@@ -634,24 +658,7 @@ class NotesEvaluator:
                     evidence=evidence,
                 )
 
-        statuses = [a.status for a in assertions]
-        has_nuance_error = any(
-            not (
-                a.qualifier_or_number_accurate
-                and a.speaker_attribution_accurate
-                and a.modality_accurate
-            )
-            for a in assertions
-        )
-        if "contradicted" in statuses:
-            verdict: GroundingVerdict = "contradicted"
-        elif all(s == "unsupported" for s in statuses):
-            verdict = "unsupported"
-        elif "unsupported" in statuses or "partially_supported" in statuses or has_nuance_error:
-            verdict = "partially_supported"
-        else:
-            verdict = "supported"
-
+        verdict = rollup_verdict(assertions)
         citations_ok = all(a.citation_supports_assertion for a in assertions)
         return verdict, citations_ok
 

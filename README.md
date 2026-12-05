@@ -127,7 +127,8 @@ report. Revision did not improve key-idea coverage.
 
 **Pending before the final report:** the 10-video run with `tattva-benchmark` (all 10 golden
 annotations are now in `data/benchmarks/annotations/`); agreement between the judge and human
-labels on 40–60 items; and re-judging both arms with a second judge model. Pipeline B is graded by the same judge whose
+labels on about 50 items (`tattva-judge-agreement`: blind labelling sheet, Cohen's kappa by
+unchanged / original / revised items); and re-judging both arms with a second judge model. Pipeline B is graded by the same judge whose
 suggested fixes drove its revision, so until these checks are done, treat B's scores as an upper
 bound.
 

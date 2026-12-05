@@ -32,7 +32,7 @@ Run both before every commit. `pytest -m live` hits real YouTube; never needed f
 
 CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`, `tattva-run`,
 `tattva-benchmark`, `tattva-rejudge`, `tattva-assertion-metrics`, `tattva-retrieval-eval`,
-`tattva-coverage`, `tattva-eval`, `tattva-youtube-mcp`.
+`tattva-coverage`, `tattva-judge-agreement`, `tattva-eval`, `tattva-youtube-mcp`.
 
 ## Decisions already made (don't re-litigate without a reason)
 
@@ -81,6 +81,11 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
    `data/benchmarks/annotations/hX140a5klW0.json`; then refresh `tattva-retrieval-eval`.
 2. Smoke run on one benchmark video, then the 10-video `tattva-benchmark`, then
    `tattva-rejudge` for the full re-score and `tattva-coverage score-dir`.
-3. Judge–human agreement: sample ~50 judged items from both arms into a labelling sheet,
-   compute agreement (Cohen's kappa). Not built yet.
+3. Judge–human agreement (built, no LLM calls): after the re-score, run
+   `tattva-judge-agreement sample outputs/bench_v1 --n 50`, label `sheet.csv` blind (don't open
+   `key.json`), then `tattva-judge-agreement score`. Copy the filled sheet, key and
+   `agreement.{md,json}` into `data/` before citing. The tool rebuilds the judge's verdict from
+   its assertions, so the full re-score's flag downgrade (flagged B items forced to
+   `partially_supported`) doesn't count against the judge; that downgrade still skews the
+   re-score itself.
 4. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.

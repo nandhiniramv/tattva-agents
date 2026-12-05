@@ -39,6 +39,12 @@ set -a && source .env && set +a
 # Second judge on both arms (writes <id>.<arm>.rejudge_<model>.eval.json; originals untouched)
 .venv/bin/tattva-rejudge outputs/bench_v1 --arms verified baseline_a --judge-model <second-judge>
 
+# Judge–human agreement (no LLM calls): blind sheet of ~50 items, label it, then score.
+# Summaries are opt-in (--include-summary). Don't open key.json until labelling is done.
+.venv/bin/tattva-judge-agreement sample outputs/bench_v1 --n 50 --out-dir outputs/judge_agreement
+.venv/bin/tattva-judge-agreement score --sheet outputs/judge_agreement/sheet.csv \
+  --key outputs/judge_agreement/key.json
+
 # Assertion-level unsupported rates from saved .eval.json files (offline, read-only)
 .venv/bin/tattva-assertion-metrics outputs/bench_v1 --out outputs/bench_v1/assertion_metrics.md
 
