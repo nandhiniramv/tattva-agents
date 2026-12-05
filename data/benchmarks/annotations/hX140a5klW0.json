@@ -4,82 +4,115 @@
   "channel": "AI Engineer",
   "canonical_url": "https://www.youtube.com/watch?v=hX140a5klW0",
   "duration_seconds": 1653.269,
-  "annotators": [
-    "Nandhini",
-    "Srividhya"
-  ],
+  "annotators": ["Srividhya"],
   "key_ideas": [
     {
       "id": "gold-idea-1",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Merging PRs tested in isolation can break trunk when two compatible changes interact unexpectedly.",
+      "start_seconds": 87.36,
+      "end_seconds": 179.452,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=87s"
     },
     {
       "id": "gold-idea-2",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Uber's SubmitQueue keeps trunk green by speculatively testing individual PRs and their combinations before landing.",
+      "start_seconds": 177.412,
+      "end_seconds": 233.452,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=177s"
     },
     {
       "id": "gold-idea-3",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "SubmitQueue scales through target analysis for independent services, probabilistic speculation, and letting small changes bypass large ones.",
+      "start_seconds": 230.772,
+      "end_seconds": 333.414,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=230s"
     },
     {
       "id": "gold-idea-4",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "AI-generated PRs drove merge request rates up sharply, stretching P95 land times from 30 minutes to 3–4 hours.",
+      "start_seconds": 330.654,
+      "end_seconds": 418.815,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=330s"
     },
     {
       "id": "gold-idea-5",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Admission gating classifies changes by target span and rejects expensive cross-cutting changes during peak hours to protect queue throughput.",
+      "start_seconds": 445.935,
+      "end_seconds": 632.578,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=445s"
     },
     {
       "id": "gold-idea-6",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Deferrals persist expensive requests in a secondary queue during peak hours and automatically replay them into SubmitQueue once capacity opens.",
+      "start_seconds": 631.658,
+      "end_seconds": 755.099,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=631s"
     },
     {
       "id": "gold-idea-7",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Conflict relaxation scores target overlaps with Jaccard similarity and drops weaker edges to split serialized chains into parallel queues.",
+      "start_seconds": 814.859,
+      "end_seconds": 971.501,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=814s"
     },
     {
       "id": "gold-idea-8",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Overlap graphs are computed locally at request arrival to preserve speculative builds, trading off occasional untested combinations landing on main.",
+      "start_seconds": 1002.262,
+      "end_seconds": 1169.463,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1002s"
     },
     {
       "id": "gold-idea-9",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Stovepipe performs post-land validation on main and advances a \"verified main\" pointer only across passing commit ranges, paging on-call on failures.",
+      "start_seconds": 1167.023,
+      "end_seconds": 1381.386,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1167s"
     },
     {
       "id": "gold-idea-10",
-      "idea": "",
-      "start_seconds": null,
-      "end_seconds": null,
-      "timestamp_url": null
+      "idea": "Uber plans next to batch related changes, track service-level green pointers, and automate broken-trunk fixes while balancing pre-merge and post-land validation.",
+      "start_seconds": 1484.307,
+      "end_seconds": 1606.989,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1484s"
     }
   ],
-  "claims": [],
-  "notes": ""
+  "claims": [
+    {
+      "id": "gold-claim-1",
+      "claim": "Uber's six language-based monorepos receive over 36,000 commits and 27,000 PRs per week from more than 5,000 developers.",
+      "start_seconds": 57.72,
+      "end_seconds": 89.239,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=57s"
+    },
+    {
+      "id": "gold-claim-2",
+      "claim": "Request volume rose roughly 44% in two months, from ~90 requests/hour in January 2026 to 130 requests/hour by March 2026.",
+      "start_seconds": 343.614,
+      "end_seconds": 390.735,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=343s"
+    },
+    {
+      "id": "gold-claim-3",
+      "claim": "Admission gating increased peak-hour throughput by over 20%, raising land rates from ~130 to ~160 per hour.",
+      "start_seconds": 564.017,
+      "end_seconds": 600.977,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=564s"
+    },
+    {
+      "id": "gold-claim-4",
+      "claim": "Conflict relaxation boosted throughput by over 50%, from ~160 to nearly 250+ lands per hour at peak.",
+      "start_seconds": 1076.782,
+      "end_seconds": 1112.823,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1076s"
+    },
+    {
+      "id": "gold-claim-5",
+      "claim": "Combined optimizations reached ~300 lands per hour—a 233% increase over January—while restoring P95 land times to 30 minutes.",
+      "start_seconds": 1425.426,
+      "end_seconds": 1468.947,
+      "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1425s"
+    }
+  ],
+  "notes": "Human reviewed"
 }
