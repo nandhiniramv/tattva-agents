@@ -1,0 +1,38 @@
+[
+  {
+    "video_id": "MDUYSMJmi8A",
+    "arm": "baseline_a",
+    "label": "full_rescore",
+    "original_judge": "anthropic/claude-opus-5-5",
+    "rejudge_judge": "anthropic/claude-opus-5-5",
+    "items": 21,
+    "original_groundedness": 0.4286,
+    "rejudge_groundedness": 0.4286,
+    "original_attribution": 0.3889,
+    "rejudge_attribution": 0.3889,
+    "original_unsupported_assertions": 0.1294,
+    "rejudge_unsupported_assertions": 0.1053,
+    "verdict_agreement": 0.9048,
+    "needs_revision_agreement": 0.9524,
+    "rejudge_incomplete": false,
+    "out_file": "MDUYSMJmi8A.baseline_a.full_rescore.eval.json"
+  },
+  {
+    "video_id": "MDUYSMJmi8A",
+    "arm": "verified",
+    "label": "full_rescore",
+    "original_judge": "anthropic/claude-opus-5-5",
+    "rejudge_judge": "anthropic/claude-opus-5-5",
+    "items": 21,
+    "original_groundedness": 0.7619,
+    "rejudge_groundedness": 0.5714,
+    "original_attribution": 0.5789,
+    "rejudge_attribution": 0.5789,
+    "original_unsupported_assertions": 0.0256,
+    "rejudge_unsupported_assertions": 0.0238,
+    "verdict_agreement": 0.8095,
+    "needs_revision_agreement": 1.0,
+    "rejudge_incomplete": false,
+    "out_file": "MDUYSMJmi8A.verified.full_rescore.eval.json"
+  }
+]

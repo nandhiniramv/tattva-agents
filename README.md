@@ -89,6 +89,26 @@ across summary, key ideas and claims (`tattva-assertion-metrics`). Counting part
 assertions too (the stricter "not fully supported" rate), Uber goes from 30.6% to 7.7% (7.4% on
 full re-score).
 
+### Uber re-score with current settings
+
+Both Uber arms re-judged in full by `tattva-rejudge` with the same judge (Opus 5.5, effort
+`medium`), key-idea summary evidence and `top_k=3`, so A and B are scored identically
+([files](data/pilots/MDUYSMJmi8A/runs/rescore_medium_summary_ctx)):
+
+| `MDUYSMJmi8A` (94 min) | Baseline A | Pipeline B | Change |
+|---|---:|---:|---:|
+| Groundedness | 9/21 (42.9%) | 12/21 (57.1%) | +14.3 pts |
+| Citation accuracy | 14/36 (38.9%) | 22/38 (57.9%) | +19.0 pts |
+| Unsupported assertions | 10/95 (10.5%) | 2/84 (2.4%) | −8.1 pts |
+| Not fully supported assertions | 26.3% | 8.3% | −18.0 pts |
+| Flagged items / quality gate | 14 / fail | 9 / fail | −5 |
+
+With key-idea evidence, Baseline A's summary went from 3 unsupported assertions to none (dev
+pods, Model Gateway, skills monorepo and human PR review are now confirmed). Pipeline B's
+carry-forward 76.2% overstated it; the full re-score gives 57.1%. Re-judging the same notes
+changed 10–19% of item verdicts, and B's summary is narrower than A's, so read this as one
+video's upper bound.
+
 **So far:** one bounded revision improved grounding and citation accuracy on two of the three
 pilots. The largest gain was on the long, dense Uber episode; `LPZh9BOjkQs` was already high and
 did not change. The full re-score is lower than the

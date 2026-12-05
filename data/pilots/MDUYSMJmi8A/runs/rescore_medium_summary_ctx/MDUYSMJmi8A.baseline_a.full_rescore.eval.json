@@ -1,0 +1,2135 @@
+{
+  "video_id": "MDUYSMJmi8A",
+  "transcript_sha256": "f6e14beed96800932f340bb3aebe87e855fd7efa337d1da84912018f192f3a5b",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.0",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The Pragmatic Engineer interviews Uber about how its long-running developer platform investments underpin its AI infrastructure. Dev pods, a unified Model Gateway, an MCP Gateway, a skills monorepo, a context graph and the Minion background agent were built on existing systems. Testing environments (Slate, Capri) and migration and bug-fix pipelines support agents, while humans still review every PR.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The Pragmatic Engineer interviews Uber about how its long-running developer platform investments underpin its AI infrastructure.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 introduces the interview with Uber's Udai on pre-AI systems and AI foundations, and E25 and E35 stress that pre-AI platform work enabled AI benefits.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-474f93494f15bff8707d5a997742163f",
+            "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber built dev pods, including a mega dev pod for agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 and E5 describe dev pods and a mega dev pod with all repositories and AI tools preinstalled.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0",
+            "MDUYSMJmi8A-a238ca09ec2aa2bdb54b01a598776049"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber built a unified Model Gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7 describes one OpenAI- or Anthropic-compatible API with all vendor models behind the gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230",
+            "MDUYSMJmi8A-f52a0cbd6e246efeea111e771960b8b9"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber built an MCP Gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0, E8 and E9 describe the MCP Gateway as one gateway for all tools.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-3a56c52495fe3c648047efa33641e7c9",
+            "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Uber built a skills monorepo.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E11 says Uber created a skill mono repo, building on its existing notion of mono repos.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Uber built a context graph.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E14 describes the Uber context graph, with 100+ node types and 130+ edge types.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-47a2e9d6b0f37f91f5ac56357b4f64d8"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "Minion is a background agent Uber built.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E18 mention Minion and a dev pod flavor optimized for it, but neither describes it as a 'background agent'.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-474f93494f15bff8707d5a997742163f",
+            "MDUYSMJmi8A-18afeb6b7ca59ad918776dd1cd650307"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "All of these AI systems were built on existing systems.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 and E11 explicitly tie dev pods and the skills monorepo to existing infrastructure, but this is not stated for every listed system (e.g., the context graph or the Model Gateway, which began in 2023).",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0",
+            "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2"
+          ]
+        },
+        {
+          "assertion_id": "a9",
+          "assertion_text": "Testing environments Slate and Capri support agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E24 shows agents using Slate MCP, and E27 and E28 describe exposing Capri to agents for testing fixes.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-52473743b868d3a157b7d9aefae6d868",
+            "MDUYSMJmi8A-24522d51546c7cca990bc78630c2b476"
+          ]
+        },
+        {
+          "assertion_id": "a10",
+          "assertion_text": "Migration and bug-fix pipelines support agents.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E29 describes a migration campaign platform, and E28 describes agents fixing bugs via Capri and Slate, but no dedicated 'bug-fix pipeline' is described.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-692097625c5a171abb460ef2231f2e14",
+            "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1"
+          ]
+        },
+        {
+          "assertion_id": "a11",
+          "assertion_text": "Humans still review every PR.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E22 says 'right now we still require an engineer to review every PR', and E34 confirms this.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4",
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        }
+      ],
+      "rationale": "Most components are supported, but calling Minion a 'background agent', claiming that every system was built on existing systems, and referring to 'bug-fix pipelines' go beyond what the transcript says.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-474f93494f15bff8707d5a997742163f",
+        "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4"
+      ],
+      "suggested_fix": "Describe Minion without the 'background agent' label; limit 'built on existing systems' to dev pods and the skills monorepo; replace 'bug-fix pipelines' with 'agents can use Capri and Slate to reproduce and verify bug fixes'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Hyper-growth drove custom infrastructure: Uber's growth from two services to thousands of microservices, at a scale with few off-the-shelf options, led it to build its own tooling like M3DB, Michelangelo and Cadence, several later open sourced.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-c37a81e2955cdc435c8baa57b03107e6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "During Uber's hyper-growth, it grew from two services to thousands of microservices.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we went from like two services to order of thousands of services,' and E2/E3 describe the hyper-growth phase.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+            "MDUYSMJmi8A-1df7c1afbc8a812c4b741678d93d1395"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "At Uber's scale there were few off-the-shelf software options.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 both state there was not much off-the-shelf software at the scale and rate of change Uber had.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+            "MDUYSMJmi8A-c37a81e2955cdc435c8baa57b03107e6"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This led Uber to build its own tooling internally.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'there's a lot of stuff that we had to build in those days internally,' and E1 lists internally built systems.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+            "MDUYSMJmi8A-c37a81e2955cdc435c8baa57b03107e6"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The internally built tooling included M3DB, Michelangelo and Cadence.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "None of the passages mention M3DB, Michelangelo or Cadence; E1 names RTAPI, Edge Gateway and uOwn instead.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Several of these tools were later open sourced.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "None of the passages discuss open sourcing.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "The passages support the core claim: Uber went from two to thousands of services and, lacking off-the-shelf options, built tooling internally. The named examples (M3DB, Michelangelo, Cadence) and the open-sourcing claim do not appear in the transcript.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-691e96ed9acd208ad2351e2399c51c11",
+        "MDUYSMJmi8A-c37a81e2955cdc435c8baa57b03107e6"
+      ],
+      "suggested_fix": "Replace the examples with those actually mentioned (RTAPI, Edge Gateway, uOwn) and remove 'several later open sourced'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Dev pods extended for AI agents: Cloud dev pods tied to per-language mono repos were extended into a mega pod with all repositories and preinstalled tools like Claude Code, Codex and OpenCode so agents can make cross-repo PRs.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-a238ca09ec2aa2bdb54b01a598776049",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Cloud dev pods were originally tied to per-language mono repos.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E2 supports this: a dev pod is created 'per mono repo', such as 'the Java version of the flavor of the dev pod'. The cited passages do not.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-9f0c42b1c19675d1b976dc0d787e04dc"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In the AI era, dev pods were extended into a mega dev pod containing all repositories.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'as we got to the AI era... we also created like now a mega dev pod with all of the repositories.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "AI tools like Claude Code, Codex and OpenCode are preinstalled in the dev pod.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'all of the AI tools are installed by default... cloud code, code X, open code. They're all there in the dev pod,' which are ASR variants of the tool names.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a238ca09ec2aa2bdb54b01a598776049"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The mega pod lets agents create PRs across repositories.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the mega pod exists 'because then I can have my agents create PRs across the repositories.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is supported by the transcript. However, the per-language mono repo origin is backed only by the retrieved passage E2, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-5843f6bbaa20bc03a6c4eaa41ffab6b0",
+        "MDUYSMJmi8A-a238ca09ec2aa2bdb54b01a598776049"
+      ],
+      "suggested_fix": "Add E2 [17:13-17:54] to the citations to support the per-language mono repo dev pod detail.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Unified Model Gateway: A single OpenAI- or Anthropic-compatible gateway built on Michelangelo GenAI fronts all open and closed vendor models, keeping Uber agnostic to fast-changing models and harnesses.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-f52a0cbd6e246efeea111e771960b8b9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber has a single gateway exposing an OpenAI-compatible or Anthropic-compatible API.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'we expose one OpenAI compatible API or Anthropic compatible API.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The gateway is built on Michelangelo's GenAI components.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E2 states the gateway 'was built on top of the Michelangelo platform' and mentions GenAI components inside Michelangelo; cited E1 only mentions a Michelangelo project ID.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-aa369a3cdf57c235c66944ccac3f8f0f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "All open-weight and closed-weight models across all vendors sit behind this gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'all of the models across all the vendors open weight or closed weight, they're all behind this gateway.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The gateway keeps Uber agnostic to fast-changing models and harnesses.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that because models and harnesses change quickly, they invested in harness- and model-agnostic building blocks, starting with the model gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f52a0cbd6e246efeea111e771960b8b9"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are backed by the transcript. However, the claim that the gateway is built on Michelangelo is directly supported only by the retrieved passage E2, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-0a94ca4582bfa461defe2877e0208230",
+        "MDUYSMJmi8A-f52a0cbd6e246efeea111e771960b8b9"
+      ],
+      "suggested_fix": "Add [E2] to the citations to support the 'built on Michelangelo GenAI' detail.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "MCP Gateway with config-only enablement: The MCP Gateway generates LLM-optimized API descriptions, lets teams enable MCPs via config and security policy changes alone, serves internal and vendor tools the same way, and projects MCPs as CLIs.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The MCP Gateway generates LLM-optimized API descriptions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states they 'generate LLM-optimized descriptions for the APIs and fields', and E2 confirms this is done for the auto-generated MCP Gateway tools.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a",
+            "MDUYSMJmi8A-8e022bd2d34d5effb8a53bd5a2f39735"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Teams can enable MCPs via config and security policy changes alone, without code changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'it is just one single config and security policy change, and then they can enable it. They don't have to do any code changes.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Internal and vendor tools are served the same way through the MCP Gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says vendor tools such as Google and Slack are exposed through MCP Gateway, and that tools can be installed 'in the same manner whether it's internal MCP tools or external MCP tools'.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The MCP Gateway projects MCPs as CLIs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'In the last few months, we also projected all of these MCPs as CLIs. So, you could execute any MCP as a CLI.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+          ]
+        }
+      ],
+      "rationale": "Each of the four parts of the statement is directly supported by the cited passages E0 and E1, with no distortion of scope or modality.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-620878f9fb76a0c5718fc696feaba81a",
+        "MDUYSMJmi8A-6ebf96ebc251aeb5c251dcfc441347ac"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Central cross-harness skills monorepo: A skills monorepo with portable plugins, skills and quality gates lets Uber update skills in one place, move them to the token-efficient CLI pattern, and auto-install the marketplace for everyone.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0023f52e48fd25c2d6803919c9949b2b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber created a skills monorepo containing core skills from central platform teams and team-specific skills.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they 'created a skill mono repo' with 'core skills that central platform teams build and all of the team specific skills.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The monorepo contains portable plugins and skills usable across harnesses.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 confirms 'plugins and skills that you can use across', but the passage cuts off, so 'cross-harness' portability is not stated explicitly.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The skills monorepo includes quality gates.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions quality gates.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The monorepo lets Uber update skills in one place, which it did when it moved all skills to the more token-efficient CLI pattern.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says a couple of engineers 'updated all of the skills in this repository to use the CLI pattern because it's more token efficient.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0023f52e48fd25c2d6803919c9949b2b"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Uber auto-installs the skill marketplace for everyone.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'we auto install this skill marketplace for everyone.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0023f52e48fd25c2d6803919c9949b2b"
+          ]
+        }
+      ],
+      "rationale": "The cited passages support the skills monorepo, the CLI-pattern migration for token efficiency, and marketplace auto-install. However, 'quality gates' is never mentioned, and 'cross-harness' portability is only implied by a truncated passage.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-0023f52e48fd25c2d6803919c9949b2b",
+        "MDUYSMJmi8A-52ade46e0ce2d1aae149bfd42a0e05f2"
+      ],
+      "suggested_fix": "Remove 'quality gates' and soften 'cross-harness' to 'plugins and skills usable across tools'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Context graph as default grounding: A graph linking people and assets such as PRs, design docs, tables and queries is navigated by agents first, cutting turns and often improving quality, cost and latency, and also powers the permission-preserving Cortana assistant.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The context graph links people and assets such as PRs, design docs, tables and queries.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 describe person nodes linked to PRs, design docs, managed assets and features, but tables and queries are never named as node types.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd",
+            "MDUYSMJmi8A-47a2e9d6b0f37f91f5ac56357b4f64d8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The graph is the default grounding that agents navigate first.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the assistant has the context graph as the default grounding and will first use it to navigate.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Using the graph first cuts the number of agent turns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it reduces agent traces and the amount of turns needed.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Using the graph often improves quality, cost and latency.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions quality, cost or latency improvements, and E0 is cut off at 'give you a good'.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The context graph powers the Cortana assistant.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E3 says Cortana plugs in the context graph; the cited E0 mentions 'the same assistant' but does not name Cortana.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-7921afec1f8be03627204eca83adabd5"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Cortana is permission-preserving.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions permissions.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "The core claims are cited and supported: the graph is the default grounding and reduces turns. However, tables/queries, the quality/cost/latency gains, and the permission-preserving description are not in the passages, and the Cortana link appears only in the retrieved passage E3.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-a678021d287fe4e157ad3ad8dc79e127",
+        "MDUYSMJmi8A-c605bdf754861d3311494ecc079235fd"
+      ],
+      "suggested_fix": "Remove 'tables and queries', 'often improving quality, cost and latency', and 'permission-preserving'. Add citation [E3] for the Cortana link, e.g.: 'A graph linking people and assets such as PRs and design docs is navigated by agents first, reducing turns, and is plugged into the Cortana assistant [E0, E1, E3].'",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Standardized validation and post-PR workflow: Humans and agents share one build/test path, CI checks are shifted left behind a single validate command, and self-healing CI and a code inbox ease review bottlenecks as PR volume grows.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-01b9558b05470cdbc649d835fe63dcd7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Humans and agents share one build/test path.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says there is one single way to build any module, and agents know and use the exact same commands via cloud MD and agents MD.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-01b9558b05470cdbc649d835fe63dcd7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "CI checks are shifted left into the inner loop behind a single validate command.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says simple CI jobs were moved to the inner loop and kept behind one single command, 'AI effects validate'.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Self-healing CI is used in the post-PR workflow.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the RETRIEVED passage E2 mentions self-healing CI, which can be applied to all PRs or per PR; the CITED passages do not.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-be163744541967fe9d4f4b5d85cd48d4"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A code inbox eases review bottlenecks.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions a code inbox.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Review is a growing bottleneck as PR volume grows.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 (RETRIEVED) says review has become a big bottleneck with a year-over-year delta, but it does not explicitly attribute this to growing PR volume.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-98e861a549d69644b02718325ee9950f"
+          ]
+        }
+      ],
+      "rationale": "The shared build/test path and the single validate command are supported by the cited passages. Self-healing CI and the review bottleneck appear only in retrieved passages, and the code inbox is not mentioned anywhere.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-01b9558b05470cdbc649d835fe63dcd7",
+        "MDUYSMJmi8A-02603c5da6744886b26850ea59cb21e7"
+      ],
+      "suggested_fix": "Remove 'code inbox', add citations to [E2] for self-healing CI and [E3] for the review bottleneck, and soften 'as PR volume grows' to 'as review becomes a growing bottleneck'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Slate end-to-end environments for agents: Slate deploys a branch to its own instance and routes a pinned test account's traffic to it via Jaeger baggage and service-mesh routing, and agents deploy Slate through MCP to run A/B comparisons and produce before/after PR reports.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-dfcc755e5515c5b07876fd809931c8c1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-84b01a12e0c1e808882ab5091649f82f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Slate deploys a branch to its own instance so requests that touch the service under test execute that branch.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says requests execute the branch and go to 'your slate instance' when they touch the service under test, while other services go to staging.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dfcc755e5515c5b07876fd809931c8c1"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A test account's traffic is routed to the Slate instance via Jaeger baggage and service-mesh routing.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 support test-account routing through tracing baggage and the service mesh, but the passages never name Jaeger.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dfcc755e5515c5b07876fd809931c8c1",
+            "MDUYSMJmi8A-84b01a12e0c1e808882ab5091649f82f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Agents deploy Slate environments through MCP.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 [RETRIEVED] shows an agent using the Slate MCP to create an environment and deploy a service, but the cited passages E0 and E1 do not mention MCP.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-52473743b868d3a157b7d9aefae6d868"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Agents use Slate to run A/B comparisons and produce before/after PR reports.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": false,
+          "rationale": "None of the passages mention A/B comparisons or before/after PR reports.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "Branch deployment and baggage/mesh routing are supported by the cited passages, but 'Jaeger' is never named. MCP deployment is supported only by the retrieved passage E3, and the A/B comparison and PR report claims are unsupported.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-dfcc755e5515c5b07876fd809931c8c1",
+        "MDUYSMJmi8A-84b01a12e0c1e808882ab5091649f82f"
+      ],
+      "suggested_fix": "Replace 'Jaeger baggage' with 'tracing baggage'. Remove the A/B comparison and before/after PR report claim. Add citation [E3] for the claim that agents deploy Slate via MCP.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Capri capture/replay and match guard: Production traffic is captured with request, response and downstream-call metadata, so rule-derived combinations can be validated pre-deploy in CI/CD, replayed on Slate, and used by agents in fix-and-verify loops.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Capri capture/replay captures production traffic, including requests, responses, and downstream-call data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the full request/response and all outbound requests/responses are captured; E2 adds that this includes downstream APIs the service calls.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+            "MDUYSMJmi8A-915e19548add02fec6507ff9b63c0a78"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Rule-derived dimension combinations (match guard) can be validated pre-deploy in CI/CD.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes simple rules mapping request fields to dimensions, which generate live combinations called match guard that run pre-deploy in CI/CD; E4 adds the before/after delta.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+            "MDUYSMJmi8A-8c4e880b3806aed6f8b5a68c7be91cb4"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Captured requests can be replayed on a Slate instance.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes composing captured request types on a Slate instance to check whether a fix worked.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Agents use Capri capture/replay in fix-and-verify loops.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": false,
+          "rationale": "E3/E1 frame this as 'I think... we can expose all of the Capri functionality to agents', which is a hedged capability or plan, not clearly current agent usage.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1",
+            "MDUYSMJmi8A-24522d51546c7cca990bc78630c2b476"
+          ]
+        }
+      ],
+      "rationale": "Capture of request, response and downstream traffic, match guard pre-deploy validation, and Slate replay are well supported by the cited passages. However, agent fix-and-verify use is described with hedged, possibly forward-looking language ('I think... we can expose'), which the statement presents as established.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-68d04f3d127734836348087686fa9dca",
+        "MDUYSMJmi8A-12b0f58c677269425008bec53606a1d1"
+      ],
+      "suggested_fix": "Hedge the agent part, e.g. '...replayed on Slate, and Capri can be exposed to agents for fix-and-verify loops.'",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Capri simplifies capture and replay: Capri makes capturing and replaying sessions far easier than the earlier tools Deputy and Cerebro, helping reproduce bugs and verify fixes.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Capri is software for capturing and replaying sessions/events.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 calls Capri 'the event capture and replay software,' and E1 describes using it to capture and replay sessions.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+            "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Capri makes capturing and replaying sessions far easier than the earlier tools Deputy and Cerebro.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0-E1 say that Deputy and Cerebro (2016-2020) 'wasn't all that easy to use,' while 'with Capri, it's far more trivial to capture sessions and replay them.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+            "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Capri helps reproduce bugs and verify that fixes work.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it 'works really well to reproduce bugs and also to test that a fix worked.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af"
+          ]
+        }
+      ],
+      "rationale": "The cited passages directly support every part of the statement: Capri's purpose, its ease compared with Deputy and Cerebro, and its use for reproducing bugs and verifying fixes.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-3cc19aa78d4fde6968da62ba287524af",
+        "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Cautious human review with possible auto-landing: Because incidents are costly, an engineer still reviews every PR, though Uber might auto-land some low-risk PRs once risk scoring and AI review earn enough confidence.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-0c495398494c52e847550a17ecac830a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber is cautious about code review because the cost of an incident is high.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber wants to 'err always on the safer side because the cost of an incident for Uber is like really high.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber currently requires an engineer to review every PR.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'right now we still require an engineer to review every PR that goes in.' E2 corroborates this.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4",
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber might enable auto-landing for some low-risk PRs once it has enough confidence in risk scoring and AI code review.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'maybe for some class of low-risk PRs, we could enable... green lane like auto landing' once confidence in risk scoring and AI reviews grows. The note keeps this as a possibility.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-0c495398494c52e847550a17ecac830a"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1. The speaker's speculative 'maybe/could' about auto-landing is preserved as 'might'.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-c68e22285b45bd14a2f515e0b29fa4b4",
+        "MDUYSMJmi8A-0c495398494c52e847550a17ecac830a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Code review shifting to AI-assisted triage: With Code Inbox, humans still approve every PR, but automated and AI checks signal risk and quality so engineers decide which PRs need in-depth review and which are safe for an LGTM.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Code review is shifting toward AI-assisted triage.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 discusses where code review is headed and describes AI checks that help engineers decide which PRs need in-depth review, which is a fair triage framing.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "With Code Inbox, humans still approve every PR.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that with Code Inbox, every PR still gets merged after a human engineer decides it is right to do so.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Automated and AI checks signal the risk and quality of changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber is building many automated checks, many with AI, to give more signal about the riskiness and quality of changes.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Engineers use these signals to decide which PRs need in-depth review and which are safe for an LGTM.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it is easier for engineers to decide which PRs to examine in depth versus which are safe to approve with a simple LGTM.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7",
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        }
+      ],
+      "rationale": "Every element of the statement is directly backed by the cited passage E0, which describes human approval of every PR in Code Inbox plus AI and automated risk and quality signals that help triage the depth of review.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-65fbe50a0a780626cdb95e6e1fed71d7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-13",
+      "item_kind": "idea",
+      "statement": "Automated migrations, code improvement and bug-fix pipelines: Shepherd campaigns generate per-module migration PRs (now agentic), Fox opts services into weekly agent-skill PRs, and employee bug reports flow through Debugger Assist to Minion PRs with replayable network responses.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-692097625c5a171abb460ef2231f2e14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-fd4b2327fd57dcdefcf08922120a7b95",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Shepherd campaigns generate per-module migration PRs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes migration campaigns, such as JUnit 4 to JUnit 5, that create PRs for each module, and E2 ties this to Shepherd.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-692097625c5a171abb460ef2231f2e14",
+            "MDUYSMJmi8A-e9d98a53ab0611abcbc1326658b802a9"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Shepherd migrations are now agentic.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 (retrieved, not cited) says an AI-based Shepherd was added that supports agentic as well as deterministic changes across modules.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-e9d98a53ab0611abcbc1326658b802a9"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Fox opts services into weekly agent-skill PRs.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 (retrieved only) says services onboard to agent skills and Fox runs every Monday/Sunday, but the passage cuts off before explicitly stating that it creates PRs.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-5193b828e65bfde3b6e1bd5adc6e4f52"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Debugger Assist root-cause analyses lead to Minion-created PRs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says Minion takes the root-cause context, creates a PR and attaches it to the Jira task, with feedback used to improve Debugger Assist.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-fd4b2327fd57dcdefcf08922120a7b95"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "This pipeline starts from employee bug reports.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage states that the flow originates from employee bug reports.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The Minion PRs come with replayable network responses.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions replayable network responses.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "The cited passages support the per-module campaign PRs and the Debugger Assist-to-Minion PR flow. The agentic Shepherd and Fox details appear only in retrieved passages, and the employee bug reports and replayable network responses are not in the evidence.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-692097625c5a171abb460ef2231f2e14",
+        "MDUYSMJmi8A-fd4b2327fd57dcdefcf08922120a7b95"
+      ],
+      "suggested_fix": "Remove 'employee bug reports' and 'replayable network responses' (or cite evidence for them), soften the Fox PR claim, and add citations to [E2] and [E3] for agentic Shepherd and Fox.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-14",
+      "item_kind": "idea",
+      "statement": "Shift to context engineering and feature velocity: With a capability overhang in models, Uber measures feature velocity rather than raw code throughput, and engineering work shifts toward context engineering, multitasking, fast verification and setting up agents to build and verify.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-b86556c0960a116154e270603a2bb59f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": false,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "There is a capability overhang in models, where current models could do more than existing orchestration, harnesses and tools allow.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 explicitly discusses 'capability overhang' and the lack of orchestrating capabilities, harnesses and tools to leverage the latest models.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber measures feature velocity rather than raw code throughput.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": false,
+          "rationale": "E0 mentions shipping more features and says 'we're trying to measure', but it cuts off before naming a metric and never contrasts feature velocity with code throughput.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Engineering work shifts toward context engineering.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 (retrieved) says the engineer's job is building the right context for agents and that 'you need to get really good at context engineering'; the cited passages do not cover this.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-08cde1b1eb0456263ac20c641564c145",
+            "MDUYSMJmi8A-80419e396dea3ebd2eeae76b196103f4"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Multitasking and fast verification of agent output become more important.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 (retrieved) cites the 'ability to multitask' and verifying work 'really quickly' as much more important now; the cited passages do not state this.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-80419e396dea3ebd2eeae76b196103f4"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Engineering work shifts toward setting up agents to build and verify software.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E1 the host frames the question as 'how do I set up an agent to be able to build this and... verify it', and the guest agrees ('Exactly').",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-b86556c0960a116154e270603a2bb59f"
+          ]
+        }
+      ],
+      "rationale": "Most of the statement is grounded, but the claim that Uber measures feature velocity rather than raw code throughput is not in the passages. E0 only says 'we're trying to measure' before cutting off. The context engineering, multitasking and verification points are supported only by retrieved passages E2 and E3, not by the cited ones.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-d0302bbc320228b6aa3330fac60a89d7",
+        "MDUYSMJmi8A-80419e396dea3ebd2eeae76b196103f4"
+      ],
+      "suggested_fix": "Remove or soften the measurement claim to reflect that Uber is 'trying to measure' productivity and features shipped, and drop the 'rather than raw code throughput' contrast. Add citations [E2] and [E3] for the context engineering, multitasking and fast verification points.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-15",
+      "item_kind": "idea",
+      "statement": "Platform teams predict AI benefit: The host observes that companies gaining the most from AI seem to be those that had developer platform teams before AI, at least in Uber's case.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The host observes that companies getting the most benefit from AI seem to be those that had developer platform teams before AI.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0, from the host's outro, says 'it feels like companies that are getting some of the most benefit from AI are the ones that have had developer platform teams pre-AI as well'; 'seem to be' keeps the hedge.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This observation is scoped to at least Uber's case.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 explicitly adds the scope qualifier 'at least in the case of Uber'.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+          ]
+        }
+      ],
+      "rationale": "The cited outro passage (E0) closely matches the host's hedged, Uber-scoped observation. The 'predict' heading reads slightly stronger, but the statement body keeps the hedge.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-cb4f8682654548ba5ee1caa9b28fed41"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Because all model requests pass through the gateway, Uber runs AI Guard security models on each request and response, tracks attribution, audit and billing, and uses spend tiers with simple manager approval plus a cost check plugin.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-714ddec5328533b79f59b3a70ea24755",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-22143c01ab7489eada942281247dea73",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "All model requests at Uber pass through the gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says all models across vendors are behind this gateway, and E2 says every model request at Uber goes through it.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-714ddec5328533b79f59b3a70ea24755",
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber runs AI Guard security models on each request and response at the gateway.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes AI Guard as gateway middleware with security-team models that prevent sensitive content from being sent back to users, but it does not say the models run on every request and response.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-714ddec5328533b79f59b3a70ea24755"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The gateway tracks attribution, audit and billing.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only retrieved E2 mentions audit logging and billing tracking, and attribution is never mentioned.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-f1e66084dea0d28e3a8e93231a76bfb4"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber uses spend tiers, and moving to the next tier needs a simple manager approval.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states engineers get spend tiers and can move to the next tier with a simple manager approval.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-22143c01ab7489eada942281247dea73"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Uber uses a cost check plugin.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "None of the passages mention a cost check plugin.",
+          "supporting_passage_ids": []
+        }
+      ],
+      "rationale": "The gateway, AI Guard and spend-tier/manager-approval points are grounded, but 'attribution' and the 'cost check plugin' are unsupported. The audit and billing claims rest only on retrieved E2, and 'each request and response' overstates E0.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-714ddec5328533b79f59b3a70ea24755",
+        "MDUYSMJmi8A-22143c01ab7489eada942281247dea73"
+      ],
+      "suggested_fix": "Remove 'attribution' and 'cost check plugin'. Describe AI Guard as gateway middleware that prevents sensitive content being sent back to users. Cite E2 for audit logging and billing tracking.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Starting around April 2025, Uber built an MCP Gateway as the single gateway for all tools, auto-generating MCP servers and tools from the central Thrift and Protobuf IDL registry for any service.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-415fa393a642d32036757743ec16dada",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber started working on an MCP Gateway around April 2025.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'around April of 2025, we started working on like MCP Gateway', and the statement keeps the hedge 'around'.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The MCP Gateway is a single gateway for all tools.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'This is one gateway for all of the tools,' similar to the model gateway.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber has a central IDL registry covering both Thrift and Protobuf services.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that whether services use Thrift or Proto, 'we have all of the ideals in the in one single registry' (ASR 'ideal' = IDL).",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c",
+            "MDUYSMJmi8A-415fa393a642d32036757743ec16dada"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber auto-generates MCP servers and tools from the IDL registry for any service.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe auto-generating 'MCP specs' or a 'default MCP spec' for any service, not MCP servers and tools.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c",
+            "MDUYSMJmi8A-415fa393a642d32036757743ec16dada"
+          ]
+        }
+      ],
+      "rationale": "The timing, single-gateway framing, and IDL registry are well supported by the cited passages. However, the transcript describes auto-generating default MCP specs, not 'MCP servers and tools'.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-dc1fb24bdc09e84b71bb91749757918c",
+        "MDUYSMJmi8A-415fa393a642d32036757743ec16dada"
+      ],
+      "suggested_fix": "Replace 'auto-generating MCP servers and tools' with 'auto-generating default MCP specs from the central Thrift/Protobuf IDL registry for any service'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Around 15% of Uber's production PRs go through Minion V2, which works cross-repo from web or Slack and runs on pre-warmed dev pods that spin up in seconds.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-ba2efc5d991b21c903060e0ecadbf360",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "MDUYSMJmi8A-18afeb6b7ca59ad918776dd1cd650307",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Around 15% of Uber's production PRs go through Minion V2.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says around 15% of all production PRs go through Minion generally, but does not attribute that share to the V2 iteration specifically.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-ba2efc5d991b21c903060e0ecadbf360"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Minion V2 can work across repositories.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 and E3 say it can work across repositories and generate one or multiple PRs, but neither is a cited passage.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-494e70c26a8ae562d3bee8f94bc9b076",
+            "MDUYSMJmi8A-a63faefb5344789c31b8f7de51a41441"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Minion V2 can be used from web or Slack.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says 'you can use it from web, you can use it from Slack', but E2 is retrieved, not cited.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-494e70c26a8ae562d3bee8f94bc9b076"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Minion V2 runs on pre-warmed dev pods that spin up in seconds.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": false,
+          "modality_accurate": true,
+          "rationale": "E1/E2 confirm Minion uses a dev pod flavor with all repositories. However, 'within seconds' was said about interactive dev pods, and 'pre-warmed' was the host's speculation, not something the guest confirmed.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-18afeb6b7ca59ad918776dd1cd650307",
+            "MDUYSMJmi8A-494e70c26a8ae562d3bee8f94bc9b076"
+          ]
+        }
+      ],
+      "rationale": "The 15% figure is supported for Minion overall but not for V2 specifically. The cross-repo and web/Slack claims are supported only by retrieved passages. The 'pre-warmed, spins up in seconds' detail misapplies the interactive dev pod speed and relies on the host's speculation.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-ba2efc5d991b21c903060e0ecadbf360",
+        "MDUYSMJmi8A-494e70c26a8ae562d3bee8f94bc9b076"
+      ],
+      "suggested_fix": "Rephrase as: 'Around 15% of Uber's production PRs go through Minion; its latest iteration, Minion V2, can be used from web or Slack and works across repositories via a dev pod with all repositories.' Drop 'pre-warmed' and 'spin up in seconds', and add citation [E2].",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Ten years ago Uber had about 5,000 services with about 2,000 engineers; today it has roughly 4,500 to 5,000 services that are better sized rather than more micro.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Ten years ago Uber had about 5,000 services.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber 'was known for having about 5,000 services... 10 years ago.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Ten years ago Uber had about 2,000 engineers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'with about 2,000 engineers 10 years ago.'",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Today Uber has roughly 4,500 to 5,000 services.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Today it's in the ballpark of 4,500 to 5,000,' and 'roughly' preserves the hedge.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Today's services are better sized rather than more micro.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the services are 'not as micro' and 'much more well-sized instead' after consolidation.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+          ]
+        }
+      ],
+      "rationale": "Every number, hedge, and qualifier matches the cited passage E0. The hedged phrasing ('about', 'roughly') is preserved.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-09dd0f64d0d4d553f58dde5d84e36c54"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Uber reused almost all of its 2017 cloud development environment (Dev Pods) infrastructure to build its Minions cloud agents, and agents can use existing validation and rollout systems as tools or feedback loops.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber built cloud development environments called Dev Pods in 2017.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states Uber built cloud development environments called Dev Pods back in 2017.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber reused almost all of the Dev Pods infrastructure to build its cloud agents called Minions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber got to reuse almost all of this infra in building out their cloud agents called Minions; E3 corroborates a Minion-specific dev pod flavor.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984",
+            "MDUYSMJmi8A-18afeb6b7ca59ad918776dd1cd650307"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Agents can use Uber's existing software validation and safe rollout systems as tools or feedback loops.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says existing systems to validate and safely roll out software can now be used by agents as tools or as feedback loops.",
+          "supporting_passage_ids": [
+            "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+          ]
+        }
+      ],
+      "rationale": "All three assertions are directly supported by the cited passage E0, with matching qualifiers ('almost all', 2017) and modality.",
+      "best_supporting_passage_ids": [
+        "MDUYSMJmi8A-14f33165ae4af874ac49bc153f30a984"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 9,
+  "partially_supported_count": 12,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 0,
+  "total_citations": 36,
+  "valid_citations_count": 14,
+  "groundedness": 0.4286,
+  "attribution_accuracy": 0.3889,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 95,
+  "partially_supported_assertions_count": 15,
+  "unsupported_assertions_count": 10,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.1053,
+  "not_fully_supported_assertion_rate": 0.2632,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "summary",
+    "idea-1",
+    "idea-2",
+    "idea-3",
+    "idea-5",
+    "idea-6",
+    "idea-7",
+    "idea-8",
+    "idea-9",
+    "idea-13",
+    "idea-14",
+    "claim-1",
+    "claim-2",
+    "claim-3"
+  ],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T07:12:38.677561Z"
+}
