@@ -1,0 +1,2522 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "transcript_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Karpathy builds a character-level GPT from scratch on tiny Shakespeare. He starts with data handling and a bigram baseline, then derives self-attention through the causal averaging trick and adds multi-head attention, feed-forward layers, residuals, layer norm and dropout. The resulting decoder-only Transformer, with about 10 million parameters, reaches a validation loss of about 2.06 after adding layer norms, and he compares it with nanoGPT and with ChatGPT's pre-training, fine-tuning and RLHF pipeline.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Karpathy builds a character-level GPT/Transformer language model from scratch on tiny Shakespeare.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe training a character-level Transformer language model from an empty file on the tiny Shakespeare dataset.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-78cd6e4b3d3cb1763b8ff455f119c126",
+            "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "He starts with data handling and a bigram baseline.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4-E7 cover batching inputs and targets, and E19 refers to the 'simple bigram model'; E9 shows prediction from single-token identity.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc",
+            "kCc8FmEb1nY-cce9f4c298bc29ec73bc51f79a4188d7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "He derives self-attention through the causal averaging trick.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E12-E16 average preceding tokens with a masked, softmax-weighted matrix, and E20 motivates making these weights data dependent.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-3b852bf475754e7255361eacf68a1d07",
+            "kCc8FmEb1nY-8229f1d4159909d5b2fbec423ba065ec"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "He adds multi-head attention, feed-forward layers, residuals, layer norm and dropout.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E24 covers multi-head attention, E25-E27 feed-forward layers and residual connections, E28 layer norm, and E29 dropout.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1d76ef8c447ba28fc7f236206d3756c9",
+            "kCc8FmEb1nY-8282afe35a082088fd72ba2ea6ce4e1f"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The resulting model is a decoder-only Transformer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E31-E32 state that what was implemented is a decoder-only Transformer.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-cdc39590f8f1154bd0cbaa09c78adb4f"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The model has about 10 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E35 says 'it's about 10 million'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "It reaches a validation loss of about 2.06 after adding layer norms.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions 2.06; E27 reports 2.08 validation loss after widening the feed-forward layer, before layer norm is introduced.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "He compares it with nanoGPT.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E33-E34 walk through nanoGPT's train.py and model.py.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+          ]
+        },
+        {
+          "assertion_id": "a9",
+          "assertion_text": "He compares it with ChatGPT's pre-training, fine-tuning and RLHF pipeline.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E35-E36 describe pre-training, fine-tuning and a reward-model alignment stage, but the term RLHF is not spoken in the passages.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89",
+            "kCc8FmEb1nY-d40705e3a544300e055d7ae8cfb6a37b"
+          ]
+        }
+      ],
+      "rationale": "Most of the build-out narrative and the ~10M parameter count are supported. However, the 2.06 validation loss after layer norm is not in the evidence (only 2.08 before layer norm), and 'RLHF' is not explicitly stated.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89",
+        "kCc8FmEb1nY-e4098fd5199689c296e646253794831e"
+      ],
+      "suggested_fix": "Remove the '2.06 after adding layer norms' claim or replace it with 'about 2.08 validation loss after scaling the feed-forward layer' [E27]. Describe the ChatGPT pipeline as pre-training plus a fine-tuning/alignment stage with a reward model rather than naming RLHF.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Character-level GPT on tiny Shakespeare: Rather than reproduce production ChatGPT, the speaker builds a character-level Transformer language model piece by piece from an empty file and trains it on the tiny Shakespeare dataset. The speaker also mentions nanoGPT as their repository for training Transformers on any given text.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-78cd6e4b3d3cb1763b8ff455f119c126",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker says they will not reproduce production ChatGPT.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they won't be able to reproduce ChatGPT, which is a production-grade system.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-78cd6e4b3d3cb1763b8ff455f119c126"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The speaker builds a character-level Transformer language model.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they will train a Transformer-based language model that is character-level.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-78cd6e4b3d3cb1763b8ff455f119c126"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The model is built piece by piece starting from an empty file.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they will begin with an empty file and define a Transformer piece by piece.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The model is trained on the tiny Shakespeare dataset.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they will train it on the tiny Shakespeare data set.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The speaker mentions nanoGPT as their repository for training Transformers on any given text.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passages E2 and E4 describe nanoGPT ('nanog GPT') as the speaker's GitHub repository for training Transformers on any given text; the cited passages E0 and E1 do not mention it.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-918e50f7f6cf80189e8279f362633ea8",
+            "kCc8FmEb1nY-da63fa28fa59a7ccb9aebd395c28c90d"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript, but the nanoGPT claim is backed only by retrieved passages (E2, E4), not by the cited ones.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86",
+        "kCc8FmEb1nY-918e50f7f6cf80189e8279f362633ea8"
+      ],
+      "suggested_fix": "Add [E2] as a citation for the nanoGPT repository claim.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Tokenization trade-off: The 65-character vocabulary is encoded character by character and decoded with the reverse mapping. Subword tokenizers like SentencePiece and tiktoken give shorter sequences with larger vocabularies, but the speaker chooses a simple character-level tokenizer with a small codebook.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The vocabulary consists of 65 characters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states 'there's 65 of them in total', and the cited E0 implies it with integers 'between 0 and 64'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a8e19d84ee9420e632b6d0da9c4057e6",
+            "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Text is encoded character by character.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes encoding 'all the characters individually'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Decoding uses the reverse mapping.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'to decode it back we use the reverse mapping and concatenate all of it'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Subword tokenizers like SentencePiece and tiktoken give shorter sequences with larger vocabularies.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 calls SentencePiece a subword tokenizer, E3 names tiktoken, and E0 describes the trade-off between short sequences and large vocabularies.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e",
+            "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The speaker chooses a simple character-level tokenizer with a small codebook.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'I'd like to keep our tokenizer very simple so we're using character level tokenizer... very small code books'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is backed by the cited passages E0 and E1, with E2 and E3 confirming the 65-character count and tiktoken.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e",
+        "kCc8FmEb1nY-3776339552c46a4c4a30ebe345625e0d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Chunked data with shifted targets: After a train/validation split, random block_size chunks are sampled from the training data using random offsets, with targets as the inputs shifted by one. Each chunk yields training examples with context from one up to block_size.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-c0532ed4e19c6613c44327aa27bd49cf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Data is split into training and validation sets before batching.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 describes get-batch choosing train data or valid data by split, and E6 mentions creating train/val splits; the cited passages do not mention the split.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e74447a8583adcaffd5c666bb8963524",
+            "kCc8FmEb1nY-9b51fc924deb7cab8b5828794d92ffd5"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Block_size chunks are sampled from the training data using random offsets.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'it's just random offsets into the training set' and X is 'the first block size characters starting at I'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc",
+            "kCc8FmEb1nY-e74447a8583adcaffd5c666bb8963524"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Targets are the inputs shifted by one.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says y is 'offset by one' because y are the targets, and E1 says the Y's are 'the offset by one... just add plus one'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c0532ed4e19c6613c44327aa27bd49cf",
+            "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Each chunk yields training examples with context lengths from one up to block_size.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 iterates over all block-size positions, with context up to and including T. E4 says they train on examples 'with context between one all the way up to context of block size'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c0532ed4e19c6613c44327aa27bd49cf",
+            "kCc8FmEb1nY-954e060f03b720d0f4444448fc404c5f"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript, and the cited passages back the core claims about random offsets, shifted targets, and variable context lengths. Only the train/validation split detail relies on retrieved passages E2 and E6.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc",
+        "kCc8FmEb1nY-c0532ed4e19c6613c44327aa27bd49cf"
+      ],
+      "suggested_fix": "Add [E2] to the citation to cover the train/validation split detail.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Batching independent sequences: get_batch stacks randomly offset chunks of the training data into a batch_size by block_size tensor (e.g. 4x8 giving 32 completely independent examples). This stacking is done for efficiency, to keep GPUs busy since they are good at parallel processing.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-231d1c973fd55a71e2f43d64d94b6bbf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d7041ef5cc2805cc4d4f44a772da4114",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "get_batch stacks randomly offset chunks of the training data into a batch_size by block_size tensor.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 and E2 describe generating batch-size random offsets and using torch.stack to make the chunks rows of a 4x8 tensor. Cited E0 and E1 mention stacked chunks but not the random offsets.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e74447a8583adcaffd5c666bb8963524",
+            "kCc8FmEb1nY-0965fcd67fb480f03e7e02781c9207bc"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "For example, a 4x8 batch gives 32 completely independent examples.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the 4x8 array contains a total of 32 examples and they're completely independent.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-231d1c973fd55a71e2f43d64d94b6bbf"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Stacking is done for efficiency, to keep GPUs busy since they are good at parallel processing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says stacking is 'just done for efficiency just so that we can keep the gpus busy because they are very good at parallel processing'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d7041ef5cc2805cc4d4f44a772da4114"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the random-offset detail of get_batch is supported only by retrieved passages E2/E3, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-d7041ef5cc2805cc4d4f44a772da4114",
+        "kCc8FmEb1nY-231d1c973fd55a71e2f43d64d94b6bbf"
+      ],
+      "suggested_fix": "Add a citation to [E3]/[E2] for the random offsets and torch.stack behavior of get_batch.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Bigram model, loss and generation: The bigram model plucks each token's row from the embedding table and interprets it as the logits, i.e. scores for the next character. The speaker wants to compute a cross-entropy loss on these logits, and generation focuses only on the last time step of the logits.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-d5444b1c7bd10cda6ac711e6caa86f86",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-86e5de6e26f2598d8fb833e5a711b8be",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-f07554783607e52e28e949530604e453",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The bigram model plucks each token's row from the embedding table.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says each input index plucks out the corresponding row of the embedding table, arranged as B by T by C.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5444b1c7bd10cda6ac711e6caa86f86"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The plucked rows are interpreted as logits, i.e. scores for the next character.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the rows are interpreted 'as the logits which are basically the scores for the next character in the sequence'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-86e5de6e26f2598d8fb833e5a711b8be"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker wants to compute a cross-entropy loss on these logits.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E5 supports this: it says 'we want to basically output the logits and the loss' and describes calling cross entropy in functional form; no cited passage covers it.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-95ba069f4cac203fb224d4aacca05d16"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Generation focuses only on the last time step of the logits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says 'once we get the logits we are only focusing on the last step', plucking out the last element in the time dimension.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-f07554783607e52e28e949530604e453"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript. However, the cross-entropy loss assertion is backed only by the retrieved passage E5, not by any cited passage.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-86e5de6e26f2598d8fb833e5a711b8be",
+        "kCc8FmEb1nY-f07554783607e52e28e949530604e453"
+      ],
+      "suggested_fix": "Add a citation to [E5] (25:36-26:20) for the cross-entropy loss claim.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Script conversion and stable evaluation: The notebook code is converted into a script with hyperparameters at the top, and it can run on a CUDA device by moving the data and model parameters to the device. It also uses train/eval-style behavior differences at inference vs. training time and the torch.no_grad context manager for memory efficiency.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-1d4bfd3e41129a49ffce44d12cce8731",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-e52db31229b564f79f1371f8f9198615",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The notebook code is converted into a script with hyperparameters at the top.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the Jupyter notebook code was converted to a script and that all hyperparameters were put at the top.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1d4bfd3e41129a49ffce44d12cce8731"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The script can run on a CUDA device by moving the data and model parameters to the device.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that when device is CUDA, the data is moved to the device and the model parameters are moved to the device.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e52db31229b564f79f1371f8f9198615"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The script accounts for train/eval-style behavior differences at inference versus training time.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E2 mentions different behavior at inference time or training time; the cited passages do not.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-81b55e433e3b0748e07efef9df82c82d"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The script uses the torch.no_grad context manager for memory efficiency.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 (retrieved, not cited) describes torch.no_grad letting PyTorch be more memory efficient because backward is never called.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-81b55e433e3b0748e07efef9df82c82d"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript, but the train/eval behavior and torch.no_grad claims are supported only by uncited passage E2.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-e52db31229b564f79f1371f8f9198615",
+        "kCc8FmEb1nY-81b55e433e3b0748e07efef9df82c82d"
+      ],
+      "suggested_fix": "Add [E2] as a citation for the train/eval behavior and torch.no_grad memory-efficiency claims.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Causal averaging of past tokens: Tokens should communicate only with earlier positions, not the future, and the simplest scheme is an average over the preceding elements, which the speaker calls extremely lossy. It is first implemented with a for loop that is not yet efficient.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-1ce95ad89dc30c42797442b9bb0be8c2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-3b852bf475754e7255361eacf68a1d07",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d8711158ca9b680a15abde1c7bd12846",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Tokens should communicate only with earlier positions, not the future.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 rules out information from the future because the goal is to predict the future, and describes the fifth token communicating with its past.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1ce95ad89dc30c42797442b9bb0be8c2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The simplest communication scheme is an average over the preceding elements.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the simplest way is to just do an average of all the preceding elements.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1ce95ad89dc30c42797442b9bb0be8c2",
+            "kCc8FmEb1nY-d8711158ca9b680a15abde1c7bd12846"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker calls this averaging extremely lossy.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states that this communication is extremely lossy.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d8711158ca9b680a15abde1c7bd12846"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The averaging is first implemented with a for loop that is not yet efficient.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'I'm doing a for Loop here so we're not being efficient yet that's coming'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-3b852bf475754e7255361eacf68a1d07"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0, E1 and E2.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-1ce95ad89dc30c42797442b9bb0be8c2",
+        "kCc8FmEb1nY-d8711158ca9b680a15abde1c7bd12846"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Vectorizing with tril matmul and softmax masking: A batched matrix multiply with a T-by-T averaging matrix makes xbow2 identical to the loop's xbow (confirmed with torch.allclose). Exponentiating and normalizing masked entries with softmax is also a way to produce the same averaging mask, and the zero affinities, currently set by hand, will become data-dependent in self-attention.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-0844e33c7eab32d0372a6e3eae08d9b6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-45c932992a3de5eb3dc7b9b54cafcac6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A batched matrix multiply with a T-by-T averaging matrix makes xbow2 identical to the loop's xbow.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes a batched matrix multiply applying T-by-T times T-by-C per batch element, after which xbow2 'will now become identical to' xbow.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-0844e33c7eab32d0372a6e3eae08d9b6",
+            "kCc8FmEb1nY-c083e1f5b8f6b95369b895c67745874c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The equivalence was confirmed with torch.allclose.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says torch.allclose of xbow and xbow2 should be true, which 'convinces us'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-0844e33c7eab32d0372a6e3eae08d9b6"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Exponentiating and normalizing masked entries with softmax is also a way to produce the same averaging mask.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 walks through exponentiating and normalizing to get uniform rows, then says this is 'the same way to produce this mask'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-45c932992a3de5eb3dc7b9b54cafcac6"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The zero affinities, currently set by hand, will become data-dependent in self-attention.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Cited E1 only says the weights begin at zero and that this form will be used in self-attention; the data-dependent framing appears in retrieved E2 and E4.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-45c932992a3de5eb3dc7b9b54cafcac6",
+            "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript. However, the data-dependent affinities claim is backed only by retrieved E4/E2, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-0844e33c7eab32d0372a6e3eae08d9b6",
+        "kCc8FmEb1nY-45c932992a3de5eb3dc7b9b54cafcac6"
+      ],
+      "suggested_fix": "Add [E4] (1:03:18-1:04:03) as a citation for the claim that affinities will become data-dependent in self-attention.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "n_embed, LM head and positional embeddings: The model introduces an n_embed intermediate embedding dimension (e.g. 32) before the logits, a linear lm_head from n_embed to vocab_size to produce logits, and a second position embedding table so that token position is encoded alongside token identity.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-19c8c28388786b25b0a73a747d2730cc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-31352d4e87e525aae7b01d8882e178fa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The model introduces an n_embed intermediate embedding dimension (e.g. 32) before the logits.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 introduces n_embed as an intermediate level of indirection set to 32, but the value 32 and the intermediate-phase framing appear only in the retrieved E2, not the cited passages.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e25e152908e0cf2173b3f3d03a89c914"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A linear lm_head maps from n_embed to vocab_size to produce logits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes self.lm_head, short for language modeling head, as nn.Linear from n_embed to vocab_size, used to get the logits.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-19c8c28388786b25b0a73a747d2730cc"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A second position embedding table is added so that token position is encoded alongside token identity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states they will encode not just token identity but also position via a second position embedding table.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-31352d4e87e525aae7b01d8882e178fa",
+            "kCc8FmEb1nY-fa3dce06e5cd6a18abfba7ae0c3a9264"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the n_embed intermediate dimension and its example value of 32 are supported only by the retrieved E2, not the cited passages.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-e25e152908e0cf2173b3f3d03a89c914",
+        "kCc8FmEb1nY-31352d4e87e525aae7b01d8882e178fa"
+      ],
+      "suggested_fix": "Add [E2] to the citations to support the n_embed intermediate dimension and its example value of 32.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Data-dependent attention via queries and keys: Each token emits a query and a key, and dot products between queries and keys give affinities between tokens, so information is gathered in a data-dependent way instead of a uniform simple average.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each token emits a query and a key.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says every token at each position will emit two vectors, a query and a key.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Dot products between queries and keys give affinities between tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says affinities between tokens are obtained by a dot product between the keys and the queries.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Information is gathered in a data-dependent way instead of a uniform simple average.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 contrasts the uniform simple average with gathering information in a data-dependent way, which self-attention solves.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly supported by the cited passages E0 and E1. The phrase 'roughly speaking' applies only to the meaning of the query and key vectors, which the statement does not assert.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129",
+        "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Masking, softmax and values: Affinities are masked with a lower-triangular structure so the future cannot communicate with the past, then pass through softmax and are used to aggregate v (a linear projection of x) instead of raw x. x is like private information to the token, while v is what the token communicates to others.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-8229f1d4159909d5b2fbec423ba065ec",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-67cbda8578b6985d313441850d203620",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Affinities are masked with a lower-triangular structure so the future cannot communicate with the past.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'the future cannot communicate with the past we're going to clamp them', and E5 describes masking 'with the Triangular Matrix so that uh nodes from the future never talk to the Past'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-8229f1d4159909d5b2fbec423ba065ec",
+            "kCc8FmEb1nY-db1c990a8869adf92e5d1aefe4100a70"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The masked affinities then pass through softmax.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E2 supports this ('this then goes through softmax'); cited E0 does not mention softmax.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-320899de8a6976ba1c2253bd519f9faa"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The affinities are used to aggregate v, a linear projection of x, instead of raw x.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'V is the thing that gets aggregated' and that X is kept private, but no passage describes v as a linear projection of x.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-67cbda8578b6985d313441850d203620"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "x is like private information to the token, while v is what the token communicates to others.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'X is kind of private to this token' and 'here's what I will communicate to you and that's stored in v'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-67cbda8578b6985d313441850d203620"
+          ]
+        }
+      ],
+      "rationale": "The causal masking and the x-private/v-communicated framing are supported by cited passages. Softmax is supported only by the retrieved passage E2, and no passage says v is a linear projection of x.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-67cbda8578b6985d313441850d203620",
+        "kCc8FmEb1nY-8229f1d4159909d5b2fbec423ba065ec"
+      ],
+      "suggested_fix": "Add a citation to [E2] for the softmax step. Drop 'a linear projection of x' or ground it in evidence that actually states it.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Attention as communication with variants: Attention is a communication mechanism that can be applied to any directed graph and has no notion of space, so nodes must be encoded positionally. The masked version being implemented is called a decoder block, an encoder block deletes the masking line, and in cross-attention the queries come from X while the keys and values come from the encoder.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-f69228595d267db49dfe00afd0de0e0c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-40e5ab5f1ba0be3071adfc1d22bad6c2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Attention is a communication mechanism that can be applied to any directed graph.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'attention can be applied to any arbitrary directed graph and it's just a communication mechanism between the nodes.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-f69228595d267db49dfe00afd0de0e0c",
+            "kCc8FmEb1nY-c358c63a668eca1fcca680b142fedb97"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Attention has no notion of space, so nodes must be encoded positionally.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'there is no notion of space... that's why we need to encode them positionally.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-f69228595d267db49dfe00afd0de0e0c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The masked version being implemented is called a decoder block.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'what we're implementing here is sometimes called a decoder block'; the note drops 'sometimes', but this is a minor softening.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-40e5ab5f1ba0be3071adfc1d22bad6c2"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "An encoder block deletes the masking line.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says an encoder block means 'you will delete this line of code allowing all the nodes to completely talk to each other.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-40e5ab5f1ba0be3071adfc1d22bad6c2"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "In cross-attention, the queries come from X while the keys and values come from the encoder.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says 'the queries are still generated from X but now the keys and the values are coming from... the encoder.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222",
+            "kCc8FmEb1nY-0ac4f2987e363691b14c1d0c5c8bc976"
+          ]
+        }
+      ],
+      "rationale": "All five assertions are directly supported by the cited passages E0, E1 and E2. The note's omission of 'sometimes called' is a negligible softening.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-f69228595d267db49dfe00afd0de0e0c",
+        "kCc8FmEb1nY-40e5ab5f1ba0be3071adfc1d22bad6c2"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-13",
+      "item_kind": "idea",
+      "statement": "Scaled attention and multi-head attention: Scaling attention scores by 1/sqrt(head_size) controls variance at initialization (otherwise it would be on the order of head size), which keeps softmax from becoming too peaky, with each node aggregating from a single node. Using multiple self-attention heads brought validation loss to roughly 2.28, down from 2.4.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-8d101b7ad9b6db8fb05bbc06a52562de",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Scaled attention divides attention scores by 1/sqrt(head_size).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes dividing by one over the square root of the head size, called scaled attention.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Without scaling, with unit Gaussian inputs, the variance of the attention scores would be on the order of head size.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the variance will be on the order of head size, which is 16 in their case.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The scaling is used to control variance at initialization.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the scaling is used just to control the variance at initialization.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-8d101b7ad9b6db8fb05bbc06a52562de"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Scaling keeps softmax from becoming too peaky, which would otherwise cause each node to aggregate information from a single node.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that otherwise softmax will be way too peaky and every node just aggregates information from a single other node.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-8d101b7ad9b6db8fb05bbc06a52562de"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Using multiple self-attention heads brought validation loss to roughly 2.28, down from 2.4.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only retrieved passage E5 reports 2.28 roughly, down from 2.4; the cited E0 and E1 do not cover this.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8"
+          ]
+        }
+      ],
+      "rationale": "All assertions are grounded in the transcript. However, the multi-head loss result (2.28 from 2.4) is supported only by the retrieved E5, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-8d101b7ad9b6db8fb05bbc06a52562de",
+        "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8"
+      ],
+      "suggested_fix": "Add a citation to [E5] (1:23:41-1:24:22) for the multi-head validation loss claim. Optionally rephrase for clarity: 'otherwise softmax becomes too peaky and each node aggregates from a single node'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-14",
+      "item_kind": "idea",
+      "statement": "Blocks, residuals and projection: Transformer blocks intersperse communication with computation, and residual connections let gradients hop through every addition node to the input. Adding a projection back into the residual pathway and making the feed-forward inner layer 4x wider brought validation loss down to 2.08; layer norm was introduced afterward as the next addition.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-e4098fd5199689c296e646253794831e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-6414e212f4322accda32e14bb1938a11",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Transformer blocks intersperse communication with computation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the Transformer has blocks that 'communicate and then compute' and that a block 'intersperses communication' with computation.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-6414e212f4322accda32e14bb1938a11"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Residual connections let gradients hop through every addition node to the input.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E3 states that gradients 'hop through every addition node all the way to the input'; the cited passages E0 and E1 do not.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-3af845580cf1c2a584fe266fc9126637"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Adding a projection back into the residual pathway and making the feed-forward inner layer 4x wider brought validation loss down to 2.08.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the 4x inner layer, the projection back down to n_embd, and a validation loss of 2.08.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e4098fd5199689c296e646253794831e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Layer norm was introduced afterward as the next addition.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "The retrieved passages E4 and E2 introduce layer norm as the next innovation after the 2.08 result; the cited passages do not cover this.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-097e7a3366ce58149efc0aef4c5e053d",
+            "kCc8FmEb1nY-f40a3a77cce6025fc3daa740941693a9"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the residual-gradient claim and the layer-norm claim rely only on retrieved passages E3 and E4, not on the cited ones.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-e4098fd5199689c296e646253794831e",
+        "kCc8FmEb1nY-3af845580cf1c2a584fe266fc9126637"
+      ],
+      "suggested_fix": "Add citations to E3 (residual gradient flow) and E4 (layer norm introduced next).",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-15",
+      "item_kind": "idea",
+      "statement": "Decoder-only vs encoder-decoder: The implemented model is a decoder-only Transformer with no encoder and no cross-attention block. It is a decoder because it uses a triangular mask, and it needs no encoder because it is just generating text unconditioned on anything. In the original Transformer, the encoder's outputs feed into the decoder through cross-attention, conditioning the decoding.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The implemented model is a decoder-only Transformer with no encoder and no cross-attention block.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we don't have it and we don't have the encoder we just have the decoder' and refers to 'a decoder only'; E2 makes clear that 'it' is the missing cross-attention block.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70",
+            "kCc8FmEb1nY-cdc39590f8f1154bd0cbaa09c78adb4f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "It is a decoder because it uses a triangular mask.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'what makes it a decoder is that we are using the Triangular mask.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "It needs no encoder because it is just generating text unconditioned on anything.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'the reason we have a decoder only is because we are just generating text and it's unconditioned on anything.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "In the original Transformer, the encoder's outputs feed into the decoder through cross-attention, conditioning the decoding.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the encoder outputs are 'brought in through a cross attention' and that this is 'conditioning the decoding'; E0 introduces this as the original paper's design.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222",
+            "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is backed by the cited passages E0 and E1. E2 clarifies that the missing piece in E0 is the cross-attention block.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-05d0922378a2b365cd18a6d19721bf70",
+        "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-16",
+      "item_kind": "idea",
+      "statement": "ChatGPT pipeline and scale gap: Roughly, ChatGPT adds a fine-tuning stage that turns a pre-trained document completer into a question answerer: supervised fine-tuning on question-and-answer documents (probably thousands of examples), then a reward model and PPO. GPT-3 would be architecturally basically identical to the lecture's small (~10 million parameter) decoder-only Transformer, which the speaker calls a tiny baby pre-training step.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-d40705e3a544300e055d7ae8cfb6a37b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-35178ce1c1017ff20775f48e1dabc1d4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Roughly, ChatGPT adds a fine-tuning stage that turns a pre-trained document completer into a question answerer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the aligning or fine-tuning stage 'takes the model from being a document completer to a question answerer' and that this is 'roughly what would give you a chat GPT'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d40705e3a544300e055d7ae8cfb6a37b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The fine-tuning stage begins with supervised fine-tuning on question-and-answer documents, probably thousands of examples.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes documents with the question on top and the answer below, 'probably on the of maybe thousands of examples', which the model is then fine-tuned on.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-35178ce1c1017ff20775f48e1dabc1d4"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Supervised fine-tuning is followed by a reward model and PPO.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 (cited) mentions only the reward model; PPO appears in E4, which was retrieved rather than cited.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-2d41c8e32c1298c77ce62b23eca2327b",
+            "kCc8FmEb1nY-d40705e3a544300e055d7ae8cfb6a37b"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "GPT-3 would be architecturally basically identical to the lecture's decoder-only Transformer.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "No passage mentions GPT-3; E2 only says ChatGPT's pre-training is 'very very similar to what we've done ourselves'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The lecture's Transformer has about 10 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 (retrieved, not cited) says 'it's about 10 million'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The speaker calls the lecture's training a tiny baby pre-training step.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 (retrieved, not cited) says 'we've done like a tiny little baby pre-training step'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89"
+          ]
+        }
+      ],
+      "rationale": "The fine-tuning pipeline is grounded in E0 and E1. However, PPO, the ~10M parameter count and the 'tiny baby' phrasing come only from retrieved passages, and the GPT-3 'architecturally basically identical' comparison is not stated anywhere.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-d40705e3a544300e055d7ae8cfb6a37b",
+        "kCc8FmEb1nY-d5dde9475e98cdad5c347ea5aa7b5f89"
+      ],
+      "suggested_fix": "Replace the GPT-3 claim with 'ChatGPT's pre-training is very very similar to the lecture's ~10M-parameter decoder-only Transformer, a tiny baby pre-training step' and add citations [E2] and [E4] (for PPO).",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "After creating an AdamW optimizer and running a training loop, the bigram model's loss started around 4.7 and, after 10,000 iterations, was down to about 2.5, and the generated text was still \"certainly not Shakespeare\" though the model was making progress.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-e095095f24df3a19b1ae9f76575d606c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-f0c797b8a69e47a0010a4e02877eeed0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "An AdamW optimizer was created and a training loop was run for the bigram model.",
+          "status": "unsupported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "The passages show training iterations being run, but none mentions AdamW or creating an optimizer.",
+          "supporting_passage_ids": []
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The loss started around 4.7.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we started around 4.7'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e095095f24df3a19b1ae9f76575d606c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "After 10,000 iterations the loss was down to about 2.5.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'let's just do 10,000', and E1 says 'we're down at about 2.5'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-e095095f24df3a19b1ae9f76575d606c",
+            "kCc8FmEb1nY-f0c797b8a69e47a0010a4e02877eeed0"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The generated text was still 'certainly not Shakespeare', but the model was making progress.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'certainly not shakes spear but uh the model is making progress'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-f0c797b8a69e47a0010a4e02877eeed0"
+          ]
+        }
+      ],
+      "rationale": "The loss figures, the 10,000 iterations, and the 'not Shakespeare' remark are supported by the cited passages, but the AdamW optimizer detail does not appear in any passage.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-f0c797b8a69e47a0010a4e02877eeed0",
+        "kCc8FmEb1nY-e095095f24df3a19b1ae9f76575d606c"
+      ],
+      "suggested_fix": "Remove the 'After creating an AdamW optimizer' clause or replace it with 'After running the training loop', since AdamW is not mentioned in the cited passages.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The bigram model's observed initial loss was 4.87, higher than the expected ~4.17 for a uniform distribution over 65 characters.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-d5444b1c7bd10cda6ac711e6caa86f86",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The model's observed initial loss was 4.87.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says \"we're getting 4.87,\" describes the initial predictions, and E4 confirms \"the loss is 4.87.\"",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+            "kCc8FmEb1nY-9c26b494d559bc9f71214eba6427bc37"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The expected loss for a uniform distribution over 65 characters is about 4.17 (-ln(1/65)).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says \"lawn of um 1 over 65 and negative of that so we're expecting the loss to be about 4.1 17,\" and E4 ties this to the 65 possible vocabulary elements.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+            "kCc8FmEb1nY-9c26b494d559bc9f71214eba6427bc37"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The observed loss was higher than the expected loss.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 contrasts the expected value of about 4.17 with the observed 4.87, and 4.87 is higher.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7"
+          ]
+        }
+      ],
+      "rationale": "Cited passage E1 directly states the expected loss of about 4.17 from -ln(1/65) and the observed loss of 4.87. The '~' preserves the speaker's 'about'. The 'bigram' label is not spoken in these passages but is consistent with the embedding-table model described in E0.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+        "kCc8FmEb1nY-9c26b494d559bc9f71214eba6427bc37"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Using multiple self-attention heads brought validation loss down to roughly 2.28 from about 2.4, and adding a feed-forward layer after self-attention brought it further down to 2.24.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-cfceac25d25905d7f148b5a74f680c1d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Using multiple self-attention heads brought validation loss down to roughly 2.28.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that with multiple self-attention heads 'we now get this down to 2.28 roughly'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The prior validation loss before multi-head attention was about 2.4.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we were at 2.4 just now', and E2 corroborates the single-head result of roughly 2.4.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8",
+            "kCc8FmEb1nY-e5c59020f80e11a83ddcdbc50dda1b33"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Adding a feed-forward layer after self-attention brought validation loss further down to 2.24.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the feed-forward layer is called right after self-attention and that validation loss 'continues to go down now to 2.24'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-cfceac25d25905d7f148b5a74f680c1d"
+          ]
+        }
+      ],
+      "rationale": "All the numbers and the order of steps (2.4 to about 2.28 with multi-head attention, then 2.24 with feed-forward) match the cited passages E0 and E1. The 'roughly' hedge is preserved.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8",
+        "kCc8FmEb1nY-cfceac25d25905d7f148b5a74f680c1d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Applying layer norms before the transformations (pre-norm), normalizing per token with mean and variance taken over 32 numbers, slightly improved validation loss to 2.06 from the previous 2.08.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-bf641262d2c1ffc9c8320c301ef94abb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-a16379c684858c0cd80d9e399fbdca6a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Layer norms were applied before the transformations (pre-norm formulation).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the layer norms are applied on x before self-attention and feed-forward, and E3 names this the pre-norm formulation.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a16379c684858c0cd80d9e399fbdca6a",
+            "kCc8FmEb1nY-39eb19f73731f657b77a32711b030788"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Layer norm normalizes per token, with mean and variance taken over 32 numbers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states the mean and variance are taken over 32 numbers (n_embd) and describes it as a per-token transformation.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-a16379c684858c0cd80d9e399fbdca6a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Adding the layer norms slightly improved validation loss to 2.06 from the previous 2.08.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the loss reached 2.06, better than the previous 2.08, a slight improvement from adding layer norms; E4 shows the tracked metric was validation loss.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-bf641262d2c1ffc9c8320c301ef94abb",
+            "kCc8FmEb1nY-097e7a3366ce58149efc0aef4c5e053d"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 support pre-norm placement, normalization over 32 numbers per token, and the slight 2.08 to 2.06 improvement. E3 confirms the pre-norm naming.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-bf641262d2c1ffc9c8320c301ef94abb",
+        "kCc8FmEb1nY-a16379c684858c0cd80d9e399fbdca6a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "With block size 256, embedding dimension 384, six heads, six layers and dropout 0.2, the speaker reports validation loss of 1.48, down from what he thinks was 2.07, after training for about 15 minutes on his A100 GPU.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker set the block size to 256.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says: \"I changed the block size to be 256.\"",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The embedding dimension is 384, with six heads and six layers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the embedding dimension is now 384, there are six heads, and there will be six layers.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Dropout is set to 0.2.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says dropout will be \"02\", an ASR rendering of 0.2, and explains it as 20% of calculations dropped to zero.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speaker reports a validation loss of 1.48.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says: \"we get a validation loss of 1.48.\"",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The previous validation loss was what he thinks was 2.07.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says \"what we had before which I think was 2.07\", and the statement preserves this hedge.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The model trained for about 15 minutes on his A100 GPU.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it \"maybe trained for I want to say about 15 minutes on my a100 GPU\", and the statement keeps the approximation \"about\".",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509",
+            "kCc8FmEb1nY-9504b7d3a7bc49e63e1c794934ebe8b0"
+          ]
+        }
+      ],
+      "rationale": "All of the hyperparameters, the loss figures, and the training time are directly stated in the cited passages E0 and E1. The speaker's hedges (\"I think\" and \"about\") are retained.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7",
+        "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "According to the speaker, nanoGPT's model.py is almost identical to the model built in the video. It implements all attention heads in a batched manner inside a single causal self-attention module, and its MLP uses GELU instead of ReLU because OpenAI used it and he wants to load their checkpoints.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-2b48eecbc42a02680b39f6ab237a7607",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-1bda44f37ea065525639ed670b412548",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "According to the speaker, nanoGPT's model.py is almost identical to the model built in the video.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 (retrieved) says 'the model.py should look very very similar... in fact the model is almost identical'. The cited E1 only says the blocks and GPT are identical, which does not directly state the 'almost identical' claim.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-943c2d1aa0120d32818a43d4a3f8792e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "nanoGPT's model.py implements all attention heads in a batched manner inside a single causal self-attention module.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'all of it is implemented in a batched manner inside a single causal self attention', with heads as a fourth dimension.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-2b48eecbc42a02680b39f6ab237a7607"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "nanoGPT's MLP uses GELU instead of ReLU.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the multilayer perceptron uses the GELU nonlinearity 'instead of ReLU' (ASR: 'Galu', 'Ru').",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1bda44f37ea065525639ed670b412548"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "GELU is used because OpenAI used it and the speaker wants to load their checkpoints.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'this is done just because OpenAI used it and I want to be able to load their checkpoints'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-1bda44f37ea065525639ed670b412548"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the 'almost identical' claim appears only in retrieved passage E3, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-1bda44f37ea065525639ed670b412548",
+        "kCc8FmEb1nY-943c2d1aa0120d32818a43d4a3f8792e"
+      ],
+      "suggested_fix": "Add [E3] to the citations to support the 'almost identical' claim.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "In the walkthrough, nanoGPT's train.py is described as more complicated than the training loop built in the video because it saves and loads checkpoints and pre-trained weights, decays the learning rate, compiles the model, and uses distributed training across multiple nodes or GPUs.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the walkthrough, nanoGPT's train.py is described as basically the same stuff as the training loop built in the video but more complicated.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says train.py 'is basically all the stuff that we had here it's the training loop it's just that it's a lot more complicated.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "train.py is more complicated because it saves and loads checkpoints and pre-trained weights.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we're saving and loading checkpoints and pre-trained weights.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "train.py decays the learning rate.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we are uh decaying the learning rate.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "train.py compiles the model.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 mentions 'compiling the model.'",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "train.py uses distributed training across multiple nodes or GPUs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'using distributed training across multiple nodes or GP use', which is an ASR rendering of 'GPUs'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464",
+            "kCc8FmEb1nY-943c2d1aa0120d32818a43d4a3f8792e"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly backed by the cited passage E0, which lists each source of added complexity in train.py.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-88297cf3b7297e4eb9ae937a0bb6a464"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "The speaker says models like GPT-3 would be architecturally basically identical to the model built in the lecture, but somewhere between 10,000 and 1 million times bigger, depending on how you count.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "kCc8FmEb1nY-17cbb17cccb7bab81ede074f5593259a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker says models like GPT-3 would be architecturally basically identical to the model built in the lecture.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says models like GPT-3 'will be architecturally basically identical to what we have', and E4 adds that the architecture is 'nearly identical'.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-17cbb17cccb7bab81ede074f5593259a",
+            "kCc8FmEb1nY-ed072dc31471f0f1e5ac2d2b573fab93"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Such models are somewhere between 10,000 and 1 million times bigger, depending on how you count.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states they 'are somewhere between 10,000 and 1 million times bigger depending on how you count', and the statement keeps that range and hedge.",
+          "supporting_passage_ids": [
+            "kCc8FmEb1nY-17cbb17cccb7bab81ede074f5593259a"
+          ]
+        }
+      ],
+      "rationale": "Both assertions closely match the cited passage E0, including the 'basically identical' wording and the hedged 'depending on how you count' range.",
+      "best_supporting_passage_ids": [
+        "kCc8FmEb1nY-17cbb17cccb7bab81ede074f5593259a",
+        "kCc8FmEb1nY-ed072dc31471f0f1e5ac2d2b573fab93"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 25,
+  "supported_count": 21,
+  "partially_supported_count": 4,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 49,
+  "valid_citations_count": 22,
+  "groundedness": 0.84,
+  "attribution_accuracy": 0.449,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 106,
+  "partially_supported_assertions_count": 3,
+  "unsupported_assertions_count": 2,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0189,
+  "not_fully_supported_assertion_rate": 0.0472,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "summary",
+    "idea-1",
+    "idea-3",
+    "idea-4",
+    "idea-5",
+    "idea-6",
+    "idea-8",
+    "idea-9",
+    "idea-11",
+    "idea-13",
+    "idea-14",
+    "idea-16",
+    "claim-1",
+    "claim-6"
+  ],
+  "expected_items": 25,
+  "scored_items_count": 25,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T09:23:35.124417Z"
+}

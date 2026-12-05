@@ -1,0 +1,36 @@
+{
+  "video_id": "wjZofJX0v4M",
+  "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+  "transcript_sha256": "5117c9e07022b4d94aabfd032d13af97fbe04f85ce6072e9535c197db65ba212",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.9048,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.0952,
+  "baseline_attribution": 0.9143,
+  "verified_attribution": 0.9444,
+  "attribution_delta": 0.0301,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_unsupported_assertion_rate": 0.0143,
+  "verified_unsupported_assertion_rate": 0.0,
+  "unsupported_assertion_delta": -0.0143,
+  "baseline_not_fully_supported_assertion_rate": 0.0286,
+  "verified_not_fully_supported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_delta": -0.0286,
+  "baseline_total_assertions": 70,
+  "verified_total_assertions": 71,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "idea-6",
+    "summary"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "idea-12"
+  ],
+  "compared_at": "2026-12-05T09:13:47.950380Z"
+}

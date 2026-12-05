@@ -1,0 +1,983 @@
+{
+  "video_id": "mIlw5j3WyVk",
+  "transcript_sha256": "4f50adfde373b0b209634ea054d9e8663c2b2e0a34f70f86a7ba43e11cc8df28",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video explains two ways random forests handle missing data: refining guesses for missing values in the training data, and classifying a new sample that has missing values. The first method uses a proximity matrix built from shared leaf nodes, which can also be turned into a distance matrix for heat maps and MDS plots. The second method makes one copy of the sample per class label, fills in the missing values, and picks the copy the forest labels correctly more often.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video explains two types of missing data random forests handle: missing values in the training data, and missing values in a new sample to be classified.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that random forests consider missing data in the original data set and missing data in a new sample to categorize.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The first method refines guesses for missing values in the training data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E8 describe making an initial guess and then iteratively refining it until the values converge.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+            "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The first method uses a proximity matrix built from samples ending up in the same leaf nodes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3-E5 describe incrementing proximity values when samples share a leaf node.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+            "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The proximity matrix can be turned into a distance matrix used for heat maps and MDS plots.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E9-E10 state that 1 minus proximity gives distance, and that the resulting distance matrix can be drawn as a heat map or MDS plot.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f",
+            "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The second method makes one copy of the new sample per class label and fills in its missing values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E12 describes creating two copies of the sample (heart disease and no heart disease) and using the iterative method to guess the missing values.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The second method picks the copy the forest labels correctly more often.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E12-E13 state that the option correctly labeled more times wins.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367"
+          ]
+        }
+      ],
+      "rationale": "Every part of the summary matches the transcript: the two missing-data cases, the leaf-node proximity matrix, the conversion to a distance matrix for heat maps and MDS plots, and the per-class copy method for new samples.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Two types of missing data: Random forests handle missing data in the original training dataset and missing data in a new sample to be categorized.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Random forests consider two types of missing data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'Random forests consider two types of missing data.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Random forests handle missing data in the original training dataset used to create the forest.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists 'missing data in the original data set used to create the random forest' as the first type.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+            "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Random forests handle missing data in a new sample to be categorized.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists 'missing data in a new sample that we want to categorize' as the second type, and E2 elaborates on it.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+            "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states both types of missing data that random forests consider. The paraphrase is faithful.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Iterative refinement of guesses: For missing training data, random forests make an initial, possibly bad guess and gradually refine it until it is hopefully a good guess.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "For missing data in the original training data, random forests make an initial guess that could be bad.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the general idea for missing data used to create the forest is to 'make an initial guess that could be bad.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The guess is gradually refined until it is hopefully a good guess.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the guess is 'gradually refine[d]... until it is hopefully a good guess,' and the statement keeps the hedge 'hopefully.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states the iterative guess-and-refine approach for missing training data. The statement keeps both hedges, 'possibly bad' and 'hopefully'.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Proximity matrix from shared leaf nodes: A proximity matrix with a row and column per sample adds one for each pair sharing a leaf node in each tree, then divides by the total number of trees.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The proximity matrix has a row and a column for each sample.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the matrix 'has a column for each sample', and its mirrored positions for samples three and four imply a matching row per sample.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "For each tree, one is added to the proximity of every pair of samples that end up in the same leaf node.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe adding one 'to any pair of samples that ended up in the same leaf node' after each tree.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee",
+            "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "After all trees are run, each proximity value is divided by the total number of trees.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'we divide each proximity value by the total number of trees.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly described in the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee",
+        "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Proximity-based refinement of missing values: A categorical guess is the category with the greater average proximity to the sample. A numeric guess is a weighted average of other samples' values, weighted by proximity divided by the sum of proximities.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-75dc2e20110128e12968e7fcab5fcbc5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Proximities are used to refine guesses for missing values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we use the proximity values for sample four to make better guesses about the missing data.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "For a categorical variable, the guess is the category with the greater average proximity to the sample.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 compares average proximities for yes vs. no for blocked arteries and selects whichever is greater.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "For a numeric variable, the guess is a weighted average of other samples' values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say that for weight, proximities are used to calculate a weighted average of the other samples' weights.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e",
+            "mIlw5j3WyVk-75dc2e20110128e12968e7fcab5fcbc5"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Each sample's weight in that average is its proximity divided by the sum of proximities.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the weight starts 'with the proximity for sample one divided by the sum of the proximities.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-75dc2e20110128e12968e7fcab5fcbc5"
+          ]
+        }
+      ],
+      "rationale": "Both the categorical rule (greater average proximity) and the numeric rule (proximity-weighted average, normalized by the sum of proximities) are directly stated in the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e",
+        "mIlw5j3WyVk-75dc2e20110128e12968e7fcab5fcbc5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Proximity as a distance matrix: Since a proximity of 1 means samples are as close as possible, 1 minus proximity gives a distance matrix.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A proximity value of 1 means samples are as close as possible.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'One in the proximity matrix means the samples are as close as close can be.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "1 minus the proximity values gives a distance matrix.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states '1 minus the proximity values equals distance... This is a distance matrix.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f",
+            "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states both that proximity 1 means closest possible and that 1 minus proximity yields a distance matrix.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Heat maps and MDS plots: The distance matrix works for any data type that can be used to build a tree, so it can be used to draw heat maps or MDS plots of how samples relate.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The distance matrix can be used to draw heat maps.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'This is a distance matrix and that means we can draw a heat map with it.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The distance matrix can be used to draw MDS plots.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we can also draw an MDS plot with it.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This works for any data type that can be used to build a tree, showing how samples relate.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says no matter what the data are (ranks, multiple choice, numeric), if it can make a tree, a heat map or MDS plot can show how samples are related.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af",
+            "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly stated in the cited passage E0, with E1 reinforcing it.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Classifying a new sample with missing data: Create one copy of the sample per class label, fill in the missing values iteratively, and run both copies down all the trees in the forest.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "To classify a new sample with missing data, create one copy of the sample per class label.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says to 'create two copies of the data. One that has heart disease and one that doesn't,' which is one copy per label in this binary example.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+            "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The missing values are filled in using the iterative method.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we use the iterative method we just talked about to make a good guess about the missing values.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Both copies are run down all the trees in the forest.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we run the two samples down the trees in the forest.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly describes all three steps: making labeled copies, filling in values iteratively, and running both copies down the forest. 'Per class label' is a fair generalization of the binary heart-disease example.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+        "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Winner is the copy labeled correctly most often: The option the forest labels correctly more often wins, which fills in the missing data and classifies the sample.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The copy/option that the forest labels correctly more often wins.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'This option wins because it was correctly labeled more than the other option,' and E1 describes running the two copies down the forest to see which is correctly labeled most times.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Choosing the winning option fills in the missing data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'We filled in the missing data.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Choosing the winning option classifies the sample.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we've classified our sample.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the statement: the more-often correctly labeled option wins, the missing data is filled in, and the sample is classified.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The initial guess for a missing categorical value is the most common value among samples with the same outcome, and for a numeric value it is the median among those samples.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The initial guess for a missing categorical value is the most common value among samples with the same outcome.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say that because the patient lacked heart disease, the initial guess for blocked arteries is the most common value among other samples without heart disease.",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+            "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The initial guess for a missing numeric value is the median among samples with the same outcome.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that because weight is numeric, the initial guess is the median value of the patients who did not have heart disease (167.5).",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521"
+          ]
+        }
+      ],
+      "rationale": "The cited passages directly describe both initial-guess rules for missing data in the original dataset, generalized from the heart-disease example.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+        "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "In random forests, two samples are considered similar if they end up at the same leaf node when run down a tree.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In random forests, two samples are considered similar if they end up at the same leaf node when run down a tree.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says samples 3 and 4 both ended up at the same leaf node, 'That means they're similar. At least that's how similarity is defined in random forests.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+            "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states that ending up in the same leaf node defines similarity in random forests. E4 adds that proximity is tallied per tree.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+        "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Building a forest, recalculating proximities, and updating missing values is repeated six or seven times until the values converge and stop changing.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The process involves building a forest, recalculating proximities, and updating missing values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'We build a random forest, run the data through the trees, recalculate the proximities, and recalculate the missing values.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This process is repeated six or seven times until the missing values converge and stop changing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'We do this six or seven times until the missing values converge, i.e. no longer change each time we recalculate.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states the iterative procedure, the six-or-seven repetitions, and the convergence criterion. The statement keeps the speaker's approximate 'six or seven times' wording.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "In the example, the 'yes' option was correctly labeled in all three trees, while the 'no' option was correctly labeled in only one tree.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the example, the 'yes' option was correctly labeled in all three trees.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1: 'This option was correctly labeled yes in all three trees.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+            "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In the example, the 'no' option was correctly labeled in only one tree.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1: 'This option was only correctly labeled no in one tree.'",
+          "supporting_passage_ids": [
+            "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367"
+          ]
+        }
+      ],
+      "rationale": "Both counts appear verbatim in the cited passages E0 and E1, so the statement is fully supported.",
+      "best_supporting_passage_ids": [
+        "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+        "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 13,
+  "supported_count": 13,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 4,
+  "unsupported_claims_count": 0,
+  "total_citations": 17,
+  "valid_citations_count": 17,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 36,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "expected_items": 13,
+  "scored_items_count": 13,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T08:27:50.564211Z"
+}

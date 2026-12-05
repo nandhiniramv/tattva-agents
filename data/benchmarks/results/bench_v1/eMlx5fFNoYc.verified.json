@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0",
+  "video_id": "eMlx5fFNoYc",
+  "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+  "channel": "3Blue1Brown",
+  "source_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+  "transcript_sha256": "6fc81569f9b9e064b6b4fd88ecb86f5c3f1c872bc6cf2d4f28cdc22e1ed4420e",
+  "summary": "The video walks through how a single attention head in a transformer computes query, key, and value maps to update token embeddings with context. It then covers softmax and masking, parameter counts in GPT-3, cross-attention, multi-headed attention, and the stacking of many layers. It closes by arguing that attention works well largely because it parallelizes well on GPUs.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Attention adds context-dependent offsets",
+      "summary": "A well-trained attention block computes what to add to a generic embedding to move it toward a more specific meaning, as a function of context (e.g., Eiffel tower vs. miniature Eiffel tower).",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+          "start_seconds": 153.82,
+          "end_seconds": 199.06,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=153s",
+          "quote": "have in mind is that there are multiple distinct directions in this embedding space encoding the multiple distinct meanings of the word"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-ddf63925413a176c9a24caf669ade8f1",
+          "start_seconds": 186.589,
+          "end_seconds": 227.931,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=186s",
+          "quote": "More generally than just refining the meaning of a word, the attention block allows the model to move information encoded in one embedding"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Final vector must carry full context",
+      "summary": "Since next-token prediction depends on the last vector in the sequence, attention must update it to encode all relevant context, as in the mystery novel example.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121",
+          "start_seconds": 219.458,
+          "end_seconds": 260.313,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=219s",
+          "quote": "What we saw in the last chapter was how after all of the vectors flow through the network, including many different attention blocks, the"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-7a8b2991b41c5ab260d48c7c0d5acc39",
+          "start_seconds": 251.457,
+          "end_seconds": 294.93,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=251s",
+          "quote": "life simply embedding the word was, will have to have been updated by all of the attention blocks to represent much, much more than any"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Queries and keys",
+      "summary": "Embeddings are mapped by W_Q into small query vectors and by a key matrix into the same small space, and keys match queries when they align (e.g., adjectives' keys with the query from 'creature').",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-23c619007140da9b8ec14349565b5f93",
+          "start_seconds": 374.14,
+          "end_seconds": 418.012,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=374s",
+          "quote": "Computing this query looks like taking a certain matrix, which I'll label wq, and multiplying it by the embedding."
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-6cf7dfb74fdbf5b6f90d296ab77491ab",
+          "start_seconds": 439.694,
+          "end_seconds": 483.14,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=439s",
+          "quote": "At the same time, associated with this is a second matrix called the key matrix, which you also multiply by every one of the embeddings."
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-ce09d815bc5b98551a5f8795f328bd51",
+          "start_seconds": 471.598,
+          "end_seconds": 514.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=471s",
+          "quote": "In our example, you would imagine that the key matrix maps the adjectives like fluffy and blue to vectors that are closely aligned with the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Softmax creates the attention pattern",
+      "summary": "Applying softmax down each column of key-query dot products gives weights between 0 and 1 that sum to 1, forming the attention pattern.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487",
+          "start_seconds": 569.2,
+          "end_seconds": 610.705,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=569s",
+          "quote": "So instead of having values range from negative infinity to infinity, what we want is for the numbers in these columns to be between 0 and"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+          "start_seconds": 603.187,
+          "end_seconds": 643.02,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=603s",
+          "quote": "This expression up in the numerator is a really compact way to represent the grid of all possible dot products between pairs of keys"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Masking for efficient training",
+      "summary": "Because training predicts the next token at every position, entries where later tokens influence earlier ones are set to negative infinity before softmax so they become zero.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-ea1b8170db8e16efcf2aa78d7f41ab2c",
+          "start_seconds": 665.02,
+          "end_seconds": 705.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=665s",
+          "quote": "During the training process, when you run this model on a given text example, and all of the weights are slightly adjusted and tuned to"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-16ab1e8872b2bd0bc2299330c9c00cc7",
+          "start_seconds": 694.876,
+          "end_seconds": 736.409,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=694s",
+          "quote": "For the purposes of our attention pattern, it means that you never want to allow later words to influence earlier words, since otherwise"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-481e5ffe7cc05db32fc700066a86eb3a",
+          "start_seconds": 728.711,
+          "end_seconds": 765.771,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=728s",
+          "quote": "There are versions of attention where you don't apply it, but in our GPT example, even though this is more relevant during the training"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Value vectors update embeddings",
+      "summary": "Value vectors produced by the value matrix are weighted by each column of the attention pattern and summed into a change delta-e that is added to the original embedding.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-d4cfc48aaa7af50c701e9658fd891ebb",
+          "start_seconds": 847.46,
+          "end_seconds": 889.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=847s",
+          "quote": "Looking back in our diagram, let's set aside all of the keys and the queries, since after you compute the attention pattern you're done"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+          "start_seconds": 879.099,
+          "end_seconds": 923.116,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=879s",
+          "quote": "And then finally, the way to actually update the embedding associated with this column, previously encoding some context-free meaning of"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Low-rank factored value map",
+      "summary": "To keep the value map's parameter count equal to the key and query's, it is factored into value-down and value-up matrices, making it a low-rank transformation.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-39caec60d7bc68b01ca4c3c00e1f66df",
+          "start_seconds": 1014.992,
+          "end_seconds": 1055.745,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1014s",
+          "quote": "devoted to this value map is the same as the number devoted to the key and the query."
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-78d16299ffb23338cefaf31eef35ae98",
+          "start_seconds": 1047.04,
+          "end_seconds": 1082.54,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1047s",
+          "quote": "smaller number of rows, typically the same size as the key-query space What this means is you can think of it as mapping the large"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0",
+          "start_seconds": 1075.16,
+          "end_seconds": 1115.732,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1075s",
+          "quote": "To throw in linear algebra jargon here, what we're basically doing is constraining the overall value map to be a low rank transformation."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Cross-attention",
+      "summary": "Cross-attention is nearly identical to self-attention except that keys and queries act on different data sets (e.g., different languages), and it typically uses no masking.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0",
+          "start_seconds": 1107.446,
+          "end_seconds": 1149.66,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1107s",
+          "quote": "The only difference is that the key and query maps act on different data sets."
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-a8eda77bf77f2e9da91f105964667003",
+          "start_seconds": 1142.058,
+          "end_seconds": 1178.886,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1142s",
+          "quote": "Staying focused on self-attention though, if you understood everything so far, and if you were to stop here, you would come away with the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Many heads capture many kinds of context",
+      "summary": "Different kinds of contextual updating would need different key, query, and value map parameters to capture different attention patterns. Running many distinct attention heads in parallel gives the model the capacity to learn many distinct ways that context changes meaning.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-97abec5fa1a571a7ca3487c9f4a717ce",
+          "start_seconds": 1199.963,
+          "end_seconds": 1243.132,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1199s",
+          "quote": "For every different type of contextual updating that you might imagine, the parameters of these key and query matrices would be different"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "start_seconds": 1301.721,
+          "end_seconds": 1345.592,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1301s",
+          "quote": "The overall idea is that by running many distinct heads in parallel, you're giving the model the capacity to learn many distinct ways that"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Summing head outputs",
+      "summary": "Each head proposes a change for every token position, and the proposed changes are summed across heads and added to the original embedding.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15",
+          "start_seconds": 1268.914,
+          "end_seconds": 1312.14,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1268s",
+          "quote": "What this means is that for each position in the context, each token, every one of these heads produces a proposed change to be added to"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "start_seconds": 1301.721,
+          "end_seconds": 1345.592,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1301s",
+          "quote": "The overall idea is that by running many distinct heads in parallel, you're giving the model the capacity to learn many distinct ways that"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Repeated layers refine embeddings",
+      "summary": "Data passes through many attention blocks and multi-layer perceptrons, giving embeddings repeated chances to absorb increasingly nuanced context, with the hope that deeper layers encode abstract concepts like sentiment, tone, and genre.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8",
+          "start_seconds": 1396.047,
+          "end_seconds": 1434.947,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1396s",
+          "quote": "What this means is that after a given word imbibes some of its context, there are many more chances for this more nuanced embedding to be"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af",
+          "start_seconds": 1423.905,
+          "end_seconds": 1471.985,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1423s",
+          "quote": "The further down the network you go, with each embedding taking in more and more meaning from all the other embeddings, which themselves"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Parallelizability drives attention's success",
+      "summary": "The speaker says a big part of attention's success is that it is extremely parallelizable, letting a huge number of computations run quickly on GPUs. This matters, he says, because a big lesson of deep learning has been that scale alone seems to give huge qualitative improvements in model performance.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335",
+          "start_seconds": 1490.975,
+          "end_seconds": 1530.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1490s",
+          "quote": "Given that one of the big lessons about deep learning in the last decade or two has been that scale alone seems to give huge qualitative"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "The initial token embedding is effectively a lookup table with no reference to context, so a word like 'mole' gets the same vector in every phrase until later steps pass in surrounding information.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7",
+          "start_seconds": 124.335,
+          "end_seconds": 162.491,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=124s",
+          "quote": "But after the first step of a transformer, the one that breaks up the text and associates each token with a vector, the vector that's"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Dot products between every key-query pair form a grid of relevance scores ranging from negative to positive infinity, where large values mean a word attends to another.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-fa3b83c52adf6e65b0b6523b90337af8",
+          "start_seconds": 502.153,
+          "end_seconds": 545.42,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=502s",
+          "quote": "To measure how well each key matches each query, you compute a dot product between each possible key-query pair."
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004",
+          "start_seconds": 539.1,
+          "end_seconds": 580.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=539s",
+          "quote": "So we have this grid of values that can be any real number from negative infinity to infinity, giving us a score for how relevant each word"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "The transformer paper divides the key-query dot products by the square root of the key-query dimension for numerical stability, then applies softmax column by column.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+          "start_seconds": 603.187,
+          "end_seconds": 643.02,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=603s",
+          "quote": "Here the variables q and k represent the full arrays of query and key vectors respectively, those little vectors you get by multiplying the"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe",
+          "start_seconds": 635.16,
+          "end_seconds": 677.369,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=635s",
+          "quote": "A small technical detail that I didn't mention is that for numerical stability, it happens to be helpful to divide all of these values by"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "The attention pattern's size equals the square of the context size, making context length a major bottleneck for large language models.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-6950d91e0b989833f52641460d58417d",
+          "start_seconds": 754.918,
+          "end_seconds": 795.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=754s",
+          "quote": "Another fact that's worth reflecting on about this attention pattern is how its size is equal to the square of the context size."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "In GPT-3, the key and query matrices each have 12,288 columns and 128 rows, giving roughly 1.5 million parameters each, whereas a full square value matrix would need about 150 million.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55",
+          "start_seconds": 944.86,
+          "end_seconds": 995.859,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=944s",
+          "quote": "These key and query matrices each have 12,288 columns, matching the embedding dimension, and 128 rows, matching the dimension of that"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-dd3b1d8f971e399cf8c13b70cfb443e2",
+          "start_seconds": 980.26,
+          "end_seconds": 1023.29,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=980s",
+          "quote": "If you look at that value matrix by contrast, the way I've described things so far would suggest that it's a square matrix that has 12,288"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "GPT-3 uses 96 heads per multi-headed attention block, producing 96 distinct attention patterns.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa",
+          "start_seconds": 1231.4,
+          "end_seconds": 1281.398,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1231s",
+          "quote": "GPT-3 for example uses 96 attention heads inside each block."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "Each multi-headed attention block has around 600 million parameters, and in practice the per-head value-up matrices are combined into one output matrix, so a head's 'value matrix' usually means only the value-down projection.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "start_seconds": 1301.721,
+          "end_seconds": 1345.592,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1301s",
+          "quote": "Pulling up our running tally for parameter count with 96 heads, each including its own variation of these four matrices, each block of"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-c0048402620a5074716a93e8814979c9",
+          "start_seconds": 1365.34,
+          "end_seconds": 1403.665,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1365s",
+          "quote": "up matrices for each head appear stapled together in one giant matrix that we call the output matrix, associated with the entire"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "GPT-3 has 96 layers, so its attention key, query, and value parameters total just under 58 billion, about a third of its 175 billion total parameters.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af",
+          "start_seconds": 1423.905,
+          "end_seconds": 1471.985,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1423s",
+          "quote": "Turning back one more time to our scorekeeping, GPT-3 includes 96 distinct layers, so the total number of key query and value parameters is"
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4",
+          "start_seconds": 1461.988,
+          "end_seconds": 1498.764,
+          "timestamp_url": "https://www.youtube.com/watch?v=eMlx5fFNoYc&t=1461s",
+          "quote": "so the total number of key query and value parameters is multiplied by another 96, which brings the total sum to just under 58 billion"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "pipeline_b",
+  "revision_count": 1,
+  "generated_at": "2026-12-05T08:38:03.298540Z"
+}

@@ -1,0 +1,81 @@
+{
+  "video_id": "hX140a5klW0",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 10,
+  "key_idea_coverage": 1.0,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Merging PRs tested in isolation can break trunk when two compatible changes interact unexpectedly.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 states that two PRs can each pass CI independently yet break trunk when combined because the combination was never tested, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Uber's SubmitQueue keeps trunk green by speculatively testing individual PRs and their combinations before landing.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 states that SubmitQueue speculates on possible states of main (A alone, B alone, A and B combined) and lands changes so trunk stays green, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "SubmitQueue scales through target analysis for independent services, probabilistic speculation, and letting small changes bypass large ones.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 covers target analysis for independent services and probabilistic speculation, but omits the small-changes-bypass-large-ones element, so the match is mostly but not fully complete."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "AI-generated PRs drove merge request rates up sharply, stretching P95 land times from 30 minutes to 3–4 hours.",
+      "captured": true,
+      "matched_item_id": "claim-3",
+      "rationale": "Claim-3, with claim-2 supplying the AI-driven request increase, states that at the higher load P95 land times grew from 30 minutes to roughly 3-4 hours, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Admission gating classifies changes by target span and rejects expensive cross-cutting changes during peak hours to protect queue throughput.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 captures the core of admission gating: classifying incoming requests and rejecting expensive changes during peak hours to protect the queue, though it does not say the classification is by target span."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "Deferrals persist expensive requests in a secondary queue during peak hours and automatically replay them into SubmitQueue once capacity opens.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 describes expensive changes being held in a persistent deferred queue and released automatically to the active queue when capacity allows, such as after peak hours, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Conflict relaxation scores target overlaps with Jaccard similarity and drops weaker edges to split serialized chains into parallel queues.",
+      "captured": true,
+      "matched_item_id": "idea-7",
+      "rationale": "Idea-7 describes ranking overlap strength and dropping weaker links to regain parallelism, and claim-6 and claim-7 add the Jaccard-based scoring and the split of a serial chain into parallel components."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Overlap graphs are computed locally at request arrival to preserve speculative builds, trading off occasional untested combinations landing on main.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "idea-8 captures computing edges once at request arrival rather than recomputing the graph globally to avoid instability, which conveys the gold idea's core, while idea-9 covers the related trade-off of untested combinations landing on main."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Stovepipe performs post-land validation on main and advances a \"verified main\" pointer only across passing commit ranges, paging on-call on failures.",
+      "captured": true,
+      "matched_item_id": "idea-10",
+      "rationale": "idea-10 covers Stovepipe's post-land validation of main and advancing the verified main pointer across passing commit ranges, while idea-11 adds the paging of on-call when a landed change breaks trunk."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Uber plans next to batch related changes, track service-level green pointers, and automate broken-trunk fixes while balancing pre-merge and post-land validation.",
+      "captured": true,
+      "matched_item_id": "idea-11",
+      "rationale": "idea-11 lists the planned future work: batching related changes, improving green tagging, and better recovery handling. idea-12 covers the balance between pre-merge and post-land validation, though service-level green pointers are only loosely conveyed as better green tagging."
+    }
+  ]
+}

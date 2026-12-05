@@ -1,0 +1,1362 @@
+{
+  "video_id": "aircAruvnKk",
+  "transcript_sha256": "fe2eb2e176ee65ab5b8ef02ec598cb47e97b2350931c430e44e4deef88aa0af9",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video introduces a plain neural network for recognizing handwritten digits from 28x28 pixel images, explaining neurons as activations, the layered structure, and the hope that layers build up from edges to patterns to digits. It shows how weights, biases, and the sigmoid compute each neuron's activation, then compacts this into matrix-vector notation. The network is framed as one function with about 13,000 parameters that learning must set, with a closing note that ReLU has largely replaced sigmoid.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video introduces a plain neural network for recognizing handwritten digits from 28x28 pixel images.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 mentions a 28x28 pixel grid, E3 covers recognizing handwritten digits, and E4 describes the 'simplest plain vanilla form'.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e",
+            "aircAruvnKk-38f5dbe119f6f72f128a9fd9dcfc122d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "It explains neurons as holding activations.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E6 describes lighting up input neurons as activations, and E19 recalls that neurons are 'things that hold numbers'.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+            "aircAruvnKk-e06d35cb04d13556c50d6962011de2ef"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "It explains the layered structure of the network.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E5 and E6 describe the input, hidden and output layers and how patterns propagate through them.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf",
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "It presents the hope that layers build up from edges to patterns to digits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E8 and E9 lay out the edges-to-subcomponents-to-digits idea, and E10 frames it explicitly as 'a hope', which the note preserves.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-60818b369207ae10f9238d80886ae03a",
+            "aircAruvnKk-4fd6c27ad09009ea40d5f93ed5b0610b"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "It shows how weights, biases, and the sigmoid compute each neuron's activation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E11 through E13 cover the weighted sum, squishing it into 0-1, and adding a bias before the sigmoid.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-f4e38814074e3f8b3ee4f8f62d918c9e",
+            "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "It compacts the computation into matrix-vector notation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E16 through E18 present the activation vector, the weight matrix, the bias vector, and the sigmoid applied component-wise.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+            "aircAruvnKk-11701c2ca7a269a785e36026529a779c"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "The network is framed as one function with about 13,000 parameters that learning must set.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E14 gives 'almost exactly 13,000' weights and biases that learning must find, and E20 calls the network 'just a function' with 13,000 parameters.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+            "aircAruvnKk-141adc9d775eecf15704240917217cd0"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "A closing note says ReLU has largely replaced sigmoid.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E21 and E22, the host and Lisha Li say relatively few modern networks use sigmoid and that 'rather ReLU' seems much easier to train.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-495c5796769c99f199094ff8c750f400",
+            "aircAruvnKk-989ba83241f582dbf30486ff6cccab39"
+          ]
+        }
+      ],
+      "rationale": "Every component of the summary matches the transcript, including the hedged 'hope' framing for layer roles and the approximate 13,000 parameter count.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-141adc9d775eecf15704240917217cd0",
+        "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Easy for brains, hard to program: Brains recognize varied 3s effortlessly despite very different pixel values, but writing a program to map a 28x28 pixel grid to a digit is dauntingly difficult.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Brains recognize varied 3s effortlessly despite very different pixel values.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says brains do this 'so effortlessly' and that these images are recognizable as 3s even though each pixel's value is very different from one image to the next.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Writing a program to map a 28x28 pixel grid to a digit is dauntingly difficult.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says writing a program that takes a 28x28 grid and outputs the digit turns the task 'from comically trivial to dauntingly difficult'.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e"
+          ]
+        }
+      ],
+      "rationale": "Both parts of the statement are directly backed by the cited passages E0 and E1, with matching qualifiers.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd",
+        "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Structure first, learning later: This video presents the structure of a plain vanilla neural network as math, with how it learns deferred to the next video.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-a5b7baea77c3af165d0790c217cd4c6a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-38f5dbe119f6f72f128a9fd9dcfc122d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video presents the structure of a neural network as a piece of math.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the goal is to show what a neural network is 'not as a buzzword but as a piece of math' and that the video is devoted to the structure component.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-a5b7baea77c3af165d0790c217cd4c6a"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The network covered is the plain vanilla form.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states they will look at 'the simplest plain vanilla form with no added frills.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-38f5dbe119f6f72f128a9fd9dcfc122d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "How the network learns is deferred to the next video.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'the following one is going to tackle learning.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-a5b7baea77c3af165d0790c217cd4c6a"
+          ]
+        }
+      ],
+      "rationale": "The cited passages directly support every part: the math-focused structure, the plain vanilla form, and learning deferred to the next video.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-a5b7baea77c3af165d0790c217cd4c6a",
+        "aircAruvnKk-38f5dbe119f6f72f128a9fd9dcfc122d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Layers as hierarchical abstraction: The hope is that neurons in the second-to-last layer correspond to subcomponents like loops and lines, so that going from the third layer to the last only requires learning which combinations of subcomponents correspond to which digits. Recognizing a loop or a line could in turn break down into recognizing the little edges that make it up.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-4d905b40c61c38de36aeff145c01e020",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-60818b369207ae10f9238d80886ae03a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The hope is that neurons in the second-to-last layer correspond to subcomponents like loops and lines.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'in a perfect world, we might hope that each neuron in the second to last layer corresponds with one of these subcomponents,' and E2 confirms these subcomponents include loops and lines.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-4d905b40c61c38de36aeff145c01e020",
+            "aircAruvnKk-ab524b38be922527c1767b365336f87d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "If so, going from the third layer to the last only requires learning which combinations of subcomponents correspond to which digits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'going from the third layer to the last one just requires learning which combination of subcomponents corresponds to which digits.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-4d905b40c61c38de36aeff145c01e020"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Recognizing a loop or a line could in turn break down into recognizing the little edges that make it up.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says recognizing a loop can break down into recognizing 'the various little edges that make it up,' and that a long line 'is really just a long edge.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-60818b369207ae10f9238d80886ae03a"
+          ]
+        }
+      ],
+      "rationale": "All assertions match the cited passages E0 and E1. The hedged 'hope'/'could' framing is preserved.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-4d905b40c61c38de36aeff145c01e020",
+        "aircAruvnKk-60818b369207ae10f9238d80886ae03a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Weighted sums select pixel patterns: Each connection to a neuron has a weight, and the neuron takes a weighted sum of the previous layer's activations. Its weights can be pictured as a grid, and positive weights on a region with negative weights on surrounding pixels make the sum largest when the middle pixels are bright and the surroundings darker, which picks up an edge.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-f4e38814074e3f8b3ee4f8f62d918c9e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each connection to a neuron has a weight.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 refers to computing the weighted sum 'according to these weights' on first-layer activations, and E4 states each of the 784 connections 'has its own weight associated with it.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+            "aircAruvnKk-353bcedf38ed219851c63c649444cb7d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The neuron takes a weighted sum of the previous layer's activations.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says to 'take those activations from the first layer and compute their weighted sum according to these weights.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-390480b7e8317475a2d0818fae0b253f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A neuron's weights can be pictured as a grid.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it helps 'to think of these weights as being organized into a little grid of their own.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-390480b7e8317475a2d0818fae0b253f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Positive weights on a region with negative weights on surrounding pixels make the sum largest when the middle pixels are bright and the surroundings darker.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe positive weights in the region of interest and negative weights on surrounding pixels, so that 'the sum is largest when those middle pixels are bright but the surrounding pixels are darker.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+            "aircAruvnKk-f4e38814074e3f8b3ee4f8f62d918c9e"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "This weighting picks up an edge, so weights select pixel patterns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 frames this setup as a way to 'pick up on whether there's an edge here,' and E2 says the weights tell what pixel pattern the neuron picks up on.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-f4e38814074e3f8b3ee4f8f62d918c9e",
+            "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement matches the cited passages E0 and E1, and E2 reinforces the pixel-pattern framing.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+        "aircAruvnKk-f4e38814074e3f8b3ee4f8f62d918c9e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Bias sets the activation threshold: A bias, such as negative 10, is added to the weighted sum before the sigmoid, determining how large the sum must be before the neuron becomes meaningfully active.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A bias, such as negative 10, is added to the weighted sum before the sigmoid.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says to 'add in some other number like negative 10 to this weighted sum before plugging it through the sigmoid squishification function. That additional number is called the bias.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The bias determines how large the weighted sum must be before the neuron becomes meaningfully active.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'the bias tells you how high the weighted sum needs to be before the neuron starts getting meaningfully active.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly stated in the cited passage E0, including the negative 10 example and the threshold role of the bias.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Learning means finding parameter settings: Learning means getting the computer to find a valid setting for all of the network's weights and biases so it solves the problem. The speaker says understanding what they mean gives a starting place for experimenting when the network underperforms, and digging into them is a good way to challenge assumptions when it works for unexpected reasons.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-a9e90a586eb4020724643b28164bb4f8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-b9761f63d3d1a018e041f813ef907510",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Learning means getting the computer to find a valid setting for all of the network's weights and biases so that it solves the problem.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says learning refers to getting the computer to find a valid setting for all of these many numbers so it'll solve the problem at hand.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The speaker says that understanding what the weights and biases mean gives a starting place for experimenting when the network underperforms.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that when the network doesn't perform as anticipated, having a relationship with what the weights and biases mean gives a starting place for experimenting with how to change the structure.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-a9e90a586eb4020724643b28164bb4f8"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker says that digging into the weights and biases is a good way to challenge assumptions when the network works for unexpected reasons.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 say that when the network works but not for the reasons you'd expect, digging into what the weights and biases are doing is a good way to challenge your assumptions.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-a9e90a586eb4020724643b28164bb4f8",
+            "aircAruvnKk-b9761f63d3d1a018e041f813ef907510"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly backed by the cited passages E0-E2, with accurate scope and attribution.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+        "aircAruvnKk-a9e90a586eb4020724643b28164bb4f8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Matrix-vector form of a layer transition: Weights form a matrix with one row per next-layer neuron, so a layer transition is a matrix-vector product plus a bias vector, followed by a sigmoid applied to each component.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-11701c2ca7a269a785e36026529a779c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Weights are organized as a matrix with one row per next-layer neuron.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says each row of the matrix corresponds to the connections between one layer and a particular neuron in the next layer.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-161d8b26782739951d9e248a8587766b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A layer transition is a matrix-vector product plus a bias vector.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the weighted sums as terms of a matrix-vector product, and E1 describes adding the bias vector to that product.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+            "aircAruvnKk-11701c2ca7a269a785e36026529a779c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A sigmoid is then applied to each component of the resulting vector.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the sigmoid wrapped around the outside means applying it to each specific component of the resulting vector.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-11701c2ca7a269a785e36026529a779c"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly supported by the cited passages E0 and E1, which describe the row-per-neuron weight matrix, the added bias vector, and the component-wise sigmoid.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+        "aircAruvnKk-11701c2ca7a269a785e36026529a779c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "The network is just a function: Each neuron is a function of the previous layer's outputs, and the whole network is a function from 784 input numbers to 10 output numbers.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-e06d35cb04d13556c50d6962011de2ef",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-141adc9d775eecf15704240917217cd0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each neuron is a function of the previous layer's outputs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say it's more accurate to think of each neuron as a function that takes in the outputs of all neurons in the previous layer.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-e06d35cb04d13556c50d6962011de2ef",
+            "aircAruvnKk-141adc9d775eecf15704240917217cd0"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The whole network is just a function from 784 input numbers to 10 output numbers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the entire network is just a function that takes in 784 numbers and spits out 10 numbers.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-141adc9d775eecf15704240917217cd0"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly stated in the cited passages E0 and E1, with matching numbers and framing.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-141adc9d775eecf15704240917217cd0",
+        "aircAruvnKk-e06d35cb04d13556c50d6962011de2ef"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The input layer has 784 neurons, one per pixel of the 28x28 image, each holding a grayscale value from 0 (black) to 1 (white); a neuron is described as something holding a number between 0 and 1, its activation.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The input layer has 784 neurons, one per pixel of the 28x28 image.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the network starts with neurons corresponding to each of the 28x28 pixels, 784 in total, and E1 says these 784 neurons make up the first layer.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614",
+            "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Each input neuron holds a grayscale value ranging from 0 (black) to 1 (white).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states each neuron holds the pixel's grayscale value, ranging from 0 for black pixels up to 1 for white pixels.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A neuron is described as a thing holding a number between 0 and 1.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says to think of a neuron as a thing that holds a number, specifically between 0 and 1.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The number held by a neuron is called its activation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that the number inside the neuron is called its activation.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0 and E1, with the numbers and descriptions matching the transcript.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614",
+        "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "The output layer has 10 neurons, one per digit, and between input and output lie two hidden layers of 16 neurons each, an arbitrary choice.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The output layer has 10 neurons, one per digit.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the last layer 'has 10 neurons, each representing one of the digits.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Between the input and output layers lie two hidden layers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes 'a couple layers in between called the hidden layers' and says 'I chose two hidden layers.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Each hidden layer has 16 neurons.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'each one with 16 neurons.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The hidden-layer structure was an arbitrary choice.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'admittedly that's kind of an arbitrary choice'; the colloquial 'kind of' is a minor softening.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly support every part of the statement: 10 output neurons, one per digit, and two hidden layers of 16 neurons each, described as an arbitrary choice.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+        "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "For a trained network, feeding an image sets the 784 input activations by pixel brightness, which propagates through the layers, and the brightest output neuron is the chosen digit.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The described behavior applies to a network that has already been trained to recognize digits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'the network I'm showing here has already been trained to recognize digits.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Feeding in an image sets the 784 input-layer activations according to pixel brightness.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes 'lighting up all 784 neurons of the input layer according to the brightness of each pixel in the image.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+            "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The activation pattern propagates through successive layers to the output layer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the input pattern causes a pattern in the next layer, then the one after it, and finally a pattern in the output layer.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The brightest output neuron is the network's chosen digit.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'the brightest neuron of that output layer is the network's choice, so to speak, for what digit this image represents.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly supported by the cited passage E0, and E1 confirms that the 784 input activations encode pixel grayscale values.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+        "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The sigmoid (logistic) function maps very negative inputs near 0 and very positive inputs near 1, increasing steadily around 0.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-8993f344478439718f43e1239ef98e65",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The sigmoid function is also known as the logistic function/curve.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the sigmoid function is 'also known as a logistic curve.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8993f344478439718f43e1239ef98e65"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The sigmoid maps very negative inputs to values near 0.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'very negative inputs end up close to 0.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8993f344478439718f43e1239ef98e65"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The sigmoid maps very positive inputs to values near 1.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'positive inputs end up close to 1'; 'very positive' is a faithful, slightly narrower paraphrase.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8993f344478439718f43e1239ef98e65"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The sigmoid increases steadily around an input of 0.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'it just steadily increases around the input 0.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-8993f344478439718f43e1239ef98e65"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement closely paraphrases the cited passage E0, which describes the sigmoid/logistic curve's behavior.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-8993f344478439718f43e1239ef98e65"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Each hidden neuron has 784 weights and a bias, so the first connection layer has 784×16 weights and 16 biases; the whole network has almost exactly 13,000 weights and biases.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-353bcedf38ed219851c63c649444cb7d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each hidden neuron has 784 weights and a bias.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says every neuron in the layer connects to all 784 pixel neurons, each connection has its own weight, and each neuron has a bias.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-353bcedf38ed219851c63c649444cb7d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The first connection layer has 784×16 weights and 16 biases.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that a hidden layer of 16 neurons gives 784 times 16 weights along with 16 biases, covering the first-to-second-layer connections.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-353bcedf38ed219851c63c649444cb7d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The whole network has almost exactly 13,000 weights and biases.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the network has 'almost exactly 13,000 total weights and biases', and E3 corroborates the figure of 13,000 parameters.",
+          "supporting_passage_ids": [
+            "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+            "aircAruvnKk-141adc9d775eecf15704240917217cd0"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0 and E1, and the 'almost exactly' qualifier is preserved.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-353bcedf38ed219851c63c649444cb7d",
+        "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Relatively few modern networks use sigmoid anymore; ReLU, which takes a max of zero and a, seems to be much easier to train and happened to work very well for incredibly deep neural networks.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "aircAruvnKk-94aee578e074f092fc270d0cee724856",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "aircAruvnKk-989ba83241f582dbf30486ff6cccab39",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Relatively few modern networks use sigmoid anymore.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "The full line 'relatively few modern networks actually use sigmoid anymore' appears only in [RETRIEVED] E2 (said by the host, with Lisha agreeing), while cited E1 has just the fragment 'use sigmoid anymore.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-495c5796769c99f199094ff8c750f400",
+            "aircAruvnKk-989ba83241f582dbf30486ff6cccab39"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "ReLU seems to be much easier to train.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'ReLU seems to be much easier to train,' and the statement keeps the hedge 'seems.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-989ba83241f582dbf30486ff6cccab39"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "ReLU takes a max of zero and a.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes ReLU as 'taking a max of zero and a.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-989ba83241f582dbf30486ff6cccab39"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "ReLU happened to work very well for incredibly deep neural networks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says people tried ReLU and 'it happened to work very well for these incredibly deep neural networks.'",
+          "supporting_passage_ids": [
+            "aircAruvnKk-94aee578e074f092fc270d0cee724856"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is supported by the transcript, and the hedge 'seems' is preserved. However, the 'relatively few modern networks' claim is fully stated only in the retrieved passage E2, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "aircAruvnKk-989ba83241f582dbf30486ff6cccab39",
+        "aircAruvnKk-94aee578e074f092fc270d0cee724856"
+      ],
+      "suggested_fix": "Add [E2] to the citations to support 'relatively few modern networks use sigmoid anymore.'",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 15,
+  "supported_count": 15,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 6,
+  "unsupported_claims_count": 0,
+  "total_citations": 26,
+  "valid_citations_count": 24,
+  "groundedness": 1.0,
+  "attribution_accuracy": 0.9231,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 54,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "claim-6"
+  ],
+  "expected_items": 15,
+  "scored_items_count": 15,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T09:18:44.367042Z"
+}

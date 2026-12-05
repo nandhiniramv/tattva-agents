@@ -79,10 +79,10 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
 
 ## Pending work
 
-1. Human review of `hX140a5klW0` (draft in `outputs/annotation_drafts/`, local only) into
-   `data/benchmarks/annotations/hX140a5klW0.json`; then refresh `tattva-retrieval-eval`.
-2. Smoke run on one benchmark video, then the 10-video `tattva-benchmark`, then
-   `tattva-rejudge` for the full re-score and `tattva-coverage score-dir`.
+1. Done: all 10 annotations are human-reviewed; retrieval eval refreshed into
+   `data/benchmarks/results/retrieval_eval/`.
+2. Done: 10-video benchmark, full re-score and coverage are in
+   `data/benchmarks/results/bench_v1/` (local working state in `outputs/bench_v1`).
 3. Judge–human agreement (built, no LLM calls): after the re-score, run
    `tattva-judge-agreement sample outputs/bench_v1 --n 50`, label `sheet.csv` blind (don't open
    `key.json`), then `tattva-judge-agreement score`. Copy the filled sheet, key and

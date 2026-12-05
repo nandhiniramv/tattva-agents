@@ -58,3 +58,5 @@ set -a && source .env && set +a
 
 Outputs: per-video A/B files plus `benchmark_summary.{md,json}` (combined table, cross-video
 means, operational reliability, failures), `rejudge_*_summary.md` and `coverage_summary.md`.
+The finished v1 run is saved in [`results/bench_v1/`](results/bench_v1) (`ab_full_rescore_summary.md`
+is the A vs re-scored B table); `chroma/`, `langgraph.sqlite` and section checkpoints stay local.

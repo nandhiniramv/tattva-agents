@@ -1,0 +1,1292 @@
+{
+  "config": {
+    "embedding_model": "chroma/all-MiniLM-L6-v2",
+    "max_words": 120,
+    "overlap_words": 20,
+    "max_distance": 0.9,
+    "pipeline_top_k": 5,
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "skipped_videos": []
+  },
+  "summaries": [
+    {
+      "kind": "all",
+      "cutoff": "none",
+      "n": 150,
+      "recall_at_k": {
+        "1": 0.7133,
+        "3": 0.9067,
+        "5": 0.9467,
+        "10": 0.9867
+      },
+      "mrr": 0.8171
+    },
+    {
+      "kind": "all",
+      "cutoff": "0.90",
+      "n": 150,
+      "recall_at_k": {
+        "1": 0.7133,
+        "3": 0.9067,
+        "5": 0.9467,
+        "10": 0.9867
+      },
+      "mrr": 0.8171
+    },
+    {
+      "kind": "key_idea",
+      "cutoff": "none",
+      "n": 100,
+      "recall_at_k": {
+        "1": 0.69,
+        "3": 0.91,
+        "5": 0.95,
+        "10": 1.0
+      },
+      "mrr": 0.8052
+    },
+    {
+      "kind": "key_idea",
+      "cutoff": "0.90",
+      "n": 100,
+      "recall_at_k": {
+        "1": 0.69,
+        "3": 0.91,
+        "5": 0.95,
+        "10": 1.0
+      },
+      "mrr": 0.8052
+    },
+    {
+      "kind": "claim",
+      "cutoff": "none",
+      "n": 50,
+      "recall_at_k": {
+        "1": 0.76,
+        "3": 0.9,
+        "5": 0.94,
+        "10": 0.96
+      },
+      "mrr": 0.8409
+    },
+    {
+      "kind": "claim",
+      "cutoff": "0.90",
+      "n": 50,
+      "recall_at_k": {
+        "1": 0.76,
+        "3": 0.9,
+        "5": 0.94,
+        "10": 0.96
+      },
+      "mrr": 0.8409
+    }
+  ],
+  "results": [
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.22086435556411743
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4299473762512207
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4030182957649231
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2701444625854492
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3379640579223633
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4868413805961609
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.38883042335510254
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3086977005004883
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5233663320541382
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4572594165802002
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.6308958530426025
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.37239164113998413
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4729335904121399
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.48613351583480835
+    },
+    {
+      "video_id": "31GUkCBD-Uc",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5301810503005981
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5179746150970459
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4051801562309265
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.40402573347091675
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.4847180247306824
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.49167823791503906
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4912205934524536
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2878580093383789
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4429283142089844
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3009645938873291
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3784902095794678
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.6038628220558167
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": null,
+      "rank_with_cutoff": null,
+      "best_distance": 0.7488185167312622
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3370804786682129
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.669854998588562
+    },
+    {
+      "video_id": "OYvlznJ4IZQ",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.6971414685249329
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.3215618133544922
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.23372286558151245
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.4451846480369568
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 8,
+      "rank_with_cutoff": 8,
+      "best_distance": 0.3006460666656494
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 5,
+      "rank_with_cutoff": 5,
+      "best_distance": 0.3855209946632385
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.40650475025177
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2802187204360962
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.35720527172088623
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.39105021953582764
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.46313250064849854
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2526671290397644
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.27469485998153687
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.32190579175949097
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.37270134687423706
+    },
+    {
+      "video_id": "aircAruvnKk",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.34873950481414795
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.27634376287460327
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.46897345781326294
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3751869797706604
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.4072743058204651
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.5340183973312378
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.3907163143157959
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3849738836288452
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 4,
+      "rank_with_cutoff": 4,
+      "best_distance": 0.5202111005783081
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.39488786458969116
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.35047030448913574
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5634932518005371
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4646841287612915
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 5,
+      "rank_with_cutoff": 5,
+      "best_distance": 0.4911586046218872
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.4786636233329773
+    },
+    {
+      "video_id": "eMlx5fFNoYc",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.39085960388183594
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4087720513343811
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5078938603401184
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.49031662940979004
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.33368122577667236
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.32585829496383667
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.22280365228652954
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.39219939708709717
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.42565304040908813
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3183271288871765
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.41360700130462646
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4114234447479248
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3955380916595459
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4989895224571228
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.47949033975601196
+    },
+    {
+      "video_id": "hX140a5klW0",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.41909605264663696
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.35994911193847656
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.3461172580718994
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.32424527406692505
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.32938718795776367
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.46944326162338257
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.38401246070861816
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5555415153503418
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.47846829891204834
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4883016347885132
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 9,
+      "rank_with_cutoff": 9,
+      "best_distance": 0.46084630489349365
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4197849631309509
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4923743009567261
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.5218181610107422
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4699668884277344
+    },
+    {
+      "video_id": "i1tZN41VKcE",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.7255585193634033
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2401876449584961
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.37988168001174927
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2769162058830261
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.5458892583847046
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4567028880119324
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3825036287307739
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5129215717315674
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4420434832572937
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3111160397529602
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3836381435394287
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4551358222961426
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.23325443267822266
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.42885738611221313
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2845537066459656
+    },
+    {
+      "video_id": "iVCDIOf7vXw",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2702537178993225
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 9,
+      "rank_with_cutoff": 9,
+      "best_distance": 0.4463634490966797
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3350743055343628
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4128502607345581
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.39746373891830444
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.44459086656570435
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 7,
+      "rank_with_cutoff": 7,
+      "best_distance": 0.43573176860809326
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 4,
+      "rank_with_cutoff": 4,
+      "best_distance": 0.3854449987411499
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.4168856739997864
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.35953110456466675
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.3534388542175293
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5193517208099365
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.46493417024612427
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3387300372123718
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": null,
+      "rank_with_cutoff": null,
+      "best_distance": 0.4761797785758972
+    },
+    {
+      "video_id": "kCc8FmEb1nY",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 5,
+      "rank_with_cutoff": 5,
+      "best_distance": 0.43532443046569824
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.4370883107185364
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.6635833978652954
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4225284457206726
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2691531777381897
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.49310165643692017
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4358749985694885
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 3,
+      "rank_with_cutoff": 3,
+      "best_distance": 0.7046288251876831
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.36384767293930054
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 2,
+      "rank_with_cutoff": 2,
+      "best_distance": 0.6377782821655273
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5682701468467712
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4246982932090759
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.370606005191803
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.46928977966308594
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 7,
+      "rank_with_cutoff": 7,
+      "best_distance": 0.669288158416748
+    },
+    {
+      "video_id": "mIlw5j3WyVk",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3818089962005615
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-1",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3551998734474182
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-2",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.47049570083618164
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-3",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.41843903064727783
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-4",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3687470555305481
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-5",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4046868681907654
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-6",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.5418695211410522
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-7",
+      "kind": "key_idea",
+      "rank": 5,
+      "rank_with_cutoff": 5,
+      "best_distance": 0.5071284770965576
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-8",
+      "kind": "key_idea",
+      "rank": 8,
+      "rank_with_cutoff": 8,
+      "best_distance": 0.31412261724472046
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-9",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.34270161390304565
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-idea-10",
+      "kind": "key_idea",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.4986197352409363
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-claim-1",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.2617430090904236
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-claim-2",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.48471033573150635
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-claim-3",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.31471776962280273
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-claim-4",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.44636040925979614
+    },
+    {
+      "video_id": "wjZofJX0v4M",
+      "gold_id": "gold-claim-5",
+      "kind": "claim",
+      "rank": 1,
+      "rank_with_cutoff": 1,
+      "best_distance": 0.3619563579559326
+    }
+  ]
+}

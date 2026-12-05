@@ -81,6 +81,58 @@ correction bounded rather than giving the agent unrestricted tool use.
 **Observability:** set `LANGSMITH_TRACING=true` to trace LLM calls (model, time to first token,
 token usage, finish reason), indexing and tool spans, plus the run's thread ID.
 
+## Results: 10-video benchmark
+
+Baseline A (one generation pass) vs Pipeline B (judge, one bounded revision, flag what is still
+unsupported) on the 10 frozen benchmark videos. Generator Sonnet 5.5 (effort `high`), judge
+Opus 5.5 (effort `medium`), `top_k=5`. Pipeline B is reported on its **full re-score**: every
+item re-judged from scratch with its flags stripped. Its own carry-forward score (96.1%
+groundedness) keeps first-pass verdicts and overstates it. Coverage counts the 10 human-annotated
+key ideas per video found in the notes. Saved files:
+[`data/benchmarks/results/bench_v1/`](data/benchmarks/results/bench_v1) (summary in
+`ab_full_rescore_summary.md`).
+
+| Mean | Baseline A | Pipeline B (full re-score) | Change |
+|---|---:|---:|---:|
+| Groundedness | 80.9% | 93.4% | +12.5 pts |
+| Citation accuracy | 69.3% | 87.7% | +18.4 pts |
+| Unsupported assertions | 1.6% | 0.4% | −1.2 pts |
+| Key-idea coverage | 90/100 | 87/100 | −3 |
+| Quality gate passed | 1/10 | 2/10 | +1 |
+| *Videos ≤45 min (9): groundedness / citations* | *84.1% / 76.6%* | *94.4% / 92.4%* | |
+
+| Video | Min | Groundedness A → B | Citations A → B | Coverage A → B |
+|---|---:|---:|---:|---:|
+| `31GUkCBD-Uc` | 22 | 85.0% → 95.0% | 79.4% → 100.0% | 10 → 10 |
+| `OYvlznJ4IZQ` | 44 | 66.7% → 91.7% | 45.5% → 82.6% | 8 → 7 |
+| `aircAruvnKk` | 18 | 93.3% → 100.0% | 68.0% → 92.3% | 10 → 10 |
+| `eMlx5fFNoYc` | 26 | 100.0% → 100.0% | 94.9% → 100.0% | 10 → 10 |
+| `hX140a5klW0` | 28 | 85.7% → 95.2% | 80.7% → 87.1% | 10 → 10 |
+| `i1tZN41VKcE` | 38 | 54.5% → 72.7% | 40.0% → 81.0% | 8 → 7 |
+| `iVCDIOf7vXw` | 29 | 81.0% → 95.2% | 89.2% → 94.6% | 9 → 9 |
+| `kCc8FmEb1nY` | 116 | 52.0% → 84.0% | 4.2% → 44.9% | 9 → 8 |
+| `mIlw5j3WyVk` | 11 | 100.0% → 100.0% | 100.0% → 100.0% | 10 → 10 |
+| `wjZofJX0v4M` | 27 | 90.5% → 100.0% | 91.4% → 94.4% | 6 → 6 |
+
+**Findings:**
+
+- Pipeline B is better on grounding and citations on every video, with no video worse than
+  Baseline A and no regressed items. The full re-score is 2.7 pts below B's carry-forward score,
+  and the two judgings agree on 95.5% of verdicts.
+- Revision trades a little coverage for accuracy: rewriting or narrowing unsupported items lost
+  3 of 100 golden key ideas.
+- The quality gate is strict: ≥95% groundedness, ≥95% citation accuracy, ≤5% unsupported claims
+  and no item still needing revision. B passes 2 videos; 7 of its 8 misses include citation
+  accuracy, and `31GUkCBD-Uc` misses on one item. 24 items stay flagged "Needs Verification" for
+  a reader to check.
+- **Long videos are the limitation.** The 116-minute `kCc8FmEb1nY` (a live-coding talk) has the
+  lowest citation accuracy (4.2% → 44.9%) and 14 of the 24 flags, matching the 94-minute Uber
+  pilot. It runs under the 120-minute cap; the cap guards cost, not quality.
+
+**Still open:** judge–human agreement on about 50 items (`tattva-judge-agreement`) and an
+optional second judge model. Pipeline B is graded by the same judge whose suggested fixes drove
+its revision, so until those checks are done, treat B's scores as an upper bound.
+
 ## Results: Claude pilots
 
 The two arms start from the same draft. *Carry-forward* re-judges only revised items. *Full
@@ -132,12 +184,7 @@ did not change. The full re-score is lower than the
 carry-forward score. Unchanged items drift when re-judged, so the full re-score is the number to
 report. Revision did not improve key-idea coverage.
 
-**Pending before the final report:** the 10-video run with `tattva-benchmark` (all 10 golden
-annotations are now in `data/benchmarks/annotations/`); agreement between the judge and human
-labels on about 50 items (`tattva-judge-agreement`: blind labelling sheet, Cohen's kappa by
-unchanged / original / revised items); and re-judging both arms with a second judge model. Pipeline B is graded by the same judge whose
-suggested fixes drove its revision, so until these checks are done, treat B's scores as an upper
-bound.
+Pilot numbers are not comparable with the benchmark: they used judge effort `low` and `top_k=3`.
 
 ## Design pivots
 
@@ -157,8 +204,8 @@ bound.
   coverage, so it was reverted to 2600 with at most 5 items per section.
 - **Retrieval top-k 3 → 5:** `tattva-retrieval-eval` queries Chroma with each of the 150 gold
   ideas and claims and counts a hit when a returned passage overlaps the annotated span (no LLM
-  calls). Recall was 71.3% at k=1, 90.0% at k=3, 94.7% at k=5 and 98.7% at k=10 (MRR 0.815), so
-  the default moved to k=5. The weakest video was the 116-minute coding walkthrough
+  calls). Recall was 71.3% at k=1, 90.7% at k=3, 94.7% at k=5 and 98.7% at k=10 (MRR 0.817;
+  [results](data/benchmarks/results/retrieval_eval)), so the default moved to k=5. The weakest video was the 116-minute coding walkthrough
   (`kCc8FmEb1nY`, 66.7% at k=3). The 0.90 distance cut-off never triggered (closest matches
   ranged 0.22–0.75), so it is kept only as a safety net.
 - **Unsupported-claim rate → assertion level:** the original metric counted only attributed

@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "video_id": "i1tZN41VKcE",
+  "title": "Uber: Leading engineering through an agentic shift - The Pragmatic Summit",
+  "channel": "The Pragmatic Engineer",
+  "source_url": "https://www.youtube.com/watch?v=i1tZN41VKcE",
+  "transcript_sha256": "c12a635f517c200a850e8e422a5652d3483e43f8d9801614d4b8d3b180d7f897",
+  "summary": "Uber's developer platform leaders describe moving from AI-assisted coding to asynchronous background agents that absorb toil, backed by internal infrastructure such as Michelangelo, an MCP gateway, AIFX and Minion. They cover the tooling built to handle the load agents create, then the obstacles: legacy infrastructure, slower-than-expected adoption, activity metrics that don't show business impact, and rapidly rising AI costs.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Augment engineers by offloading toil",
+      "summary": "Uber treats AI as a strategic shift to augment rather than replace engineers, pushing toil like migrations, upgrades and bug fixes to agents; 70% of submitted agentic workflows were toil tasks.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+          "start_seconds": 148.92,
+          "end_seconds": 201.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=148s",
+          "quote": "I'm going to get into some of the metrics um and the impact that we realized from that, but the as we've unlocked AI, what we found is when"
+        },
+        {
+          "passage_id": "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1",
+          "start_seconds": 403.32,
+          "end_seconds": 447.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=403s",
+          "quote": "As soon as we made our agentic workflows available to developers, what we saw is 70% of the workflows that developers are pushing into the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Centralized agent infrastructure",
+      "summary": "Uber built on Michelangelo with a central MCP gateway and registry, reusable agents, and the AIFX CLI to provision and configure agent clients consistently.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-d81596095d6d9fdaf002d4bdcff8304d",
+          "start_seconds": 593.12,
+          "end_seconds": 644.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=593s",
+          "quote": "They came together and designed a strategy and built a uh central MCP gateway."
+        },
+        {
+          "passage_id": "i1tZN41VKcE-e468e11d30b113314add8c62bd166163",
+          "start_seconds": 628.36,
+          "end_seconds": 679.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=628s",
+          "quote": "Continuing on with that, we also have uh Eduber uh through our ML our Michelangelo platform built agent uh the ability to build agents with"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Managing review, testing and migration load",
+      "summary": "As agents generate more code, Uber uses Code Inbox, uReview with grading and dedup, Auto Cover with a critic validator, and the Shepherd campaign platform to keep review, test quality and large-scale migrations manageable.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-1e0806d0944805703a3f1de3939756e8",
+          "start_seconds": 1174.96,
+          "end_seconds": 1215.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1174s",
+          "quote": "And we put a lot of work into the to smart assignments with code inbox so that we try to find the most relevant person to review the code"
+        },
+        {
+          "passage_id": "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f",
+          "start_seconds": 1349.96,
+          "end_seconds": 1393.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1349s",
+          "quote": "have it surfaced with the rest of the comments that are coming in to the developer to help minimize duplicate comments or or extra noise."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Peer-shared wins beat top-down mandates",
+      "summary": "Adoption was slower than expected because developers must work in an unfamiliar way; top-down directives helped somewhat, but engineers sharing wins with each other drove far more adoption because they trust peers over directors.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f",
+          "start_seconds": 1981.72,
+          "end_seconds": 2019.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1981s",
+          "quote": "We've tried a top-down approach, you know, directives from leaders to say, \"You must do X, Y, and Z."
+        },
+        {
+          "passage_id": "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6",
+          "start_seconds": 2013.48,
+          "end_seconds": 2061.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2013s",
+          "quote": "Um so, that's been the the tactic that we're we're pushing on now is key promoters pushing techniques to their peers, because those"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Model selection and cost management",
+      "summary": "Uber matches models to tasks (a stronger model for planning, cheaper ones for execution in Minions), prefers infrastructure to choose models for developers, and keeps re-evaluating as new tools like JetBrains AI and Warp bring their own costing models.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+          "start_seconds": 2188.92,
+          "end_seconds": 2230.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2188s",
+          "quote": "So, we've had to be more responsible about how we use tokens, how we think about what's the right model for the job, and then helping"
+        },
+        {
+          "passage_id": "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903",
+          "start_seconds": 2222.64,
+          "end_seconds": 2255.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2222s",
+          "quote": "So, like this year we introduced uh JetBrains AI and um and Warp, which we hadn't introduced in the past, all have their own costing model"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Synchronous tab completion and IDE chat gave only roughly a 10-15% velocity bump, whereas growing model capability let developers act as their own tech leads directing asynchronous agents.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-ca186895579168ce326c31c2a63ffbe2",
+          "start_seconds": 219.8,
+          "end_seconds": 269.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=219s",
+          "quote": "You had a system where you could do synchronous tab completion and IDE chat window that would help developers move faster."
+        },
+        {
+          "passage_id": "i1tZN41VKcE-9ceda1db174e59e5add6b520a90b3dc9",
+          "start_seconds": 258.04,
+          "end_seconds": 310.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=258s",
+          "quote": "Um and that's that's all culminated in this model where we imagine developers acting as their own tech leads."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Minion is Uber's in-house background agent platform running on its own CI infrastructure with monorepos, MCP access via AIFX, multiple entry points, and a prompt improver, enabling parallel agents (demo: bug report to PR in about 7 minutes).",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b",
+          "start_seconds": 837.68,
+          "end_seconds": 883.839,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=837s",
+          "quote": "All of them are running their background agents in other people's infrastructure."
+        },
+        {
+          "passage_id": "i1tZN41VKcE-78d57efa703ee10a5589b105832a4903",
+          "start_seconds": 907.04,
+          "end_seconds": 948.32,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=907s",
+          "quote": "So when people are coming here and kicking off these background jobs, you know, they're giving a prompt, they're expecting a PR out of this."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Uber's 10-15 years of historic infrastructure, including archaic code, makes connecting to AI hard, and even setting up MCP endpoints has been challenging.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-d9c46a8a3dde445819e5c32a03addf47",
+          "start_seconds": 1912.12,
+          "end_seconds": 1960.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1912s",
+          "quote": "So, a lot of the challenges that Ty alluded to deals with like, you know, historic infrastructure that's been built out over the last 10 to"
+        },
+        {
+          "passage_id": "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93",
+          "start_seconds": 1947.16,
+          "end_seconds": 1990.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=1947s",
+          "quote": "E- just getting MCP endpoints set up to reach to different parts of our ecosystem has been a challenge."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Developer satisfaction, velocity and AI-landed code are at record highs, but these are activity metrics; the CFO wants revenue impact, which remains unsolved.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18",
+          "start_seconds": 2048.72,
+          "end_seconds": 2101.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2048s",
+          "quote": "Um the the self-reported net satisfaction developers have and their productivity has never been higher."
+        },
+        {
+          "passage_id": "i1tZN41VKcE-49d0998138a244ebe772fc140b2fc8df",
+          "start_seconds": 2122.84,
+          "end_seconds": 2166.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2122s",
+          "quote": "this technology, you know, our CFO has has asked me uh what is the impact of this?"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Uber's AI costs have risen at least 6x since 2024, moving from something the speaker could self-fund to something requiring CFO approval, partly because GPU and memory costs are high rather than necessarily because of Cursor or Anthropic.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd",
+          "start_seconds": 2153.72,
+          "end_seconds": 2199.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2153s",
+          "quote": "What that's necessitated, especially where we went from a model where, you know, it's it's not necessarily cursor's or Entropic's fault"
+        },
+        {
+          "passage_id": "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+          "start_seconds": 2188.92,
+          "end_seconds": 2230.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=i1tZN41VKcE&t=2188s",
+          "quote": "it's not necessarily cursor's or Entropic's fault that it's going up, the GPU costs are high and memory costs are really high."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-05T08:44:17.658158Z"
+}

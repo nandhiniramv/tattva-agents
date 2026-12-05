@@ -1,0 +1,40 @@
+{
+  "video_id": "i1tZN41VKcE",
+  "title": "Uber: Leading engineering through an agentic shift - The Pragmatic Summit",
+  "transcript_sha256": "c12a635f517c200a850e8e422a5652d3483e43f8d9801614d4b8d3b180d7f897",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.5455,
+  "verified_groundedness": 0.8182,
+  "groundedness_delta": 0.2727,
+  "baseline_attribution": 0.4,
+  "verified_attribution": 0.7143,
+  "attribution_delta": 0.3143,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_unsupported_assertion_rate": 0.0377,
+  "verified_unsupported_assertion_rate": 0.0182,
+  "unsupported_assertion_delta": -0.0195,
+  "baseline_not_fully_supported_assertion_rate": 0.2264,
+  "verified_not_fully_supported_assertion_rate": 0.0364,
+  "not_fully_supported_assertion_delta": -0.19,
+  "baseline_total_assertions": 53,
+  "verified_total_assertions": 55,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "claim-1",
+    "claim-4",
+    "idea-2",
+    "summary"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "claim-2",
+    "idea-1",
+    "idea-3"
+  ],
+  "compared_at": "2026-12-05T08:46:42.750543Z"
+}

@@ -1,0 +1,38 @@
+{
+  "video_id": "iVCDIOf7vXw",
+  "title": "Building a Debugging Agent Harness at Uber - Kriti Dangi",
+  "transcript_sha256": "7ab0c8a24d8d2cb58fc5be81f56e5c05ff7a0c22e6df22814add90822ab5fd0e",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.8095,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.1905,
+  "baseline_attribution": 0.8919,
+  "verified_attribution": 0.9459,
+  "attribution_delta": 0.054,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_unsupported_assertion_rate": 0.0,
+  "verified_unsupported_assertion_rate": 0.0,
+  "unsupported_assertion_delta": 0.0,
+  "baseline_not_fully_supported_assertion_rate": 0.0541,
+  "verified_not_fully_supported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_delta": -0.0541,
+  "baseline_total_assertions": 74,
+  "verified_total_assertions": 77,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "claim-1",
+    "claim-4",
+    "idea-10",
+    "summary"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "idea-1"
+  ],
+  "compared_at": "2026-12-05T09:02:39.361736Z"
+}

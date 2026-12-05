@@ -1,0 +1,14 @@
+estimate (A+B upper bound, 10 file(s)): ≤312 generator + ≤612 judge calls · ~2.3M input tokens
+[benchmark ce0148231fc1] 10 video(s) · generator=anthropic/claude-sonnet-5-5 (effort=high) judge=anthropic/claude-opus-5-5 (effort=medium) detail=standard -> outputs/bench_v1
+[1/10] 31GUkCBD-Uc: skipped (exists)
+[2/10] OYvlznJ4IZQ: skipped (exists)
+[3/10] aircAruvnKk: skipped (exists)
+[4/10] eMlx5fFNoYc: skipped (exists)
+[5/10] hX140a5klW0: skipped (exists)
+[6/10] i1tZN41VKcE: skipped (exists)
+[7/10] iVCDIOf7vXw: groundedness 81.0% -> 100.0% | citations 89.2% -> 94.6% | 159s
+[8/10] kCc8FmEb1nY: groundedness 52.0% -> 84.0% | citations 4.2% -> 44.9% | 509s
+[9/10] mIlw5j3WyVk: skipped (exists)
+[10/10] wjZofJX0v4M: groundedness 90.5% -> 100.0% | citations 91.4% -> 94.4% | 159s
+wrote outputs/bench_v1/benchmark_summary.md
+exit=0

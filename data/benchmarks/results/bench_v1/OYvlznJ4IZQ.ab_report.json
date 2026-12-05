@@ -1,0 +1,40 @@
+{
+  "video_id": "OYvlznJ4IZQ",
+  "title": "20 AI Concepts Explained in 40 Minutes",
+  "transcript_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.6667,
+  "verified_groundedness": 1.0,
+  "groundedness_delta": 0.3333,
+  "baseline_attribution": 0.4545,
+  "verified_attribution": 0.8261,
+  "attribution_delta": 0.3716,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_unsupported_assertion_rate": 0.0,
+  "verified_unsupported_assertion_rate": 0.0,
+  "unsupported_assertion_delta": 0.0,
+  "baseline_not_fully_supported_assertion_rate": 0.119,
+  "verified_not_fully_supported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_delta": -0.119,
+  "baseline_total_assertions": 42,
+  "verified_total_assertions": 49,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "claim-2",
+    "idea-1",
+    "idea-2",
+    "idea-3",
+    "idea-8"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "idea-4",
+    "idea-5"
+  ],
+  "compared_at": "2026-12-05T08:34:52.430365Z"
+}

@@ -1,0 +1,81 @@
+{
+  "video_id": "i1tZN41VKcE",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 8,
+  "key_idea_coverage": 0.8,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Uber's speakers describe using AI to take on maintenance toil such as upgrades, migrations, and bug fixes.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 explicitly states Uber pushes toil like migrations, upgrades and bug fixes to AI agents, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Uber centralizes tool access through MCP infrastructure with a registry, sandbox, telemetry, and logging.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 conveys Uber's centralized MCP gateway and registry for tool access, though it omits the sandbox, telemetry, and logging details."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "The platform centralizes provisioning and configuration of agent clients and discovery of registered tools.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "idea-2 describes a central MCP gateway and registry (tool discovery) plus the AIFX CLI to provision and configure agent clients consistently, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Background agents can run in parallel, with developer environments providing repositories and access to internal tooling.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 describes Minion background agents running on in-house CI infrastructure with monorepos and MCP access to internal tooling, enabling parallel agents."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Minion accepts a task in the background and gives developers access to progress, outputs, and pull requests.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 describes Minion as Uber's background agent platform that takes a task, such as a bug report, and produces a PR, which covers the core idea even though developer visibility into progress and outputs is not explicitly stated."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "As review work increases, Code Inbox prioritizes actionable reviews and helps assign reviewers.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "idea-3 only names Code Inbox as a way to keep review load manageable; it never says that it prioritizes actionable reviews or helps assign reviewers, which is the core of the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "U Review combines review signals and focuses reviewer attention on high-confidence findings.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 names uReview with grading and dedup to keep review load manageable, which roughly conveys merging review signals and surfacing higher-quality findings, though it never explicitly says high-confidence findings are prioritized."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Auto Cover generates unit tests and uses a critic to check test quality.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 mentions Auto Cover with a critic validator to keep test quality manageable, though it does not explicitly say Auto Cover generates unit tests."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Maintenance campaigns automate repeated changes while supporting validation, tracking, and review.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 names the Shepherd campaign platform for managing large-scale migrations, which covers automated repeated changes, though it only loosely conveys the validation, tracking, and review support."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Uber discusses productivity and satisfaction metrics and plans to track feature delivery from design onward.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Claim-4 covers Uber's satisfaction and velocity metrics, but the note never mentions the plan to track feature delivery from design onward, saying only that business impact measurement remains unsolved."
+    }
+  ]
+}

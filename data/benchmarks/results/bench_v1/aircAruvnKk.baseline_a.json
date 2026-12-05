@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "video_id": "aircAruvnKk",
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "channel": "3Blue1Brown",
+  "source_url": "https://www.youtube.com/watch?v=aircAruvnKk",
+  "transcript_sha256": "fe2eb2e176ee65ab5b8ef02ec598cb47e97b2350931c430e44e4deef88aa0af9",
+  "summary": "The video introduces a plain neural network for recognizing handwritten digits from 28x28 pixel images, explaining neurons as activations, the layered structure, and the hope that layers build up from edges to patterns to digits. It shows how weights, biases, and the sigmoid compute each neuron's activation, then compacts this into matrix-vector notation. The network is framed as one function with about 13,000 parameters that learning must set, with a closing note that ReLU has largely replaced sigmoid.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Easy for brains, hard to program",
+      "summary": "Brains recognize varied 3s effortlessly despite very different pixel values, but writing a program to map a 28x28 pixel grid to a digit is dauntingly difficult.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-dcbd3a5b164ef33feaf71be896fa09cd",
+          "start_seconds": 4.0,
+          "end_seconds": 49.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=4s",
+          "quote": "I mean, this, this and this are also recognizable as 3s, even though the specific values of each pixel is very different from one image to"
+        },
+        {
+          "passage_id": "aircAruvnKk-702c2793c8bc7f05688770ebcd4d155e",
+          "start_seconds": 28.0,
+          "end_seconds": 85.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=28s",
+          "quote": "But if I told you, hey, sit down and write for me a program that takes in a grid of 28x28 pixels like this and outputs a single number"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Structure first, learning later",
+      "summary": "This video presents the structure of a plain vanilla neural network as math, with how it learns deferred to the next video.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-a5b7baea77c3af165d0790c217cd4c6a",
+          "start_seconds": 67.0,
+          "end_seconds": 109.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=67s",
+          "quote": "But what I want to do here is show you what a neural network actually is, assuming no background, and to help visualize what it's doing,"
+        },
+        {
+          "passage_id": "aircAruvnKk-38f5dbe119f6f72f128a9fd9dcfc122d",
+          "start_seconds": 125.0,
+          "end_seconds": 168.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=125s",
+          "quote": "there's been sort of a boom in research towards these variants, but in these two introductory videos you and I are just going to look at"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Layers as hierarchical abstraction",
+      "summary": "The hope is that late-layer neurons detect subcomponents like loops and lines, which are in turn built from edges detected in early layers, so the final layer only learns which combinations form which digits.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-ab524b38be922527c1767b365336f87d",
+          "start_seconds": 322.0,
+          "end_seconds": 374.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=322s",
+          "quote": "And before jumping into the math for how one layer influences the next, or how training works, let's just talk about why it's even"
+        },
+        {
+          "passage_id": "aircAruvnKk-60818b369207ae10f9238d80886ae03a",
+          "start_seconds": 392.0,
+          "end_seconds": 435.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=392s",
+          "quote": "Similarly, a long line, like the kind you might see in the digits 1 or 4 or 7, is really just a long edge, or maybe you think of it as a"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Weighted sums select pixel patterns",
+      "summary": "Each connection has a weight, and a neuron's weights can be arranged as a grid where positive weights on a region and negative weights on surrounding pixels make it detect something like an edge.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-184ded3ed9885a64ecc603007b0b77ec",
+          "start_seconds": 519.0,
+          "end_seconds": 574.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=519s",
+          "quote": "What dials and knobs should you be able to tweak so that it's expressive enough to potentially capture this pattern, or any other pixel"
+        },
+        {
+          "passage_id": "aircAruvnKk-390480b7e8317475a2d0818fae0b253f",
+          "start_seconds": 558.0,
+          "end_seconds": 599.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=558s",
+          "quote": "I find it helpful to think of these weights as being organized into a little grid of their own, and I'm going to use green pixels to"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Bias sets the activation threshold",
+      "summary": "A bias, such as negative 10, is added to the weighted sum before the sigmoid, determining how large the sum must be before the neuron becomes meaningfully active.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-30b5c3f305ee28e04ac9da981cb7658b",
+          "start_seconds": 657.0,
+          "end_seconds": 711.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=657s",
+          "quote": "So the weights tell you what pixel pattern this neuron in the second layer is picking up on, and the bias tells you how high the weighted"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Learning means finding parameter settings",
+      "summary": "Learning means getting the computer to find a valid setting for all weights and biases, and understanding what they mean helps with debugging and challenging assumptions about why the network works.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+          "start_seconds": 728.0,
+          "end_seconds": 770.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=728s",
+          "quote": "So when we talk about learning, what that's referring to is getting the computer to find a valid setting for all of these many many numbers"
+        },
+        {
+          "passage_id": "aircAruvnKk-a9e90a586eb4020724643b28164bb4f8",
+          "start_seconds": 762.0,
+          "end_seconds": 806.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=762s",
+          "quote": "I personally find this satisfying rather than just treating the network as a total black box, because when the network doesn't perform the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Matrix-vector form of a layer transition",
+      "summary": "Weights form a matrix with one row per next-layer neuron, so a layer transition is a matrix-vector product plus a bias vector, followed by a sigmoid applied to each component.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-161d8b26782739951d9e248a8587766b",
+          "start_seconds": 817.0,
+          "end_seconds": 869.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=817s",
+          "quote": "Then organize all of the weights as a matrix, where each row of that matrix corresponds to the connections between one layer and a"
+        },
+        {
+          "passage_id": "aircAruvnKk-11701c2ca7a269a785e36026529a779c",
+          "start_seconds": 854.0,
+          "end_seconds": 905.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=854s",
+          "quote": "Back to our expression, instead of talking about adding the bias to each one of these values independently, we represent it by organizing"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "The network is just a function",
+      "summary": "Each neuron is a function of the previous layer's outputs, and the whole network is a function from 784 input numbers to 10 output numbers.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-e06d35cb04d13556c50d6962011de2ef",
+          "start_seconds": 883.0,
+          "end_seconds": 939.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=883s",
+          "quote": "Well of course the specific numbers that they hold depends on the image you feed in, so it's actually more accurate to think of each neuron"
+        },
+        {
+          "passage_id": "aircAruvnKk-141adc9d775eecf15704240917217cd0",
+          "start_seconds": 922.0,
+          "end_seconds": 975.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=922s",
+          "quote": "Really the entire network is just a function, one that takes in 784 numbers as an input and spits out 10 numbers as an output."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "The input layer has 784 neurons, one per pixel of the 28x28 image, each holding a grayscale value from 0 (black) to 1 (white); a neuron is described as something holding a number between 0 and 1, its activation.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-ae1cb8b400ed31265330374a7ffbc614",
+          "start_seconds": 157.0,
+          "end_seconds": 205.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=157s",
+          "quote": "For example the network starts with a bunch of neurons corresponding to each of the 28x28 pixels of the input image, which is 784 neurons"
+        },
+        {
+          "passage_id": "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+          "start_seconds": 188.0,
+          "end_seconds": 243.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=188s",
+          "quote": "Each one of these holds a number that represents the grayscale value of the corresponding pixel, ranging from 0 for black pixels up to 1"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "The output layer has 10 neurons, one per digit, and between input and output lie two hidden layers of 16 neurons each, an arbitrary choice.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-b1fe819509104c3bae5870ca0a0bea2c",
+          "start_seconds": 188.0,
+          "end_seconds": 243.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=188s",
+          "quote": "Now jumping over to the last layer, this has 10 neurons, each representing one of the digits."
+        },
+        {
+          "passage_id": "aircAruvnKk-80230f45a5841de8ab7098d42c8b6cbf",
+          "start_seconds": 232.0,
+          "end_seconds": 273.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=232s",
+          "quote": "In this network I chose two hidden layers, each one with 16 neurons, and admittedly that's kind of an arbitrary choice."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "For a trained network, feeding an image sets the 784 input activations by pixel brightness, which propagates through the layers, and the brightest output neuron is the chosen digit.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-8b810730b290a5b2ead6ca758e81ad14",
+          "start_seconds": 298.0,
+          "end_seconds": 344.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=298s",
+          "quote": "It means if you feed in an image, lighting up all 784 neurons of the input layer according to the brightness of each pixel in the image,"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "The sigmoid (logistic) function maps very negative inputs near 0 and very positive inputs near 1, increasing steadily around 0.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-8993f344478439718f43e1239ef98e65",
+          "start_seconds": 624.0,
+          "end_seconds": 666.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=624s",
+          "quote": "Basically very negative inputs end up close to 0, positive inputs end up close to 1, and it just steadily increases around the input 0."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Each hidden neuron has 784 weights and a bias, so the first connection layer has 784×16 weights and 16 biases; the whole network has almost exactly 13,000 weights and biases.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-353bcedf38ed219851c63c649444cb7d",
+          "start_seconds": 683.0,
+          "end_seconds": 738.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=683s",
+          "quote": "Every other neuron in this layer is going to be connected to all 784 pixel neurons from the first layer, and each one of those 784"
+        },
+        {
+          "passage_id": "aircAruvnKk-0d9017e797fe4e26b8639dfca49b2e80",
+          "start_seconds": 728.0,
+          "end_seconds": 770.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=728s",
+          "quote": "All said and done, this network has almost exactly 13,000 total weights and biases."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "Relatively few modern networks use sigmoid; ReLU, which takes max(0, a), appears much easier to train and worked very well for very deep networks.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "aircAruvnKk-495c5796769c99f199094ff8c750f400",
+          "start_seconds": 1023.0,
+          "end_seconds": 1059.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=1023s",
+          "quote": "But relatively few modern networks actually use sigmoid anymore."
+        },
+        {
+          "passage_id": "aircAruvnKk-94aee578e074f092fc270d0cee724856",
+          "start_seconds": 1081.0,
+          "end_seconds": 1105.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=aircAruvnKk&t=1081s",
+          "quote": "Using sigmoids didn't help training or it was very difficult to train at some point and people just tried ReLU and it happened to work very"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-05T08:35:24.495715Z"
+}

@@ -1,0 +1,469 @@
+{
+  "schema_version": "1.0",
+  "video_id": "iVCDIOf7vXw",
+  "title": "Building a Debugging Agent Harness at Uber - Kriti Dangi",
+  "channel": "Agentic AI Foundation",
+  "source_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw",
+  "transcript_sha256": "7ab0c8a24d8d2cb58fc5be81f56e5c05ff7a0c22e6df22814add90822ab5fd0e",
+  "summary": "Kriti Dangi presents Uber's Debug Assist, a LangGraph-based debugging agent harness that takes bug reports from Wisdom and Healthline through triage, root cause analysis, mitigation, fix, and validation. The design mixes deterministic and LLM nodes, uses guardrails such as turn limits and curated context, and runs as a shared harness with pluggable skills. She reports impact metrics such as RCA accuracy and PR merge rate, and discusses reproduction, tracing, and plans to scale sub-agents.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Wisdom and Healthline bug capture",
+      "summary": "Wisdom is an in-app reporter with natural-language descriptions plus metadata, logs and screenshots, while Healthline automatically captures crashes, hangs and performance issues with full stack traces.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-72d893cbadd8f61d107f96f685de21e2",
+          "start_seconds": 36.12,
+          "end_seconds": 85.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=36s",
+          "quote": "So, what you have in front of you is Uber's in-app bug reporter."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-61141bdc48490191a0504d32a9c5329f",
+          "start_seconds": 111.52,
+          "end_seconds": 164.32,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=111s",
+          "quote": "So, every time your app crashes, you experience a hang, a jitter, or any kind of performance degradation, Healthline is a system that kicks"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Why production debugging is hard",
+      "summary": "Errors are unclear, engineers must dig through unfamiliar code, and context is scattered across many internal tools.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-11d20b6adaf4b96cbf180c5bcc8f5c7e",
+          "start_seconds": 196.16,
+          "end_seconds": 240.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=196s",
+          "quote": "So, we have to dig through unfamiliar code logic."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-442cb5c03e73c4b9a254c7a2986cfd25",
+          "start_seconds": 231.12,
+          "end_seconds": 275.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=231s",
+          "quote": "So, we have to dig through unfamiliar code logic."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "End-to-end actionable resolution pipeline",
+      "summary": "The pipeline runs from discovery through auto-triage and RCA to resolution, aiming for actionable outcomes rather than data dumps.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+          "start_seconds": 303.12,
+          "end_seconds": 351.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=303s",
+          "quote": "Uh discovery happens through Healthline and Wisdom, as we just saw."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-fd7d25fa46f87330b130c899202fbe7e",
+          "start_seconds": 342.08,
+          "end_seconds": 384.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=342s",
+          "quote": "So, we don't just want to provide a big dump of data to the developers."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Fixed plan via LangGraph",
+      "summary": "LangGraph lets the team predefine steps and bypass the agent's own planning, reducing hallucination by controlling the plan.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec",
+          "start_seconds": 525.32,
+          "end_seconds": 577.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=525s",
+          "quote": "So, as you can see, the agent is built on a LangGraph pipeline."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd",
+          "start_seconds": 564.68,
+          "end_seconds": 609.64,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=564s",
+          "quote": "We give the plan to the agent that these are the steps you have to follow every time."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Deterministic context collector",
+      "summary": "Data fetching is a non-LLM node to avoid context bloat, latency and cost, and to prune huge logs before the agent sees them.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc",
+          "start_seconds": 598.96,
+          "end_seconds": 644.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=598s",
+          "quote": "And of course, LLM cost is a huge problem these days and we don't want to bloat that as well."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-735d17788fc5efff91cedd2d92167016",
+          "start_seconds": 633.8,
+          "end_seconds": 679.92,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=633s",
+          "quote": "This is a LLM node."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Model choice and turn limits as guardrails",
+      "summary": "RCA uses the smaller Sonnet model with limited turns, since over 20 turns usually signals a wrong path, while the fix node uses a bigger model for the large codebase.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+          "start_seconds": 744.32,
+          "end_seconds": 784.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=744s",
+          "quote": "Now, before I move to the fixing part, um, you might see there are certain configs given in every node and RCA node actually runs on a"
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1",
+          "start_seconds": 774.12,
+          "end_seconds": 816.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=774s",
+          "quote": "turns, it's generally going in the wrong direction in a bad rabbit hole."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Mitigation via feature flag rollback",
+      "summary": "The agent correlates the issue with a feature flag via MCP and rolls it back if the correlation is strong.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25",
+          "start_seconds": 803.76,
+          "end_seconds": 850.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=803s",
+          "quote": "If we have a very strong correlation, it simply goes and rolls the feature flag back, and the"
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220",
+          "start_seconds": 840.88,
+          "end_seconds": 884.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=840s",
+          "quote": "If we have a very strong correlation, it simply goes and rolls the feature flag back, and the issue is mitigated."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Self-validation of fixes",
+      "summary": "A validation stage reproduces the issue with a unit test or mobile end-to-end test to raise confidence before handing the PR to a developer.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220",
+          "start_seconds": 840.88,
+          "end_seconds": 884.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=840s",
+          "quote": "So, in this case, the agent tries to reproduce the issue either via a unit test or a mobile automated end-to-end test."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-95f839bfb660507bcc9104b5b704681e",
+          "start_seconds": 874.12,
+          "end_seconds": 917.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=874s",
+          "quote": "So, you not only just give the PR to a developer and say test it, you also validate it and increase the confidence of your own fix."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Fixed skeleton with pluggable skills",
+      "summary": "The agent skeleton never changes; business logic lives in skills and plugins fetched at runtime, so new agents mostly require crowdsourced skills.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085",
+          "start_seconds": 906.44,
+          "end_seconds": 954.68,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=906s",
+          "quote": "So, the skeleton remains the same and all of this core business logic is outside the"
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-337ae04c46cbe76443645cbe67e07208",
+          "start_seconds": 944.52,
+          "end_seconds": 989.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=944s",
+          "quote": "So, the skeleton remains the same and all of this core business logic is outside the skeleton, which is fetched at runtime."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Developer-facing feedback features",
+      "summary": "The diff fixer, Ask AI chat and one-click preconfigured environments let developers refine fixes, correct the RCA, and feed corrections back into prompts and skills.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159",
+          "start_seconds": 1083.56,
+          "end_seconds": 1129.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1083s",
+          "quote": "So, all of these small and incremental fixes can be taken care of by the diff fixer."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-5aeabd6248c0a079c20508c4a399c706",
+          "start_seconds": 1116.24,
+          "end_seconds": 1161.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1116s",
+          "quote": "Now, as soon as you provide corrections, you also build a feedback loop to the agent, which helps improve its own prompts and skills."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Simplest reproduction path and emulator mocking",
+      "summary": "The agent tries a unit test first, then integration or automation tests, and mocks logged user conditions in simulators or emulators for environment-dependent bugs.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d",
+          "start_seconds": 1382.76,
+          "end_seconds": 1437.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1382s",
+          "quote": "If you can repro the issue via a integration test or maybe a component test, use that."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-99fd8e4796f3e2baa49dd4a8f1654804",
+          "start_seconds": 1424.8,
+          "end_seconds": 1470.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1424s",
+          "quote": "It's really a question of the environment that the app is running in."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Controlling sub-agents via tracing, turns and curated inputs",
+      "summary": "Tracing gives visibility into sub-agents and tools, max turns bound behavior, and sub-agents get curated context such as known good and bad versions and module-filtered commits.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-41dddae9aa0cff2244de97824d11721f",
+          "start_seconds": 1579.76,
+          "end_seconds": 1624.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1579s",
+          "quote": "Um if you are aware, it's called Arise Tracing, and that comes in really, really handy."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-2b1dcbdcf7c2a9cbb54bee0f194ff935",
+          "start_seconds": 1649.16,
+          "end_seconds": 1690.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1649s",
+          "quote": "For example, this was the clean version that I saw earlier, and this is the bad version."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Between Healthline and Wisdom, almost 50,000 issues are assigned to engineers each year, 90% are customer impacting, and about 12,000 pagers are sent to engineering teams.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4",
+          "start_seconds": 152.36,
+          "end_seconds": 210.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=152s",
+          "quote": "Now, between Healthline and Wisdom, almost 50,000 issues are assigned to engineers every year."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "An Uber engineer takes almost 28 days on average to resolve an issue, and a Stripe report says developers spend 40% of their time debugging.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-446eff36cbe443824fa67ce6233a2472",
+          "start_seconds": 265.72,
+          "end_seconds": 314.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=265s",
+          "quote": "This means that an engineer at Uber takes almost 28 days to resolve an issue on an average."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "In the battery drain demo, Debug Assist produced a fix in about 20 minutes with no clicks from a brief Wisdom report, leaving only review and deploy to the developer.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8",
+          "start_seconds": 376.08,
+          "end_seconds": 424.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=376s",
+          "quote": "In those 20 minutes, Debug Assist created a fix without him clicking a single button."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-f3d7a46a617c4b924132bb19b73f14e0",
+          "start_seconds": 411.56,
+          "end_seconds": 465.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=411s",
+          "quote": "It has captured the screenshot of what the developer was seeing while booking his cab right as well as a screenshot uploaded by developer"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "The RCA node classifies the crash, assigns a confidence score, queries Uber systems via MCP, and fans out parallel sub agents such as breadcrumb analysis and crash correlation.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a",
+          "start_seconds": 668.28,
+          "end_seconds": 716.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=668s",
+          "quote": "So, we fan out multiple sub agents in parallel and let them do RCA and once we have that, we consolidate the results."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-33820075c0f9e5e648e57b473b42ea18",
+          "start_seconds": 706.04,
+          "end_seconds": 753.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=706s",
+          "quote": "To give you example of some of the sub agents, um, one sub agent is breadcrumb analysis."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "About eight agents run across five mono repos from a single Python mono repo codebase packaged as a pex binary.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e",
+          "start_seconds": 979.16,
+          "end_seconds": 1023.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=979s",
+          "quote": "So, right now we have almost eight agents running at scale across five mono repos and all of them share a single code base."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0",
+          "start_seconds": 1014.56,
+          "end_seconds": 1058.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1014s",
+          "quote": "repo and it is packaged as a Python binary called pex."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "Uber's skills marketplace has almost 3,000 plugins, and the agent type parameter limits what is loaded to avoid overwhelming the agent's context.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-85e575a1893cc03521f043e716a6fbf8",
+          "start_seconds": 1048.0,
+          "end_seconds": 1095.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1048s",
+          "quote": "There are almost 3,000 plugins right now, and we can't dump the context of all the plugins to an agent."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "Debug Assist runs on almost 9,000 issues monthly, with RCA accuracy of 50% versus exact developer fixes and almost 40% of the remainder pointing in the right direction.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa",
+          "start_seconds": 1149.84,
+          "end_seconds": 1201.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1149s",
+          "quote": "The RCA accuracy right now is 50% as compared to exact developer fixes and out of the remaining 50% almost 40% of those issues are still in"
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+          "start_seconds": 1193.28,
+          "end_seconds": 1238.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1193s",
+          "quote": "It has almost, um, increased by twofold, which is a huge improvement in in itself to clear the backlog of out of SLA issues."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "The PR merge rate rose from 5% a year ago to almost 48%, and Jira resolution time improved almost twofold.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+          "start_seconds": 1193.28,
+          "end_seconds": 1238.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1193s",
+          "quote": "It has almost, um, increased by twofold, which is a huge improvement in in itself to clear the backlog of out of SLA issues."
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-fb9f083ee4bfef4b2cd76595a6fa7db2",
+          "start_seconds": 1229.2,
+          "end_seconds": 1287.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=iVCDIOf7vXw&t=1229s",
+          "quote": "So, the merge rate was only 5% and now that number has increased to almost 48%."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-05T09:00:15.704820Z"
+}

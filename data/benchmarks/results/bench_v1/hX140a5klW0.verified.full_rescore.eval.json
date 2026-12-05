@@ -1,0 +1,1898 @@
+{
+  "video_id": "hX140a5klW0",
+  "transcript_sha256": "01f4b6ca1acfd0dd43e7569299d835019982b5269e05b1113fcbff523aaf6293",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Uber's monorepos rely on SubmitQueue, a merge queue that keeps trunk green by speculating on possible states of main. AI-generated changes raised request volume and pushed P95 land times to roughly 3-4 hours, so the speakers added admission gating, deferrals, and conflict relaxation. Relaxation lets some untested combinations land, so Stovepipe validates landed commits after the fact using a verified main pointer. The speakers report peak throughput of roughly 300 lands per hour with P95 land time held at 30 minutes.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber's monorepos rely on SubmitQueue, a merge queue that keeps trunk green by speculating on possible states of main.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2-E3 describe Submit Queue as Uber's merge queue that predicts possible futures on main to keep the monorepo trunk green.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c",
+            "hX140a5klW0-94faf60d617de34c41736b4656c646aa"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "AI-generated changes raised request volume.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E6 says requests rose from roughly 90 to 130 per hour, primarily because of AI-generated changes.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Increased volume pushed P95 land times to roughly 3-4 hours.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7 says P95 land times went from 30 minutes to roughly 3 to 4 hours at 130 requests per hour, and the statement keeps the hedge.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speakers added admission gating, deferrals, and conflict relaxation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E8 lists admission gating, deferrals, and conflict relaxation as the interventions they introduced.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-36d79b107dc13817cbeaf5f2d48448f3"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Conflict relaxation lets some untested combinations land.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E18 states that some combinations of changes will land untested because edges are dropped from the conflict graph.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-68306d8505039e65a3ac324ba43713ae"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Stovepipe validates landed commits after the fact using a verified main pointer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E19-E21 describe Stovepipe as a post-land validation system that manages a verified main pointer.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912",
+            "hX140a5klW0-413dd39f2ca2d6dfe11515a4fd5cbc8d"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "Peak throughput is roughly 300 lands per hour with P95 land time held at 30 minutes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E24 says that at peak they do roughly 300 lands per hour while maintaining P95 land time at 30 minutes.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686"
+          ]
+        }
+      ],
+      "rationale": "Every assertion matches the transcript, including the numbers and the hedges on the 3-4 hour and 300 lands/hour figures.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686",
+        "hX140a5klW0-68306d8505039e65a3ac324ba43713ae"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Why a merge queue is needed: Two PRs can each pass CI independently yet break trunk when combined, because the combination was never tested.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-746b01e855de6555284d5e08f9fd445e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-a0ba612beb0236adfcf04fe521a5f8af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Two PRs can each pass CI independently.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes PRs A and B, each with green CI when created.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-746b01e855de6555284d5e08f9fd445e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Combined, the two PRs can break trunk.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0-E1 say builds stay green after A merges but are no longer green after B merges.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-746b01e855de6555284d5e08f9fd445e",
+            "hX140a5klW0-a0ba612beb0236adfcf04fe521a5f8af"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The breakage happens because the combination was never tested.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states B was never tested with A's changes and the combination was never tested before merging.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a0ba612beb0236adfcf04fe521a5f8af"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "This scenario motivates the need for a merge queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 frames the example as explaining 'why we need a merge queue here.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-746b01e855de6555284d5e08f9fd445e"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly describe two individually green PRs that break trunk once both are merged, because their combination was never tested. The speaker uses this example to motivate the merge queue.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-746b01e855de6555284d5e08f9fd445e",
+        "hX140a5klW0-a0ba612beb0236adfcf04fe521a5f8af"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Speculating on possible futures of main: SubmitQueue predicts possible states of main (A alone, B alone, A and B combined) and lands changes so trunk stays green.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-94faf60d617de34c41736b4656c646aa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "SubmitQueue predicts possible future states of main.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we are predicting the futures that would be that could be true on main' for Submit Queue.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The possible states are A alone, B alone, and A and B combined.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 list three futures: A lands alone, B lands alone, and the combination of A and B.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c",
+            "hX140a5klW0-94faf60d617de34c41736b4656c646aa"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "SubmitQueue lands changes so that trunk stays green.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they want to land the change that keeps the trunk green and that this is how Submit Queue keeps the trunk green for the monorepos.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-94faf60d617de34c41736b4656c646aa"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1. The speaker's mild 'I think' is about the goal, not the mechanism, so presenting the mechanism plainly is acceptable.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c",
+        "hX140a5klW0-94faf60d617de34c41736b4656c646aa"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Target analysis and probabilistic speculation: Changes touching non-overlapping services can be built, tested and merged independently, and historical build data yields a success score per change used to prioritize likely-needed builds.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-db4cb625b21b30290548cc9c090d1b24",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-610c1110bcd952ae015266aec95db62e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Under target analysis, changes touching non-overlapping services can be built, tested and merged independently.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says changes across two different services with no overlapping changes can be built and tested independently and then merged.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-db4cb625b21b30290548cc9c090d1b24"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Probabilistic speculation uses historical build data to produce a success score per change.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say historical build information and change characteristics are used to predict a success score for a given change.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-db4cb625b21b30290548cc9c090d1b24",
+            "hX140a5klW0-610c1110bcd952ae015266aec95db62e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The success score is used to prioritize the builds most likely needed to land the change.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the score decides which builds are likely needed, and those builds are prioritized over other speculative builds.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-610c1110bcd952ae015266aec95db62e"
+          ]
+        }
+      ],
+      "rationale": "Both mechanisms appear accurately in the cited passages E0 and E1. The statement omits that change characteristics are also used to compute the score, but this omission does not distort the claim.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-db4cb625b21b30290548cc9c090d1b24",
+        "hX140a5klW0-610c1110bcd952ae015266aec95db62e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Admission gating: A gate at admission to the main submit queue categorizes each incoming request, and during peak hours expensive changes are rejected to protect the rest of the queue. Small changes can still be added to the active submit queue, and developers must retry their expensive change outside peak hours.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-36d79b107dc13817cbeaf5f2d48448f3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A gate at admission to the main submit queue categorizes each incoming request.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says there is a gate at the admission of every request into the main submit queue and each request is categorized.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-36d79b107dc13817cbeaf5f2d48448f3"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "During peak hours, expensive changes are rejected to protect the rest of the queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that, to protect the rest of the queue, this phase rejects any expensive change during peak hours.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Small changes can still be added to the active submit queue during peak hours.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 begins mid-sentence ('it during peak hours and add it to the active submit queue') in contrast to expensive changes, but the category label 'small' is not present in the provided passages.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Developers must retry their expensive change outside peak hours.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the developer has to come back and retry their expensive change outside peak hours.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe"
+          ]
+        }
+      ],
+      "rationale": "The cited passages support the admission gate, the rejection of expensive changes during peak hours, and the need to retry. The 'small changes' label is only implied by contrast in the truncated E1 passage.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe",
+        "hX140a5klW0-36d79b107dc13817cbeaf5f2d48448f3"
+      ],
+      "suggested_fix": "Rephrase 'Small changes' as 'non-expensive changes', or cite the passage between 08:21 and 08:50 where the categories are named.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Deferrals: Expensive changes go into a persistent deferred queue and are released automatically to the active queue when capacity allows, such as after peak hours.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Under deferrals, expensive changes are put into a persistent deferred queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that during peak hours an expensive request is not rejected but is put into a deferred queue where it is persistent.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Deferred changes are released automatically back to the active queue when capacity allows, such as after peak hours.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that once the gates permit, for example after peak hours, the request is put back onto the active submit queue and released automatically when capacity allows.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports both parts: deferral into a persistent queue and automatic release to the active queue when capacity allows, such as after peak hours.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Target overlap serializes work: Requests overlapping on targets in a chain are grouped into one connected component that must land together, which blocks parallelism.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Target overlap serializes work in Submit Queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 introduces the concept of 'what a target overlap is and how that serializes work in Submit Queue', and E0 describes this serialization effect.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24",
+            "hX140a5klW0-59dd914c2c0db1717cbb5ce31730d118"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Requests overlapping on targets in a chain (A-B, B-C, etc.) are grouped into a single connected component.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that because each adjacent pair overlaps on at least one target, Submit Queue groups all of these requests into a single component.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Requests in that component must go together.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'all of these have to go together'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "This grouping blocks parallelism.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says this 'prevents us from doing work faster', which is a fair paraphrase of blocking parallelism, and E3 refers to relaxing edges to 'buy back parallelism'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24",
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly describes chain overlaps forming a single component that must go together and preventing faster work. E1 supports the serialization framing.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24",
+        "hX140a5klW0-59dd914c2c0db1717cbb5ce31730d118"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Conflict relaxation: Rather than treating any overlap as a binary conflict, relaxation ranks overlap strength, keeps stronger links and drops weaker ones to regain parallelism based on a configured value.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-7fcb60d30a511d806529b6d86e1fea69",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Conflict relaxation moves away from treating any overlap between requests as a binary conflict.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that with relaxation 'it's no longer a binary decision of is there at least one overlap between these two requests.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-7fcb60d30a511d806529b6d86e1fea69"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Relaxation ranks overlap strength.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'First, we rank the overlap... how strong is this overlap.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-7fcb60d30a511d806529b6d86e1fea69"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Relaxation keeps stronger links and drops weaker ones to regain parallelism based on a configured value.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'we keep the stronger links and relax the weaker ones to buy back parallelism based on a config value that we set.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+          ]
+        }
+      ],
+      "rationale": "Every assertion in the statement is directly backed by the cited passages E0 and E1. The statement is a faithful paraphrase of the description of conflict relaxation.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-7fcb60d30a511d806529b6d86e1fea69",
+        "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Assign edges once at arrival: Edges are computed and fixed only when a new request arrives, rather than recomputing the conflict graph globally, which would introduce instability as requests enter and exit.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-5cbbc36cddbc3e27fa20adc694610187",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-cbe1bc5d8675d5aa1dd01cb4db97a931",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Edges are computed and fixed only when a new request arrives.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says edges are computed only at the new arrival checkpoint and 'that's how it stays', assigned once at entry time.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-cbe1bc5d8675d5aa1dd01cb4db97a931"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This is chosen rather than recomputing the conflict graph globally.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 contrast global recomputation with the chosen local assignment of overlaps.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-5cbbc36cddbc3e27fa20adc694610187",
+            "hX140a5klW0-cbe1bc5d8675d5aa1dd01cb4db97a931"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Global recomputation would introduce instability as requests enter and exit the queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that global recomputation introduces instability driven by new requests entering and work finishing and exiting the queue.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-5cbbc36cddbc3e27fa20adc694610187"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1, which describe rejecting global recomputation because it causes instability and instead assigning edges once at arrival.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-cbe1bc5d8675d5aa1dd01cb4db97a931",
+        "hX140a5klW0-5cbbc36cddbc3e27fa20adc694610187"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Trade-off: untested combinations can break main: Dropping edges means some combinations land untested, so main can break and landed changes must be validated afterward.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-68306d8505039e65a3ac324ba43713ae",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Dropping edges from the conflict graph means some combinations of changes land untested.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'Some combinations of changes will land untested because we are dropping edges from our conflict graph.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-68306d8505039e65a3ac324ba43713ae"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "As a result, main can break.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'main can now be broken', and E1 illustrates a broken trunk.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-68306d8505039e65a3ac324ba43713ae",
+            "hX140a5klW0-33c9530a33da02abd5d7cbf6778a4c24"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Landed changes must be validated after they land.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes 'a new obligation where we have to validate what lands after it has landed', and E2 describes Stovepipe post-land validation.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-68306d8505039e65a3ac324ba43713ae",
+            "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0, with E1 and E2 giving additional support.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-68306d8505039e65a3ac324ba43713ae",
+        "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Stovepipe and verified main pointer: Stovepipe is the post-land validation system responsible for validating any commit that lands on main, and it manages the 'verified main' pointer at the last known-good commit. It validates the range of newly landed commits on top of that commit and moves the pointer to the newest validated commit when builds pass.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-6d98783902ef1fd54874d848e9a22ada",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Stovepipe is the post-land validation system responsible for validating any commit that lands on main.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Stovepipe is 'our like post land validation system' that is 'responsible for validating any commit that lands on to the main.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Stovepipe manages the 'verified main' pointer at the last known-good commit.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says Stovepipe points the verified main pointer to the validated 'good known' commit, and E2 says it keeps the pointer at the last good known commit when validation fails.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-6d98783902ef1fd54874d848e9a22ada",
+            "hX140a5klW0-bc9cb21abd9f81c27c5f66250c675daa"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Stovepipe validates the range of newly landed commits on top of the last known-good commit.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passages E2 and E3 state that Stovepipe takes the commit range (e.g., B, C, D) on top of the last good commit A and validates it; cited E1 only mentions verifying newly landed commits in general.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-bc9cb21abd9f81c27c5f66250c675daa",
+            "hX140a5klW0-e70a8da8d27513513aa0f073dbfaa22e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Stovepipe moves the pointer to the newest validated commit when builds pass.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that if builds pass, Stovepipe moves the verified main pointer to the newly validated commit G.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-6d98783902ef1fd54874d848e9a22ada"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript. However, the range-on-top-of-last-good-commit detail is backed only by the retrieved passage E2/E3, not by the cited passages.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912",
+        "hX140a5klW0-6d98783902ef1fd54874d848e9a22ada"
+      ],
+      "suggested_fix": "Add citation [E2] (21:07-21:54) to support the range-validation detail.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Manual recovery and planned improvements: When a landed change breaks the trunk, on-call is paged to prepare a fix or revert, get it reviewed, and land it through Submit Queue, after which Stovepipe continuously validates the new state. Future work includes batching related changes on the Submit Queue side, improving how they tag what is green or not, and handling the recovery process in a better way.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-886feaec5ac408765c5c8d87c8f97287",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-5ecbcdf5805e5e567763b3bb5f63404d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "When a landed change breaks the trunk, on-call is paged.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Stovepipe detects the failure and alerts, so on-call gets paged.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-886feaec5ac408765c5c8d87c8f97287"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "On-call prepares a fix or revert, gets it reviewed, and lands it through Submit Queue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says on-call must prepare a fix or revert, get it reviewed, and land it through Submit Queue (ASR 'Summit Queue').",
+          "supporting_passage_ids": [
+            "hX140a5klW0-886feaec5ac408765c5c8d87c8f97287"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "After the fix lands, Stovepipe continuously validates the new state.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Stovepipe continuously validates the new state to check whether it is fixed.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-886feaec5ac408765c5c8d87c8f97287"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Future work includes batching related changes on the Submit Queue side.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the first thing they are thinking about is batching related changes together on the Submit Queue side, framed as future work.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-5ecbcdf5805e5e567763b3bb5f63404d"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Future work includes improving how they tag what is green or not.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists improving how they tag what is green or not as a planned improvement.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-5ecbcdf5805e5e567763b3bb5f63404d"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Future work includes handling the recovery process in a better way.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists handling the recovery process in a better way as a planned improvement.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-5ecbcdf5805e5e567763b3bb5f63404d"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is backed by the cited passages: E0 covers the manual recovery flow and E1 covers the planned improvements, with future modality preserved.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-886feaec5ac408765c5c8d87c8f97287",
+        "hX140a5klW0-5ecbcdf5805e5e567763b3bb5f63404d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Hybrid validation approach: Uber validates what matters before merge, relaxes checks where a later hit is acceptable, and runs exhaustive validation post-landing to balance speed and trunk validity.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber chose a hybrid approach to validating changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we chose a hybrid approach to validating the changes.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber validates what matters before merge.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they are still doing pre-merge validations, testing changes 'where it matters.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber relaxes checks where a later hit is acceptable.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they 'relax the changes where we can take that hit and validate them later after the land to the trunk.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber runs exhaustive validation post-landing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they run 'the whole exhaustive validation with the help of a Stovepipe post landing to the trunk.' E3 describes Stovepipe as the post-land validation system.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88",
+            "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The hybrid approach balances speed and trunk validity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the approach as a 'balance' that validates what matters first and everything at the end so the trunk 'is still valid.' The speed framing is a reasonable paraphrase given that relaxed checks avoid blocking (E1).",
+          "supporting_passage_ids": [
+            "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the hybrid validation statement, including pre-merge checks where it matters, relaxed checks validated later, and exhaustive post-land validation via Stovepipe.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Uber has six language-based monorepos with more than 5,000 developers contributing over 36,000 commits and 27,000 PRs weekly; Go is the largest and hardest to scale.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber has six language-based monorepos.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'at Uber we have a six language-based monorepos'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "More than 5,000 developers contribute to these monorepos.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'more than 5,000 developers are contributing'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Developers contribute over 36,000 commits weekly.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'over 36,000 commits ... every week'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Developers contribute 27,000 PRs weekly.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists '27,000 PRs every week'; the 'over' qualifier in the statement plausibly applies to both figures as spoken.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The Go monorepo is the largest.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Go 'is our the biggest one'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The Go monorepo is the hardest to scale.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Go is 'where the most of the scaling challenges we face', a fair paraphrase of hardest to scale.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+          ]
+        }
+      ],
+      "rationale": "All figures and the Go characterization match the cited passage E0 directly.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Requests rose from roughly 90 per hour in January 2026 to 130 per hour by March (about 44%), which the speaker attributes primarily to AI-generated changes.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In January 2026, requests were roughly 90 per hour.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'in January 2026, we were doing uh roughly 90 requests uh every hour.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "By March, requests reached 130 per hour.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'by March, we were doing 130 requests every hour.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This was about a 44% increase.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'that's roughly a 44% increase in 2 months'; 'about' preserves the speaker's 'roughly'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speaker attributes the increase primarily to AI-generated changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'the reason for this increase is primarily because of the AI-generated changes.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        }
+      ],
+      "rationale": "All numbers, hedges ('roughly', 'about'), and the 'primarily AI-generated' attribution match the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "At the higher load, P95 land times grew from 30 minutes to roughly 3-4 hours, with trunk kept green but developers waiting much longer.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "At the higher load, P95 land times grew from 30 minutes to roughly 3-4 hours.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says P95 land times were 30 minutes at 90 requests/hour and went to roughly 3 to 4 hours at 130 requests/hour; the statement keeps the 'roughly' hedge.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c",
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Trunk was kept green during this period.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they were still keeping the trunk green at all times.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Developers were waiting much longer to land changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says trunk stayed green at the cost of developers waiting 3 to 4 hours to land their changes.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by cited passage E0, and the speaker's 'roughly' hedge is preserved.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c",
+        "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Admission gating raised throughput by over 20%, from 130 to about 160 lands per hour during business hours, but made developers effectively the schedulers.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-a8634f97b52dfe613724224b2f124385",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Admission gating raised throughput by over 20%.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that after admission gating was implemented, 'We were able to achieve over 20% increase' in throughput.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a8634f97b52dfe613724224b2f124385"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The land rate went from 130 to about 160 per hour during business hours.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Our land rate went from 130 to about 160 during business hours,' and E3 confirms the 130 baseline is a per-hour figure.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a8634f97b52dfe613724224b2f124385",
+            "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Admission gating made developers effectively the schedulers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'the cost is that developers become the schedulers.' It qualifies this with 'Not all developers,' since smaller changes are protected, but the word 'effectively' keeps the claim acceptable.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a8634f97b52dfe613724224b2f124385"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports the over-20% throughput gain, the 130-to-about-160 business-hours land rate, and the cost that developers become the schedulers. The statement omits the speaker's 'not all developers' nuance, but this is a minor omission rather than a distortion.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-a8634f97b52dfe613724224b2f124385"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Deferrals spare developers from hunting for a submission window, but they still wait the same amount of time for their expensive change to land.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-7e8a99c8b68e51b06e63f9c542e646bc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Deferrals spare developers from hunting for a submission window.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says developers no longer have to wake up early, stay up late, or find a particular window where the queue looks good, because the system handles that for them; E1 identifies this mechanism as deferrals.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-7e8a99c8b68e51b06e63f9c542e646bc",
+            "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "With deferrals, developers still wait the same amount of time for their expensive change to land.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states deferrals don't really solve the waiting: 'You still have to wait the same amount of time for your expensive change to go in to the queue,' which the note reasonably paraphrases as 'land.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-7e8a99c8b68e51b06e63f9c542e646bc"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly describes both sides of the deferral trade-off: no more hunting for a submission window, but the same wait time for expensive changes.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-7e8a99c8b68e51b06e63f9c542e646bc",
+        "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Edges are scored with a Jaccard-based score combining overlapping targets and newly introduced dependency edges into a 0–1 value, where higher means stronger overlap.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Edges (dependency overlaps) are scored using a Jaccard-based score.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the first step is scoring these edges and that they use Jaccard scoring to compute dependency overlap.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The score combines overlapping targets and newly introduced dependency edges.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 mentions checking overlapping targets and any new dependency edges introduced, then computing a combination of the two.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The score is a continuous value between 0 and 1.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes 'a continuous valued score between 0 and 1'.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A higher score means stronger overlap.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 state that a higher value indicates a stronger overlap.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+            "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0, with E1 reinforcing the meaning of higher scores.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+        "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "In the example, dropping the two weakest edges (B–C and D–E) turns a serial chain of six requests into three connected components of two requests each, satisfying a 50% parallelism config.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the example, the weakest edges are B–C and D–E, and these two are dropped.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states the weakest edges are between B and C and D and E, and that those two are dropped.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Dropping these edges turns a serial chain of six requests into three connected components of two requests each.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this gives three separate connected components, going from a serial chain of six requests to two each in three separate queues.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This satisfies a config requiring 50% parallelism.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the config wants at least 50% parallelism, meaning at least three separate queues, and E1 says dropping edges achieves that target.",
+          "supporting_passage_ids": [
+            "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8",
+            "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece"
+          ]
+        }
+      ],
+      "rationale": "Both cited passages directly support every detail: the edges dropped, the six-to-three-by-two split, and the 50% parallelism target.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece",
+        "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "The final intervention increased throughput by over 50%, from about 160 to almost 250 or more lines per hour at peak, and overall peak reached roughly 300 lands per hour with P95 land time at 30 minutes (a 233% increase from about 90 in January).",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "hX140a5klW0-2cd9070966bf49e9068b30676788c8f2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The final intervention increased throughput by over 50%.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the final intervention brought 'over 50% increase in the throughput.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-2cd9070966bf49e9068b30676788c8f2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Throughput went from about 160 to almost 250 or more lines per hour at peak.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it went 'from about 160 lines per hour to almost 250, sometimes even greater uh peak hours.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-2cd9070966bf49e9068b30676788c8f2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Overall peak reached roughly 300 lands per hour.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'at peak times we are able to do roughly uh 300 uh lands per hour.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "P95 land time was maintained at 30 minutes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'we are still able to maintain our P95 land time to 30 minutes.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "This is a 233% increase from about 90 lands per hour in January.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this is 'a 233% increase since the January numbers... which were like 90 lands per hour.'",
+          "supporting_passage_ids": [
+            "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686"
+          ]
+        }
+      ],
+      "rationale": "Every number, qualifier, and hedge ('about', 'almost', 'roughly') matches the cited passages E0 and E1. 'Lines' is likely an ASR rendering of 'lands'.",
+      "best_supporting_passage_ids": [
+        "hX140a5klW0-2cd9070966bf49e9068b30676788c8f2",
+        "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 20,
+  "partially_supported_count": 1,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 31,
+  "valid_citations_count": 27,
+  "groundedness": 0.9524,
+  "attribution_accuracy": 0.871,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 81,
+  "partially_supported_assertions_count": 1,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0123,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-4",
+    "idea-10"
+  ],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T09:20:27.796610Z"
+}

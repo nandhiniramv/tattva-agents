@@ -1,0 +1,81 @@
+{
+  "video_id": "wjZofJX0v4M",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 6,
+  "key_idea_coverage": 0.6,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Text generation repeatedly predicts the next token and feeds the generated token back into the growing context called sampling.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "idea-2 describes generating text by repeatedly predicting a distribution, sampling from it, appending the sample, and repeating on the extended text, which is the core of the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "A transformer first splits its input into tokens and maps each token to a vector.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 explicitly states that input is split into tokens and each token is mapped to a vector, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "Attention uses relationships between surrounding tokens to update a token's representation.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "The note mentions attention blocks (idea-5) and context-driven refinement of vectors (idea-10), but never says attention specifically lets tokens interact and use their relationships to update one another's representations."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "The architecture repeatedly alternates attention with multilayer perceptron operations or forward feed layer.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "Idea-5 explicitly states the network alternates attention and MLP blocks, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "A chatbot can frame generation as continuing a dialogue between a user and a helpful assistant called system prompt.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "Idea-6 describes using a system prompt that sets up a dialogue between a user and a helpful AI assistant, with the model predicting the assistant's reply, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "Training tunes a flexible model's parameters based on examples.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "The note mentions backpropagation, weights, and learned embeddings (claim-3), but never states the general idea that training tunes a flexible model's parameters from example data."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Learned weights determine behavior, they are distinct from the data or activations that flow through the network for a particular input.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Idea-8 describes how weights interact with data through weighted sums but never states that the learned weights determine the model's behavior while the input-specific data or activations are a separate thing flowing through the network."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "A token vector can encode position and can be enriched with meaning from its surrounding context.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "idea-10 covers vectors absorbing contextual meaning, but no note item mentions that token vectors also encode position, so half of the gold idea is missing."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "The final representation is projected to scores over the vocabulary and softmax turns them into next-token probabilities.",
+      "captured": true,
+      "matched_item_id": "idea-11",
+      "rationale": "idea-11 explicitly states that a matrix maps the last vector to one value per vocabulary token and that softmax normalizes these into a probability distribution, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Temperature controls how concentrated the sampling distribution is around the highest-scoring tokens.",
+      "captured": true,
+      "matched_item_id": "idea-12",
+      "rationale": "idea-12 states that a larger temperature makes the distribution more uniform and a smaller one lets bigger values dominate, which conveys how temperature controls concentration around the highest-scoring tokens."
+    }
+  ]
+}

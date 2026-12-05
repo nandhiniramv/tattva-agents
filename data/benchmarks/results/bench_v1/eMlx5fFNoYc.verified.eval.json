@@ -1,0 +1,1802 @@
+{
+  "video_id": "eMlx5fFNoYc",
+  "transcript_sha256": "6fc81569f9b9e064b6b4fd88ecb86f5c3f1c872bc6cf2d4f28cdc22e1ed4420e",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video walks through how a single attention head in a transformer computes query, key, and value maps to update token embeddings with context. It then covers softmax and masking, parameter counts in GPT-3, cross-attention, multi-headed attention, and the stacking of many layers. It closes by arguing that attention works well largely because it parallelizes well on GPUs.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video walks through how a single attention head computes query, key, and value maps to update token embeddings with context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4-E7 describe a single head's query and key matrices, and E13-E14 describe value vectors being added as delta-e to update embeddings.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-23c619007140da9b8ec14349565b5f93",
+            "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The video covers softmax.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E8 describes computing a softmax along each column to normalize the values.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The video covers masking.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E11-E12 explain setting entries to negative infinity before softmax, which the speaker calls masking.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-481e5ffe7cc05db32fc700066a86eb3a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The video covers parameter counts in GPT-3.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E15, E18, E25 and E27-E28 tally GPT-3 attention parameters, from about 6.3M per head to just under 58B in total.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0",
+            "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The video covers cross-attention.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E18-E20 describe cross-attention as a variation used in models that process two distinct types of data.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The video covers multi-headed attention.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E22-E25 explain multi-headed attention, noting GPT-3 uses 96 heads per block.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "The video covers the stacking of many layers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E26-E27 describe data repeatedly passing through many copies of the blocks, with GPT-3 using 96 layers.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8",
+            "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "The video closes by arguing that attention works well largely because it parallelizes well on GPUs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E29 says a big part of attention's success is that it is extremely parallelizable on GPUs; 'largely' reasonably preserves the 'big part of the story' framing.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+          ]
+        }
+      ],
+      "rationale": "Every component of the summary matches the transcript's progression, from a single head through softmax, masking, GPT-3 parameter counts, cross-attention, multi-head attention, and layers. The closing parallelizability claim is fairly hedged as 'largely'.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+        "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Attention adds context-dependent offsets: A well-trained attention block computes what to add to a generic embedding to move it toward a more specific meaning, as a function of context (e.g., Eiffel tower vs. miniature Eiffel tower).",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-ddf63925413a176c9a24caf669ade8f1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A well-trained attention block computes what to add to a generic embedding to move it toward a more specific meaning, as a function of context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that a well-trained attention block calculates what to add to the generic embedding to move it to a specific direction as a function of the context.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "An example is 'tower' being updated toward the Eiffel Tower, and further updated when preceded by 'miniature'.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe 'tower' being updated toward Eiffel Tower and Paris associations, then updated further with 'miniature' so it no longer correlates with large, tall things.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+            "eMlx5fFNoYc-ddf63925413a176c9a24caf669ade8f1"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly support both the core claim and the illustrative Eiffel/miniature Eiffel tower example, and the statement presents the example illustratively.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43",
+        "eMlx5fFNoYc-ddf63925413a176c9a24caf669ade8f1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Final vector must carry full context: Since next-token prediction depends on the last vector in the sequence, attention must update it to encode all relevant context, as in the mystery novel example.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-7a8b2991b41c5ab260d48c7c0d5acc39",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Next-token prediction is computed entirely from the last vector in the sequence.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the next-token prediction 'is entirely a function of the last vector in the sequence.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Attention blocks must update the final vector so that it encodes all of the context relevant to predicting the next word.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the final vector 'will have to have been updated by all of the attention blocks' to encode 'all of the information from the full context window that's relevant to predicting the next word.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121",
+            "eMlx5fFNoYc-7a8b2991b41c5ab260d48c7c0d5acc39"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This is illustrated with a mystery novel example.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 gives the example of a mystery novel ending with 'therefore the murderer was.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly support each part of the statement: the last-vector dependence, the required attention updates, and the mystery novel example.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-f2c77bd835004746556b13a21af8a121",
+        "eMlx5fFNoYc-7a8b2991b41c5ab260d48c7c0d5acc39"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Queries and keys: Embeddings are mapped by W_Q into small query vectors and by a key matrix into the same small space, and keys match queries when they align (e.g., adjectives' keys with the query from 'creature').",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-23c619007140da9b8ec14349565b5f93",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-6cf7dfb74fdbf5b6f90d296ab77491ab",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-ce09d815bc5b98551a5f8795f328bd51",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Embeddings are mapped by W_Q into small query vectors.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the query has a much smaller dimension than the embedding (e.g., 128) and is computed by multiplying a matrix labeled wq by the embedding.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-23c619007140da9b8ec14349565b5f93"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A key matrix maps embeddings into the same small space as the queries.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states that the key matrix, just like the query matrix, maps embedding vectors to that same smaller dimensional space.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-ce09d815bc5b98551a5f8795f328bd51",
+            "eMlx5fFNoYc-6cf7dfb74fdbf5b6f90d296ab77491ab"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Keys match queries when they align, e.g., adjectives' keys with the query from 'creature'.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says keys match queries whenever they closely align, and gives the example of fluffy and blue mapping to keys aligned with the query from creature; the statement's 'e.g.' preserves that this is an illustrative example.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-ce09d815bc5b98551a5f8795f328bd51"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E2.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-ce09d815bc5b98551a5f8795f328bd51",
+        "eMlx5fFNoYc-23c619007140da9b8ec14349565b5f93"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Softmax creates the attention pattern: Applying softmax down each column of key-query dot products gives weights between 0 and 1 that sum to 1, forming the attention pattern.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Softmax is applied down each column of the grid of key-query dot products.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'We compute a softmax along each one of these columns to normalize the values,' and E1 describes the grid as all possible dot products between pairs of keys and queries.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487",
+            "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "After softmax, the values are between 0 and 1 and each column sums to 1.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the goal is for the column values to be between 0 and 1 and for each column to add up to 1, like a probability distribution, which softmax achieves.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The resulting grid of normalized weights is called the attention pattern.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'We call this grid an attention pattern' after describing the grid filled with normalized values.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly support column-wise softmax, normalization to 0-1 values summing to 1, and the naming of the grid as the attention pattern.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-acc4fb9b6bd4762ceaa7708bd0d1f487",
+        "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Masking for efficient training: Because training predicts the next token at every position, entries where later tokens influence earlier ones are set to negative infinity before softmax so they become zero.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-ea1b8170db8e16efcf2aa78d7f41ab2c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-16ab1e8872b2bd0bc2299330c9c00cc7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-481e5ffe7cc05db32fc700066a86eb3a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Training is made more efficient by predicting the next token at every position (each initial subsequence).",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it makes training more efficient to simultaneously predict every possible next token following each initial subsequence.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-ea1b8170db8e16efcf2aa78d7f41ab2c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Because of this, later tokens must not influence earlier ones in the attention pattern.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says you never want later words to influence earlier words, since they could give away the answer.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-16ab1e8872b2bd0bc2299330c9c00cc7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Entries where later tokens influence earlier ones are set to negative infinity before softmax so they become zero.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says those entries are set to negative infinity before softmax, so they turn into zero after softmax while the columns stay normalized.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-481e5ffe7cc05db32fc700066a86eb3a"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly backed by the cited passages E0-E2. The statement matches the speaker's description of masking.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-16ab1e8872b2bd0bc2299330c9c00cc7",
+        "eMlx5fFNoYc-481e5ffe7cc05db32fc700066a86eb3a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Value vectors update embeddings: Value vectors produced by the value matrix are weighted by each column of the attention pattern and summed into a change delta-e that is added to the original embedding.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-d4cfc48aaa7af50c701e9658fd891ebb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Value vectors are produced by multiplying the value matrix by the embeddings.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says you multiply the value matrix by every one of those embeddings to produce a sequence of value vectors.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-d4cfc48aaa7af50c701e9658fd891ebb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "For each column of the attention pattern, the value vectors are weighted by the corresponding weights in that column.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that for each column you multiply each value vector by the corresponding weight in that column.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The weighted value vectors are summed into a change labeled delta-e.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says you add together all of these rescaled values in the column, producing a change labeled delta-e.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Delta-e is added to the original embedding to update it.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says you then add delta-e to the original embedding.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly backed by the cited passages E0 and E1, which describe value vectors, column weighting, summation into delta-e, and addition to the original embedding.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e901cc7549fd59c6f0613c167d40b673",
+        "eMlx5fFNoYc-d4cfc48aaa7af50c701e9658fd891ebb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Low-rank factored value map: To keep the value map's parameter count equal to the key and query's, it is factored into value-down and value-up matrices, making it a low-rank transformation.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-39caec60d7bc68b01ca4c3c00e1f66df",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-78d16299ffb23338cefaf31eef35ae98",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The value map is designed so that its parameter count equals that of the key and query matrices.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the number of parameters devoted to the value map is the same as the number devoted to the key and query, and E3 adds that this is more efficient in practice.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-39caec60d7bc68b01ca4c3c00e1f66df",
+            "eMlx5fFNoYc-dd3b1d8f971e399cf8c13b70cfb443e2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The value map is factored into a value-down matrix and a value-up matrix.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe the value map as a product of two smaller matrices, which the speaker names 'value down' and 'value up', noting these names are not conventional.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-39caec60d7bc68b01ca4c3c00e1f66df",
+            "eMlx5fFNoYc-78d16299ffb23338cefaf31eef35ae98"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This factoring makes the value map a low-rank transformation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states that this constrains the overall value map to be a low rank transformation.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 through E2. These cover the parameter-count matching, the value-down/value-up factorization, and the resulting low-rank constraint.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-78d16299ffb23338cefaf31eef35ae98",
+        "eMlx5fFNoYc-110883f1c57becd49a2ebc8db100e2d0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Cross-attention: Cross-attention is nearly identical to self-attention except that keys and queries act on different data sets (e.g., different languages), and it typically uses no masking.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-a8eda77bf77f2e9da91f105964667003",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Cross-attention is nearly identical to self-attention.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'A cross-attention head looks almost identical' when contrasted with the self-attention head.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In cross-attention, the keys and queries act on different data sets, such as different languages.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the key and query maps act on different data sets, for example keys from one language and queries from another.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Cross-attention typically uses no masking.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'there would typically be no masking,' and the statement preserves the word 'typically.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-a8eda77bf77f2e9da91f105964667003"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly supported by the cited passages E0 and E1. The qualifier 'typically' is preserved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-1e020155210187631cf87b3b18550be0",
+        "eMlx5fFNoYc-a8eda77bf77f2e9da91f105964667003"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Many heads capture many kinds of context: Different kinds of contextual updating would need different key, query, and value map parameters to capture different attention patterns. Running many distinct attention heads in parallel gives the model the capacity to learn many distinct ways that context changes meaning.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-97abec5fa1a571a7ca3487c9f4a717ce",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Different kinds of contextual updating would need different key and query matrix parameters to capture different attention patterns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the parameters of the key and query matrices would differ for every type of contextual updating, to capture the different attention patterns.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-97abec5fa1a571a7ca3487c9f4a717ce"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Different kinds of contextual updating would need different value map parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the value map's parameters would differ based on what should be added to the embeddings.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-97abec5fa1a571a7ca3487c9f4a717ce"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Running many distinct attention heads in parallel gives the model the capacity to learn many distinct ways that context changes meaning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this nearly verbatim.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly backed by the cited passages: E0 covers the parameter differences and E1 covers the multi-head capacity point.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-97abec5fa1a571a7ca3487c9f4a717ce",
+        "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Summing head outputs: Each head proposes a change for every token position, and the proposed changes are summed across heads and added to the original embedding.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each attention head proposes a change for every token position.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that for each position, every one of these heads produces a proposed change to be added to the embedding in that position.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The proposed changes are summed across heads.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says you sum together all of those proposed changes, one for each head.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The summed change is added to the original embedding of that position.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says you add the result to the original embedding of that position.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states that each head proposes a per-position change, and that these changes are summed across heads and added to the original embedding.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-d70b85ecd297956fc9b0ceb659c2ec15"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Repeated layers refine embeddings: Data passes through many attention blocks and multi-layer perceptrons, giving embeddings repeated chances to absorb increasingly nuanced context, with the hope that deeper layers encode abstract concepts like sentiment, tone, and genre.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Data in a transformer passes through many attention blocks and multi-layer perceptrons.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says data goes through attention blocks and multi-layer perceptrons, then repeatedly through 'many many copies of both of these operations.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This repetition gives embeddings repeated chances to absorb increasingly nuanced context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says there are 'many more chances for this more nuanced embedding to be influenced by its more nuanced surroundings.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The hope is that deeper layers encode abstract concepts like sentiment, tone, and genre.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'the hope is' that deeper layers can encode abstract ideas like 'sentiment and tone and whether it's a poem'; 'genre' is a fair paraphrase of the poem example.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly support every part of the statement. The hedge 'the hope is' is preserved, and 'genre' fairly paraphrases 'whether it's a poem.'",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e9683e62bfdf752d8ac1678cd5135ff8",
+        "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Parallelizability drives attention's success: The speaker says a big part of attention's success is that it is extremely parallelizable, letting a huge number of computations run quickly on GPUs. This matters, he says, because a big lesson of deep learning has been that scale alone seems to give huge qualitative improvements in model performance.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker says a big part of attention's success is that it is extremely parallelizable.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a big part of the attention mechanism's success is the fact that it's extremely parallelizable.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Parallelizability lets a huge number of computations run in a short time on GPUs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'you can run a huge number of computations in a short time using GPUs.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This matters because a big lesson of deep learning has been that scale alone seems to give huge qualitative improvements in model performance.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states this lesson nearly verbatim, keeps the hedge 'seems to', and ties it to the advantage of parallelizable architectures.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+          ]
+        }
+      ],
+      "rationale": "Every assertion matches the cited passage E0 closely, and the hedge 'seems to' is preserved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-e5afec1895885ef9a66e6191c9ede335"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "The initial token embedding is effectively a lookup table with no reference to context, so a word like 'mole' gets the same vector in every phrase until later steps pass in surrounding information.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The initial token embedding is effectively a lookup table with no reference to context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that 'this initial token embedding is effectively a lookup table with no reference to the context.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "After the initial embedding step, the word 'mole' gets the same vector in every phrase.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the vector for mole 'would be the same in all of these cases' after the first step; this refers to the example phrases, and E2 later notes that positional information is also encoded.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Only later transformer steps let surrounding embeddings pass contextual information into the word's vector.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that 'it's only in the next step of the transformer that the surrounding embeddings have the chance to pass information into this one.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7",
+            "eMlx5fFNoYc-ca6f37ed5e77f9a4902326ae87560a43"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the statement. The only minor nuances are that 'every phrase' generalizes 'all of these cases,' and that E2 adds that positional information is also encoded.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-212626741ecbd16f9c65ea4696ebc4e7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Dot products between every key-query pair form a grid of relevance scores ranging from negative to positive infinity, where large values mean a word attends to another.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-fa3b83c52adf6e65b0b6523b90337af8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Dot products are computed between every key-query pair, forming a grid.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says you compute a dot product between each possible key-query pair and visualizes the results as a grid.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-fa3b83c52adf6e65b0b6523b90337af8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The grid values serve as relevance scores.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the grid gives a score for how relevant each word is to updating the meaning of every other word.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The scores can range from negative infinity to positive infinity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the grid holds values that can be any real number from negative infinity to infinity.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Large dot product values mean one word's embedding attends to another's.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say large positive dot products mean the embeddings of fluffy and blue attend to the embedding of creature.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-fa3b83c52adf6e65b0b6523b90337af8",
+            "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1, which describe the key-query dot product grid, its unbounded real-valued range, and the meaning of large values as attention.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-2a59661bffecf382d36c55b4d0d78004",
+        "eMlx5fFNoYc-fa3b83c52adf6e65b0b6523b90337af8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The transformer paper divides the key-query dot products by the square root of the key-query dimension for numerical stability, then applies softmax column by column.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The original transformer paper's expression represents the key-query dot products, which are divided by the square root of the key-query dimension.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe the paper's compact expression, whose numerator holds the key-query dot products, and E1 says these values are divided by the square root of the key-query dimension.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c",
+            "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The division by the square root of the dimension is done for numerical stability.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that 'for numerical stability, it happens to be helpful to divide all of these values by the square root of the dimension.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Softmax is then applied column by column.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the softmax wrapped around the expression 'is meant to be understood to apply column by column.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement matches the cited passage E1, with E0 providing context about the paper's expression. The phrase 'it happens to be helpful' is a mild framing, not hedging, so no hedging was lost.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-50a18fff6edfbdc7b4497175eec26bfe",
+        "eMlx5fFNoYc-cc1d6e26862aa09d38ece727fd83a61c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The attention pattern's size equals the square of the context size, making context length a major bottleneck for large language models.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-6950d91e0b989833f52641460d58417d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The attention pattern's size equals the square of the context size.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the attention pattern's 'size is equal to the square of the context size.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-6950d91e0b989833f52641460d58417d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This makes context length a major bottleneck for large language models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'this is why context size can be a really huge bottleneck for large language models.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-6950d91e0b989833f52641460d58417d"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states both the quadratic size of the attention pattern and that this makes context size a huge bottleneck for LLMs.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-6950d91e0b989833f52641460d58417d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "In GPT-3, the key and query matrices each have 12,288 columns and 128 rows, giving roughly 1.5 million parameters each, whereas a full square value matrix would need about 150 million.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-dd3b1d8f971e399cf8c13b70cfb443e2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In GPT-3, the key and query matrices each have 12,288 columns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the key and query matrices each have 12,288 columns, matching the embedding dimension, using GPT-3 numbers.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In GPT-3, the key and query matrices each have 128 rows.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the matrices have 128 rows, matching the key-query space dimension.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The key and query matrices each contribute roughly 1.5 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says this gives '1.5 million or so parameters for each one'; 'roughly' preserves the hedge.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A full square value matrix would need about 150 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says a square 12,288x12,288 value matrix would mean about 150 million parameters; the statement keeps this hypothetical framing ('would need').",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-dd3b1d8f971e399cf8c13b70cfb443e2"
+          ]
+        }
+      ],
+      "rationale": "All dimensions and parameter counts match the cited passages E0 and E1. The hedged wording and the hypothetical framing of the square value matrix are preserved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-1a4257e737278d2b18da89a929dfbc55",
+        "eMlx5fFNoYc-dd3b1d8f971e399cf8c13b70cfb443e2"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "GPT-3 uses 96 heads per multi-headed attention block, producing 96 distinct attention patterns.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-3 uses 96 attention heads per multi-headed attention block.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'GPT-3 for example uses 96 attention heads inside each block.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "These 96 heads produce 96 distinct attention patterns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says there are '96 distinct key and query matrices producing 96 distinct attention patterns.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states both the count of 96 heads per block in GPT-3 and the 96 distinct attention patterns they produce.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-9fd5e2cbed62d1384c2c3438cfb96bfa"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "Each multi-headed attention block has around 600 million parameters, and in practice the per-head value-up matrices are combined into one output matrix, so a head's 'value matrix' usually means only the value-down projection.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-c0048402620a5074716a93e8814979c9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Each multi-headed attention block has around 600 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that with 96 heads, each block of multi-headed attention 'ends up with around 600 million parameters', and the statement keeps the 'around' hedge.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In practice, the per-head value-up matrices are combined into one output matrix for the multi-headed attention block.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the value-up matrices for each head 'appear stapled together in one giant matrix that we call the output matrix'; E3 adds that this is how it is implemented in practice.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-c0048402620a5074716a93e8814979c9",
+            "eMlx5fFNoYc-34f4e46b521bfa4bd3e63e9abbc40c39"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A head's 'value matrix' usually refers only to the value-down projection.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says people referring to a head's value matrix are 'typically only referring to this first step', the value-down projection.",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-c0048402620a5074716a93e8814979c9"
+          ]
+        }
+      ],
+      "rationale": "All three assertions are directly backed by the cited passages E0 and E1, with the 'around' and 'typically/usually' hedges preserved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-457b3467fda8d49ce52baf2248445936",
+        "eMlx5fFNoYc-c0048402620a5074716a93e8814979c9"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "GPT-3 has 96 layers, so its attention key, query, and value parameters total just under 58 billion, about a third of its 175 billion total parameters.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-3 has 96 layers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'GPT-3 includes 96 distinct layers.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Because of the 96 layers, GPT-3's attention key, query, and value parameters total just under 58 billion.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the key, query, and value parameter count is multiplied by 96 layers, which brings the total to 'just under 58 billion distinct parameters devoted to all of the attention heads.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af",
+            "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The attention parameters are about a third of GPT-3's 175 billion total parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the attention parameters are 'only about a third of the 175 billion that are in the network in total.'",
+          "supporting_passage_ids": [
+            "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4"
+          ]
+        }
+      ],
+      "rationale": "All parts of the claim, including the 96 layers, the just-under-58-billion figure, and the about-a-third share of 175 billion, are directly stated in the cited passages E0 and E1. The approximating qualifiers 'just under' and 'about' are preserved.",
+      "best_supporting_passage_ids": [
+        "eMlx5fFNoYc-b727ce67855980f51e96aa8da8e94ee4",
+        "eMlx5fFNoYc-6d2cc50a2ba9d3f2decbd5b6a56597af"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 21,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 39,
+  "valid_citations_count": 39,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 68,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "failing_item_ids": [],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T08:39:56.136149Z"
+}

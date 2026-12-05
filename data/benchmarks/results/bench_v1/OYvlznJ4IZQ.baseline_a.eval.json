@@ -1,0 +1,1106 @@
+{
+  "video_id": "OYvlznJ4IZQ",
+  "transcript_sha256": "c75b6d7f297e40995dd9935219ffbfec8a9a36bdc8f6318a9307ff6c1842c9af",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video walks through roughly 20 AI concepts, starting with LLM fundamentals such as tokens, vectors, attention, self-supervised training and transformers. It then covers adaptation and context techniques (fine-tuning, few-shot prompting, RAG, vector databases, MCP, context engineering, agents). It closes with reinforcement learning, chain of thought, reasoning models, small language models via distillation, and quantization.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video walks through roughly 20 AI concepts.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E28 says 'these are the most important 20 terms that I want to discuss', and E0 introduces commonly used AI terms.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+            "OYvlznJ4IZQ-477752625cfcde8a0f2799724075ddf0"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The video starts with LLM fundamentals such as tokens, vectors, attention, self-supervised training and transformers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0–E11 cover the LLM, tokenization, vectors, attention, self-supervised learning and the transformer, in that order.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+            "OYvlznJ4IZQ-f9c67965d158b78e383e6ec91b61a686"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The video then covers fine-tuning, few-shot prompting, RAG, vector databases, MCP, context engineering and agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E12–E18 discuss fine-tuning, few-shot prompting, document retrieval via vector DB (RAG), MCP, context engineering and agents.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+            "OYvlznJ4IZQ-c87377c43b9608d36182f93d349e3a0b"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The video closes with reinforcement learning, chain of thought, reasoning models, small language models via distillation, and quantization.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E19–E28 cover RL/RLHF, chain of thought, reasoning models, distilled small language models and quantization, which is called 'the last term' (E27). Multimodal models (E24) are also discussed but omitted from the list.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-3cb82a168e5b456a449e63a80bac380a",
+            "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c"
+          ]
+        }
+      ],
+      "rationale": "The summary accurately reflects the count and ordering of the terms covered across the passages. Its only gap is a minor omission of multimodal models, which does not contradict anything said.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+        "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Tokens, vectors, and attention: LLMs split text into subword tokens and map them to vectors where similar meanings cluster. Attention combines ambiguous word vectors with context, so 'apple' shifts toward company or fruit.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-d7ccd5ba6534354a6dc902ab97a39a40",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "LLMs split text into subword tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says tokenization breaks input text into tokens, the smallest units that carry meaning, and its reference to suffixes implies subword units.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "LLMs map tokens to vectors in which similar meanings cluster together.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E5 describe mapping words into an n-dimensional space where words close in meaning are placed close together.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-849a6cdc55d3894fefe319757cd8c3bb",
+            "OYvlznJ4IZQ-1c405159c228ccb31ee2d7cf1e13c1d2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Attention combines ambiguous word vectors with context vectors to derive meaning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says ambiguous terms have ambiguous vectors and meaning is derived by adding nearby contextual vectors; E3 names this the attention operation.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-d7ccd5ba6534354a6dc902ab97a39a40",
+            "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The vector for 'apple' shifts toward the company or the fruit depending on context.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 (retrieved) says attention pushes 'apple' toward the company with 'revenue' and toward fruits with 'tasty'; the cited E1 is cut off before describing this shift.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is supported by the transcript. However, the concrete shift of 'apple' toward the company or the fruit appears only in retrieved passage E3, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-d7ccd5ba6534354a6dc902ab97a39a40",
+        "OYvlznJ4IZQ-28e8e3eaa35eb7fbfa2e641f884182f5"
+      ],
+      "suggested_fix": "Add [E3] to the citations so the 'apple' shifting example is directly supported.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Self-supervised next-token training: Models build next-token prediction tasks from raw text without human labels, penalizing wrong predictions via loss and weight updates. This makes training highly scalable.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Self-supervised models build next-token prediction tasks from raw text without human labels.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 contrasts human-labeled supervised learning with self-supervised learning and shows the model being fed text to make multiple predictions. E3 adds that challenges are created from existing text 'without human intervention.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-bc4971b95959b6b7380c401baba66f8e",
+            "OYvlznJ4IZQ-2f819194442cb4fd147a67e711fa6217"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Wrong predictions are penalized via increased loss and neural network weight updates.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that a mistake leads to penalizing the model, which increases loss, and the weights are then updated.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Self-supervised training makes the model highly scalable.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E3 states this makes the model 'really, really scalable'; neither cited passage mentions scalability.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-2f819194442cb4fd147a67e711fa6217"
+          ]
+        }
+      ],
+      "rationale": "All assertions are supported by the transcript. However, the scalability claim appears only in the retrieved passage E3, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-a26f8218dd121b35f6d10702ad620562",
+        "OYvlznJ4IZQ-2f819194442cb4fd147a67e711fa6217"
+      ],
+      "suggested_fix": "Add [E3] (11:03-11:51) to the citation to support the 'without human intervention' and scalability claims.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Transformer vs LLM: A transformer, built from stacked attention and feedforward layers, is one architecture for building an LLM, like an engine in a car. It could be swapped for another architecture such as diffusion.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-9e122ed8a1124a10b53042a86cba5edd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A transformer is built from stacked attention and feedforward layers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes input tokens going through an attention block and then a feedforward neural network, and E1 says these are 'stacked to 12 layers, sometimes more.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1",
+            "OYvlznJ4IZQ-9e122ed8a1124a10b53042a86cba5edd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A transformer is one specific architecture/method for building an LLM.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a transformer is 'a specific algorithm or a specific method by which you predict the next token.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The transformer relates to the LLM like an engine in a car.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the LLM is the product and 'you can think of it as a car,' but the passage cuts off before any explicit engine analogy.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-9e122ed8a1124a10b53042a86cba5edd"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The transformer could be swapped for another architecture such as diffusion.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'You could replace this transformer in a large language model with something else,' naming a diffusion model as an example, and the statement keeps the 'could' modality.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-9e122ed8a1124a10b53042a86cba5edd"
+          ]
+        }
+      ],
+      "rationale": "Most of the statement is supported by the cited passages E0 and E1. The 'engine' part of the car analogy is not explicitly spoken, because the transcript only says the LLM is like a car before cutting off.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-9e122ed8a1124a10b53042a86cba5edd",
+        "OYvlznJ4IZQ-3a1b73b3802780522b32349e6ac8efc1"
+      ],
+      "suggested_fix": "Change the analogy to match the transcript: 'the LLM is the product, like a car,' or drop the explicit 'engine' wording.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Fine-tuning, few-shot prompting, and RAG: Fine-tuning specializes a base model on domain Q&A. Few-shot prompting and RAG add examples or retrieved documents to the query at inference, with RAG typically using a vector database and semantic similarity.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-47cf32b2ccd724f0d99150b31eb798e0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Fine-tuning specializes a base model by training it on domain question-and-answer data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the base model is put through a series of questions and answers, which is called fine-tuning, with domain examples such as medical and financial; E2 adds that the weights update so the model speaks in medical terms.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-47cf32b2ccd724f0d99150b31eb798e0",
+            "OYvlznJ4IZQ-a8a64dde18fb1a6dce898fe432d013ab"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Few-shot prompting adds examples to the query at inference time.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes the server forwarding the customer query along with examples ('for short prompting', an ASR rendering of few-shot prompting); E4 says the same for production.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+            "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "RAG adds retrieved documents to the query at inference time.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the server fetches the most relevant documents in real time and sends them with the query; E4 identifies this as retrieval augmented generation.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930",
+            "OYvlznJ4IZQ-017a999ccbb5cc72ec7df3a3a8d72201"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "RAG typically uses a vector database and semantic similarity.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only the retrieved passage E3 mentions getting relevant documents from a vector database; neither 'semantic similarity' nor 'typically' is stated in any passage.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3"
+          ]
+        }
+      ],
+      "rationale": "The descriptions of fine-tuning, few-shot prompting and RAG retrieval are supported by the cited passages. The vector-database detail appears only in a retrieved passage, and 'semantic similarity' is not stated anywhere.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-47cf32b2ccd724f0d99150b31eb798e0",
+        "OYvlznJ4IZQ-f557a8de1c0ca076ca3347d87db69930"
+      ],
+      "suggested_fix": "Remove 'semantic similarity' and 'typically', and cite [E3] for RAG retrieving relevant documents from a vector database.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Context engineering, MCP, and agents: Context engineering covers few-shot prompting, RAG, and MCP for external systems. It relies on summarization (sliding windows or cheap models) and underpins long-running agents.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-c87377c43b9608d36182f93d349e3a0b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Context engineering covers few-shot prompting, RAG, and MCP for external systems.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says context engineering encapsulates few-shot prompting, retrieval augmented generation, and model context protocol to hit external servers.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Context engineering relies on summarization using sliding windows or cheap models.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names context summarization as a challenge and E2 (retrieved) mentions summarizing with a cheap small or distilled model, but sliding windows are not mentioned in the passages, and the speaker framed summarization as a challenge rather than something context engineering relies on.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+            "OYvlznJ4IZQ-3b92ea45d794f4528285c75d8f408e14"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Context engineering underpins long-running agents.",
+          "status": "partially_supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 transitions from context engineering to agents described as long-running processes, but it does not state that context engineering underpins agents.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-c87377c43b9608d36182f93d349e3a0b"
+          ]
+        }
+      ],
+      "rationale": "The components of context engineering are well supported. However, 'sliding windows' is not in the passages, and the claim that context engineering 'underpins' agents overstates a topical transition. The cheap-model summarization detail comes only from a retrieved passage.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-93cae96cb2b121b4144d65e61fa152f3",
+        "OYvlznJ4IZQ-3b92ea45d794f4528285c75d8f408e14"
+      ],
+      "suggested_fix": "Remove 'sliding windows'. Reframe summarization as a challenge that can use cheap or distilled models and cite [E2]. Replace 'underpins long-running agents' with 'leads into a discussion of agents as long-running processes'.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "RLHF as hill climbing: Reinforcement learning with human feedback assigns positive and negative scores to token paths, so the model optimizes toward outputs users like.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The speaker describes RLHF as being like hill climbing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say 'This is like hill climbing, right?' while explaining reinforcement learning with human feedback.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+            "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "RLHF assigns positive and negative scores to the paths a model takes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes a space of negative, positive and neutral scores and optimizing 'the path that you're taking as a large language model'; E1 says feedback is +1 or -1. 'Token paths' is a reasonable paraphrase of this.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+            "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The model is optimized toward outputs that users like.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'the model is trained to make users happy' and the feedback reinforces good outputs.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25"
+          ]
+        }
+      ],
+      "rationale": "The cited passages directly describe RLHF as hill climbing over positively and negatively scored paths, with the goal of making users happy. The paraphrase faithfully captures this.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-178abd25d6cc51d0347676e1291cba2b",
+        "OYvlznJ4IZQ-549bcabef55bfe24dfb748d58f8c1b25"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Chain of thought and reasoning models: Chain of thought works through step-by-step deductions before answering. Reasoning models solve problems stepwise but may instead use tree of thought, graph of thought, or tools.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-b30a02ef77e8aa519447b009023e6f5e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-502d29fcfc677db8724428ab9595f4dc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Chain of thought works through step-by-step deductions before producing an answer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says chain of thought is where the model goes through a series of deductions or inferences and then comes up with the final response.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-b30a02ef77e8aa519447b009023e6f5e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Reasoning models solve problems step by step.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 defines a reasoning model as one that can figure out how to solve a given problem step by step.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-502d29fcfc677db8724428ab9595f4dc"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Reasoning models may use tree of thought, graph of thought, or tools instead of chain of thought.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists other algorithms such as tree of thought and graph of thought, plus tools, and E2 adds that reasoning models do not necessarily need chain of thought.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-502d29fcfc677db8724428ab9595f4dc",
+            "OYvlznJ4IZQ-5686ab04e5fa06e7e400b9f98feaeb60"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement match the cited passages E0 and E1, with E2 confirming that these are alternatives to chain of thought.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-b30a02ef77e8aa519447b009023e6f5e",
+        "OYvlznJ4IZQ-502d29fcfc677db8724428ab9595f4dc"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Small language models via distillation: Company needs for control and data privacy drive small task-specific models, usually built by distillation. A student mimics a large teacher and its weights are adjusted when its output mismatches.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-d2f6698e3770d742b13e6f198f712071",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Company needs for control and data privacy drive the move toward small, company- or task-specific models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says companies want smaller, company-specific models for more control over outputs and to keep data close without exposing it to third parties.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-d2f6698e3770d742b13e6f198f712071",
+            "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Small language models are usually built by distillation.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2, a retrieved passage, states 'the process of building small language models is usually distillation'; the cited passages E0 and E1 do not state this.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "In distillation, a student model mimics a large teacher model.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'the teacher produces an output and the student tries to mimic the teacher.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01",
+            "OYvlznJ4IZQ-bc9b71500b69fe408d8e18ea2004b065"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The student's weights are adjusted when its output does not match the teacher's.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says no weights change if the outputs match; otherwise the small model's internal weights are changed.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the claim that SLMs are 'usually built by distillation' appears only in retrieved passage E2, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-d2f6698e3770d742b13e6f198f712071",
+        "OYvlznJ4IZQ-51c58c62aca6c94fb7ec9e1ecd32ca01"
+      ],
+      "suggested_fix": "Add [E2] to the citations to support the 'usually built by distillation' claim.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Quantization for inference cost: Quantization compresses model weights and is applied after training. It lowers production inference cost, not training cost.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Quantization compresses model weights.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes taking 32-bit weights and condensing that information into eight bits.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Quantization is applied after training.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that once the model is completely trained, that is when you apply quantization.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Quantization lowers production inference cost.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it is mainly to reduce inference cost, or the cost of running a model in production.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Quantization does not lower training cost.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states the training cost is the same and does not reduce.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0 and E1. The speaker's 'mainly' describes the purpose of quantization rather than uncertainty, and the statement omits the hedged 75% memory estimate.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+        "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Reinforcement learning only indicates which outcomes are more likely or beneficial, so it would predict heads after many heads, whereas a human who knows the coin is fair would say 50/50. The speaker presents this as a limit: RL lacks mental models.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-e15fe892f9ee11c0f916ae30a35fbd8f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-3cb82a168e5b456a449e63a80bac380a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Reinforcement learning only indicates, based on outcomes, which outcomes are more likely or beneficial.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says RL can 'just tell you based on outcomes what is more likely and what is maybe a more beneficial path.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-3cb82a168e5b456a449e63a80bac380a"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "After many heads, reinforcement learning would predict heads.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E3 describe a run of heads; E0 says RL 'observes the real world and based on that makes a decision' and is reinforced when it predicts heads.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-e15fe892f9ee11c0f916ae30a35fbd8f",
+            "OYvlznJ4IZQ-e1324155862fc79777224ab5911e35ff"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A human who knows the coin is fair would say 50/50.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a human knowing the coin is fair would say 'it can be heads or tails'; E2 explicitly says 'They're just going to say 5050.'",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-e15fe892f9ee11c0f916ae30a35fbd8f",
+            "OYvlznJ4IZQ-78bb5429d10d127ef1a992993e517ce5"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speaker presents this as a limit of RL: it lacks mental models.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'reinforcement learning cannot build mental models' and contrasts this with humans' deeper understanding.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-3cb82a168e5b456a449e63a80bac380a"
+          ]
+        }
+      ],
+      "rationale": "Every part of the coin-flip example and the mental-model limitation is backed by the cited passages E0 and E1. E2 reinforces the explicit 50/50 detail.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-3cb82a168e5b456a449e63a80bac380a",
+        "OYvlznJ4IZQ-e15fe892f9ee11c0f916ae30a35fbd8f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Quantizing weights from 32 to 8 bits gives roughly 75% memory savings.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "partially_supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Quantization condenses neural network weights from 32-bit numbers to 8 bits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes taking 32-bit weights and condensing that information into eight bits.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Quantizing from 32 to 8 bits gives roughly 75% memory savings.",
+          "status": "partially_supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": false,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say 75% savings is 'expected' but immediately caveat that it 'doesn't directly map' because quantization usually applies only to feedforward weights, not the attention mechanism, so actual model-level savings would be lower.",
+          "supporting_passage_ids": [
+            "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+            "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+          ]
+        }
+      ],
+      "rationale": "The cited passages back the 32-to-8-bit idea and the theoretical 75% figure. However, the statement omits the speaker's explicit caveat that this figure does not directly map to real models, since attention components are not quantized.",
+      "best_supporting_passage_ids": [
+        "OYvlznJ4IZQ-f652ef2a8fa24fa816300a277a0a489c",
+        "OYvlznJ4IZQ-5fc4d4ad29ad4ef2ff2f7d05041e2494"
+      ],
+      "suggested_fix": "Narrow to: 'Quantizing weights from 32 to 8 bits would theoretically save about 75% of memory, though the speaker notes this doesn't directly map in practice since typically only feedforward weights are quantized.'",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 12,
+  "supported_count": 8,
+  "partially_supported_count": 4,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 2,
+  "unsupported_claims_count": 0,
+  "total_citations": 22,
+  "valid_citations_count": 10,
+  "groundedness": 0.6667,
+  "attribution_accuracy": 0.4545,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 42,
+  "partially_supported_assertions_count": 5,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.119,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-1",
+    "idea-2",
+    "idea-3",
+    "idea-4",
+    "idea-5",
+    "idea-8",
+    "claim-2"
+  ],
+  "expected_items": 12,
+  "scored_items_count": 12,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T08:33:26.952674Z"
+}

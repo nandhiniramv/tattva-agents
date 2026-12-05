@@ -1,0 +1,65 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "transcript_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972",
+  "mode": "ab",
+  "detail": "standard",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "generator_reasoning_effort": "high",
+  "judge_reasoning_effort": "medium",
+  "generator_prompt_version": "2.2",
+  "judge_prompt_version": "2.1",
+  "merge_settings": {
+    "target_duration_seconds": 300.0,
+    "synthesis_input_tokens": 2600,
+    "synthesis_output_tokens": 1800,
+    "max_items_per_section": 5
+  },
+  "chunking": {
+    "max_words": 120,
+    "overlap_words": 20
+  },
+  "judge_settings": {
+    "max_workers": 3,
+    "max_transient_retries": 1,
+    "top_k": 5,
+    "summary_max_passages": 15,
+    "summary_idea_max_passages": 25
+  },
+  "incomplete": false,
+  "arms": {
+    "baseline_a": {
+      "note_json": "kCc8FmEb1nY.baseline_a.json",
+      "eval_json": "kCc8FmEb1nY.baseline_a.eval.json",
+      "markdown": "kCc8FmEb1nY.baseline_a.md",
+      "evaluation_incomplete": false,
+      "scored_items_count": 25,
+      "expected_items": 25,
+      "failed_items_count": 0,
+      "passed_gate": false
+    },
+    "pipeline_b": {
+      "note_json": "kCc8FmEb1nY.verified.json",
+      "eval_json": "kCc8FmEb1nY.verified.eval.json",
+      "markdown": "kCc8FmEb1nY.verified.md",
+      "evaluation_incomplete": false,
+      "scored_items_count": 25,
+      "expected_items": 25,
+      "failed_items_count": 0,
+      "passed_gate": false,
+      "revision_count": 1,
+      "thread_id": "kCc8FmEb1nY:fea8d1ebdd32:standard:anthropic-claude-sonnet-5-5:anthropic-claude-opus-5-5:ce0148231fc1-kCc8FmEb1nY"
+    }
+  },
+  "injection_scan": {
+    "hits": 0,
+    "examples": []
+  },
+  "run_id": "ce0148231fc1-kCc8FmEb1nY",
+  "langgraph_thread_id": "kCc8FmEb1nY:fea8d1ebdd32:standard:anthropic-claude-sonnet-5-5:anthropic-claude-opus-5-5:ce0148231fc1-kCc8FmEb1nY",
+  "status": "completed",
+  "error_stage": null,
+  "error": null,
+  "fatal_error": false,
+  "wall_clock_seconds": 509.07
+}

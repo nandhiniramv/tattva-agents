@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0",
+  "video_id": "wjZofJX0v4M",
+  "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+  "channel": "3Blue1Brown",
+  "source_url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+  "transcript_sha256": "5117c9e07022b4d94aabfd032d13af97fbe04f85ce6072e9535c197db65ba212",
+  "summary": "The video introduces GPT as a Generative Pretrained Transformer that generates text by repeatedly predicting a next-token distribution, sampling from it, and appending the result. It walks through the data flow: tokens become embedding vectors, pass through alternating attention and feed-forward blocks, and are then unembedded and passed through softmax. Along the way it covers deep learning basics, GPT-3's parameter counts, how embeddings encode meaning, and softmax with temperature and logits.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "GPT acronym and the transformer",
+      "summary": "GPT stands for Generative Pretrained Transformer: it generates text, is pretrained on massive data with room for fine-tuning, and relies on the transformer, the key invention behind the current AI boom.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e",
+          "start_seconds": 0.0,
+          "end_seconds": 42.82,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=0s",
+          "quote": "Pretrained refers to how the model went through a process of learning from a massive amount of data, and the prefix insinuates that there's"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Generation by repeated prediction and sampling",
+      "summary": "Longer text is produced by predicting a distribution, sampling from it, appending the sample, and repeating on the extended text, as in early GPT-3 autocomplete demos.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+          "start_seconds": 94.909,
+          "end_seconds": 133.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=94s",
+          "quote": "But once you have a prediction model like this, a simple thing you could try to make it generate, a longer piece of text, is to give it an"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-dafbcac17d3329307adb1bf12882c464",
+          "start_seconds": 338.98,
+          "end_seconds": 377.135,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=338s",
+          "quote": "have a tool that predicts what comes next given a snippet of text, you can feed it a little bit of seed text and have it repeatedly play"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Tokens and vectors",
+      "summary": "Input is split into tokens, each mapped to a vector encoding its meaning, with similar meanings landing close together in a high-dimensional space.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+          "start_seconds": 186.258,
+          "end_seconds": 225.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=186s",
+          "quote": "Each one of these tokens is then associated with a vector, meaning some list of numbers, which is meant to somehow encode"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-470b7280c881ae1ba3a69c62bd0afb42",
+          "start_seconds": 217.58,
+          "end_seconds": 255.51,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=217s",
+          "quote": "If you think of these vectors as giving coordinates in some very high dimensional space, words with similar meanings tend to land on"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Feed-forward blocks process vectors independently",
+      "summary": "In the MLP layer vectors don't interact and all go through the same operation in parallel, loosely like asking a list of questions about each vector and updating it from the answers.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832",
+          "start_seconds": 275.418,
+          "end_seconds": 317.237,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=275s",
+          "quote": "And here the vectors don't talk to each other, they all go through the same operation in parallel."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Alternating attention and MLP blocks",
+      "summary": "The network alternates attention and MLP blocks, hoping the passage's meaning ends up in the last vector, which is turned into a distribution over next tokens.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3",
+          "start_seconds": 306.98,
+          "end_seconds": 345.856,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=306s",
+          "quote": "After that, the process essentially repeats, you go back and forth between attention blocks and multi-layer perceptron blocks, until at the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Chatbot via system prompt",
+      "summary": "The easiest way to build a chatbot is a system prompt setting up a user talking with a helpful AI assistant, then having the model predict the assistant's reply.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33",
+          "start_seconds": 365.58,
+          "end_seconds": 406.687,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=365s",
+          "quote": "have a little bit of text that establishes the setting of a user interacting with a helpful AI assistant, what you would call the system"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Required model format for backpropagation",
+      "summary": "For backpropagation to work well at scale, models take arrays of real numbers (tensors) as input and transform them layer by layer into an output such as a next-token distribution.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-29ecbe64e719c6888333fa7471e90438",
+          "start_seconds": 550.26,
+          "end_seconds": 586.74,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=550s",
+          "quote": "What unifies them is that they all use the same training algorithm, it's called backpropagation, we talked about it in previous chapters,"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6",
+          "start_seconds": 576.051,
+          "end_seconds": 622.035,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=576s",
+          "quote": "You often think of that input data as being progressively transformed into many distinct layers, where again, each layer is always"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Weights act through weighted sums",
+      "summary": "Parameters are called weights because they interact with the data only through weighted sums, usually packaged as matrix-vector products, while non-linear functions don't depend on parameters.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941",
+          "start_seconds": 609.28,
+          "end_seconds": 654.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=609s",
+          "quote": "In deep learning, these model parameters are almost always referred to as weights, and this is because a key feature of these models is"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5",
+          "start_seconds": 646.74,
+          "end_seconds": 691.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=646s",
+          "quote": "It's just often conceptually cleaner for you and me to think about matrices that are filled with tunable parameters that transform vectors"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Directions in embedding space carry meaning",
+      "summary": "Training tends to produce embeddings in which directions carry semantic meaning, and the dot product measures alignment (positive for similar, zero for perpendicular, negative for opposite).",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-f62d5c8bf91fe768f128771f29953596",
+          "start_seconds": 835.936,
+          "end_seconds": 877.79,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=835s",
+          "quote": "The big idea here is that as a model tweaks and tunes its weights to determine how exactly words get embedded as vectors during training,"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350",
+          "start_seconds": 997.743,
+          "end_seconds": 1043.461,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=997s",
+          "quote": "Geometrically, the dot product is positive when vectors point in similar directions, it's zero if they're perpendicular, and it's negative"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Vectors absorb context through the network",
+      "summary": "Embedding vectors start as single-word meanings and are progressively refined by the network's blocks into rich, specific contextual meanings.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-1c71820df3dd8b78d75fb9367b382cdb",
+          "start_seconds": 1100.626,
+          "end_seconds": 1141.973,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1100s",
+          "quote": "A vector that started its life as the embedding of the word king, for example, might progressively get tugged and pulled by various blocks"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-e8f2c1133d4ef74997f03f1d20a0ec0a",
+          "start_seconds": 1164.05,
+          "end_seconds": 1202.803,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1164s",
+          "quote": "But you should think of the primary goal of this network that it flows through as being to enable each one of those vectors to soak up a"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Unembedding and softmax produce the output",
+      "summary": "A matrix maps the last vector to about 50,000 values, one per vocabulary token, and softmax normalizes them into a probability distribution.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-801d626c6d7d9ab1360ddab6336fe876",
+          "start_seconds": 1225.23,
+          "end_seconds": 1267.61,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1225s",
+          "quote": "The first one is to use another matrix that maps the very last vector in that context to a list"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+          "start_seconds": 1258.31,
+          "end_seconds": 1296.424,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1258s",
+          "quote": "The first one is to use another matrix that maps the very last vector in that context to a list of 50,000 values, one for each token in the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Softmax, temperature and logits",
+      "summary": "Softmax exponentiates values and normalizes them; a temperature T makes the output more uniform when large and more dominated by the maximum when small, and the raw pre-softmax outputs are called logits.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-fd149b23804c9df536fb340ee292a094",
+          "start_seconds": 1377.785,
+          "end_seconds": 1414.286,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1377s",
+          "quote": "But if you're curious, the way it works is to first raise e to the power of each of the numbers, which means you now have a list of"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7",
+          "start_seconds": 1435.13,
+          "end_seconds": 1477.662,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1435s",
+          "quote": "We call it the temperature, since it vaguely resembles the role of temperature in certain thermodynamics equations, and the effect is that"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "The original transformer was introduced by Google in 2017 for translation, while the ChatGPT variant is trained to predict what comes next in a text as a probability distribution over possible chunks.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-8292c001ff44a9ecb7934e020d69b3f4",
+          "start_seconds": 66.0,
+          "end_seconds": 103.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=66s",
+          "quote": "But the variant that you and I will focus on, which is the type that underlies tools like ChatGPT, will be a model that's trained to take"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+          "start_seconds": 94.909,
+          "end_seconds": 133.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=94s",
+          "quote": "That prediction takes the form of a probability distribution over many different chunks of text that might follow."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "GPT-3 has 175 billion parameters, versus two in linear regression, and these weights are organized into just under 28,000 matrices in eight categories.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-2c461ffbd23f5a90237d49adca1868c1",
+          "start_seconds": 510.628,
+          "end_seconds": 559.658,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=510s",
+          "quote": "GPT-3, for example, has not two, but 175 billion parameters."
+        },
+        {
+          "passage_id": "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5",
+          "start_seconds": 646.74,
+          "end_seconds": 691.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=646s",
+          "quote": "For example, those 175 billion weights in GPT-3 are organized into just under 28,000 distinct matrices."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "The embedding matrix has one column per vocabulary word and starts with random values that are learned from data; GPT-3's embeddings have 12,288 dimensions.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-92c85c6d6cf7567208c66a0fb4723f11",
+          "start_seconds": 771.386,
+          "end_seconds": 815.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=771s",
+          "quote": "The model has a predefined vocabulary, some list of all possible words, say 50,000 of them, and the first matrix that we'll encounter,"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a",
+          "start_seconds": 807.378,
+          "end_seconds": 848.791,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=807s",
+          "quote": "In GPT-3 they have 12,288 dimensions, and as you'll see, it matters to work in a space that has a lot of distinct directions."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "With a vocabulary of 50,257 tokens and an embedding dimension of 12,288, GPT-3's embedding matrix has about 617 million weights.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc",
+          "start_seconds": 1064.43,
+          "end_seconds": 1112.13,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1064s",
+          "quote": "The embedding dimension is 12,288, and multiplying those tells us this consists of about 617 million weights."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "The woman-minus-man difference resembles the king-queen difference, suggesting a gender direction, though the true 'queen' embedding is somewhat farther off than the analogy predicts.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-99e28d74bb9ba96a44dad82cf2dd18c3",
+          "start_seconds": 898.3,
+          "end_seconds": 939.957,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=898s",
+          "quote": "Despite this being a classic example for the model I'm playing with, the true embedding of queen is actually a little farther off than this"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304",
+          "start_seconds": 931.773,
+          "end_seconds": 975.67,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=931s",
+          "quote": "embedding of queen is actually a little farther off than this would suggest, presumably because the way queen is used in training data is"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "GPT-3's context size of 2048 means the data is a 2048-column array of ~12,000-dimensional vectors, which limits how much text informs a prediction.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-e8f2c1133d4ef74997f03f1d20a0ec0a",
+          "start_seconds": 1164.05,
+          "end_seconds": 1202.803,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1164s",
+          "quote": "For GPT-3 it was trained with a context size of 2048, so the data flowing through the network"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7",
+          "start_seconds": 1192.802,
+          "end_seconds": 1231.991,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1192s",
+          "quote": "For GPT-3 it was trained with a context size of 2048, so the data flowing through the network always looks like this array of 2048 columns,"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "At inference only the last vector is used for prediction, but training is more efficient when every vector in the final layer simultaneously predicts the token that follows it.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+          "start_seconds": 1258.31,
+          "end_seconds": 1296.424,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1258s",
+          "quote": "Then there's a function that normalizes this into a probability distribution, it's called softmax and we'll talk more about it in just a"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a",
+          "start_seconds": 1288.93,
+          "end_seconds": 1325.65,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1288s",
+          "quote": "to do with the fact that in the training process it turns out to be much more efficient if you use each one of those vectors in the final"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "The unembedding matrix adds about 617 million parameters, bringing the running total to a little over a billion.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a",
+          "start_seconds": 1288.93,
+          "end_seconds": 1325.65,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1288s",
+          "quote": "Keeping score on our total parameter count, this Unembedding matrix has one row for each word in the vocabulary, and each row"
+        },
+        {
+          "passage_id": "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a",
+          "start_seconds": 1316.47,
+          "end_seconds": 1356.554,
+          "timestamp_url": "https://www.youtube.com/watch?v=wjZofJX0v4M&t=1316s",
+          "quote": "It's very similar to the embedding matrix, just with the order swapped, so it adds another 617 million parameters to the network, meaning"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-05T09:11:50.343638Z"
+}

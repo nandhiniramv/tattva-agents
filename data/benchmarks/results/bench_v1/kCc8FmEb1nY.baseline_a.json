@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0",
+  "video_id": "kCc8FmEb1nY",
+  "title": "Let's build GPT: from scratch, in code, spelled out.",
+  "channel": "Andrej Karpathy",
+  "source_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+  "transcript_sha256": "fea8d1ebdd32ab3ff1d94632883bda5001dba6a2afca9a9298808f1053e44972",
+  "summary": "Karpathy builds a character-level GPT from scratch on tiny Shakespeare. He starts with data handling and a bigram baseline, then derives self-attention through the causal averaging trick and adds multi-head attention, feed-forward layers, residuals, layer norm and dropout. The scaled-up decoder-only model reaches validation loss of about 1.48, and he compares it with nanoGPT and with ChatGPT's pre-training, fine-tuning and RLHF pipeline.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Character-level GPT on tiny Shakespeare",
+      "summary": "Rather than reproduce production ChatGPT, the speaker builds a small character-level Transformer language model from scratch on the ~1MB tiny Shakespeare dataset, in the spirit of nanoGPT.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-78cd6e4b3d3cb1763b8ff455f119c126",
+          "start_seconds": 190.4,
+          "end_seconds": 231.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=190s",
+          "quote": "we are not going to what I'd like to do now is I'd like to build out something like chat GPT but uh we're not going to be able to of course"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c06442900017e2cb1515c81ae7b9eb86",
+          "start_seconds": 415.12,
+          "end_seconds": 460.479,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=415s",
+          "quote": "so we're going to begin with an empty file and we're we're going to define a Transformer piece by piece we're going to train it on the tiny"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Tokenization trade-off",
+      "summary": "A 65-character vocabulary is encoded via lookup tables; subword tokenizers like SentencePiece and tiktoken give shorter sequences with larger codebooks, but the speaker chooses the simple character-level scheme.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-a8e19d84ee9420e632b6d0da9c4057e6",
+          "start_seconds": 540.6,
+          "end_seconds": 586.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=540s",
+          "quote": "set and they're sorted now the number of them is going to be our vocabulary size these are the possible elements of our sequences and we"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-bd8845c339dc2c70079a44e4f35a347e",
+          "start_seconds": 711.92,
+          "end_seconds": 762.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=711s",
+          "quote": "so when they encode the exact same string High there we only get a list of three integers but those integers are not between 0 and 64 they"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Chunked data with shifted targets",
+      "summary": "After a 90/10 train/validation split, random block_size chunks are sampled with targets as inputs shifted by one, giving examples across all context lengths up to block_size.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-802322edc99e80ac2516e82133782291",
+          "start_seconds": 839.48,
+          "end_seconds": 880.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=839s",
+          "quote": "to what extent our model is overfitting so we're going to basically hide and keep the validation data on the side because we don't want"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c0532ed4e19c6613c44327aa27bd49cf",
+          "start_seconds": 968.319,
+          "end_seconds": 1016.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=968s",
+          "quote": "context of 18 and 47 56 comes next in a context of 18 47 56 57 can come next and so on so that's the eight individual examples let me"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Batching independent sequences",
+      "summary": "get_batch stacks random chunks into batch_size by block_size tensors (e.g. 4x8 giving 32 independent examples) so GPUs can process them in parallel.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-e74447a8583adcaffd5c666bb8963524",
+          "start_seconds": 1154.48,
+          "end_seconds": 1200.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1154s",
+          "quote": "context length to make those predictions so let's say B size four block size eight and then here's how we get batch for any arbitrary split"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-231d1c973fd55a71e2f43d64d94b6bbf",
+          "start_seconds": 1229.559,
+          "end_seconds": 1280.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1229s",
+          "quote": "I'm printing then when I sample a batch XB and YB the inputs to the Transformer now are the input X is the 4x8 tensor four uh rows of eight"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Bigram model, loss and generation",
+      "summary": "The bigram model looks up each token's embedding row as logits, uses cross-entropy on reshaped logits, and generates by softmax-sampling the last time step with torch.multinomial.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-d5444b1c7bd10cda6ac711e6caa86f86",
+          "start_seconds": 1408.08,
+          "end_seconds": 1450.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1408s",
+          "quote": "input is going to refer to this embedding table and it's going to pluck out a row of that embedding table corresponding to its index so 24"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+          "start_seconds": 1704.44,
+          "end_seconds": 1745.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1704s",
+          "quote": "a lot of detail we are expecting log or lawn of um 1 over 65 and negative of that so we're expecting the loss to be about 4.1 17 but we're"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Script conversion and stable evaluation",
+      "summary": "The notebook becomes a script with hyperparameters, CUDA device support, an averaged estimate-loss function, and eval/train modes with torch.no_grad.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-e52db31229b564f79f1371f8f9198615",
+          "start_seconds": 2337.839,
+          "end_seconds": 2375.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2337s",
+          "quote": "run on a GPU if you have it so if you have a GPU then you can this will use Cuda instead of just CPU and everything will be a lot more"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-81b55e433e3b0748e07efef9df82c82d",
+          "start_seconds": 2464.64,
+          "end_seconds": 2508.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2464s",
+          "quote": "different Behavior Uh at inference time or training time and there's also this context manager torch up nograd and this is just telling"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Causal averaging of past tokens",
+      "summary": "Tokens must communicate with earlier positions only, with the simplest scheme being a lossy average over previous tokens, first implemented as a slow loop.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-1ce95ad89dc30c42797442b9bb0be8c2",
+          "start_seconds": 2622.52,
+          "end_seconds": 2661.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2622s",
+          "quote": "from the future because we are about to try to predict the future so what is the easiest way for tokens to communicate okay the easiest way"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-3b852bf475754e7255361eacf68a1d07",
+          "start_seconds": 2715.079,
+          "end_seconds": 2758.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2715s",
+          "quote": "term that people use when you are just averaging up things so this is just a bag of words basically there's a word stored on every one of"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Vectorizing with tril matmul and softmax masking",
+      "summary": "A row-normalized torch.tril matrix via batched matmul reproduces the loop's averages, and the same matrix arises from masked_fill with negative infinity followed by softmax, a data-independent affinity that becomes data-dependent in self-attention.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-0844e33c7eab32d0372a6e3eae08d9b6",
+          "start_seconds": 3167.2,
+          "end_seconds": 3227.119,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3167s",
+          "quote": "us uh different what shape so pytorch will come here and it will see that these shapes are not the same so it will create a batch Dimension"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-8229f1d4159909d5b2fbec423ba065ec",
+          "start_seconds": 3431.359,
+          "end_seconds": 3473.64,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3431s",
+          "quote": "through matrix multiplication and so what this is now is you can think of these as um these zeros are currently just set by us to be zero"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "n_embed, LM head and positional embeddings",
+      "summary": "The model gains an n_embed intermediate dimension, a linear lm_head to logits, and positional embeddings summed with token embeddings.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-e25e152908e0cf2173b3f3d03a89c914",
+          "start_seconds": 3526.52,
+          "end_seconds": 3570.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3526s",
+          "quote": "level of indirection here where we don't directly go to the embedding for the um logits but instead we go through this intermediate phase"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-cce9f4c298bc29ec73bc51f79a4188d7",
+          "start_seconds": 3699.96,
+          "end_seconds": 3740.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3699s",
+          "quote": "not that useful because of course we just have a simple byr model so it doesn't matter if you're in the fifth position the second position"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Data-dependent attention via queries and keys",
+      "summary": "Each token emits a query and a key, and their dot products yield data-dependent affinities of shape B×T×T instead of uniform averaging.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-c6f8d5a2914876fd09de5f10fc8f7fec",
+          "start_seconds": 3798.48,
+          "end_seconds": 3843.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3798s",
+          "quote": "numbers and so that's what that's what then uh in this Matrix multiply makes it so that we're doing a simple average now we don't actually"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-5b9256e3e7ebcea013abebcfe1593129",
+          "start_seconds": 3832.88,
+          "end_seconds": 3881.92,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3832s",
+          "quote": "I want to do it in the data dependent way and this is the problem that self attention solves now the way self attention solves this is the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Masking, softmax and values",
+      "summary": "Affinities are triangular-masked so future tokens can't communicate, softmax-normalized, and used to aggregate a value projection v, where x is private and v is what a token communicates.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-9df646cd532e0977db9d3ec9d4a40d29",
+          "start_seconds": 4123.799,
+          "end_seconds": 4166.719,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4123s",
+          "quote": "softmax I will end up aggregating a lot of its information into my position and so I'll get to learn a lot about it now just this we're"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c540735d5c88f3685958261beac7303d",
+          "start_seconds": 4222.12,
+          "end_seconds": 4271.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4222s",
+          "quote": "to create a value and then here we don't aggregate X we calculate a v which is just achieved by uh propagating this linear on top of X"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Attention as communication with variants",
+      "summary": "Attention is communication over directed graphs with no built-in notion of space, so positions need encodings; decoder blocks use the mask, encoder blocks don't, and cross-attention draws keys and values from an external source.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-f69228595d267db49dfe00afd0de0e0c",
+          "start_seconds": 4354.92,
+          "end_seconds": 4393.199,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4354s",
+          "quote": "happens happens to have in Auto regressive sort of scenario like language modeling but in principle attention can be applied to any"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-40e5ab5f1ba0be3071adfc1d22bad6c2",
+          "start_seconds": 4472.8,
+          "end_seconds": 4512.92,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4472s",
+          "quote": "to each other uh fully so as an example if you're doing sentiment analysis or something like that with a Transformer you might have a"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-13",
+      "title": "Scaled attention, multi-head and feed-forward",
+      "summary": "Scaling by 1/sqrt(head_size) keeps variance near one so softmax stays diffuse at initialization, and multi-head attention plus a per-token feed-forward layer lowered validation loss.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997",
+          "start_seconds": 4632.52,
+          "end_seconds": 4670.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4632s",
+          "quote": "here which is the dividing by one / square root of the head size the DK here is the head size why are they doing this finds this important"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8",
+          "start_seconds": 5021.6,
+          "end_seconds": 5062.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5021s",
+          "quote": "attention and so then here we just use essay heads self attention heads instead now I actually ran it and uh scrolling down I ran the same"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-14",
+      "title": "Blocks, residuals, projection and layer norm",
+      "summary": "Stacked blocks interleave communication and computation and rely on residual connections as a gradient superhighway; projections, a 4x wider feed-forward layer and layer norm bring validation loss to about 2.08.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-3af845580cf1c2a584fe266fc9126637",
+          "start_seconds": 5343.32,
+          "end_seconds": 5393.719,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5343s",
+          "quote": "happens from the top to bottom and basically you have this uh residual pathway and you are free to Fork off from the residual pathway"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-e4098fd5199689c296e646253794831e",
+          "start_seconds": 5517.52,
+          "end_seconds": 5553.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5517s",
+          "quote": "multiplier of four and so the inner layer of the feet forward Network should be multiplied by four in terms of Channel sizes so I came here"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-15",
+      "title": "Decoder-only vs encoder-decoder",
+      "summary": "The model is decoder-only with a triangular mask and no cross-attention because it only imitates unconditioned text, unlike the original translation Transformer whose encoder conditions the decoder.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-cdc39590f8f1154bd0cbaa09c78adb4f",
+          "start_seconds": 6150.44,
+          "end_seconds": 6192.119,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6150s",
+          "quote": "and um of implementing this Transformer uh but the picture doesn't exactly match up to what we've done so what's going on with all these"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-d4a6029afa2777e65b7508abb2379222",
+          "start_seconds": 6313.44,
+          "end_seconds": 6359.639,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6313s",
+          "quote": "in our decoder which does the uh language modeling there's an additional connection here to the outputs of the encoder and that is brought"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-16",
+      "title": "ChatGPT pipeline and scale gap",
+      "summary": "ChatGPT roughly adds fine-tuning to a pre-trained document completer, using supervised Q&A data and then a reward model with PPO, and GPT-3 is architecturally near-identical to this model but vastly larger.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-b0180afb15b2cd914b355c032c8a887b",
+          "start_seconds": 6805.48,
+          "end_seconds": 6851.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6805s",
+          "quote": "then different Raiders look at the different responses and rank them for their preference as to which one is better than the other they use"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-ec5926e5f9585d51d63dbe6d7bbfabd9",
+          "start_seconds": 6875.0,
+          "end_seconds": 6924.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6875s",
+          "quote": "we trained to summarize a decoder only Transformer following this famous paper attention is all you need from 2017 and so that's basically"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "After setting up AdamW and a training loop, the bigram model's loss dropped from about 4.7 to roughly 2.5 over 10,000 iterations, still yielding non-Shakespearean text.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-547cd398d19eca09eec8c09a030a6fd0",
+          "start_seconds": 2095.96,
+          "end_seconds": 2136.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2095s",
+          "quote": "I'm going to create a pyour optimization object so here we are using the optimizer ATM W um now in a make more series we've only ever use"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-e095095f24df3a19b1ae9f76575d606c",
+          "start_seconds": 2158.96,
+          "end_seconds": 2220.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2158s",
+          "quote": "saw in the make more series so let me now uh run this for say 100 iterations and let's see what kind of losses we're going to get so we"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "The bigram model's observed initial loss was 4.87, higher than the expected ~4.17 for a uniform distribution over 65 characters.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-d5444b1c7bd10cda6ac711e6caa86f86",
+          "start_seconds": 1408.08,
+          "end_seconds": 1450.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1408s",
+          "quote": "input is going to refer to this embedding table and it's going to pluck out a row of that embedding table corresponding to its index so 24"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-a484f52fc4ebd21121dbeb9c58edb9c7",
+          "start_seconds": 1704.44,
+          "end_seconds": 1745.76,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=1704s",
+          "quote": "a lot of detail we are expecting log or lawn of um 1 over 65 and negative of that so we're expecting the loss to be about 4.1 17 but we're"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Adding multi-head attention and a feed-forward layer lowered validation loss from about 2.4 to roughly 2.24.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-4b406679e2035a5cea7323d0c941f997",
+          "start_seconds": 4632.52,
+          "end_seconds": 4670.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=4632s",
+          "quote": "here which is the dividing by one / square root of the head size the DK here is the head size why are they doing this finds this important"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-7576667ac8222d27a8cdb87ae3d70be8",
+          "start_seconds": 5021.6,
+          "end_seconds": 5062.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5021s",
+          "quote": "attention and so then here we just use essay heads self attention heads instead now I actually ran it and uh scrolling down I ran the same"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "Pre-norm layer norms (applied per token over the 32 embedding dims) plus a final layer norm lowered validation loss slightly from 2.08 to 2.06.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-39eb19f73731f657b77a32711b030788",
+          "start_seconds": 5727.199,
+          "end_seconds": 5773.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5727s",
+          "quote": "last 5 years but this is actually something that slightly departs from the original paper you see that the ADD and Norm is applied after"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-bf641262d2c1ffc9c8320c301ef94abb",
+          "start_seconds": 5794.88,
+          "end_seconds": 5839.719,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5794s",
+          "quote": "batch Dimensions both of them so this is kind of like a per token um transformation that just normalizes the features and makes them a unit"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "With block size 256, embedding dimension 384, six heads, six layers and dropout 0.2, validation loss fell from about 2.07 to 1.48 in roughly 15 minutes on an A100, with Shakespeare-like but nonsensical output.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-defde1c33bda296c9b39fc30e0c9f8e7",
+          "start_seconds": 5980.76,
+          "end_seconds": 6028.52,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5980s",
+          "quote": "it's 64 I changed the block size to be 256 so previously it was just eight eight characters of context now it is 256 characters of context"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-c28f5c655faac29e89e699909dd36509",
+          "start_seconds": 6013.96,
+          "end_seconds": 6054.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6013s",
+          "quote": "so every forward backward pass 20% of all of these um intermediate calculations are disabled and dropped to zero and then I already trained"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "nanoGPT's model.py is almost identical to the video's model, but batches all heads in one attention module and uses GELU to match OpenAI checkpoints.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-943c2d1aa0120d32818a43d4a3f8792e",
+          "start_seconds": 6411.639,
+          "end_seconds": 6459.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6411s",
+          "quote": "nodes or GP use so the training Pi gets a little bit more hairy complicated uh there's more options Etc but the model.py should look very"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-2b48eecbc42a02680b39f6ab237a7607",
+          "start_seconds": 6445.96,
+          "end_seconds": 6485.719,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6445s",
+          "quote": "separated out the multi-headed detention into just a single individual head and then here I have multiple heads and I explicitly"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "nanoGPT's train.py adds checkpointing, learning-rate decay, compilation and distributed training.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-943c2d1aa0120d32818a43d4a3f8792e",
+          "start_seconds": 6411.639,
+          "end_seconds": 6459.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6411s",
+          "quote": "nodes or GP use so the training Pi gets a little bit more hairy complicated uh there's more options Etc but the model.py should look very"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-2b48eecbc42a02680b39f6ab237a7607",
+          "start_seconds": 6445.96,
+          "end_seconds": 6485.719,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6445s",
+          "quote": "separated out the multi-headed detention into just a single individual head and then here I have multiple heads and I explicitly"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "GPT-3 is architecturally near-identical to the built model but roughly 10,000 to 1 million times larger.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "kCc8FmEb1nY-b0180afb15b2cd914b355c032c8a887b",
+          "start_seconds": 6805.48,
+          "end_seconds": 6851.8,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6805s",
+          "quote": "then different Raiders look at the different responses and rank them for their preference as to which one is better than the other they use"
+        },
+        {
+          "passage_id": "kCc8FmEb1nY-ec5926e5f9585d51d63dbe6d7bbfabd9",
+          "start_seconds": 6875.0,
+          "end_seconds": 6924.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=kCc8FmEb1nY&t=6875s",
+          "quote": "we trained to summarize a decoder only Transformer following this famous paper attention is all you need from 2017 and so that's basically"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.2",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-05T09:05:48.421471Z"
+}

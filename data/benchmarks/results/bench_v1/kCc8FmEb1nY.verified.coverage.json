@@ -1,0 +1,81 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 8,
+  "key_idea_coverage": 0.8,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "The demonstration builds a character-level vocabulary and encodes Tiny Shakespeare as integers.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 describes building a 65-character character-level vocabulary, encoding text character by character into a codebook, and decoding with the reverse mapping, which covers converting Tiny Shakespeare to integers."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Training examples use chunks of text with next-token targets shifted by one position.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 explicitly describes sampling block_size chunks from the training data with targets formed by shifting the inputs by one position."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "A bigram model provides a baseline by predicting the next token from the current token alone.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 explains that the bigram model uses each token's own embedding row as the logits for the next character, i.e., it predicts from the current token alone, and the summary calls it a baseline."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Generation samples the next token from predicted probabilities and appends it to the sequence.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Idea-5 says only that generation focuses on the last time step's logits; no item describes sampling the next token from the predicted probabilities and appending it to the sequence."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "The training loop samples batches and updates parameters, and loss is evaluated on both training and validation splits.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Claim-1 covers the AdamW training loop reducing loss and idea-6 mentions evaluation with no_grad, but no item says the loss is evaluated on both the training and validation splits."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "A triangular mask demonstrates how tokens can aggregate past context without seeing future tokens.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "idea-8 describes using a lower-triangular (tril) T-by-T matrix with masked softmax to average over past tokens, and idea-7 states tokens only communicate with earlier positions, together capturing the triangular mask aggregating past context without future tokens."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Self-attention learns data-dependent interactions through queries, keys, and values.",
+      "captured": true,
+      "matched_item_id": "idea-10",
+      "rationale": "idea-10 states that each token emits queries and keys whose dot products give data-dependent affinities, and idea-11 completes the picture by adding values as what each token communicates, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Positional information gives tokens information about where they occur in the sequence.",
+      "captured": true,
+      "matched_item_id": "idea-9",
+      "rationale": "Idea-9 describes adding a position embedding table so each token's position is encoded alongside its identity, which conveys that positional information tells tokens where they occur in the sequence."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "The model adds multiple attention heads, token-wise feed-forward processing, residual connections, normalization, and dropout.",
+      "captured": true,
+      "matched_item_id": "summary",
+      "rationale": "The summary explicitly states the model adds multi-head attention, feed-forward layers, residuals, layer norm and dropout, covering all components of the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "The implementation is decoder-only, using self-attention and feed-forward layers without an encoder or cross-attention.",
+      "captured": true,
+      "matched_item_id": "idea-15",
+      "rationale": "Idea-15 explicitly states the model is a decoder-only Transformer with no encoder and no cross-attention, and idea-14 covers the self-attention and feed-forward layers, so the gold idea is captured."
+    }
+  ]
+}

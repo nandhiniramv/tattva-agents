@@ -1,0 +1,37 @@
+{
+  "video_id": "hX140a5klW0",
+  "title": "AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber",
+  "transcript_sha256": "01f4b6ca1acfd0dd43e7569299d835019982b5269e05b1113fcbff523aaf6293",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "baseline_groundedness": 0.8571,
+  "verified_groundedness": 0.9524,
+  "groundedness_delta": 0.0953,
+  "baseline_attribution": 0.8065,
+  "verified_attribution": 0.9355,
+  "attribution_delta": 0.129,
+  "baseline_unsupported_claim_rate": 0.0,
+  "verified_unsupported_claim_rate": 0.0,
+  "unsupported_claim_delta": 0.0,
+  "baseline_unsupported_assertion_rate": 0.0247,
+  "verified_unsupported_assertion_rate": 0.0,
+  "unsupported_assertion_delta": -0.0247,
+  "baseline_not_fully_supported_assertion_rate": 0.0494,
+  "verified_not_fully_supported_assertion_rate": 0.0123,
+  "not_fully_supported_assertion_delta": -0.0371,
+  "baseline_total_assertions": 81,
+  "verified_total_assertions": 81,
+  "baseline_passed_gate": false,
+  "verified_passed_gate": false,
+  "revision_count": 1,
+  "fixed_item_ids": [
+    "idea-11",
+    "summary"
+  ],
+  "regressed_item_ids": [],
+  "flagged_item_ids": [
+    "idea-10",
+    "idea-4"
+  ],
+  "compared_at": "2026-12-05T08:43:08.421398Z"
+}

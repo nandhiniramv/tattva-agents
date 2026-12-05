@@ -1,0 +1,1915 @@
+{
+  "video_id": "iVCDIOf7vXw",
+  "transcript_sha256": "7ab0c8a24d8d2cb58fc5be81f56e5c05ff7a0c22e6df22814add90822ab5fd0e",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Kriti Dangi presents Uber's Debug Assist, a LangGraph-based debugging agent harness that takes bug reports from Wisdom and Healthline through triage, root cause analysis, mitigation, fix, and validation. The design mixes deterministic and LLM nodes, uses guardrails such as turn limits and curated context, and runs as a shared harness with pluggable skills. She reports impact metrics such as RCA accuracy and PR merge rate, and discusses reproduction, tracing, and plans to scale sub-agents.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Kriti Dangi, an Uber engineer, presents Uber's Debug Assist, an AI agent for debugging.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 has the speaker introduce herself as a senior engineer at Uber presenting Debug Assist; 'Dangay' vs 'Dangi' is an ASR spelling variance.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-c6ca1ec92746bd579d67942462ef9b03"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Debug Assist is built on a LangGraph pipeline.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7 states the agent is built on a LangGraph pipeline.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Debug Assist takes bug reports from Wisdom and Healthline.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E5 says discovery happens through Healthline and Wisdom; E2 describes both systems capturing issues.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+            "iVCDIOf7vXw-61141bdc48490191a0504d32a9c5329f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The pipeline moves through triage, root cause analysis, mitigation, fix, and validation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E5 describes the auto-triage stage within the end-to-end journey; E11-E16 cover RCA, feature-flag mitigation, the fix, and the validation stage.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+            "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The design mixes deterministic and LLM nodes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7 calls it a mix of deterministic and LLM nodes, and E8 confirms the context collector is deterministic.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec",
+            "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The design uses guardrails such as turn limits and curated context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E12 describes limited turns as a guardrail, while E9 and E27 describe pruning logs and controlling sub-agent inputs.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "Debug Assist runs as a shared harness with pluggable skills.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E17-E19 describe a fixed skeleton with pluggable skills, with teams bringing their own skills on top of a provided harness.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085",
+            "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "She reports impact metrics such as RCA accuracy and PR merge rate.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E22 discusses how accurately the RCA identifies the right module, file, or function, and reports the PR merge rate.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468"
+          ]
+        },
+        {
+          "assertion_id": "a9",
+          "assertion_text": "She discusses reproduction, tracing, and plans to scale sub-agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E23-E24 cover reproduction strategies, E25-E26 cover Arize tracing, and E28 describes building domain extensions so owners can plug in their own sub-agents.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d",
+            "iVCDIOf7vXw-a46caafef06591e5e888fc885540c061"
+          ]
+        }
+      ],
+      "rationale": "Every element of the summary is backed by the transcript, including the LangGraph design, the deterministic and LLM nodes, guardrails, the pluggable-skill harness, the metrics, and the Q&A topics. The summary makes no hedged numeric claims.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec",
+        "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Wisdom and Healthline bug capture: Wisdom is Uber's in-app bug reporter, capturing a natural-language bug description plus metadata, logs and screenshots. Healthline automatically captures issues when the app crashes, hangs, jitters or has performance degradation, and unlike Wisdom it also captures the stack trace and whole crash dump.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-3c4ade14dcb19110fc84b36f20c1901d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": false,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Wisdom is Uber's in-app bug reporter.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 describes 'Uber's in-app bug reporter', and cited E0 states 'this product is called Wisdom internally' while describing bug reporting.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-3c4ade14dcb19110fc84b36f20c1901d",
+            "iVCDIOf7vXw-72d893cbadd8f61d107f96f685de21e2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Wisdom captures a natural-language bug description plus metadata, logs and screenshots.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 lists the natural language bug description, metadata (app, version, OS, city), multiple logs, and device screenshots.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-3c4ade14dcb19110fc84b36f20c1901d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Healthline automatically captures issues when the app crashes, hangs, jitters or has performance degradation.",
+          "status": "supported",
+          "citation_supports_assertion": false,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "Only retrieved E2 states that Healthline captures issues automatically on crashes, hangs, jitters or performance degradation; cited E0/E1 do not.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-61141bdc48490191a0504d32a9c5329f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Unlike Wisdom, Healthline also captures the stack trace and whole crash dump.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'unlike Wisdom, it captures the stack trace all the whole crash dump as well', referring to Healthline.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4",
+            "iVCDIOf7vXw-61141bdc48490191a0504d32a9c5329f"
+          ]
+        }
+      ],
+      "rationale": "All assertions are backed by the transcript. However, the automatic-capture triggers for Healthline appear only in retrieved E2, not in the cited passages.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-3c4ade14dcb19110fc84b36f20c1901d",
+        "iVCDIOf7vXw-61141bdc48490191a0504d32a9c5329f"
+      ],
+      "suggested_fix": "Add [E2] to the citations to support Healthline's automatic capture on crashes, hangs, jitters and performance degradation.",
+      "needs_revision": true,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Why production debugging is hard: Errors are unclear, engineers must dig through unfamiliar code, and context is scattered across many internal tools.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-11d20b6adaf4b96cbf180c5bcc8f5c7e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-442cb5c03e73c4b9a254c7a2986cfd25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In production debugging, errors are often unclear.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'The errors are often unclear' and gives the 'Something went wrong' example.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-11d20b6adaf4b96cbf180c5bcc8f5c7e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Engineers must dig through unfamiliar code logic to find what went wrong.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 both state 'we have to dig through unfamiliar code logic.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-11d20b6adaf4b96cbf180c5bcc8f5c7e",
+            "iVCDIOf7vXw-442cb5c03e73c4b9a254c7a2986cfd25"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Debugging context is scattered across many internal tools.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says context is scattered across code, logs, configs, and data, and that 'to access that data, there are so many tools internally.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-442cb5c03e73c4b9a254c7a2986cfd25"
+          ]
+        }
+      ],
+      "rationale": "All three reasons the speaker gives for why debugging is hard (unclear errors, unfamiliar code, scattered context and many internal tools) are directly stated in the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-11d20b6adaf4b96cbf180c5bcc8f5c7e",
+        "iVCDIOf7vXw-442cb5c03e73c4b9a254c7a2986cfd25"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "End-to-end actionable resolution pipeline: The pipeline runs from discovery through auto-triage and RCA to resolution, aiming for actionable outcomes rather than data dumps.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-fd7d25fa46f87330b130c899202fbe7e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The pipeline is an end-to-end pipeline that runs from discovery through auto-triage and RCA to resolution.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 calls it an end-to-end agentic resolution journey that starts with discovery, moves to auto-triage, then deep RCA. E1 adds that 'lastly, we aim towards a resolution.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+            "iVCDIOf7vXw-fd7d25fa46f87330b130c899202fbe7e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The pipeline aims for actionable outcomes rather than data dumps.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1: 'we don't just want to provide a big dump of data to the developers. We want to make it actionable.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fd7d25fa46f87330b130c899202fbe7e"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly describe the discovery → auto-triage → RCA → resolution pipeline and the goal of actionable outcomes over data dumps. The statement's 'aiming' wording preserves the speaker's aspirational framing.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-f99e9adc9de7ae15b196669664bb2322",
+        "iVCDIOf7vXw-fd7d25fa46f87330b130c899202fbe7e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Fixed plan via LangGraph: LangGraph lets the team predefine steps and bypass the agent's own planning, reducing hallucination by controlling the plan.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "LangGraph lets the team predefine the steps the agent follows.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1: 'We give the plan to the agent that these are the steps you have to follow every time.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "LangGraph lets the team bypass the agent's own planning phase.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1: 'What LangGraph or LangChain allows us to do is bypass that planning phase.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec",
+            "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Controlling the plan reduces hallucination.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1: 'it removes certain levels of hallucination from the agent... We control the plan.' 'Reducing' fits 'certain levels'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly supported by the cited passages E0 and E1, which describe bypassing the planning phase with a fixed plan to reduce hallucination.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd",
+        "iVCDIOf7vXw-9bb591de2af5087abf5ad010bc6a97ec"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Deterministic context collector: Data fetching is a non-LLM node to avoid context bloat, latency and cost, and to prune huge logs before the agent sees them.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-735d17788fc5efff91cedd2d92167016",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The context collector / data fetching step is a deterministic, non-LLM node.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'this is a deterministic node. It's not an LLM node... It's simply fetching data,' and E2 identifies it as the context collector node.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc",
+            "iVCDIOf7vXw-a16fcb8fab6cbd6297ef2e8a66fe2abd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Making it non-LLM avoids context bloat for the agent.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we don't want to overload the agent with a lot of context bloating.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Making it non-LLM avoids added latency.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'We don't want to add latencies to the agent of the APIs that we already know of.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Making it non-LLM avoids added LLM cost.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'LLM cost is a huge problem these days and we don't want to bloat that as well.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The node prunes huge logs before the agent sees them.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say it allows them to 'parse and pre-process and prune those logs,' which are megabytes to gigabytes in size and cannot simply be dumped to an agent.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc",
+            "iVCDIOf7vXw-735d17788fc5efff91cedd2d92167016"
+          ]
+        }
+      ],
+      "rationale": "Every element of the statement is directly backed by the cited passages E0 and E1, which give the deterministic, non-LLM design and its stated rationale.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-00484e6fcd9babf95a90d49af70f2acc",
+        "iVCDIOf7vXw-735d17788fc5efff91cedd2d92167016"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Model choice and turn limits as guardrails: RCA uses the smaller Sonnet model with limited turns, since over 20 turns usually signals a wrong path, while the fix node uses a bigger model for the large codebase.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The RCA node runs on the smaller Sonnet model.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the RCA node 'actually runs on a lower model, Sonnet.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The RCA node runs with a limited number of turns.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the RCA node runs 'with limited number of turns.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Taking more than 20 turns usually signals that the agent is on a wrong path.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that if it takes more than 20 turns, 'it's generally going in the wrong direction,' and 'usually' preserves 'generally.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+            "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Model choice and turn limits act as guardrails for the agent.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "In E0 and E1, the speaker says 'that's how you also put guardrails around your agent' right after describing the configs.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+            "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The fix node uses a bigger model because it works across the large codebase.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the fixing node 'needs the big brains' and goes through Uber's codebase of billions of lines, which contrasts with the 'lower model' used for RCA.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is backed by the cited passages E0 and E1, and the hedge 'generally' is preserved as 'usually'.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-e3f3644d6f691c726f90e1a687c7f353",
+        "iVCDIOf7vXw-d337cc2be537dab7b1a81e5fabd97ab1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Mitigation via feature flag rollback: The agent correlates the issue with a feature flag via MCP and rolls it back if the correlation is strong.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The agent attempts mitigation before fixing, via feature flag rollback.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'Before fixing, we first try to mitigate the issue,' and E0/E1 describe mitigating by rolling back the feature flag.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25",
+            "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The agent correlates the issue with a feature flag via a feature flag MCP.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the node 'connects to a feature flag MCP' and 'tries to correlate, is this feature flag causing this issue?'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "If the correlation is strong, the agent rolls the feature flag back.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say 'If we have a very strong correlation, it simply goes and rolls the feature flag back, and the issue is mitigated.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25",
+            "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly describe feature-flag correlation via MCP and rollback on strong correlation as a mitigation step before fixing.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-d588ae59580a8574417e4e0dc213cd25",
+        "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Self-validation of fixes: A validation stage reproduces the issue with a unit test or mobile end-to-end test to raise confidence before handing the PR to a developer.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-95f839bfb660507bcc9104b5b704681e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "There is a validation stage in which the agent tries to reproduce the issue via a unit test or a mobile automated end-to-end test.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the validation stage, where the agent tries to reproduce the issue either via a unit test or a mobile automated end-to-end test.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The validation stage validates the agent's own fix to increase confidence rather than just handing the PR to a developer to test.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this node validates its own fix, so you don't just give the PR to a developer to test, and it increases confidence in the fix, which happens before the PR is created and sent.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-95f839bfb660507bcc9104b5b704681e"
+          ]
+        }
+      ],
+      "rationale": "Both cited passages directly describe the validation stage reproducing issues via unit or mobile E2E tests to self-validate the fix and raise confidence before the PR goes to a developer.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-071b20c35269d693853f47b0d1fe0220",
+        "iVCDIOf7vXw-95f839bfb660507bcc9104b5b704681e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Fixed skeleton with pluggable skills: The agent skeleton never changes; business logic lives in skills and plugins fetched at runtime, so new agents mostly require crowdsourced skills.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-337ae04c46cbe76443645cbe67e07208",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The agent skeleton never changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says this is the basic skeleton of the agent and that it never changes; what changes is the skills and plugins.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Business logic lives in skills and plugins that are fetched at runtime.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the core business logic is in pluggable skills and plugins outside the skeleton, which are fetched at runtime.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085",
+            "iVCDIOf7vXw-337ae04c46cbe76443645cbe67e07208"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Adding a new agent mostly requires crowdsourcing skills.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that adding a new agent is a matter of crowdsourcing the skills.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-337ae04c46cbe76443645cbe67e07208"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-55851b22e62b0a5e5ab059e7c8edf085",
+        "iVCDIOf7vXw-337ae04c46cbe76443645cbe67e07208"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Developer-facing feedback features: Debug Assist's diff fixer handles small incremental changes (such as adding unit tests or renaming a variable) with a button click and a single-line prompt. The Ask AI chat lets developers ask about the RCA and issue and provide corrections, which build a feedback loop that helps the agent improve its own prompts and skills. There is also an option to open the issue on your own machine or a remote machine from a pool.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-5aeabd6248c0a079c20508c4a399c706",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Debug Assist's diff fixer handles small incremental changes such as adding unit tests or renaming a variable.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the small diff fixer handles small and incremental fixes, with adding unit tests and changing a variable name as examples.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The diff fixer works with a button click and a single-line prompt.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'It's just a click of a button and a single line prompt.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The Ask AI chat lets developers ask about the RCA and the issue and provide corrections.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the developer can 'Ask about the RCA, the issue, and even provide corrections on top of it.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Corrections build a feedback loop that helps the agent improve its own prompts and skills.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says providing corrections builds a feedback loop to the agent, which helps improve its own prompts and skills.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-5aeabd6248c0a079c20508c4a399c706"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "There is an option to open the issue on your own machine or on a remote machine from a pool.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says you can open the issue in your own machine or in a remote machine from a pool of machines.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-5aeabd6248c0a079c20508c4a399c706"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly supported by the cited passages E0 and E1, with accurate qualifiers and present-tense deployed modality.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-7e4e87451d22df830e864f729ce21159",
+        "iVCDIOf7vXw-5aeabd6248c0a079c20508c4a399c706"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Simplest reproduction path and emulator mocking: The agent tries a unit test first, then integration or automation tests, and mocks logged user conditions in simulators or emulators for environment-dependent bugs.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-99fd8e4796f3e2baa49dd4a8f1654804",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The agent tries to reproduce an issue with a unit test first, using the simplest path possible.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that if an issue can be reproduced with a unit test, use that, and to use 'the shortest and the simplest path possible.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "If a unit test does not work, the agent falls back to integration tests, and then to automation tests.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 gives the order as integration or component test next, and automation test last when the issue cannot be reproduced in code.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "For environment-dependent bugs, conditions captured from user logs are recreated in simulators or emulators.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes spawning a simulator and emulator for an environment-dependent network issue, with network strength, battery, and feature flags captured from user logs; the passage is cut off at 'We simply,' but the context implies these conditions are used.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-99fd8e4796f3e2baa49dd4a8f1654804"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 support the unit, then integration, then automation reproduction order and the use of logged user conditions in simulator or emulator environments.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-12428dd47fc87a78a4c14eebf1de9d4d",
+        "iVCDIOf7vXw-99fd8e4796f3e2baa49dd4a8f1654804"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Controlling sub-agents via tracing, turns and curated inputs: Tracing gives visibility into sub-agents and tools, max turns bound behavior, and sub-agents get curated context such as known good and bad versions and module-filtered commits.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-41dddae9aa0cff2244de97824d11721f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-2b1dcbdcf7c2a9cbb54bee0f194ff935",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Tracing gives visibility into sub-agents and tool calls.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Arise tracing helps track 'not just sub-agents, but every tool call', including MCPs and bash commands.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-41dddae9aa0cff2244de97824d11721f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Max turns are used to bound or control agent behavior.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names 'the number of max turns' as the biggest contributor to controlling what each agent does, and E3 adds that more than 20-30 turns signals a problem.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-41dddae9aa0cff2244de97824d11721f",
+            "iVCDIOf7vXw-f07da672a121d228ca7327124b8bafdc"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Sub-agents are given curated context such as known good and bad versions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes supplying 'the clean version that I saw earlier, and this is the bad version', and says 'you also control the input to those sub-agents.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2b1dcbdcf7c2a9cbb54bee0f194ff935",
+            "iVCDIOf7vXw-f07da672a121d228ca7327124b8bafdc"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Sub-agents are given commit history filtered by module.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says to look in the rider, driver, or Uber Eats module and 'filter the history by that'; E3 establishes that this is the Git history used to find the offending commit.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2b1dcbdcf7c2a9cbb54bee0f194ff935",
+            "iVCDIOf7vXw-f07da672a121d228ca7327124b8bafdc"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement (tracing visibility, max turns, and curated inputs with good/bad versions and module-filtered history) are directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-41dddae9aa0cff2244de97824d11721f",
+        "iVCDIOf7vXw-2b1dcbdcf7c2a9cbb54bee0f194ff935"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Between Healthline and Wisdom, almost 50,000 issues are assigned to engineers each year, 90% are customer impacting, and about 12,000 pagers are sent to engineering teams.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Between Healthline and Wisdom, almost 50,000 issues are assigned to engineers each year.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'between Healthline and Wisdom, almost 50,000 issues are assigned to engineers every year.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "90% of these issues are customer impacting.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states '90% of these are customer impacting.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "About 12,000 pagers are sent to engineering teams.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we end up sending 12,000 pagers to our engineering teams everywhere.' The added 'about' only softens the figure and does not distort it.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports all three figures: almost 50,000 issues, 90% customer impacting, and 12,000 pagers.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-e57cdfb99c520f62831ee6ea5141a9c4"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "An Uber engineer takes almost 28 days on average to resolve an issue, and a Stripe report says developers spend 40% of their time debugging.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-446eff36cbe443824fa67ce6233a2472",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "An Uber engineer takes almost 28 days on average to resolve an issue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'an engineer at Uber takes almost 28 days to resolve an issue on an average.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-446eff36cbe443824fa67ce6233a2472"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A public Stripe report says developers spend 40% of their time debugging.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'as seen in a public report done by Stripe, developers spend 40% of time debugging an issue.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-446eff36cbe443824fa67ce6233a2472"
+          ]
+        }
+      ],
+      "rationale": "Both figures, including the 'almost' qualifier and the Stripe attribution, appear directly in the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-446eff36cbe443824fa67ce6233a2472"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "In the battery drain demo, Debug Assist produced a fix in about 20 minutes with no clicks from a brief Wisdom report, leaving only review and deploy to the developer.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-f3d7a46a617c4b924132bb19b73f14e0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the battery drain demo, the developer filed a brief Wisdom bug report.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the developer filed a Wisdom bug report saying only that the Uber app used nearly 30% of his battery and his phone was heating up, followed by \"That's it.\"",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Debug Assist produced a fix in about 20 minutes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states \"In those 20 minutes, Debug Assist created a fix.\"",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The fix was produced with no clicks from the developer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the fix was created \"without him clicking a single button.\"",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The developer only had to review and deploy the fix.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states \"All the developer had to do was review it and deploy it.\"",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8"
+          ]
+        }
+      ],
+      "rationale": "Every detail of the statement matches the cited passage E0: the brief Wisdom report, the 20-minute window, zero clicks, and only review and deploy left to the developer.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-2fabacad466d23a39851037ee927d0f8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The RCA node categorizes the crash, comes up with a confidence score, and, if it needs more data, queries the Uber ecosystem via MCP connections. It then performs the RCA by fanning out multiple sub agents in parallel, such as breadcrumb analysis and crash correlation.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-33820075c0f9e5e648e57b473b42ea18",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The RCA node categorizes the crash.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 (cited) says 'Once the categorization is done', and E2 shows the RCA node 'first tries to categorize the crash'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a",
+            "iVCDIOf7vXw-735d17788fc5efff91cedd2d92167016"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The RCA node comes up with a confidence score.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'it comes up with a confidence score'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "If it needs more data, the RCA node queries the Uber ecosystem via MCP connections.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'if it feels I need to get more data, it goes and queries Uber ecosystem... via MCP connections'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "It performs the RCA by fanning out multiple sub agents in parallel.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we fan out multiple sub agents in parallel and let them do RCA'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Examples of the sub agents include breadcrumb analysis and crash correlation.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 names a breadcrumb analysis sub agent and a crash correlation agent.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-33820075c0f9e5e648e57b473b42ea18"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly supported by the cited passages E0 and E1, and E2 provides further support for the categorization step.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-fcac296958ae5f911cefa9c072b34c6a",
+        "iVCDIOf7vXw-33820075c0f9e5e648e57b473b42ea18"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "About eight agents run across five mono repos from a single Python mono repo codebase packaged as a pex binary.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "About eight agents run at scale.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we have almost eight agents running at scale', and 'about eight' preserves the hedge.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The agents run across five mono repos.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the agents are running 'across five mono repos'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "All the agents share a single codebase housed in a Python mono repo.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'all of them share a single code base. All of the code is inside a Python mono repo'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The codebase is packaged as a pex binary.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the code 'is packaged as a Python binary called pex'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e",
+            "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0"
+          ]
+        }
+      ],
+      "rationale": "Every assertion matches the cited passage E0. The speaker's 'almost eight' is preserved as 'about eight'.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-b3f34f1919fb87d2379b3261d560317e",
+        "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "Uber's skills marketplace has almost 3,000 plugins, and the agent type parameter limits what is loaded to avoid overwhelming the agent's context.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-85e575a1893cc03521f043e716a6fbf8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber's skills marketplace has almost 3,000 plugins.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'Uber has a skills marketplace... There are almost 3,000 plugins right now.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-85e575a1893cc03521f043e716a6fbf8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The agent type parameter limits what plugins are loaded to avoid overwhelming the agent's context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they can't dump all plugins into an agent's context ('It goes crazy') and limit the agent using the agent type parameter.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-85e575a1893cc03521f043e716a6fbf8",
+            "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0"
+          ]
+        }
+      ],
+      "rationale": "Both the plugin count and the agent-type limiting mechanism are directly stated in the cited passage E0, with context from E1.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-85e575a1893cc03521f043e716a6fbf8",
+        "iVCDIOf7vXw-7f5f59a3726610f60a59526d54e6c2d0"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "Debug Assist runs on almost 9,000 issues monthly, with RCA accuracy of 50% versus exact developer fixes and almost 40% of the remainder pointing in the right direction.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Debug Assist runs on almost 9,000 issues monthly.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'currently Debug Assist runs on almost 9,000 issues every month.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Debug Assist's RCA accuracy is 50% compared with exact developer fixes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'The RCA accuracy right now is 50% as compared to exact developer fixes.'",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Almost 40% of the remaining issues point in the right direction.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'out of the remaining 50% almost 40% of those issues are still in the right direction,' and E1 elaborates on this.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa",
+            "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468"
+          ]
+        }
+      ],
+      "rationale": "All numbers, denominators, and the 'almost' qualifiers match the cited passage E0, with E1 adding context on the right-direction cases.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-d7a3da90e71115e8e591c2496d4260aa",
+        "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "The PR merge rate rose from 5% a year ago to almost 48%, and Jira resolution time improved almost twofold.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "iVCDIOf7vXw-fb9f083ee4bfef4b2cd76595a6fa7db2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The PR merge rate was 5% when the effort started a year ago.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say that 'back when we started this 1 year ago' the merge rate 'was only 5%'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+            "iVCDIOf7vXw-fb9f083ee4bfef4b2cd76595a6fa7db2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The PR merge rate has risen to almost 48%.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'now that number has increased to almost 48%'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-fb9f083ee4bfef4b2cd76595a6fa7db2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Jira resolution time improved almost twofold.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Jira resolution has 'almost increased by twofold, which is a huge improvement', which matches the statement's 'improved almost twofold'.",
+          "supporting_passage_ids": [
+            "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468"
+          ]
+        }
+      ],
+      "rationale": "Both metrics and their 'almost' hedges match the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "iVCDIOf7vXw-b55ab5b0dcce0e83646c5891b4acd468",
+        "iVCDIOf7vXw-fb9f083ee4bfef4b2cd76595a6fa7db2"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 21,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 37,
+  "valid_citations_count": 35,
+  "groundedness": 1.0,
+  "attribution_accuracy": 0.9459,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 77,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "ragas_faithfulness": null,
+  "passed_gate": false,
+  "failing_item_ids": [
+    "idea-1"
+  ],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-05T09:02:39.338684Z"
+}
