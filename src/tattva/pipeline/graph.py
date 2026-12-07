@@ -36,6 +36,7 @@ from tattva.pipeline.citation_repair import repair_citations
 from tattva.pipeline.reviser import NoteReviser
 from tattva.pipeline.state import TattvaState
 from tattva.publishing.gdrive import DrivePublishResult, GoogleDrivePublisher
+from tattva.publishing.injection import injection_suspects
 from tattva.publishing.markdown import MarkdownPublisher
 
 DEFAULT_LANGGRAPH_DB = "data/cache/langgraph_checkpoints.sqlite"
@@ -266,7 +267,9 @@ def build_tattva_graph(
     def publish_node(state: TattvaState) -> dict:
         final_note = state["draft"]
         evaluation = state["evaluation"]
-        md = md_publisher.render(final_note, evaluation)
+        # Warn (never block) on items that rely on instruction-like transcript text.
+        suspects = injection_suspects(final_note, _resolve_passages(state["video_id"]))
+        md = md_publisher.render(final_note, evaluation, injection_suspects=suspects)
         gdrive_res: DrivePublishResult | None = None
         audit = ["publish:done"]
         if gdrive_publisher is not None and evaluation.evaluation_incomplete:
@@ -285,9 +288,12 @@ def build_tattva_graph(
                 markdown_content=md,
                 description=desc,
             )
+        if suspects:
+            audit.append(f"injection_suspects:{','.join(s.item_id for s in suspects)}")
         return {
             "final_note": final_note,
             "published_markdown": md,
+            "injection_suspect_ids": [s.item_id for s in suspects],
             "gdrive_result": gdrive_res,
             "audit_log": audit,
         }
@@ -371,7 +377,8 @@ class TattvaPipeline:
             video_passages=resolved_passages,
             video_duration_seconds=transcript.duration_seconds,
         )
-        md = self.publisher.render(note, evaluation)
+        suspects = injection_suspects(note, resolved_passages)
+        md = self.publisher.render(note, evaluation, injection_suspects=suspects)
         return TattvaState(
             video_id=transcript.video_id,
             transcript_sha256=transcript.content_sha256,
@@ -382,6 +389,7 @@ class TattvaPipeline:
             revision_count=0,
             final_note=note,
             published_markdown=md,
+            injection_suspect_ids=[s.item_id for s in suspects],
             gdrive_result=None,
             audit_log=["baseline_a:done"],
         )

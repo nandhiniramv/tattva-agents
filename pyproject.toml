@@ -43,6 +43,7 @@ tattva-retrieval-eval = "tattva.evaluation.retrieval_eval:main"
 tattva-assertion-metrics = "tattva.evaluation.assertion_metrics:main"
 tattva-rejudge = "tattva.evaluation.rejudge:main"
 tattva-judge-agreement = "tattva.evaluation.judge_agreement:main"
+tattva-injection-eval = "tattva.evaluation.injection_eval:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tattva"]

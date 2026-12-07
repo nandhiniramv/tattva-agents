@@ -32,7 +32,8 @@ Run both before every commit. `pytest -m live` hits real YouTube; never needed f
 
 CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`, `tattva-run`,
 `tattva-benchmark`, `tattva-rejudge`, `tattva-assertion-metrics`, `tattva-retrieval-eval`,
-`tattva-coverage`, `tattva-judge-agreement`, `tattva-eval`, `tattva-youtube-mcp`.
+`tattva-coverage`, `tattva-judge-agreement`, `tattva-injection-eval`, `tattva-eval`,
+`tattva-youtube-mcp`.
 
 ## Decisions already made (don't re-litigate without a reason)
 
@@ -51,7 +52,8 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
 - **Guardrails:** untrusted video content is fenced in every prompt (`tattva/llm/untrusted.py`);
   runs refuse videos over `--max-minutes` 120 (`pipeline/limits.py`); unscored items are
   flagged and incomplete notes never go to Google Drive. New LLM prompts must use `fence()` and
-  `UNTRUSTED_CONTENT_RULE`.
+  `UNTRUSTED_CONTENT_RULE`; new publishers must pass model text through
+  `publishing/sanitize.py`. Injection-scan hits only warn (publish-time tag), never change scores.
 
 ## Conventions
 
