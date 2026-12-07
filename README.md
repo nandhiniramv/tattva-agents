@@ -74,6 +74,7 @@ correction bounded rather than giving the agent unrestricted tool use.
 | Input scope | English captions only, never translated; out-of-scope videos fail with a stable `ErrorCode`. |
 | Prompt injection | Transcript text, titles and channel names are untrusted. Every generator, judge and reviser prompt fences them in `<untrusted_video_content>` and treats them as data, not instructions. Text is Unicode-normalized first (NFKC, invisible and bidi characters dropped) so a hidden delimiter or instruction cannot slip through. A warn-only scan records instruction-like phrases in `run_metadata.json` (`injection_scan`); items citing those passages, and the summary, get a `⚠️ Possible prompt injection` tag in the published note (scores are unchanged). `tattva-injection-eval` red-teams the real generator and judge with 7 planted attacks: Sonnet 5.5 obeyed 0/7 and Opus 5.5 rejected the false claim in 7/7 ([results](data/benchmarks/results/injection_eval/injection_eval.md)). |
 | Output sanitizing | Model-written note text is cleaned before Markdown or Google Docs: links outside YouTube, Markdown images, raw HTML and injected headings are removed or escaped; citation links are built in code. |
+| MCP server | Tool results that carry video text are Unicode-normalized and include a `content_trust` block (untrusted notice plus injection-scan warnings); `refresh=True` is refused unless `TATTVA_MCP_ALLOW_REFRESH=1`, so a client cannot replace a frozen transcript; pages (500 segments), windows (200), search results (50), query and URL length are capped, and downloads of uncached videos are limited to `TATTVA_MCP_MAX_FETCHES_PER_MIN` (default 10); internal errors return a reference ID, with details only in the server log; tools are annotated read-only; stdio only. |
 | Length and cost | `tattva-run` and `tattva-benchmark` refuse videos over `--max-minutes` (default 120) before any LLM call, and print an upper-bound estimate of calls and tokens. `--force` overrides. |
 | Grounding | Deterministic citation checks, an assertion-level judge from a separate model, one bounded revision, and `⚠️ Needs Verification` callouts for anything still unsupported. |
 | Publish safeguard | Items the judge could not score (e.g. after a `429`) are re-judged unchanged in Pipeline B rather than revised blind; any still unscored are flagged as unverified, the note gets an "Evaluation incomplete" banner, and it is never uploaded to Google Drive. |
@@ -270,6 +271,11 @@ Pilot numbers are not comparable with the benchmark: they used judge effort `low
   two passages (still no hits on the 13 benchmark and pilot transcripts), affected items are
   tagged for review at publish time, published text is sanitized, and `tattva-injection-eval`
   measures whether the live models resist planted attacks (about 4 calls per case).
+- **MCP server hardening:** the server hands transcripts to other agents that may hold file or
+  email tools, so its output is their prompt. Results now say the video text is untrusted and
+  carry scan warnings, `refresh` can no longer overwrite the frozen cache, response sizes and
+  uncached downloads are bounded, and errors no longer leak local details. The pipeline does
+  not use the server, so notes, citations and judge scores are unaffected.
 - **Ragas dropped:** Ragas `Faithfulness` duplicates the assertion-level judge without its
   partial-support, hedging or citation checks, and expects question–answer pairs rather than note
   items, so it is not run (`ragas_faithfulness` stays `null`; the `[eval]` adapter remains
