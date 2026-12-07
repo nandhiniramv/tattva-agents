@@ -55,6 +55,9 @@ class RejudgeRow(BaseModel):
     rejudge_attribution: float
     original_unsupported_assertions: float
     rejudge_unsupported_assertions: float
+    # Partial-credit citations (idea/claim assertions backed by their own cited passages).
+    original_assertion_citations: float = 0.0
+    rejudge_assertion_citations: float = 0.0
     verdict_agreement: float
     needs_revision_agreement: float
     rejudge_incomplete: bool
@@ -210,6 +213,9 @@ def rejudge_note(
 
     base = original or rejudged
     verdict_agree, revise_agree = _agreement(base, rejudged) if original else (1.0, 1.0)
+    # Recomputed from items: older eval files predate the assertion-level fields.
+    base_am = compute_assertion_metrics(base.items)
+    re_am = compute_assertion_metrics(rejudged.items)
     return RejudgeRow(
         video_id=vid,
         arm=arm,
@@ -222,12 +228,10 @@ def rejudge_note(
         original_attribution=base.attribution_accuracy,
         rejudge_attribution=rejudged.attribution_accuracy,
         # Recomputed from items: older eval files predate the assertion-rate fields.
-        original_unsupported_assertions=compute_assertion_metrics(
-            base.items
-        ).unsupported_assertion_rate,
-        rejudge_unsupported_assertions=compute_assertion_metrics(
-            rejudged.items
-        ).unsupported_assertion_rate,
+        original_unsupported_assertions=base_am.unsupported_assertion_rate,
+        rejudge_unsupported_assertions=re_am.unsupported_assertion_rate,
+        original_assertion_citations=base_am.assertion_citation_accuracy,
+        rejudge_assertion_citations=re_am.assertion_citation_accuracy,
         verdict_agreement=verdict_agree,
         needs_revision_agreement=revise_agree,
         rejudge_incomplete=rejudged.evaluation_incomplete,
@@ -243,8 +247,9 @@ def render_markdown(rows: Sequence[RejudgeRow], judge_model: str) -> str:
         "*Original* is the run's saved evaluation (carry-forward for Pipeline B).",
         "",
         "| Video | Arm | Items | Groundedness orig → re | Citations orig → re "
+        "| Citations per assertion orig → re "
         "| Unsupported assertions orig → re | Verdict agreement | Needs-revision agreement |",
-        "|---|---|---:|---:|---:|---:|---:|---:|",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in rows:
         flag = " ⚠️ incomplete" if r.rejudge_incomplete else ""
@@ -252,6 +257,7 @@ def render_markdown(rows: Sequence[RejudgeRow], judge_model: str) -> str:
             f"| `{r.video_id}`{flag} | {r.arm} | {r.items} "
             f"| {r.original_groundedness:.1%} → {r.rejudge_groundedness:.1%} "
             f"| {r.original_attribution:.1%} → {r.rejudge_attribution:.1%} "
+            f"| {r.original_assertion_citations:.1%} → {r.rejudge_assertion_citations:.1%} "
             f"| {r.original_unsupported_assertions:.1%} → {r.rejudge_unsupported_assertions:.1%} "
             f"| {r.verdict_agreement:.1%} | {r.needs_revision_agreement:.1%} |"
         )
@@ -266,6 +272,8 @@ def render_markdown(rows: Sequence[RejudgeRow], judge_model: str) -> str:
             f"| **mean** | {arm} | {sum(r.items for r in sub)} "
             f"| {mean('original_groundedness'):.1%} → {mean('rejudge_groundedness'):.1%} "
             f"| {mean('original_attribution'):.1%} → {mean('rejudge_attribution'):.1%} "
+            f"| {mean('original_assertion_citations'):.1%} → "
+            f"{mean('rejudge_assertion_citations'):.1%} "
             f"| {mean('original_unsupported_assertions'):.1%} → "
             f"{mean('rejudge_unsupported_assertions'):.1%} "
             f"| {mean('verdict_agreement'):.1%} | {mean('needs_revision_agreement'):.1%} |"

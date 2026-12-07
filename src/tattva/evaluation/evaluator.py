@@ -776,6 +776,7 @@ class NotesEvaluator:
             not_fully_supported_assertion_rate=(
                 assertion_metrics.not_fully_supported_assertion_rate
             ),
+            assertion_citation_accuracy=assertion_metrics.assertion_citation_accuracy,
             ragas_faithfulness=ragas_overall,
             passed_gate=passed_gate,
             failing_item_ids=failing_item_ids,

@@ -73,6 +73,9 @@ def render_benchmark_markdown(results: list[VideoRunResult], config: dict) -> st
             f"| {_pct(mean(r.verified_groundedness for r in reports))} |",
             f"| Citation accuracy | {_pct(mean(r.baseline_attribution for r in reports))} "
             f"| {_pct(mean(r.verified_attribution for r in reports))} |",
+            "| Citations per assertion "
+            f"| {_pct(mean(r.baseline_assertion_citation_accuracy for r in reports))} "
+            f"| {_pct(mean(r.verified_assertion_citation_accuracy for r in reports))} |",
             "| Unsupported assertions "
             f"| {_pct(mean(r.baseline_unsupported_assertion_rate for r in reports))} "
             f"| {_pct(mean(r.verified_unsupported_assertion_rate for r in reports))} |",

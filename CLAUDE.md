@@ -44,6 +44,9 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
 - **Metrics:** report the **full re-score** (`tattva-rejudge`), not Pipeline B's carry-forward
   score, which overstates B. Unsupported rate is assertion-level, not item-level.
 - **One revision only**, bounded; only revised items are re-judged inside the pipeline.
+- **Citation repair** (`pipeline/citation_repair.py`): Pipeline B adds the judge's supporting
+  passage to items whose only failure is an incomplete citation, without rewording; wholly wrong
+  citations still go to the reviser. Judge rubric deliberately unchanged after human labels.
 - **Ragas dropped**; judge independence is checked with human labels and a second judge.
 - **Guardrails:** untrusted video content is fenced in every prompt (`tattva/llm/untrusted.py`);
   runs refuse videos over `--max-minutes` 120 (`pipeline/limits.py`); unscored items are
@@ -83,11 +86,8 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
    `data/benchmarks/results/retrieval_eval/`.
 2. Done: 10-video benchmark, full re-score and coverage are in
    `data/benchmarks/results/bench_v1/` (local working state in `outputs/bench_v1`).
-3. Judge–human agreement (built, no LLM calls): after the re-score, run
-   `tattva-judge-agreement sample outputs/bench_v1 --n 50`, label `sheet.csv` blind (don't open
-   `key.json`), then `tattva-judge-agreement score`. Copy the filled sheet, key and
-   `agreement.{md,json}` into `data/` before citing. The tool rebuilds the judge's verdict from
-   its assertions, so the evaluator's flag downgrade (flagged items forced to
-   `partially_supported`) doesn't count against the judge. `tattva-rejudge` now strips
-   Pipeline B's flags before re-judging, so the full re-score is no longer skewed by it.
-4. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.
+3. Done: judge–human agreement (50 items, Nandhini L001–025, Srividhya L026–050) is in
+   `data/benchmarks/results/judge_agreement/`. Verdict calibration is deferred.
+4. Re-run Pipeline B with citation repair (benchmark v1 ran without it), then `tattva-rejudge`
+   and `tattva-coverage`; save as a new results folder, never over `bench_v1`.
+5. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.

@@ -44,6 +44,10 @@ class ABComparisonReport(BaseModel):
     not_fully_supported_assertion_delta: float = 0.0
     baseline_total_assertions: int = 0
     verified_total_assertions: int = 0
+    # Partial-credit citations: idea/claim assertions backed by their own cited passages.
+    baseline_assertion_citation_accuracy: float = 0.0
+    verified_assertion_citation_accuracy: float = 0.0
+    assertion_citation_delta: float = 0.0
 
     baseline_passed_gate: bool
     verified_passed_gate: bool
@@ -110,6 +114,11 @@ def compare_evaluations(
         ),
         baseline_total_assertions=base_am.total_assertions,
         verified_total_assertions=ver_am.total_assertions,
+        baseline_assertion_citation_accuracy=base_am.assertion_citation_accuracy,
+        verified_assertion_citation_accuracy=ver_am.assertion_citation_accuracy,
+        assertion_citation_delta=round(
+            ver_am.assertion_citation_accuracy - base_am.assertion_citation_accuracy, 4
+        ),
         baseline_passed_gate=baseline.passed_gate,
         verified_passed_gate=verified.passed_gate,
         revision_count=revision_count,
@@ -167,9 +176,10 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
         "# Tattva A/B Evaluation Summary (Baseline A vs. Pipeline B)",
         "",
         "| Video | Groundedness (A → B) | Attribution (A → B) "
+        "| Citations per assertion (A → B) "
         "| Unsupported assertions (A → B) | Not fully supported (A → B) "
         "| Fixed | Regressed | Flagged | Gate (B) |",
-        "|---|---|---|---|---|---:|---:|---:|---|",
+        "|---|---|---|---|---|---|---:|---:|---:|---|",
     ]
     for r in reports:
         gate = "PASS" if r.verified_passed_gate else "FLAGGED"
@@ -179,6 +189,8 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
             f"({r.groundedness_delta:+.1%}) | "
             f"{r.baseline_attribution:.1%} → {r.verified_attribution:.1%} "
             f"({r.attribution_delta:+.1%}) | "
+            f"{r.baseline_assertion_citation_accuracy:.1%} → "
+            f"{r.verified_assertion_citation_accuracy:.1%} | "
             f"{r.baseline_unsupported_assertion_rate:.1%} → "
             f"{r.verified_unsupported_assertion_rate:.1%} | "
             f"{r.baseline_not_fully_supported_assertion_rate:.1%} → "

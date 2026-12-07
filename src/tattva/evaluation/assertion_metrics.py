@@ -1,9 +1,15 @@
-"""Assertion-level unsupported rates computed from saved judge verdicts.
+"""Assertion-level rates computed from saved judge verdicts.
 
 The item-level ``unsupported_claim_rate`` only counts attributed claims whose whole-item
 verdict is ``unsupported``/``contradicted``. The judge rarely gives a whole item that
 verdict, so it reads 0% for almost every note. Each judged item already stores its atomic
 ``assertions`` with their own status, so the rates below are recomputed from those.
+
+``assertion_citation_accuracy`` is the partial-credit view of citations. Item-level
+citation accuracy fails a key idea or claim when any one of its assertions is backed only
+by an uncited passage; human labellers judged the statement as a whole and agreed with the
+judge on only 48% of citation calls. This rate counts each idea/claim assertion whose cited
+passages support it (summaries have no citations and are left out).
 """
 
 from __future__ import annotations
@@ -29,16 +35,24 @@ class AssertionMetrics(BaseModel):
     unsupported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
     # (partially supported + unsupported + contradicted) / total assertions — stricter
     not_fully_supported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
+    # Idea/claim assertions whose [CITED] passages support them ÷ all idea/claim assertions.
+    cited_item_assertions: int = Field(default=0, ge=0)
+    citation_supported_assertions_count: int = Field(default=0, ge=0)
+    assertion_citation_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
 
 
 def compute_assertion_metrics(items: Iterable[ItemEvaluation]) -> AssertionMetrics:
     """Count assertion statuses across judged items; items that failed to evaluate are skipped."""
     counts = {"supported": 0, "partially_supported": 0, "unsupported": 0, "contradicted": 0}
+    cited_total = cited_ok = 0
     for item in items:
         if item.evaluation_error is not None:
             continue
         for assertion in item.assertions:
             counts[assertion.status] = counts.get(assertion.status, 0) + 1
+            if item.item_kind != "summary":
+                cited_total += 1
+                cited_ok += assertion.citation_supports_assertion
     total = sum(counts.values())
     bad = counts["unsupported"] + counts["contradicted"]
     return AssertionMetrics(
@@ -51,6 +65,9 @@ def compute_assertion_metrics(items: Iterable[ItemEvaluation]) -> AssertionMetri
         not_fully_supported_assertion_rate=(
             round((bad + counts["partially_supported"]) / total, 4) if total else 0.0
         ),
+        cited_item_assertions=cited_total,
+        citation_supported_assertions_count=cited_ok,
+        assertion_citation_accuracy=round(cited_ok / cited_total, 4) if cited_total else 0.0,
     )
 
 
@@ -102,8 +119,9 @@ def main(argv: list[str] | None = None) -> int:
 
     lines = [
         "| File | Mode | Assertions | Partial / unsupported / contradicted "
-        "| Unsupported rate | Not fully supported | Old item-level rate |",
-        "|---|---|---:|---:|---:|---:|---:|",
+        "| Unsupported rate | Not fully supported | Citations per assertion "
+        "| Old item-level rate |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
     for r in rows:
         lines.append(
@@ -111,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{r['partially_supported_assertions_count']} / {r['unsupported_assertions_count']} / "
             f"{r['contradicted_assertions_count']} | {r['unsupported_assertion_rate']:.1%} | "
             f"{r['not_fully_supported_assertion_rate']:.1%} | "
+            f"{r['assertion_citation_accuracy']:.1%} | "
             f"{r['item_level_unsupported_claim_rate']:.1%} |"
         )
     table = "\n".join(lines) + "\n"

@@ -117,6 +117,8 @@ def write_run_metadata(
             "max_items_per_section": cfg.max_items_per_section,
         },
         "chunking": chunking,
+        # Pipeline B fixes incomplete citations without rewording (see citation_repair.py).
+        "citation_repair": getattr(pipeline, "citation_repair", False),
         "judge_settings": {
             "max_workers": pipeline.evaluator.max_workers,
             "max_transient_retries": pipeline.evaluator.max_transient_retries,

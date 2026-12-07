@@ -1,0 +1,87 @@
+{
+  "judge_models": [
+    "anthropic/claude-opus-5-5"
+  ],
+  "labelled": 50,
+  "skipped": 0,
+  "verdict": {
+    "n": 50,
+    "agreement": 0.66,
+    "kappa": 0.2019
+  },
+  "supported_vs_not": {
+    "n": 50,
+    "agreement": 0.66,
+    "kappa": 0.1874
+  },
+  "citation": {
+    "n": 50,
+    "agreement": 0.48,
+    "kappa": 0.078
+  },
+  "by_stratum": {
+    "original": {
+      "n": 22,
+      "agreement": 0.5909,
+      "kappa": 0.1818
+    },
+    "revised": {
+      "n": 16,
+      "agreement": 0.75,
+      "kappa": 0.4576
+    },
+    "unchanged": {
+      "n": 12,
+      "agreement": 0.6667,
+      "kappa": -0.2
+    }
+  },
+  "by_kind": {
+    "claim": {
+      "n": 15,
+      "agreement": 0.6,
+      "kappa": 0.0625
+    },
+    "idea": {
+      "n": 35,
+      "agreement": 0.6857,
+      "kappa": 0.2625
+    }
+  },
+  "supported_rate_judge": {
+    "original": 0.5,
+    "revised": 0.625,
+    "unchanged": 0.8333
+  },
+  "supported_rate_human": {
+    "original": 0.9091,
+    "revised": 0.75,
+    "unchanged": 0.8333
+  },
+  "confusion": {
+    "supported": {
+      "supported": 28,
+      "partially_supported": 2,
+      "unsupported": 1,
+      "contradicted": 0
+    },
+    "partially_supported": {
+      "supported": 14,
+      "partially_supported": 5,
+      "unsupported": 0,
+      "contradicted": 0
+    },
+    "unsupported": {
+      "supported": 0,
+      "partially_supported": 0,
+      "unsupported": 0,
+      "contradicted": 0
+    },
+    "contradicted": {
+      "supported": 0,
+      "partially_supported": 0,
+      "unsupported": 0,
+      "contradicted": 0
+    }
+  }
+}

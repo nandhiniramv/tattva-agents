@@ -5,6 +5,10 @@ Enforces the design's strict one-retry limit:
       - pass                  -> publish
       - fail & revisions < 1  -> revise -> retrieve -> evaluate -> quality_gate
       - fail & revisions >= 1 -> flag_uncertain -> publish
+
+In ``revise``, items whose only failure is an incomplete citation get the judge's supporting
+passage added to their citations (``citation_repair``) instead of being rewritten; every
+other failing item goes to the LLM reviser. Both kinds are re-judged.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ from tattva.notes.generator import NotesGenerator
 from tattva.notes.models import StructuredNote
 from tattva.notes.prompts import PROMPT_VERSION
 from tattva.observability import build_run_config
+from tattva.pipeline.citation_repair import repair_citations
 from tattva.pipeline.reviser import NoteReviser
 from tattva.pipeline.state import TattvaState
 from tattva.publishing.gdrive import DrivePublishResult, GoogleDrivePublisher
@@ -147,6 +152,7 @@ def build_tattva_graph(
     transcript: Transcript | None = None,
     passages: list[Passage] | None = None,
     max_revisions: int = 1,
+    citation_repair: bool = True,
 ):
     """Build and compile the LangGraph state machine for Pipeline B."""
     if max_revisions < 0 or max_revisions > 1:
@@ -217,30 +223,35 @@ def build_tattva_graph(
         # Items the judge could not score (e.g. a 429) have no feedback to revise from, so
         # they keep their text and are only re-judged; judged failures are revised.
         unscored_ids = [it.item_id for it in prev_eval.items if it.evaluation_error is not None]
+        draft, repaired_ids = state["draft"], []
+        if citation_repair:
+            # Accurate items that only missed a citation: add the judge's supporting passage.
+            draft, repaired_ids = repair_citations(draft, state["evidence"], prev_eval.items)
+        skip = set(unscored_ids) | set(repaired_ids)
         revise_ids = [
             it.item_id
             for it in prev_eval.items
-            if it.needs_revision and it.evaluation_error is None
+            if it.needs_revision and it.evaluation_error is None and it.item_id not in skip
         ]
         reviser_eval = prev_eval.model_copy(
             update={
                 "items": [
-                    it.model_copy(update={"needs_revision": False})
-                    if it.evaluation_error is not None
-                    else it
+                    it.model_copy(update={"needs_revision": False}) if it.item_id in skip else it
                     for it in prev_eval.items
                 ]
             }
         )
-        revised = reviser.revise(state["draft"], state["evidence"], reviser_eval)
+        revised = reviser.revise(draft, state["evidence"], reviser_eval)
         audit = [f"revise:{','.join(revise_ids)}"]
+        if repaired_ids:
+            audit.append(f"repair_citations:{','.join(repaired_ids)}")
         if unscored_ids:
             audit.append(f"rejudge_unscored:{','.join(unscored_ids)}")
         return {
             "draft": revised,
             "revision_count": 1,  # operator.add reducer increments total
-            # Items to re-judge next: the revised ones plus the unscored ones.
-            "revised_item_ids": revise_ids + unscored_ids,
+            # Items to re-judge next: revised, citation-repaired and unscored ones.
+            "revised_item_ids": revise_ids + repaired_ids + unscored_ids,
             "audit_log": audit,
         }
 
@@ -329,6 +340,7 @@ class TattvaPipeline:
         publisher: MarkdownPublisher | None = None,
         gdrive_publisher: GoogleDrivePublisher | None = None,
         checkpointer: Any | None = None,
+        citation_repair: bool = True,
     ):
         self.generator = generator
         self.retriever = retriever
@@ -337,6 +349,7 @@ class TattvaPipeline:
         self.publisher = publisher or MarkdownPublisher()
         self.gdrive_publisher = gdrive_publisher
         self.checkpointer = checkpointer
+        self.citation_repair = citation_repair
 
     def run_baseline_a(
         self,
@@ -396,6 +409,7 @@ class TattvaPipeline:
             checkpointer=self.checkpointer,
             transcript=transcript,
             passages=resolved_passages,
+            citation_repair=self.citation_repair,
         )
         resolved_thread = thread_id or build_thread_id(
             video_id=transcript.video_id,

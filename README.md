@@ -96,6 +96,7 @@ key ideas per video found in the notes. Saved files:
 |---|---:|---:|---:|
 | Groundedness | 80.9% | 93.4% | +12.5 pts |
 | Citation accuracy | 69.3% | 87.7% | +18.4 pts |
+| Citations per assertion | 86.9% | 96.2% | +9.3 pts |
 | Unsupported assertions | 1.6% | 0.4% | −1.2 pts |
 | Key-idea coverage | 90/100 | 87/100 | −3 |
 | Quality gate passed | 1/10 | 2/10 | +1 |
@@ -129,9 +130,36 @@ key ideas per video found in the notes. Saved files:
   lowest citation accuracy (4.2% → 44.9%) and 14 of the 24 flags, matching the 94-minute Uber
   pilot. It runs under the 120-minute cap; the cap guards cost, not quality.
 
-**Still open:** judge–human agreement on about 50 items (`tattva-judge-agreement`) and an
-optional second judge model. Pipeline B is graded by the same judge whose suggested fixes drove
-its revision, so until those checks are done, treat B's scores as an upper bound.
+*Citations per assertion* gives partial credit: each assertion of a key idea or claim counts if
+its own cited passages back it (`assertion_metrics.md`). Item-level citation accuracy fails the
+whole item when any one assertion is backed only by an uncited passage.
+
+### Judge–human agreement
+
+Nandhini and Srividhya labelled 50 judged items blind (25 each), stratified by whether Pipeline B
+revised them ([files](data/benchmarks/results/judge_agreement)):
+
+| Measure | Agreement | Cohen's kappa |
+|---|---:|---:|
+| Verdict (4-way) | 66.0% | 0.20 |
+| Citation supports statement | 48.0% | 0.08 |
+| Verdict on B's revised items | 75.0% | 0.46 |
+
+- **The judge is stricter than the labellers, not more lenient.** In 14 of the 17 verdict
+  disagreements it said "partially supported" where the human said "supported". On text B wrote
+  from the judge's own fixes it agreed best, so there is no sign it favours its own revisions.
+- **Humans see a smaller A → B gap.** The judge rated 50.0% of Baseline A's to-be-revised items
+  supported; the labellers rated 90.9%. Much of B's judged gain is on details a strict judge
+  catches, so read the headline as the judge's measure.
+- **Citation disagreements are incomplete citations.** In all 25 rows where the judge failed a
+  citation the human accepted, the cited passage backed part of the statement and one assertion
+  sat in an uncited neighbouring passage (`citation_disagreements.md`). This led to the
+  per-assertion metric and to citation repair in Pipeline B (see Design pivots).
+
+Low kappa partly reflects how skewed the labels are (84% supported); 50 items is a small sample.
+The judge's verdict rubric is unchanged for now.
+
+**Still open:** re-run Pipeline B with citation repair, then re-score; optional second judge model.
 
 ## Results: Claude pilots
 
@@ -223,6 +251,14 @@ Pilot numbers are not comparable with the benchmark: they used judge effort `low
 - **Thinking headroom:** with an effort set, LiteLLM enables adaptive thinking, whose tokens
   count against `max_tokens`. The judge's 1800-token answer budget truncated a long summary at
   effort `medium`, so the client now adds 4k / 8k / 16k tokens for `low` / `medium` / `high`.
+- **Citation repair after human labels:** the labellers accepted citations the judge failed in
+  25 of 50 items, and every one was an accurate statement missing one neighbouring passage. We
+  kept the judge's rubric (loosening it after seeing the results would tune it to the outcome)
+  and changed what we report and what Pipeline B does. Reports add citations per assertion,
+  and Pipeline B now repairs such items deterministically: when every assertion is supported
+  and the citation is incomplete rather than wrong, it adds the passage the judge named instead
+  of rewriting the statement, then re-judges it (`pipeline/citation_repair.py`, audit
+  `repair_citations:`). Benchmark v1 ran without it.
 - **Guardrails before the benchmark:** transcript text goes straight into every prompt, so a
   video could try to instruct the judge; it is now fenced as data (generator prompt `2.2`,
   judge prompt `2.1`). Runs refuse videos over 120 minutes unless forced, and notes with

@@ -1,0 +1,826 @@
+[
+  {
+    "label_id": "L001",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-6",
+    "item_kind": "claim",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L002",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-13",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L003",
+    "video_id": "eMlx5fFNoYc",
+    "item_id": "idea-11",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/eMlx5fFNoYc.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/eMlx5fFNoYc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L004",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L005",
+    "video_id": "hX140a5klW0",
+    "item_id": "claim-7",
+    "item_kind": "claim",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L006",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-12",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L007",
+    "video_id": "hX140a5klW0",
+    "item_id": "idea-8",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L008",
+    "video_id": "31GUkCBD-Uc",
+    "item_id": "claim-5",
+    "item_kind": "claim",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L009",
+    "video_id": "31GUkCBD-Uc",
+    "item_id": "claim-5",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L010",
+    "video_id": "31GUkCBD-Uc",
+    "item_id": "idea-8",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L011",
+    "video_id": "i1tZN41VKcE",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L012",
+    "video_id": "iVCDIOf7vXw",
+    "item_id": "claim-1",
+    "item_kind": "claim",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/iVCDIOf7vXw.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/iVCDIOf7vXw.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L013",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-8",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L014",
+    "video_id": "aircAruvnKk",
+    "item_id": "idea-3",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/aircAruvnKk.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L015",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-8",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L016",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-3",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L017",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-4",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L018",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-3",
+    "item_kind": "claim",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L019",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L020",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-1",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L021",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L022",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-10",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L023",
+    "video_id": "i1tZN41VKcE",
+    "item_id": "idea-3",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L024",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L025",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-15",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L026",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-4",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L027",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-3",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L028",
+    "video_id": "31GUkCBD-Uc",
+    "item_id": "idea-1",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L029",
+    "video_id": "i1tZN41VKcE",
+    "item_id": "idea-1",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L030",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-6",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L031",
+    "video_id": "hX140a5klW0",
+    "item_id": "idea-6",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L032",
+    "video_id": "31GUkCBD-Uc",
+    "item_id": "claim-8",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/31GUkCBD-Uc.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L033",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-5",
+    "item_kind": "claim",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L034",
+    "video_id": "i1tZN41VKcE",
+    "item_id": "claim-3",
+    "item_kind": "claim",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L035",
+    "video_id": "hX140a5klW0",
+    "item_id": "idea-4",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L036",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-16",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L037",
+    "video_id": "eMlx5fFNoYc",
+    "item_id": "idea-9",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/eMlx5fFNoYc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L038",
+    "video_id": "wjZofJX0v4M",
+    "item_id": "idea-5",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/wjZofJX0v4M.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/wjZofJX0v4M.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L039",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-15",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L040",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-9",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L041",
+    "video_id": "OYvlznJ4IZQ",
+    "item_id": "idea-4",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/OYvlznJ4IZQ.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L042",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-9",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L043",
+    "video_id": "i1tZN41VKcE",
+    "item_id": "claim-1",
+    "item_kind": "claim",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/i1tZN41VKcE.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L044",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-5",
+    "item_kind": "idea",
+    "stratum": "original",
+    "arms": [
+      "baseline_a"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.baseline_a.eval.json"
+    ]
+  },
+  {
+    "label_id": "L045",
+    "video_id": "hX140a5klW0",
+    "item_id": "idea-10",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L046",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "idea-11",
+    "item_kind": "idea",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L047",
+    "video_id": "eMlx5fFNoYc",
+    "item_id": "idea-5",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/eMlx5fFNoYc.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/eMlx5fFNoYc.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L048",
+    "video_id": "wjZofJX0v4M",
+    "item_id": "idea-2",
+    "item_kind": "idea",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/wjZofJX0v4M.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/wjZofJX0v4M.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L049",
+    "video_id": "hX140a5klW0",
+    "item_id": "claim-6",
+    "item_kind": "claim",
+    "stratum": "unchanged",
+    "arms": [
+      "baseline_a",
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "supported",
+    "judge_citation_supports": true,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/hX140a5klW0.baseline_a.eval.json",
+      "data/benchmarks/results/bench_v1/hX140a5klW0.verified.full_rescore.eval.json"
+    ]
+  },
+  {
+    "label_id": "L050",
+    "video_id": "kCc8FmEb1nY",
+    "item_id": "claim-1",
+    "item_kind": "claim",
+    "stratum": "revised",
+    "arms": [
+      "verified"
+    ],
+    "judge_model": "anthropic/claude-opus-5-5",
+    "judge_verdict": "partially_supported",
+    "judge_citation_supports": false,
+    "source_files": [
+      "data/benchmarks/results/bench_v1/kCc8FmEb1nY.verified.full_rescore.eval.json"
+    ]
+  }
+]

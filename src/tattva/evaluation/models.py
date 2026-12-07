@@ -141,6 +141,8 @@ class EvaluationReport(BaseModel):
     contradicted_assertions_count: int = Field(default=0, ge=0)
     unsupported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
     not_fully_supported_assertion_rate: float = Field(default=0.0, ge=0.0, le=1.0)
+    # Idea/claim assertions backed by their own cited passages (partial-credit citations).
+    assertion_citation_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     passed_gate: bool
     failing_item_ids: list[str] = Field(default_factory=list)
