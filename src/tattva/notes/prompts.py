@@ -15,7 +15,19 @@ from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.models import SectionNote
 from tattva.notes.sections import PassageSection, format_passage_line
 
-PROMPT_VERSION = "2.2"  # 2.2: untrusted-content fencing
+PROMPT_VERSION = "2.3"  # 2.2: untrusted-content fencing; 2.3: no outside knowledge, fill budget,
+# minimal-edit revisions
+
+# Fix 1 after benchmark v1: 5 of Pipeline B's 11 remaining accuracy failures were true-sounding
+# facts the speaker never said (a model name, an optimizer, a corrected number, a definition),
+# added from the model's own knowledge of a well-known technical topic. Used by the generator
+# prompts below and by the reviser.
+NO_OUTSIDE_KNOWLEDGE_RULE = """
+Add nothing beyond what your input states. Do NOT add names (people, companies, models, libraries,
+optimizers), versions, numbers, dates, definitions, or background explanations that your
+input does not state, even if you know them to be true. Do not round, convert, or "correct"
+a number. If a detail is not in your input, leave that detail out, but keep the rest of
+the idea or claim: do not drop a whole item because one detail cannot be found."""
 
 NoteDetailLevel = Literal["concise", "standard", "detailed"]
 
@@ -59,7 +71,8 @@ Rules:
 3. For each item, cite 1-2 exact section aliases (e.g. "P0", "P2") in "passage_ids".
    Do NOT invent passage IDs. Timestamps and quotes are resolved automatically in code.
 4. Keep "section_summary" to 1-2 short sentences and each "statement" to 1 concise sentence.
-5. Return ONLY a single valid JSON object (no markdown or prose):
+5. Outside knowledge (applies to section_summary and every item): {no_outside_knowledge}
+6. Return ONLY a single valid JSON object (no markdown or prose):
 {{
   "section_summary": "1-2 sentence overview of this section.",
   "items": [
@@ -90,7 +103,9 @@ Rules:
 3. Every item MUST keep 1-2 exact passage_ids copied verbatim from the input section notes.
    Never invent or alter passage_ids.
 4. Emit at most {max_items} concise items (1 sentence each).
-5. Return ONLY a valid JSON object matching:
+5. Outside knowledge (applies to section_summary and every item): {no_outside_knowledge}
+   Your input is the section notes: merge them, never add to them.
+6. Return ONLY a valid JSON object matching:
 {{
   "section_summary": "1-2 concise sentences summarizing these sections.",
   "items": [
@@ -114,7 +129,10 @@ Rules:
    claims = distinct specific technical facts, metrics, or operational details).
 2. Prioritize distinct ideas spanning the full video (early, middle, and late sections)
    and preserve useful operational details when budget allows.
-3. Produce up to {max_ideas} key_ideas and up to {max_claims} factual claims.
+3. Produce up to {max_ideas} key_ideas and up to {max_claims} factual claims. When the section
+   notes contain more distinct points than that, fill the budget: return {max_ideas}
+   key_ideas and {max_claims} claims. Merge only true duplicates; related but distinct
+   points stay separate items. Never pad with repeated or trivial points.
 4. Preserve exact numbers, denominators, qualifiers ("around", "at the time"),
    speaker attribution, speaker uncertainty ("speaker_hedging": true when hedged), and
    modality (distinguish current deployed behavior from estimates, goals, or proposed
@@ -124,7 +142,10 @@ Rules:
    Never invent or alter passage_ids.
 6. Keep the summary to 2-4 sentences grounded in the sections, and each idea/claim to
    1-2 concise sentences.
-7. Return ONLY a single valid JSON object (no markdown or prose):
+7. Outside knowledge (applies to the summary and every item): {no_outside_knowledge}
+   Your input is the section notes: the summary may connect and frame them, but every fact
+   in it must come from them.
+8. Return ONLY a single valid JSON object (no markdown or prose):
 {{
   "summary": "2-4 sentence overview of the entire video.",
   "key_ideas": [
@@ -144,6 +165,17 @@ Rules:
   ]
 }}""" + UNTRUSTED_CONTENT_RULE.replace("{", "{{").replace("}", "}}")
 
+
+
+def _with_rule(template: str) -> str:
+    """Inline NO_OUTSIDE_KNOWLEDGE_RULE (indented as a numbered rule) into a prompt template."""
+    rule = "\n   ".join(line.strip() for line in NO_OUTSIDE_KNOWLEDGE_RULE.strip().splitlines())
+    return template.replace("{no_outside_knowledge}", rule)
+
+
+_SECTION_SYSTEM_PROMPT = _with_rule(_SECTION_SYSTEM_PROMPT)
+_GROUP_MERGE_SYSTEM_PROMPT = _with_rule(_GROUP_MERGE_SYSTEM_PROMPT)
+_FINAL_MERGE_SYSTEM_PROMPT = _with_rule(_FINAL_MERGE_SYSTEM_PROMPT)
 
 def format_passages_for_prompt(passages: Sequence[Passage]) -> str:
     return "\n\n".join(format_passage_line(f"P{idx}", p) for idx, p in enumerate(passages))

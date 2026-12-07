@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from pydantic import BaseModel, Field
 
 from tattva.evaluation.assertion_metrics import compute_assertion_metrics
-from tattva.evaluation.models import EvaluationReport
+from tattva.evaluation.models import EvaluationReport, gate_status
 from tattva.gateway.models import Transcript
 from tattva.indexing.models import Passage
 from tattva.pipeline.graph import TattvaPipeline
@@ -49,8 +49,12 @@ class ABComparisonReport(BaseModel):
     verified_assertion_citation_accuracy: float = 0.0
     assertion_citation_delta: float = 0.0
 
+    # Quality gate: the three targets and at most one item still failing (flagged).
     baseline_passed_gate: bool
     verified_passed_gate: bool
+    # Strict gate: the three targets and every item passing.
+    baseline_passed_strict_gate: bool = False
+    verified_passed_strict_gate: bool = False
     revision_count: int = Field(ge=0, le=1)
 
     fixed_item_ids: list[str] = Field(default_factory=list)
@@ -80,6 +84,7 @@ def compare_evaluations(
     # Recomputed from items so reports saved before these fields existed also work.
     base_am = compute_assertion_metrics(baseline.items)
     ver_am = compute_assertion_metrics(verified.items)
+    base_gate, ver_gate = gate_status(baseline), gate_status(verified)
 
     return ABComparisonReport(
         video_id=video_id,
@@ -119,8 +124,10 @@ def compare_evaluations(
         assertion_citation_delta=round(
             ver_am.assertion_citation_accuracy - base_am.assertion_citation_accuracy, 4
         ),
-        baseline_passed_gate=baseline.passed_gate,
-        verified_passed_gate=verified.passed_gate,
+        baseline_passed_gate=base_gate.passed,
+        verified_passed_gate=ver_gate.passed,
+        baseline_passed_strict_gate=base_gate.strict,
+        verified_passed_strict_gate=ver_gate.strict,
         revision_count=revision_count,
         fixed_item_ids=fixed,
         regressed_item_ids=regressed,
@@ -178,11 +185,12 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
         "| Video | Groundedness (A → B) | Attribution (A → B) "
         "| Citations per assertion (A → B) "
         "| Unsupported assertions (A → B) | Not fully supported (A → B) "
-        "| Fixed | Regressed | Flagged | Gate (B) |",
-        "|---|---|---|---|---|---|---:|---:|---:|---|",
+        "| Fixed | Regressed | Flagged | Gate (B) | Strict gate (B) |",
+        "|---|---|---|---|---|---|---:|---:|---:|---|---|",
     ]
     for r in reports:
         gate = "PASS" if r.verified_passed_gate else "FLAGGED"
+        strict = "PASS" if r.verified_passed_strict_gate else "FAIL"
         lines.append(
             f"| `{r.video_id}` | "
             f"{r.baseline_groundedness:.1%} → {r.verified_groundedness:.1%} "
@@ -196,6 +204,6 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
             f"{r.baseline_not_fully_supported_assertion_rate:.1%} → "
             f"{r.verified_not_fully_supported_assertion_rate:.1%} | "
             f"{len(r.fixed_item_ids)} | {len(r.regressed_item_ids)} | "
-            f"{len(r.flagged_item_ids)} | {gate} |"
+            f"{len(r.flagged_item_ids)} | {gate} | {strict} |"
         )
     return "\n".join(lines) + "\n"

@@ -156,3 +156,15 @@ def test_full_rescore_ignores_pipeline_flags(tmp_path, monkeypatch):
     # The scripted judge supports everything except "always requires" statements, so with
     # flags ignored at least one flagged item must now score as supported.
     assert rescored.supported_count >= 1
+
+
+def test_find_transcript_skips_another_videos_generic_transcript(tmp_path):
+    t = _transcript()
+    other, mine = tmp_path / "other_pilot", tmp_path / "my_pilot"
+    other.mkdir()
+    mine.mkdir()
+    (other / "transcript.json").write_text(json.dumps({"video_id": "zzzzzzzzzzz"}), "utf-8")
+    (mine / "transcript.json").write_text(t.model_dump_json(), encoding="utf-8")
+    note = tmp_path / "run" / f"{t.video_id}.verified.json"
+    assert rejudge.find_transcript(t.video_id, note, [other, mine]) == mine / "transcript.json"
+    assert rejudge.find_transcript(t.video_id, note, [other]) is None

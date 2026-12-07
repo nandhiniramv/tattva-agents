@@ -67,6 +67,7 @@ def write_arm(out_dir: Path, transcript: Transcript, arm: ArmName, state: dict) 
         "expected_items": ev.expected_items,
         "failed_items_count": ev.failed_items_count,
         "passed_gate": ev.passed_gate,
+        "passed_strict_gate": ev.passed_strict_gate,
         "injection_suspect_ids": state.get("injection_suspect_ids", []),
     }
     if arm == "pipeline_b":
@@ -120,6 +121,7 @@ def write_run_metadata(
         "chunking": chunking,
         # Pipeline B fixes incomplete citations without rewording (see citation_repair.py).
         "citation_repair": getattr(pipeline, "citation_repair", False),
+        "revision_guard": getattr(pipeline, "revision_guard", False),
         "judge_settings": {
             "max_workers": pipeline.evaluator.max_workers,
             "max_transient_retries": pipeline.evaluator.max_transient_retries,

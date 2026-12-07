@@ -59,7 +59,7 @@ def build_run_config(
     judge_prompt_version: str | None = None,
     revision_count: int = 0,
     thread_id: str | None = None,
-    recursion_limit: int = 10,
+    recursion_limit: int = 12,
     extra_tags: list[str] | None = None,
 ) -> dict[str, Any]:
     """Build a LangChain/LangGraph/LangSmith runnable config with pinned version metadata."""

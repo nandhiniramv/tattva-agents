@@ -30,6 +30,12 @@ class TattvaState(TypedDict, total=False):
     injection_suspect_ids: list[str]
     gdrive_result: DrivePublishResult | None
 
+    # The draft, evidence and evaluation before the single revision, kept so the
+    # no-regression guard can put back any item the rewrite made worse.
+    pre_revision_draft: StructuredNote
+    pre_revision_evidence: EvidenceBundle
+    pre_revision_evaluation: EvaluationReport
+
     # Accumulators with explicit reducers
     revision_count: Annotated[int, operator.add]
     audit_log: Annotated[list[str], operator.add]

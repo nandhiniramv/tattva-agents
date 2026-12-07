@@ -11,6 +11,7 @@ from tattva.llm.client import LLMClient, LLMMessage
 from tattva.llm.untrusted import UNTRUSTED_CONTENT_RULE, fence
 from tattva.notes.generator import _extract_exact_quote
 from tattva.notes.models import AttributedClaim, Citation, KeyIdea, StructuredNote
+from tattva.notes.prompts import NO_OUTSIDE_KNOWLEDGE_RULE
 from tattva.observability import traceable
 
 _REVISE_SYSTEM_PROMPT = """You are Tattva's bounded note editor.
@@ -18,24 +19,38 @@ You are given ONE note item (summary, key idea, or claim) that failed grounding,
 assertion, or citation checks, the judge's feedback, and the retrieved transcript passages.
 
 Rules (STRICT):
-1. Revise the item using ONLY facts explicitly stated in the provided transcript passages.
+1. Make the SMALLEST edit that fixes the judge's findings. Keep every part of the current
+   statement the judge did not flag, word for word and in the same order; change, narrow,
+   or delete only the flagged parts. Do not reword or restyle the rest, and do not add new
+   facts, topics, or examples. For the summary, only correct or remove flagged sentences;
+   never add a topic it did not already mention. Use ONLY facts explicitly stated in the
+   provided transcript passages.
 2. If the cited passage was wrong/irrelevant but another provided passage supports the
    statement, keep the accurate wording and cite the supporting passage alias(es).
 3. If only part of a compound statement is supported, narrow the wording to ONLY the
-   supported facts and drop any unsupported or contradicted clauses.
+   supported facts and drop any unsupported or contradicted clauses. When a detail cannot
+   be found in the passages, DELETE it; do not rephrase it or replace it with background
+   knowledge.
 4. Preserve exact numbers, denominators, qualifiers ("around", "at the time"),
    speaker attribution, speaker uncertainty ("speaker_hedging": true when hedged), and
    modality (current deployed behavior vs. estimates, goals, or proposed future changes).
-5. For "idea" and "claim", cite 1-2 passage aliases from the provided passages (e.g. ["E0"])
-   that DIRECTLY support every part of your revised statement. For "summary", return [].
-6. Keep the revised statement concise (1-2 sentences for ideas/claims; 2-4 for summary).
-7. Return ONLY a single valid JSON object (no markdown or prose):
+5. For "idea" and "claim", cite every passage alias (1-4, e.g. ["E0", "E2"]) that together
+   DIRECTLY support every part of your revised statement, so no part is left uncited.
+   For "summary", return [].
+6. Grow the statement only by what the fix needs, such as a restored qualifier (1-2
+   sentences for ideas/claims; 2-4 for summary).
+7. Outside knowledge: {no_outside_knowledge}
+   Your input is the provided transcript passages.
+8. Return ONLY a single valid JSON object (no markdown or prose):
 {
   "title": "Short concept title (only for ideas; null for summary/claims)",
   "statement": "Revised grounded statement.",
   "speaker_hedging": true | false,
   "passage_ids": ["E0"]
-}""" + UNTRUSTED_CONTENT_RULE
+}""".replace(
+    "{no_outside_knowledge}",
+    "\n   ".join(line.strip() for line in NO_OUTSIDE_KNOWLEDGE_RULE.strip().splitlines()),
+) + UNTRUSTED_CONTENT_RULE
 
 
 class RevisedItemPayload(BaseModel):
