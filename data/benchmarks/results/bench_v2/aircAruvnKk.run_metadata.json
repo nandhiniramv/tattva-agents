@@ -1,0 +1,71 @@
+{
+  "video_id": "aircAruvnKk",
+  "transcript_sha256": "fe2eb2e176ee65ab5b8ef02ec598cb47e97b2350931c430e44e4deef88aa0af9",
+  "mode": "ab",
+  "detail": "standard",
+  "generator_model": "anthropic/claude-sonnet-5-5",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "generator_reasoning_effort": "high",
+  "judge_reasoning_effort": "medium",
+  "generator_prompt_version": "2.3",
+  "judge_prompt_version": "2.1",
+  "merge_settings": {
+    "target_duration_seconds": 300.0,
+    "synthesis_input_tokens": 2600,
+    "synthesis_output_tokens": 1800,
+    "max_items_per_section": 5
+  },
+  "chunking": {
+    "max_words": 120,
+    "overlap_words": 20
+  },
+  "citation_repair": true,
+  "revision_guard": true,
+  "judge_settings": {
+    "max_workers": 3,
+    "max_transient_retries": 1,
+    "top_k": 5,
+    "summary_max_passages": 15,
+    "summary_idea_max_passages": 25
+  },
+  "incomplete": false,
+  "arms": {
+    "baseline_a": {
+      "note_json": "aircAruvnKk.baseline_a.json",
+      "eval_json": "aircAruvnKk.baseline_a.eval.json",
+      "markdown": "aircAruvnKk.baseline_a.md",
+      "evaluation_incomplete": false,
+      "scored_items_count": 15,
+      "expected_items": 15,
+      "failed_items_count": 0,
+      "passed_gate": false,
+      "passed_strict_gate": false,
+      "injection_suspect_ids": []
+    },
+    "pipeline_b": {
+      "note_json": "aircAruvnKk.verified.json",
+      "eval_json": "aircAruvnKk.verified.eval.json",
+      "markdown": "aircAruvnKk.verified.md",
+      "evaluation_incomplete": false,
+      "scored_items_count": 15,
+      "expected_items": 15,
+      "failed_items_count": 0,
+      "passed_gate": true,
+      "passed_strict_gate": true,
+      "injection_suspect_ids": [],
+      "revision_count": 1,
+      "thread_id": "aircAruvnKk:fe2eb2e176ee:standard:anthropic-claude-sonnet-5-5:anthropic-claude-opus-5-5:cadcf57d0b70-aircAruvnKk"
+    }
+  },
+  "injection_scan": {
+    "hits": 0,
+    "examples": []
+  },
+  "run_id": "cadcf57d0b70-aircAruvnKk",
+  "langgraph_thread_id": "aircAruvnKk:fe2eb2e176ee:standard:anthropic-claude-sonnet-5-5:anthropic-claude-opus-5-5:cadcf57d0b70-aircAruvnKk",
+  "status": "completed",
+  "error_stage": null,
+  "error": null,
+  "fatal_error": false,
+  "wall_clock_seconds": 125.57
+}

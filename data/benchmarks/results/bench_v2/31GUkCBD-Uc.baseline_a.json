@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "video_id": "31GUkCBD-Uc",
+  "title": "Building Closed-Loop Evals for a Multimodal Agent at Scale — Soumya Gupta & Jai Chopra, Uber",
+  "channel": "AI Engineer",
+  "source_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc",
+  "transcript_sha256": "0e537c9f6f6e4ece8386167b6ba4fabdac6587b3e176171722569ffd3ea06a80",
+  "summary": "Uber speakers describe an agent-based system for improving merchant food photos on Uber Eats while keeping images authentic and diverse. They cover the pipeline of image understanding, routing, an edit-and-QA loop and logging, plus offline golden-dataset evals and an online closed loop that auto-tunes agents. They end with a generalized diagnoser, layered QA, and production metrics sliced by segment.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Photos drive engagement",
+      "summary": "A photo is often a customer's first signal about a merchant and can decide whether they scroll past or click and add an item to the cart.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+          "start_seconds": 58.72,
+          "end_seconds": 110.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=58s",
+          "quote": "So a photo is quite often the first signal that a customer gets that gives them that initial impression about a merchant."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+          "start_seconds": 98.2,
+          "end_seconds": 148.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=98s",
+          "quote": "So a good photo can make the difference between someone scrolling through the feed and actually clicking on an item and adding to the cart."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Faithful edits without collapsing diversity",
+      "summary": "Edits must stay faithful to the original image and preserve merchant brand, because some consumers distrust AI-generated content and a single prompt for all photos would collapse marketplace diversity.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+          "start_seconds": 137.52,
+          "end_seconds": 187.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=137s",
+          "quote": "We need to be able to stay faithful to the original image, preserve the brand of the"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264",
+          "start_seconds": 176.28,
+          "end_seconds": 225.519,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=176s",
+          "quote": "We need to be able to stay faithful to the original image, preserve the brand of the merchant, and avoid everything looking the same."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Constrained agency",
+      "summary": "Agents suit the goals better than brittle rules-based systems, but they cannot be left unconstrained because of safety and guardrails, so the team balances agency with guardrails in designing agents and evals.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-1cc65ce12e0fec6633e89fee0d2c4e1e",
+          "start_seconds": 213.92,
+          "end_seconds": 258.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=213s",
+          "quote": "So, what are our goals when we're designing these agents?"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d",
+          "start_seconds": 249.12,
+          "end_seconds": 295.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=249s",
+          "quote": "Imagine the other side, you provide an agent with obviously a lot of creativity, it has a lot of agency."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-51270250d64f29e9f8054bba585e879d",
+          "start_seconds": 283.919,
+          "end_seconds": 328.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=283s",
+          "quote": "Uh and that's kind of set the principle for the way that we think and design around agents and evals."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Multimodal pipeline with self-correcting loop",
+      "summary": "An LLM describes the photo into structured output, a router decides to enhance or skip, and enhancement goes to an image editing agent that loops with a QA agent; images are not published if loops still fail.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+          "start_seconds": 316.0,
+          "end_seconds": 358.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=316s",
+          "quote": "Um and then we we create a structured output from that, and we send it to a router."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399",
+          "start_seconds": 348.36,
+          "end_seconds": 397.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=348s",
+          "quote": "If it goes through a number of loops and it still fails, we we don't publish it."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Router evaluated as a classifier",
+      "summary": "The enhance-or-skip router is evaluated with a confusion matrix, precision and recall, and routers among several models would use an n by n matrix.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-c706a17e6c3a478d1d65548d53d1c69f",
+          "start_seconds": 455.08,
+          "end_seconds": 494.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=455s",
+          "quote": "The last step is we want to decide whether or not we should enhance or skip."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-578995dc084b76028d753c623f96eb86",
+          "start_seconds": 485.68,
+          "end_seconds": 533.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=485s",
+          "quote": "And if that's the case, instead of having a 2 by 2 matrix for your confusion matrix, you might actually have an n by n matrix."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Human labels as golden source of truth",
+      "summary": "A representative dataset across geographies, dish types and image quality is labeled by humans using objective guidelines to reduce subjective bias and noise.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da",
+          "start_seconds": 516.64,
+          "end_seconds": 562.839,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=516s",
+          "quote": "The way we do about this is we go collect a dataset which is representative."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Routing failure modes",
+      "summary": "A false positive on a good image wastes compute and risks degrading it, while a recall miss (e.g., six wings versus an 'eight pieces' dish name) risks hallucinating missing items and hurts faithfulness.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-3b2525909bbea614da4980883bb902a9",
+          "start_seconds": 584.24,
+          "end_seconds": 622.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=584s",
+          "quote": "So on your left you have an image with six chicken wings and on"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8d598e8c825e31eba9d670934de896ea",
+          "start_seconds": 613.04,
+          "end_seconds": 650.08,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=613s",
+          "quote": "So on your left you have an image with six chicken wings and on your right if you notice the dish name, it says eight pieces chicken wings."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Online closed-loop auto-tuning",
+      "summary": "Production data is sampled and human-labeled, mismatches go to a diagnosis agent that triggers auto-tuning, and the tuned agent ships only if it passes the golden dataset; it is config-driven with no human in the loop.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-b51bc6b600ac483b8fd9aa0afeea58d5",
+          "start_seconds": 641.72,
+          "end_seconds": 679.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=641s",
+          "quote": "So what we do is we sample production data at regular cadence, uh send this to the human labelers with the same guidelines that we have"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e",
+          "start_seconds": 670.48,
+          "end_seconds": 706.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=670s",
+          "quote": "If there's a mismatch, we have an umbrella diagnosis agent which takes in the feedback, localizes where this issue is happening, and and"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6",
+          "start_seconds": 698.72,
+          "end_seconds": 736.68,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=698s",
+          "quote": "Um the beauty of this is this is completely config driven and doesn't require human in the loop."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Prompt optimizer with reflect and synthesize",
+      "summary": "A reflect agent finds systemic issues in mismatches and a synthesize agent updates the agent config, which is re-benchmarked and registered in the agent store if it passes, with observability and quick rollback.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-2bde4a3e84aa476c8dcc47d101b686ed",
+          "start_seconds": 728.72,
+          "end_seconds": 768.12,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=728s",
+          "quote": "What reflect does is it it just looks at the mismatches, tries to find remove any noise, find any systemic issues that might be in your"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095",
+          "start_seconds": 757.28,
+          "end_seconds": 799.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=757s",
+          "quote": "find remove any noise, find any systemic issues that might be in your data set, and reflect on it and send that feedback to the synthesize"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Iterative enhance-and-QA with pairwise eval",
+      "summary": "A multi-dimensional QA gate feeds failures back to the generate prompt, and an image passes within K iterations or is never enhanced; 'better' is judged by pairwise comparison aligned with product, design, policy and legal.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-60c8521137a9d674e1aa99b6d78f4772",
+          "start_seconds": 818.32,
+          "end_seconds": 856.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=818s",
+          "quote": "If it doesn't pass, you take the feedback back from the QA gate, push it back to your generate prompt along with the initial inputs you"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31",
+          "start_seconds": 874.72,
+          "end_seconds": 922.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=874s",
+          "quote": "So, it's looking at the input image and the the output image, and it's assessing whether or not it's better."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8",
+          "start_seconds": 913.12,
+          "end_seconds": 954.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=913s",
+          "quote": "cuz this is kind of like proprietary stuff, and so we'll just mention it at a higher level that this is where you sort of For least for us"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Swiss cheese layered QA",
+      "summary": "A final holistic publish-ready QA gate is intentionally redundant with upstream checks to reduce the chance a failure reaches production and to flag things that should have been caught earlier.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9",
+          "start_seconds": 1046.48,
+          "end_seconds": 1094.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1046s",
+          "quote": "So, the last step after all of that is a post-processing and what we refer to as the publish-ready QA."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708",
+          "start_seconds": 1082.04,
+          "end_seconds": 1131.04,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1082s",
+          "quote": "But, it also will will try and flag things that we should have caught upstream, as well."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Diagnoser and feedback loops",
+      "summary": "A higher-level diagnoser takes input from any feedback loop (model, dogfooding, production), decides which agents need optimization, and routes fixes to their configuration; dogfooding feedback examples are replayed and benchmarked before a new config version is pushed.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f",
+          "start_seconds": 1152.8,
+          "end_seconds": 1195.72,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1152s",
+          "quote": "So, this is where we've actually created um a higher level of abstraction on top, which we call the diagnoser."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-e0cb4bba7abc5642dbb8de76a039b7d3",
+          "start_seconds": 1187.24,
+          "end_seconds": 1233.6,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1187s",
+          "quote": "We'll replay the examples that we know are those ones that have been flagged, be it good examples, be it bad examples, uh and then we'll"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Uber Eats does about 90 billion run rate per year, is growing 20% year-on-year, operates in 10,000 cities, and its delivery marketplace is as big as the mobility side of Uber.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+          "start_seconds": 58.72,
+          "end_seconds": 110.88,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=58s",
+          "quote": "So our delivery marketplace Uber Eats, we do about 90 billion run rate per year at the moment."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Smaller independent merchants often lack photo quality that reflects what the eater will get, citing lack of time, lack of know-how, and the cost of professional shoots.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+          "start_seconds": 98.2,
+          "end_seconds": 148.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=98s",
+          "quote": "So, our smaller independent merchants simply just don't have the level of quality for their photos that reflect what the eater is actually"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+          "start_seconds": 137.52,
+          "end_seconds": 187.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=137s",
+          "quote": "of know-how, and costs cuz these professional um photo shoots actually cost a lot of money."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "All agents are logged in one flat JSON structure so technical and non-technical team members can diagnose individual cases and roll up aggregates; the speakers say to start with logging, otherwise there is nothing to optimize or build a self-learning loop on.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f",
+          "start_seconds": 385.56,
+          "end_seconds": 433.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=385s",
+          "quote": "Um and so, this is actually incredibly useful for the entire team because anyone, be it non-technical uh technical um folks on engineering"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "In the offline loop, agent output is compared to a golden dataset and tuned until it meets guardrail metrics, with recall as the routing guardrail so no bad image slips through.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e",
+          "start_seconds": 554.24,
+          "end_seconds": 592.36,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=554s",
+          "quote": "We take our agent, we go ahead get output from the agent, compare it to your golden dataset, evaluate if it's good enough to ship, if it"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Pass@K is the pass rate at the Kth iteration, and the speaker expects it to rise with more iterations because more feedback is incorporated.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-ba7645f69cce66bd53dc102b6cd4001c",
+          "start_seconds": 844.64,
+          "end_seconds": 885.24,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=844s",
+          "quote": "And ideally with the more the iterations, your pass rate will increase because you're getting more feedback in."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "The pairwise comparison covers faithfulness, completeness, naturalness and realism, with outputs of yes, no, or unsure.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31",
+          "start_seconds": 874.72,
+          "end_seconds": 922.44,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=874s",
+          "quote": "Um So, yeah, just before we end here on the um on on the generation of the vowels, we use what's called pairwise comparison, right, for our"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8",
+          "start_seconds": 913.12,
+          "end_seconds": 954.2,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=913s",
+          "quote": "The output of this is then uh a yes, no, or unsure."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "Example failures include adding shrimp (failing faithfulness), removing sauce on sushi (failing completeness), and a reward-hacking case where the agent oversteered into a generic, overly conservative edit that changed pixels but not meaningfully.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2",
+          "start_seconds": 941.24,
+          "end_seconds": 989.839,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=941s",
+          "quote": "Here's actually a pretty interesting example where the agent actually attempted a more creative edit in the first iteration."
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-2a16112239a5f532024e15355b3db1c1",
+          "start_seconds": 979.12,
+          "end_seconds": 1023.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=979s",
+          "quote": "And and this is a nugatory change, but something that we don't think is a meaningful or influential change despite the actual raw pixels of"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "In production they track marketplace quality metrics such as conversion, and can slice data by geo, device type and dish type to tune on specific segments.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "31GUkCBD-Uc-bbb9d95c5104017b93c1cfa3857709bf",
+          "start_seconds": 1220.04,
+          "end_seconds": 1264.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1220s",
+          "quote": "Um I think this one's actually an interesting one to call out because now at I mean, at least at Uber, but especially in production um"
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70",
+          "start_seconds": 1253.28,
+          "end_seconds": 1282.559,
+          "timestamp_url": "https://www.youtube.com/watch?v=31GUkCBD-Uc&t=1253s",
+          "quote": "So, in this area as opposed to the others, what we can do is sort of slice by geos, by device type, by dish type, etc."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.3",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-07T08:00:49.577361Z"
+}

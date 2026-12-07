@@ -39,9 +39,7 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
 
 - **Models:** generator `anthropic/claude-sonnet-5-5` at effort `high`; judge
   `anthropic/claude-opus-5-5` at effort `medium`. The judge must be a different,
-  at-least-as-capable model; the code refuses to run without an explicit judge. An OpenAI
-  trial (`gpt-6.2-sol` / `gpt-6.2-astra`, Dec 2026) was rejected: Sol's notes were as accurate
-  but covered 4/9 Uber key ideas against Claude's 9/9 under the same judge.
+  at-least-as-capable model; the code refuses to run without an explicit judge.
 - **Retrieval:** `top_k=5` (recall@5 94.7% on gold spans). The summary has no citations, so it
   is judged against 15 retrieved passages plus up to 25 passages cited by its key ideas.
 - **Metrics:** report the **full re-score** (`tattva-rejudge`), not Pipeline B's carry-forward
@@ -50,10 +48,11 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
   Rewrites are minimal edits (only the flagged parts change), and the no-regression guard
   (`pipeline/revision_guard.py`) puts back any revised item whose re-judged verdict is worse
   than its draft's, with no extra model calls.
-- **Quality gate:** the three §6 targets (≥95% groundedness, ≥95% citations, ≤5% unsupported
-  claims) and **at most one item still failing**, which is flagged for the reader. Any failing
-  item still gets the one revision. The strict gate (every item passes) is reported alongside
-  (`gate_status()`), because the rule changed after benchmark v1 (B: 3/10, strict 2/10).
+- **Quality gate is strict:** the three §6 targets (≥95% groundedness, ≥95% citations, ≤5%
+  unsupported claims) and every item passing. `EvaluationThresholds.max_failing_items` (default
+  0) can allow flagged items but is not used for reported results; `gate_status()` recounts saved
+  files. bench_v2's run stored a gate allowing one flagged item, so recount it with
+  `gate_status()` rather than reading `passed_gate` from those files.
 - **Citation repair** (`pipeline/citation_repair.py`): Pipeline B adds the judge's supporting
   passage to items whose only failure is an incomplete citation, without rewording; wholly wrong
   citations still go to the reviser. Judge rubric deliberately unchanged after human labels.
@@ -101,9 +100,7 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
    `data/benchmarks/results/bench_v1/` (local working state in `outputs/bench_v1`).
 3. Done: judge–human agreement (50 items, Nandhini L001–025, Srividhya L026–050) is in
    `data/benchmarks/results/judge_agreement/`. Verdict calibration is deferred.
-4. Benchmark v2: merge PR #3 (prompt-injection hardening) first, then run `tattva-benchmark`
-   with prompt `2.3`, citation repair, minimal-edit rewrites, the no-regression guard and the
-   new gate; then `tattva-rejudge` and `tattva-coverage`. Save as
-   `data/benchmarks/results/bench_v2/`, never over `bench_v1` (~1,200–1,400 calls). Update the
-   README once with v2 results, both gates, and a design-pivot bullet for the gate change.
+4. Done: benchmark v2 (prompt `2.3`, citation repair, minimal-edit rewrites, no-regression
+   guard) with full re-score and coverage is in `data/benchmarks/results/bench_v2/` and the
+   README. Next lever: citation accuracy on long videos (`kCc8FmEb1nY` 75.8%).
 5. Optional second-judge check: `tattva-rejudge --arms verified baseline_a --judge-model <other>`.

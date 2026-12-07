@@ -82,12 +82,8 @@ def render_benchmark_markdown(results: list[VideoRunResult], config: dict) -> st
             "| Not fully supported assertions "
             f"| {_pct(mean(r.baseline_not_fully_supported_assertion_rate for r in reports))} "
             f"| {_pct(mean(r.verified_not_fully_supported_assertion_rate for r in reports))} |",
-            "| Quality gate pass (≤1 item flagged) "
-            f"| {sum(r.baseline_passed_gate for r in reports)}/{len(reports)} "
+            f"| Quality gate pass | {sum(r.baseline_passed_gate for r in reports)}/{len(reports)} "
             f"| {sum(r.verified_passed_gate for r in reports)}/{len(reports)} |",
-            "| Strict gate pass (every item) "
-            f"| {sum(r.baseline_passed_strict_gate for r in reports)}/{len(reports)} "
-            f"| {sum(r.verified_passed_strict_gate for r in reports)}/{len(reports)} |",
             "",
             f"Fixed items: {sum(len(r.fixed_item_ids) for r in reports)} · "
             f"Regressed: {sum(len(r.regressed_item_ids) for r in reports)} · "

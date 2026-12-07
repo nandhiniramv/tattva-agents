@@ -111,9 +111,9 @@ class EvaluationThresholds(BaseModel):
     min_groundedness: float = Field(default=0.95, ge=0.0, le=1.0)
     min_attribution_accuracy: float = Field(default=0.95, ge=0.0, le=1.0)
     max_unsupported_claim_rate: float = Field(default=0.05, ge=0.0, le=1.0)
-    # Items still failing after the one revision are flagged for the reader; a note with at
-    # most this many still passes. The strict gate (every item passes) is reported alongside.
-    max_failing_items: int = Field(default=1, ge=0)
+    # Items allowed to still fail after the one revision (they are flagged for the reader).
+    # 0, the default, is the strict gate the benchmark reports: every item must pass.
+    max_failing_items: int = Field(default=0, ge=0)
 
 
 class EvaluationReport(BaseModel):
@@ -148,10 +148,10 @@ class EvaluationReport(BaseModel):
     assertion_citation_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
     # The quality gate: the three targets above and at most ``max_failing_items`` items
-    # still failing. Files saved before that rule have the strict gate here and no
-    # ``passed_strict_gate``; use :func:`gate_status` to read either kind of file.
+    # still failing (0 by default, so every item must pass). Use :func:`gate_status` to
+    # recount a saved file under the current thresholds.
     passed_gate: bool
-    # Every item passes (the original gate).
+    # Every item passes, whatever ``max_failing_items`` is. None in files saved before it.
     passed_strict_gate: bool | None = None
     failing_item_ids: list[str] = Field(default_factory=list)
     expected_items: int = Field(default=0, ge=0)

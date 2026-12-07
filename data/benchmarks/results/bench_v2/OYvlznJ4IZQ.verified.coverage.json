@@ -1,0 +1,81 @@
+{
+  "video_id": "OYvlznJ4IZQ",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 8,
+  "key_idea_coverage": 0.8,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Tokenization breaks text into units and embeddings represent those units numerically.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 states that LLMs tokenize input into sub-word pieces and map words into vectors, which covers both tokenization and numerical embeddings."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Attention adjusts a token's representation using context, such as whether Apple means a company or a fruit.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "idea-2 explains that attention shifts the vector of an ambiguous word like 'apple' based on nearby context, toward either the company or the fruit meaning."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "Self-supervised next-token training derives target answers from the underlyting structure - terms, pixels itself.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 states that self-supervised learning uses structure already in the text to create next-token prediction targets without human labels, which matches the gold idea of deriving targets from the data itself, though it omits the pixel example."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Fine-tuning changes a model using examples, whereas few-shot prompting adds examples to the request.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "idea-4 states that fine tuning updates the model's weights using question-answer pairs, while few-shot prompting adds examples to the query at inference time, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Retrieval-augmented generation fetches relevant material and adds it to the context used for generation.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 says real-time document retrieval adds relevant documents to the query at inference time, which matches the gold idea that RAG fetches relevant material and adds it to the generation context."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "MCP provides a client-server interface for using external tools in a model-driven workflow.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "MCP is only named in the summary and in idea-5 as part of context engineering; the note never explains that it is a client-server interface for using external tools."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Context engineering manages information across interactions, including history, summaries, and user preferences.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "Idea-5 describes context engineering as extending few-shot prompting, RAG, and MCP with user preferences and summarization, which covers the core of managing information across interactions, although conversation history is not explicitly mentioned."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "An agent can coordinate calls to a language model, external systems, or other agents to address a request.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Idea-5 mentions agents only as long-running processes and never describes them coordinating calls to an LLM, external systems, or other agents to handle a request."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Multimodal models can process or produce more than one type of data, such as text, images and videos.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 states that multimodal models accept and create images and video in addition to text, which captures the core idea of handling more than one data type."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Distillation trains a small language model to mimic a large language model, while quantization lowers inference costs which is the cost of running a model.",
+      "captured": true,
+      "matched_item_id": "idea-9",
+      "rationale": "Idea-9 describes distillation as a small student model mimicking a large teacher, and claim-4 states that quantization lowers inference cost, so together they convey both parts of the gold idea."
+    }
+  ]
+}

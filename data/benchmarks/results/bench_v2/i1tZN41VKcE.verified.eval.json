@@ -1,0 +1,1258 @@
+{
+  "video_id": "i1tZN41VKcE",
+  "transcript_sha256": "c12a635f517c200a850e8e422a5652d3483e43f8d9801614d4b8d3b180d7f897",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Uber's developer platform leaders describe an agentic shift intended to augment engineers by offloading toil, supported by infrastructure such as MCP deployment and an MCP registry, specialized agents, the AIFX CLI, Minion, review tooling and Shepherd-based migrations. They also discuss people-side challenges like slow adoption, where peer sharing worked better than mandates, alongside reported positive developer metrics and the need to manage rising AI costs.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber's developer platform leaders describe an agentic shift intended to augment engineers by offloading toil.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the goal is to augment human productivity rather than automate humans, and to free engineers for creative work instead of toil; E1 describes pushing upgrades, migrations and bug fixes to AI.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+            "i1tZN41VKcE-c8576d053207d6c95292bc5705bbfa08"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The shift is supported by MCP deployment and an MCP registry.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 mentions the deployment of MCPs throughout Uber, and E5–E6 mention the MCP registry.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-0a6660bca16c5c7d6594a3523d3d237e",
+            "i1tZN41VKcE-e89658cf91c42f312342df7e6a6cb915"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber builds specialized agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 says Uber uses industry clients to build specialized agents such as its background agent and test generation platforms.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-c577b7dd7f40ba289ee66f6b9215e438"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber built the AIFX CLI.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E6 describes building the AIFX CLI to provision agent clients and MCPs.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-6c5e3e1418f037107e71e3cb74850a77"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Uber built Minion, a background agent platform.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7–E8 introduce Minion as Uber's background agent platform running on its CI platform.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b",
+            "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Uber has review tooling.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E11–E14 describe the Code Inbox and U Review tools for code review.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-b97bc5820379eb4aa9b352fa38537c1e",
+            "i1tZN41VKcE-40b622efd559847698382bd4d1fb1341"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "Uber runs Shepherd-based migrations.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E16–E17 describe Shepherd as the platform for managing migration campaigns and their PRs.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-f299053657962275730993ee499fdc47",
+            "i1tZN41VKcE-fb53a77602b66d305c82b76cd2c0d61f"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "Adoption has been slow.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E20 says adoption has been 'relatively slow' and 'slower than I've expected'.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f"
+          ]
+        },
+        {
+          "assertion_id": "a9",
+          "assertion_text": "Peer sharing worked better than mandates.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E20–E21 say top-down directives had some impact, while sharing wins between engineers was the more successful technique.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f",
+            "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6"
+          ]
+        },
+        {
+          "assertion_id": "a10",
+          "assertion_text": "Positive developer metrics are reported.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E22 reports record-high developer NPS and satisfaction and fantastic engineering velocity.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18"
+          ]
+        },
+        {
+          "assertion_id": "a11",
+          "assertion_text": "Rising AI costs need to be managed.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E24–E25 discuss rising costs, responsible token use, model selection, and continuous adjustment.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+            "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903"
+          ]
+        }
+      ],
+      "rationale": "Every component of the summary is backed by the retrieved passages, and no hedged claim is overstated.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+        "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Augment humans, offload toil to agents: Uber wants generative AI to augment rather than replace people, and pushing toil like upgrades, migrations and bug fixes to agents is meant to let engineers focus on creative work rather than toil.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber wants generative AI to augment rather than replace people.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber wants generative AI 'to augment human productivity' and is not pushing for AI to automate away all humans.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-a3f979a03f582376046b072853932951"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber aims to let engineers focus on creative work rather than toil.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'we want to focus on enabling our engineers to focus on creative work rather than toil.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-a3f979a03f582376046b072853932951"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber pushes toil such as upgrades, migrations and bug fixes to AI agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes pushing 'the boring stuff' (upgrades, migrations, bug fixes) to AI, and E2 says developers pushed toil-oriented workloads into the agentic system.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+            "i1tZN41VKcE-29ca53772ade0551bc1cae78e2a871a8"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports the augment-not-replace goal, the creative-work-over-toil aim, and offloading upgrades, migrations and bug fixes to AI. E2 corroborates the agentic framing.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-a3f979a03f582376046b072853932951",
+        "i1tZN41VKcE-29ca53772ade0551bc1cae78e2a871a8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Minion background agent platform: Minion is built on Uber's own infrastructure and CI platform, reachable via web, Slack, GitHub PRs, CLI and APIs, with monorepos pre-checked out and a prompt improver to raise success rates.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-8942dd2327bff4e875c88b1f14e212af",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-c8a10c97b58e5e064837495122ef8e35",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Minion is Uber's background agent platform.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says \"Minion is our formal background agent platform.\"",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Minion is built on Uber's own existing infrastructure.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it \"leverages all of Uber's existing infrastructure\" and stresses bootstrapping on their own infrastructure.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-9cf709cb575b57d603942b9d86309b3b",
+            "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Minion runs on Uber's CI platform.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says \"It runs on our CI platform.\"",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Minion is reachable via web, Slack, GitHub PRs, CLI and APIs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 lists the web interface, Slack, GitHub PRs in code review, the CLI, and exposed APIs.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Minion has Uber's monorepos pre-checked out.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it \"has our mono repos checked out, ready to work in quickly.\"",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "Minion includes a prompt improver to raise success rates.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 and E3 describe a built-in prompt improver that suggests changes for a higher chance of success.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-8942dd2327bff4e875c88b1f14e212af",
+            "i1tZN41VKcE-c8a10c97b58e5e064837495122ef8e35"
+          ]
+        }
+      ],
+      "rationale": "All assertions are directly backed by the cited passages E0 to E3, with accurate scope and modality.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-8bf227a20cfdf998da1159215378ffa5",
+        "i1tZN41VKcE-c8a10c97b58e5e064837495122ef8e35"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Handling review load from more generated code: Code Inbox and U Review reduce review overhead through noise-reduced PR inboxes, reviewer assignment with SLOs, risk analysis, and a filtered, graded review pipeline.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-b97bc5820379eb4aa9b352fa38537c1e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-1e0806d0944805703a3f1de3939756e8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-40b622efd559847698382bd4d1fb1341",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Code Inbox and U Review are investments to handle the increased review load from more generated code.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 frames these as investments to address reviewers slowing down and missing bugs because there is much more code; E2 introduces U Review as a second code review product.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-b97bc5820379eb4aa9b352fa38537c1e",
+            "i1tZN41VKcE-40b622efd559847698382bd4d1fb1341"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Code Inbox provides a noise-reduced unified inbox of PRs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe a unified PR inbox designed to remove noise by surfacing only actionable, relevant items.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-b97bc5820379eb4aa9b352fa38537c1e",
+            "i1tZN41VKcE-1e0806d0944805703a3f1de3939756e8"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Code Inbox does smart reviewer assignment with tracked SLOs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes smart assignment based on ownership, compliance, history and availability, plus strict SLOs that are tracked.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-1e0806d0944805703a3f1de3939756e8"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The tooling includes risk analysis of changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 describes estimating blast radius and the affected service, then raising riskier changes to the developer for more scrutiny.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-40b622efd559847698382bd4d1fb1341"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "U Review uses a filtered, graded review pipeline.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 describes a review grader that filters low-value comments, removes duplicates and categorizes results; E5 adds the plugin pipeline.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f",
+            "i1tZN41VKcE-9c369b2db4bbab0a088a1023aacc3670"
+          ]
+        }
+      ],
+      "rationale": "All components (the noise-reduced inbox, smart assignment with SLOs, risk estimates and U Review's graded, deduplicated pipeline) are directly described in the cited passages.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-1e0806d0944805703a3f1de3939756e8",
+        "i1tZN41VKcE-b05d62309c2cc95ec6f374a6dd62c71f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Large-scale migrations and adaptability: Auto Migrate and the Shepherd campaign platform automate migrations via YAML-defined prompts or scripts, and abstraction layers let Uber swap models or technology as the AI landscape changes.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-fb53a77602b66d305c82b76cd2c0d61f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-2736ccc5ed177bcbd1b88b9c859e42b5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Auto Migrate and the Shepherd campaign platform automate large-scale migrations, with Shepherd generating and managing migration PRs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Shepherd generates PRs, refreshes them, and notifies reviewers. E2 and E3 describe Auto Migrate as a large-scale change program with Shepherd as its campaign management platform.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-fb53a77602b66d305c82b76cd2c0d61f",
+            "i1tZN41VKcE-f299053657962275730993ee499fdc47"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Migrations are defined via a YAML file that gives either a prompt for an agent or a script.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says authors define migrations through a YAML file that either gives a prompt for an agent or points to a script.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-fb53a77602b66d305c82b76cd2c0d61f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Abstraction layers let Uber swap out models or technology as the AI landscape changes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes abstraction layers that let them swap the model or technology if a better one comes along. E4 notes that AI leaders change frequently.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-2736ccc5ed177bcbd1b88b9c859e42b5",
+            "i1tZN41VKcE-84d7ca2c630cb0c41a54a02000e4201c"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is backed by the cited passages E0 and E1, with the retrieved passages giving supporting context.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-fb53a77602b66d305c82b76cd2c0d61f",
+        "i1tZN41VKcE-2736ccc5ed177bcbd1b88b9c859e42b5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Peer sharing beats mandates: Top-down directives had some impact, but sharing wins between engineers made adoption erupt because engineers trust other engineers more than directors.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Top-down directives from leaders had some impact on adoption.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes a top-down approach with directives from leaders and says it 'had some impact.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Sharing wins between engineers was more successful than top-down mandates.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 calls sharing wins 'the more successful technique' compared with the top-down approach.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Sharing wins between engineers caused adoption to erupt.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that as examples were shared between engineers, 'adoption of that technology has erupted.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Engineers trust other engineers more than directors.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'engineers trust other engineers as opposed to directors like me.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1, with accurate qualifiers and attribution.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-3af17f9bceccae5605211b95a2eebde6",
+        "i1tZN41VKcE-e3967cae0c6e183e6de2b4dca710f43f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Matching models to tasks: Uber is helping developers choose the right model per job, wants infrastructure to make this choice automatically, and must keep re-evaluating as new tools with their own costing models arrive.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber is helping developers choose the right model for each job.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says Uber thinks about the right model for the job and helps developers select those models, for example a planning model and lower-cost execution models in Minions.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber wants infrastructure to make the model choice automatically for developers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say they 'want to be able to... have the infrastructure decide for them', which is stated as a goal, and the statement keeps it as 'wants'.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+            "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber must continuously re-evaluate as new tools arrive, each with its own costing model.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this is something they 'continuously have to keep on evaluating and adjusting' as new technologies such as JetBrains AI and Warp arrive, each with its own costing model.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903"
+          ]
+        }
+      ],
+      "rationale": "All three parts of the statement are directly supported by the cited passages E0 and E1, and the infrastructure-decides point is correctly framed as an aspiration.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+        "i1tZN41VKcE-a4ccaeb5f42a3b68d35fa3c110d24903"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "70% of the workflows developers pushed into Uber's agentic system after it was made available were toil tasks.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber made its agentic workflows available to developers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'As soon as we made our agentic workflows available to developers' in reference to the agentic system Uber deployed.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1",
+            "i1tZN41VKcE-f3fb265ac74e1a44d0a043f4923731ae"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "70% of the workflows developers pushed into the system after it was made available were toil tasks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says '70% of the workflows that developers are pushing into the system were toil tasks', which matches the number and the denominator in the statement.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly states that 70% of the workflows developers pushed into Uber's agentic system were toil tasks once the workflows were made available. The number, the denominator, and the modality all match.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-960879a3ada0cab9ea9e30a1c0bfb0f1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Uber built a central MCP gateway with a registry and sandbox, and the AIFX CLI to provision and configure agent clients consistently.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-d81596095d6d9fdaf002d4bdcff8304d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-6c5e3e1418f037107e71e3cb74850a77",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber built a central MCP gateway.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a tiger team 'built a uh central MCP gateway.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-d81596095d6d9fdaf002d4bdcff8304d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber provides a registry and a sandbox for MCPs.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'We also provide a registry and a uh a sandbox' so developers can try out and discover MCPs.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-d81596095d6d9fdaf002d4bdcff8304d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber built the AIFX CLI to provision and configure agent clients consistently.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes a central ability to provision, configure, and update agent clients, including standard configuration management, and says 'we built this tool called AIFX CLI'; 'consistently' is a reasonable paraphrase of standard configuration.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-6c5e3e1418f037107e71e3cb74850a77"
+          ]
+        }
+      ],
+      "rationale": "Both cited passages directly support the MCP gateway, the registry and sandbox, and the AIFX CLI for provisioning and configuring agent clients.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-d81596095d6d9fdaf002d4bdcff8304d",
+        "i1tZN41VKcE-6c5e3e1418f037107e71e3cb74850a77"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "Uber's mix of sophisticated and archaic code built over 10 to 15 years made AI integration hard, including setting up MCP endpoints, and adoption has been slower than the speaker expected despite a demo in which four VPs landed code within 24 minutes.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-d9c46a8a3dde445819e5c32a03addf47",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber has a mix of sophisticated and archaic code built over 10 to 15 years, and this made AI integration hard.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes historic infrastructure built over the last 10 to 15 years, with both sophisticated and archaic code, and says integrating it where AI can reach it is challenging.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-d9c46a8a3dde445819e5c32a03addf47"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Setting up MCP endpoints has been part of the integration challenge.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says just getting MCP endpoints set up to reach different parts of the ecosystem has been a challenge.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker ran a demo in which four VPs landed code within 24 minutes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that in 24 minutes four VPs landed code for the first time in years during the speaker's demo session.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Adoption of the technology has been slower than the speaker expected.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says adoption has been relatively slow and slower than the speaker expected.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93"
+          ]
+        }
+      ],
+      "rationale": "Every element of the statement is directly backed by the cited passages E0 and E1, with accurate numbers and attribution.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-d9c46a8a3dde445819e5c32a03addf47",
+        "i1tZN41VKcE-ba4c9d27c9167447dcb1e89a0b57fe93"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "Developer experience and developer satisfaction metrics have never been higher and engineering velocity is fantastic, but these are activity metrics, and measuring revenue impact, which the CFO wants, is not necessarily a solved problem for Uber.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-49d0998138a244ebe772fc140b2fc8df",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-679a6d4b7d54d38d6bdc6a90ea10899a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Developer experience and developer satisfaction metrics at Uber have never been higher.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the net promoter score and overall developer experience have never been higher, and so has self-reported net satisfaction.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber's overall engineering velocity is fantastic.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'The overall engineering velocity is fantastic.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "These are activity metrics rather than business outcomes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says 'these are activity metrics... not necessarily business outcomes.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-679a6d4b7d54d38d6bdc6a90ea10899a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber's CFO wants to see the impact on revenue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 say the CFO asked what the impact is, and the speaker needs to show the impact on revenue.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-49d0998138a244ebe772fc140b2fc8df",
+            "i1tZN41VKcE-679a6d4b7d54d38d6bdc6a90ea10899a"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "Measuring revenue impact is not necessarily a solved problem for Uber.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'This is not necessarily a solved problem for us,' and the statement keeps the hedge 'not necessarily'.",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-49d0998138a244ebe772fc140b2fc8df"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0, E1 and E2. The hedge 'not necessarily' is preserved.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-0d3ff65f60737a5ca8fa8e43ffdd8f18",
+        "i1tZN41VKcE-49d0998138a244ebe772fc140b2fc8df"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Since 2024 Uber's AI costs have risen at least 6x, moving the spend from something the speaker could self-fund to something needing CFO approval; the speaker attributes this to high GPU and memory costs rather than necessarily to Cursor or Anthropic.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Since 2024, Uber's AI costs have gone up at least 6x.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'since 2024, our costs have gone up at least 6x.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The AI spend has moved from something the speaker could self-fund from their own budget to something requiring permission from the CFO.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says it went from something 'I can self-fund using my own budget' to something 'I need to ask permission from, you know, the CFO.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The speaker attributes the cost increase to high GPU and memory costs rather than necessarily to Cursor or Anthropic.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say it's 'not necessarily cursor's or Entropic's [Anthropic's] fault... the GPU costs are high and memory costs are really high.'",
+          "supporting_passage_ids": [
+            "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd",
+            "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092"
+          ]
+        }
+      ],
+      "rationale": "All three assertions are directly backed by the cited passages E0 and E1. The 'at least' and 'not necessarily' hedges are preserved.",
+      "best_supporting_passage_ids": [
+        "i1tZN41VKcE-92af7ec0553ea8d7238350fab12f96fd",
+        "i1tZN41VKcE-cfa9a1dc6d13a445308fd52ea8ddc092"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 12,
+  "supported_count": 12,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 5,
+  "unsupported_claims_count": 0,
+  "total_citations": 25,
+  "valid_citations_count": 25,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 52,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "assertion_citation_accuracy": 1.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "passed_strict_gate": true,
+  "failing_item_ids": [],
+  "expected_items": 12,
+  "scored_items_count": 12,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-07T08:21:19.747122Z"
+}

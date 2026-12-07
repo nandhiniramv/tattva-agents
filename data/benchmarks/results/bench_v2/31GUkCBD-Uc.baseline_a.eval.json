@@ -1,0 +1,1946 @@
+{
+  "video_id": "31GUkCBD-Uc",
+  "transcript_sha256": "0e537c9f6f6e4ece8386167b6ba4fabdac6587b3e176171722569ffd3ea06a80",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "Uber speakers describe an agent-based system for improving merchant food photos on Uber Eats while keeping images authentic and diverse. They cover the pipeline of image understanding, routing, an edit-and-QA loop and logging, plus offline golden-dataset evals and an online closed loop that auto-tunes agents. They end with a generalized diagnoser, layered QA, and production metrics sliced by segment.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber speakers describe an agent-based system for improving merchant food photos on Uber Eats.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1, E4 and E5 describe using agents to address merchant photo quality on Uber Eats.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+            "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The system aims to keep images authentic and diverse.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 and E3 cite staying faithful to the original image, preserving merchant brand, and avoiding diversity collapse.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+            "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "They cover a pipeline of image understanding, routing, an edit-and-QA loop, and logging.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E7 and E8 describe the understanding/routing agent, the editing agent looping with QA feedback, and logging everything.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+            "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "They cover offline golden-dataset evals.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E11 and E15 describe human-labeled golden datasets used for offline alignment and benchmarking.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da",
+            "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "They cover an online closed loop that auto-tunes agents.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E14 through E18 describe sampling production data, diagnosis, and auto-tuning in a closed loop with no human in the loop.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e",
+            "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "They discuss a generalized diagnoser.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E25 describes the diagnoser as a higher-level abstraction that takes input from multiple feedback loops.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "They discuss layered QA.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E22 and E23 describe a final publish-ready QA gate as a redundant layer under a Swiss cheese model.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9",
+            "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "They end with production metrics sliced by segment.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E27 and E28 close the talk with conversion metrics sliced by geo, device type, and dish type.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-bbb9d95c5104017b93c1cfa3857709bf",
+            "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70"
+          ]
+        }
+      ],
+      "rationale": "Every component of the summary maps to content in the passages, from the goals and pipeline through the eval loops to the closing segment-sliced metrics. The ordering is approximately right, since layered QA precedes the diagnoser in the talk.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+        "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Photos drive engagement: A photo is often a customer's first signal about a merchant and can decide whether they scroll past or click and add an item to the cart.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A photo is often a customer's first signal about a merchant.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says a photo is 'quite often the first signal that a customer gets' about a merchant.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A good photo can decide whether a customer scrolls past or clicks an item and adds it to the cart.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0-E1 say a good photo 'can make the difference between someone scrolling through the feed and actually clicking on an item and adding to the cart.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+            "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Photos drive engagement.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "This is a reasonable framing of E0's point that visual content plays an important role in the user experience and that photos influence clicks and add-to-cart.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0-E1 directly support the claims that photos are often the first signal about a merchant and can make the difference between scrolling past and adding to the cart. The hedges 'often' and 'can' are preserved.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+        "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Faithful edits without collapsing diversity: Edits must stay faithful to the original image and preserve merchant brand, because some consumers distrust AI-generated content and a single prompt for all photos would collapse marketplace diversity.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Edits must stay faithful to the original image.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say 'We need to be able to stay faithful to the original image.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+            "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Edits must preserve the merchant's brand.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states the need to 'preserve the brand of the merchant.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Some consumers distrust AI-generated content, which motivates this requirement.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'a meaningful fraction of consumers actually distrust anything that is AI-generated' and then says 'So, we're threading the needle.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Using a single prompt for all photos would collapse marketplace diversity.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'If we have the same prompt for every photo that we're editing, the diversity of the marketplace is going to collapse.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1. Each requirement and its stated reason is accurately represented.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+        "31GUkCBD-Uc-1d4c613c31ff774382715f79ba0f0264"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Constrained agency: Agents suit the goals better than brittle rules-based systems, but they cannot be left unconstrained because of safety and guardrails, so the team balances agency with guardrails in designing agents and evals.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-1cc65ce12e0fec6633e89fee0d2c4e1e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-51270250d64f29e9f8054bba585e879d",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Agents are better suited to the team's goals than brittle rules-based systems.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says agents are 'really well-suited to solve this problem', while the rules-based side is 'a brittle system' that won't scale.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Agents cannot be left unconstrained because of safety requirements and guardrails.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 say 'we can't leave that unconstrained... we have certain safety and certain guardrails in place that we need to adhere to.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d",
+            "31GUkCBD-Uc-51270250d64f29e9f8054bba585e879d"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The team balances agency with guardrails as a principle for designing agents and evals.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says 'we want to find a balancing act... that's kind of set the principle for the way that we think and design around agents and evals.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-51270250d64f29e9f8054bba585e879d"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E1 and E2, with accurate framing.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-4a3ba2ca2935a2a1e714d34e1516af7d",
+        "31GUkCBD-Uc-51270250d64f29e9f8054bba585e879d"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Multimodal pipeline with self-correcting loop: An LLM describes the photo into structured output, a router decides to enhance or skip, and enhancement goes to an image editing agent that loops with a QA agent; images are not published if loops still fail.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "An LLM describes the photo and its description is turned into structured output.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they ask the LLM to describe what it sees in the photo and create a structured output from that.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A router decides whether to enhance or skip the image.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the router determines whether to enhance or skip, and skipped images keep the original.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Enhancement goes to an image editing agent that loops with a QA agent and self-corrects.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the image editing agent runs in a loop with QA agent feedback and self-corrects.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+            "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Images are not published if they still fail after the loops.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that if an image goes through a number of loops and still fails, they don't publish it.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-9d05471c6750db34b042b8d01c6bd297",
+        "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Router evaluated as a classifier: The enhance-or-skip router is evaluated with a confusion matrix, precision and recall, and routers among several models would use an n by n matrix.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-c706a17e6c3a478d1d65548d53d1c69f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-578995dc084b76028d753c623f96eb86",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The enhance-or-skip router is evaluated as a classifier using a confusion matrix.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the enhance-or-skip decision can be thought of as a traditional classifier and that a confusion matrix is used to evaluate it.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-c706a17e6c3a478d1d65548d53d1c69f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The router evaluation measures precision and recall.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states, \"Essentially, what we're doing is we're measuring the precision recall.\"",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-c706a17e6c3a478d1d65548d53d1c69f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Routers that route among several models would use an n by n confusion matrix instead of a 2 by 2 matrix.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says more sophisticated routers that route, for example, to a smaller lower-latency model \"might actually have an n by n matrix\"; the statement's conditional \"would\" keeps this hypothetical.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-578995dc084b76028d753c623f96eb86"
+          ]
+        }
+      ],
+      "rationale": "Both cited passages directly support the confusion-matrix, precision/recall, and n-by-n evaluation claims, and the statement keeps the n-by-n case conditional rather than presenting it as deployed.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-c706a17e6c3a478d1d65548d53d1c69f",
+        "31GUkCBD-Uc-578995dc084b76028d753c623f96eb86"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Human labels as golden source of truth: A representative dataset across geographies, dish types and image quality is labeled by humans using objective guidelines to reduce subjective bias and noise.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Human labels are considered the golden source of truth.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we consider human labels as the golden source of truth.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "A representative dataset is collected across geographies, dish types and image quality.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes collecting a representative dataset covering 'different cuts, geographies, dish type, image quality type.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The dataset is labeled by human labelers using objective guidelines.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the dataset is sent to human labelers with 'a very objective guideline to label on.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The objective guidelines are meant to reduce subjective bias and noise.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the purpose is 'to remove any subjective biases or any noise coming in from human labelers.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da",
+            "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0. The statement accurately paraphrases the described human-labeling process.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-28b17eaaf9960f6a93bf868e48fa11da"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Routing failure modes: A false positive on a good image wastes compute and risks degrading it, while a recall miss (e.g., six wings versus an 'eight pieces' dish name) risks hallucinating missing items and hurts faithfulness.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-3b2525909bbea614da4980883bb902a9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8d598e8c825e31eba9d670934de896ea",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A routing false positive, where a good image is sent for enhancement, wastes compute.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 shows the router wrongly sending a high-quality cheeseburger image for enhancement and says 'you pay the compute cost for a zero quality lift.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-3b2525909bbea614da4980883bb902a9"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Enhancing an already good image risks degrading it.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'there is a risk of degrading this image given it's already such a high quality image.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-3b2525909bbea614da4980883bb902a9"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A recall miss example is an image showing six chicken wings while the dish name says eight pieces.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes an image with six chicken wings and the dish name 'eight pieces chicken wings,' which the routing agent approved.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8d598e8c825e31eba9d670934de896ea"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A recall miss risks the model hallucinating the missing items, which hurts faithfulness.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says there is 'a chance your model's going to hallucinate these two extra wings' and that this is a cut to the faithfulness metric.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8d598e8c825e31eba9d670934de896ea"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0 and E1, including the compute waste, the degradation risk, the six-vs-eight wings recall miss, and the hallucination/faithfulness consequence. Risk language is preserved.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-3b2525909bbea614da4980883bb902a9",
+        "31GUkCBD-Uc-8d598e8c825e31eba9d670934de896ea"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Online closed-loop auto-tuning: Production data is sampled and human-labeled, mismatches go to a diagnosis agent that triggers auto-tuning, and the tuned agent ships only if it passes the golden dataset; it is config-driven with no human in the loop.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-b51bc6b600ac483b8fd9aa0afeea58d5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Production data is sampled and sent for human labeling.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0/E1 say production data is sampled at a regular cadence and sent to human labelers.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-b51bc6b600ac483b8fd9aa0afeea58d5",
+            "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Mismatches between agent output and labels go to a diagnosis agent that triggers auto-tuning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes an umbrella diagnosis agent that takes the feedback, localizes the issue, and triggers the auto-tuning pipeline.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The tuned agent ships only if it passes the golden dataset.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1/E2 say the tuned agent ships if it passes the golden dataset on the designed metrics; otherwise iteration continues.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e",
+            "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The loop is config-driven with no human in the loop.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states the loop is completely config driven and does not require a human in the loop.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The loop is online and closed-loop.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says components tune themselves online for drift, and E2 says the loop runs regularly on production data.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-b51bc6b600ac483b8fd9aa0afeea58d5",
+            "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0-E2. Note that the human-labeling step is part of the loop, but the tuning itself requires no human in the loop, as stated.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-ce94d4707898bcf465b4dfeafba4866e",
+        "31GUkCBD-Uc-8cf01d17c5830202c09e0c3362462eb6"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Prompt optimizer with reflect and synthesize: A reflect agent finds systemic issues in mismatches and a synthesize agent updates the agent config, which is re-benchmarked and registered in the agent store if it passes, with observability and quick rollback.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-2bde4a3e84aa476c8dcc47d101b686ed",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The prompt optimizer consists of a reflect agent and a synthesize agent.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the prompt optimizer agent is two sub-agents: the reflect agent and the synthesize agent.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2bde4a3e84aa476c8dcc47d101b686ed"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The reflect agent looks at mismatches to find systemic issues.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says reflect looks at the mismatches, removes noise, and finds systemic issues that might be in the data set.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2bde4a3e84aa476c8dcc47d101b686ed"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The synthesize agent updates the agent config based on the feedback.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the synthesize agent takes the agent config and updates the agent with a new config based on the feedback.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The updated agent is re-benchmarked and registered in the agent store if it passes.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it benchmarks again and, if the benchmark passes, registers the new agent in the agent store.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The system has observability and quick rollback.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says there is observability on the guardrails and quick rollback built in.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095"
+          ]
+        }
+      ],
+      "rationale": "Every element of the statement is directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-2bde4a3e84aa476c8dcc47d101b686ed",
+        "31GUkCBD-Uc-fbbaeb319720700d0ccedbb03ffdb095"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Iterative enhance-and-QA with pairwise eval: A multi-dimensional QA gate feeds failures back to the generate prompt, and an image passes within K iterations or is never enhanced; 'better' is judged by pairwise comparison aligned with product, design, policy and legal.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-60c8521137a9d674e1aa99b6d78f4772",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A multi-dimensional QA gate feeds failures back to the generate prompt.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes the QA gate as multi-dimensional and says that on failure its feedback is pushed back to the generate prompt along with the initial inputs.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-60c8521137a9d674e1aa99b6d78f4772"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "An image either passes the QA gate within K iterations or is never enhanced.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says you either keep enhancing for K iterations and pass and publish, or you take a coverage hit and never enhance the image.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-60c8521137a9d674e1aa99b6d78f4772"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Whether an output is 'better' is judged by pairwise comparison.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they use pairwise comparison for pass at K, comparing the input and output images to assess whether the output is better.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The definition of 'better' is aligned with product, design, policy and legal.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 says they must align with product, design, policy and legal and build that definition of a better image into their evals.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0-E2. Those passages cover the QA feedback loop, the pass-within-K-or-never-enhance outcome, pairwise comparison, and cross-functional alignment.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-60c8521137a9d674e1aa99b6d78f4772",
+        "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Swiss cheese layered QA: A final holistic publish-ready QA gate is intentionally redundant with upstream checks to reduce the chance a failure reaches production and to flag things that should have been caught earlier.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "There is a final publish-ready QA gate before publishing to production.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes post-processing and the publish-ready QA as the final gate before deciding to publish to production.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The publish-ready QA gate is more holistic.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says this QA gate is a little bit more holistic and captures more things.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Following a Swiss cheese model, the gate is intentionally redundant with upstream checks to reduce the chance a failure reaches production.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 invoke the Swiss cheese model and say the goal is to reduce the chance of failure getting into production, with redundancy here or there being okay.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9",
+            "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The gate also flags things that should have been caught earlier upstream.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the gate will try and flag things that should have been caught upstream.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly backed by the cited passages E0 and E1. The statement describes the Swiss cheese rationale, the redundancy, the holistic scope, and the upstream flagging accurately.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-03d1fd3a596098ffcd3bf2909367b708",
+        "31GUkCBD-Uc-ada8e27818924717d7676ab47f5aaec9"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Diagnoser and feedback loops: A higher-level diagnoser takes input from any feedback loop (model, dogfooding, production), decides which agents need optimization, and routes fixes to their configuration; dogfooding feedback examples are replayed and benchmarked before a new config version is pushed.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-e0cb4bba7abc5642dbb8de76a039b7d3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A higher-level diagnoser takes input from any feedback loop, such as model, dogfooding, and production loops.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the diagnoser 'can take in any input from these different feedback loops'; E2 names the model loop, dogfooding, and production feedback as those loops.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f",
+            "31GUkCBD-Uc-efb0484f97d4966762987d5239e3815b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The diagnoser decides which agents need optimization and routes fixes to their configuration.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the diagnoser can 'reflect on what actual agent... needs to be optimized' and 'route that agent to be able to fix that configuration,' covering one agent or multiple agents.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Dogfooding feedback examples are replayed and benchmarked before a new config version is pushed.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says that, in the internal dogfooding workflow, they 'replay the examples... that have been flagged' and 'benchmark the metrics before we push the latest config version.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-e0cb4bba7abc5642dbb8de76a039b7d3"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is backed by the cited passages E0 and E1. E2 supplies the named examples of feedback loops.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-448ccbf6444a4cacc59cc2729c69999f",
+        "31GUkCBD-Uc-e0cb4bba7abc5642dbb8de76a039b7d3"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "Uber Eats does about 90 billion run rate per year, is growing 20% year-on-year, operates in 10,000 cities, and its delivery marketplace is as big as the mobility side of Uber.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Uber Eats does about 90 billion run rate per year.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we do about 90 billion run rate per year at the moment,' and the statement keeps the 'about' hedge.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Uber Eats is growing 20% year-on-year.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'We're growing at 20% year-on-year.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Uber Eats operates in 10,000 cities.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'we operate in 10,000 cities globally.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Uber's delivery marketplace is as big as the mobility side of Uber.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'our delivery marketplace is just as big as the mobility side on Uber today.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+          ]
+        }
+      ],
+      "rationale": "Every figure and comparison in the statement appears verbatim in the cited passage E0, and the 'about' hedge is preserved.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-85d10deaa5d244b01971d238c26248bb"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "Smaller independent merchants often lack photo quality that reflects what the eater will get, citing lack of time, lack of know-how, and the cost of professional shoots.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Smaller independent merchants often lack photo quality that reflects what the eater will actually get.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'our smaller independent merchants simply just don't have the level of quality for their photos that reflect what the eater is actually going to get'; 'often' slightly softens this but does not distort it.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Merchants cite lack of time, lack of know-how, and the cost of professional photo shoots as reasons.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say that when Uber speaks to merchants, three themes emerge: 'lack of time, lack of know-how, and costs' because professional photo shoots are expensive.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f",
+            "31GUkCBD-Uc-8ed68e2419267f65ec09c8384c70336a"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly backed by the cited passage E0, with E1 also confirming the three merchant-cited themes. No numbers, attribution, or modality are distorted.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-5f26e8b676d1f1edfb86d3561959a66f"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "All agents are logged in one flat JSON structure so technical and non-technical team members can diagnose individual cases and roll up aggregates; the speakers say to start with logging, otherwise there is nothing to optimize or build a self-learning loop on.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "All agents in the end-to-end orchestration are logged in one flat JSON structure.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says all of the agents in this end-to-end orchestration are within one flat structure in the JSON, and E1 notes 'we log everything.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f",
+            "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Technical and non-technical team members can use the log to diagnose specific cases.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says anyone, technical or non-technical, can dive in and look at specific cases to diagnose.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Team members can use the log to roll up aggregates.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says team members can 'roll up things to look in aggregates.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The speakers advise starting with logging, because without it there is nothing to optimize for or to build a self-learning loop on.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'You want to start with your logging cuz if you don't start with it, you have nothing to optimize for, let alone set up a self-learning loop.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0, with E1 adding context that everything is logged.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-2b0e13e744d77165a0b001fe1fa0965f",
+        "31GUkCBD-Uc-f3fd1c771adb5c287fda80b5039d3399"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "In the offline loop, agent output is compared to a golden dataset and tuned until it meets guardrail metrics, with recall as the routing guardrail so no bad image slips through.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the offline loop, agent output is compared to a golden dataset.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says they get output from the agent and compare it to the golden dataset. E3 refers to the human-labeled dataset established offline.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e",
+            "31GUkCBD-Uc-efb0484f97d4966762987d5239e3815b"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The agent is tuned repeatedly until it meets guardrail metrics.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'If not, then you go tune and you keep doing this until you meet your guardrail metrics.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Recall is the guardrail metric for routing.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'For routing, our guardrail metric is recall.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Recall was chosen so that no bad image slips through.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'We don't want any bad image to slip through our system.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports the golden-dataset comparison, the tune-until-guardrails loop, and recall as the routing guardrail meant to keep bad images out. E3 corroborates the 'offline' framing.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-7ecf9ece6d35062420e77378b6f1523e",
+        "31GUkCBD-Uc-efb0484f97d4966762987d5239e3815b"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Pass@K is the pass rate at the Kth iteration, and the speaker expects it to rise with more iterations because more feedback is incorporated.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-ba7645f69cce66bd53dc102b6cd4001c",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Pass@K is the pass rate at the Kth iteration.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Pass at K is essentially the pass rate at Kth iteration.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ba7645f69cce66bd53dc102b6cd4001c"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The speaker expects the pass rate to rise with more iterations because more feedback is incorporated.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'ideally with the more the iterations, your pass rate will increase because you're getting more feedback in.' Framing this as an expectation keeps the speaker's 'ideally' hedge.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-ba7645f69cce66bd53dc102b6cd4001c"
+          ]
+        }
+      ],
+      "rationale": "Both the definition of Pass@K and the hedged expectation that it rises with more feedback-driven iterations are directly stated in cited passage E0.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-ba7645f69cce66bd53dc102b6cd4001c"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "The pairwise comparison covers faithfulness, completeness, naturalness and realism, with outputs of yes, no, or unsure.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The pairwise comparison assesses faithfulness, completeness, naturalness, and realism.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 introduces pairwise comparison and asks how 'better' is defined. E1 answers with 'is it faithful? Is it complete? Is it natural? Is it realistic?' and notes there are other criteria as well.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31",
+            "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The output of the pairwise comparison is yes, no, or unsure.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states 'The output of this is then uh a yes, no, or unsure.'",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8"
+          ]
+        }
+      ],
+      "rationale": "The cited passages E0 and E1 directly describe the pairwise comparison criteria (faithful, complete, natural, realistic) and its yes/no/unsure output. The statement does not claim the list is exhaustive.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-1b03fa2ce4b7d8f8f583af4fc9ddc1d8",
+        "31GUkCBD-Uc-1439d11a94eddd0c94e2ef9f80cb6f31"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "Example failures include adding shrimp (failing faithfulness), removing sauce on sushi (failing completeness), and a reward-hacking case where the agent oversteered into a generic, overly conservative edit that changed pixels but not meaningfully.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-2a16112239a5f532024e15355b3db1c1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "One example failure was adding shrimp, which failed faithfulness.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the system added shrimp when it shouldn't have, so it failed faithfulness.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Another example failure was removing sauce on sushi, which failed completeness.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the input had 'source' (an ASR spelling of sauce) at the bottom of the sushi, the edit removed it, and so it failed completeness.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A reward-hacking case occurred where the agent oversteered into a generic, overly conservative edit.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say that after the QA rejected a creative edit, the agent oversteered into an overly conservative generic ceramic bowl, which the speaker calls reward hacking.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2",
+            "31GUkCBD-Uc-2a16112239a5f532024e15355b3db1c1"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "In the reward-hacking case, the edit changed pixels but not meaningfully.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the change was not meaningful or influential even though the raw pixels of the input and output were pretty different.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-2a16112239a5f532024e15355b3db1c1"
+          ]
+        }
+      ],
+      "rationale": "All three failure examples, including the reward-hacking oversteer, are directly described in the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-cc092de52058eb6f8a0835deb68a86f2",
+        "31GUkCBD-Uc-2a16112239a5f532024e15355b3db1c1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "In production they track marketplace quality metrics such as conversion, and can slice data by geo, device type and dish type to tune on specific segments.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "31GUkCBD-Uc-bbb9d95c5104017b93c1cfa3857709bf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In production they track marketplace quality metrics such as conversion.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that in production they track many metrics for marketplace quality and health, and calls out conversion.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-bbb9d95c5104017b93c1cfa3857709bf"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "They can slice production data by geo, device type and dish type.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they can slice by geos, by device type and by dish type.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "They can tune on specific segments.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says they look at where things improve in different segments and can actually tune on certain segments.",
+          "supporting_passage_ids": [
+            "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70"
+          ]
+        }
+      ],
+      "rationale": "All parts of the claim are directly backed by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "31GUkCBD-Uc-bbb9d95c5104017b93c1cfa3857709bf",
+        "31GUkCBD-Uc-bde9709caa1a0ca7ebd2617a4b2e1e70"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 21,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 38,
+  "valid_citations_count": 38,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 79,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "assertion_citation_accuracy": 1.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "passed_strict_gate": true,
+  "failing_item_ids": [],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-07T08:03:04.039980Z"
+}

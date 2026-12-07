@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0",
+  "video_id": "hX140a5klW0",
+  "title": "AI Writes Code Faster Than Uber Can Merge It - Preetam Dwivedi & Manjari Akella, Uber",
+  "channel": "AI Engineer",
+  "source_url": "https://www.youtube.com/watch?v=hX140a5klW0",
+  "transcript_sha256": "01f4b6ca1acfd0dd43e7569299d835019982b5269e05b1113fcbff523aaf6293",
+  "summary": "Uber's speakers explain how its SubmitQueue merge queue keeps trunk green across large monorepos, and how AI-generated changes pushed request volume up and land times sharply higher. They describe three responses (admission gating, deferrals, conflict relaxation) that raised throughput. They also describe Stovepipe, a post-land validation system with a verified main pointer that covers the risk of landing some changes untested.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Why a merge queue is needed",
+      "summary": "Two PRs can each pass CI individually yet break trunk when merged together, because the combination was never tested before merging.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-746b01e855de6555284d5e08f9fd445e",
+          "start_seconds": 85.639,
+          "end_seconds": 134.052,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=85s",
+          "quote": "And now uh when A uh is merged into the trunk, uh we can see the bills for the merged commit are still green."
+        },
+        {
+          "passage_id": "hX140a5klW0-a0ba612beb0236adfcf04fe521a5f8af",
+          "start_seconds": 122.812,
+          "end_seconds": 179.452,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=122s",
+          "quote": "So, we never tested the the combination of those two things before merging."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "SubmitQueue predicts possible futures",
+      "summary": "The merge queue considers possible futures on main (A alone, B alone, A and B together) and lands the change that keeps the trunk green as a whole.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-1b8b37c51dc2d198e5c32fb85d64813c",
+          "start_seconds": 165.892,
+          "end_seconds": 211.972,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=165s",
+          "quote": "And here we essentially what we are doing is we are predicting the futures that would be that could be true on main."
+        },
+        {
+          "passage_id": "hX140a5klW0-94faf60d617de34c41736b4656c646aa",
+          "start_seconds": 203.172,
+          "end_seconds": 244.014,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=203s",
+          "quote": "So, in this case, when we land A and B together, the trunk is green and and that's how basically sort of Summit Queue works and keeps the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Target analysis and probabilistic speculation",
+      "summary": "Target analysis lets changes touching non-overlapping services be built, tested and merged independently, while probabilistic speculation uses historical build information and change characteristics to predict a success score.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-db4cb625b21b30290548cc9c090d1b24",
+          "start_seconds": 233.452,
+          "end_seconds": 281.134,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=233s",
+          "quote": "Um what it means is uh we are using historical um the build information and also the the change characteristics to predict uh what is the"
+        },
+        {
+          "passage_id": "hX140a5klW0-610c1110bcd952ae015266aec95db62e",
+          "start_seconds": 270.334,
+          "end_seconds": 311.654,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=270s",
+          "quote": "characteristics to predict uh what is the success uh score for a given change."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Three responses to AI load",
+      "summary": "Existing optimizations were insufficient with AI, so they added admission gating to shape incoming traffic, deferrals as a secondary queue to ease developer pain, and conflict relaxation to regain parallelism.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-6e3946632dae70bf663f331a228baa23",
+          "start_seconds": 412.935,
+          "end_seconds": 463.335,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=412s",
+          "quote": "The first was we introduced this concept of admission gating, which helped us to shape the traffic that we accept into the queue."
+        },
+        {
+          "passage_id": "hX140a5klW0-36d79b107dc13817cbeaf5f2d48448f3",
+          "start_seconds": 451.895,
+          "end_seconds": 501.017,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=451s",
+          "quote": "next, we introduced the concept of deferrals, which is a secondary queue that we introduced that helps with developer experience uh from"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Admission gating",
+      "summary": "Expensive changes are rejected during peak hours and developers must retry outside peak hours, so the burden falls on a small subset of changes and developers.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-83fc8b4f5ab758cfe542a43c17c90afe",
+          "start_seconds": 530.977,
+          "end_seconds": 585.857,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=530s",
+          "quote": "So, this gives us control into what enters the queue by moving the burden onto a very small very small subset of changes and developers,"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Deferrals",
+      "summary": "Instead of being rejected at peak, expensive changes go into a persistent deferred queue and return to the active submit queue once capacity allows, such as after peak hours.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-2fe5b2d9f6308710b2f26898baba6316",
+          "start_seconds": 657.938,
+          "end_seconds": 709.858,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=657s",
+          "quote": "And once the gates permit, usually upon uh for example, we can say after peak hours, uh we put this persistent request back onto the active"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Target overlap creates connected components",
+      "summary": "When requests overlap on targets in a chain, Submit Queue groups them into a single component that must go together, which prevents faster work.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-92fc6c8d1177b46323fc377e7c127f24",
+          "start_seconds": 771.139,
+          "end_seconds": 817.659,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=771s",
+          "quote": "And what this makes uh Submit Queue do is group all of these requests into a single component."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Conflict relaxation",
+      "summary": "Rather than treating any overlap as a binary conflict, relaxation ranks overlaps by strength, keeps the stronger links, and relaxes weaker ones to buy back parallelism based on a config value.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-7fcb60d30a511d806529b6d86e1fea69",
+          "start_seconds": 809.099,
+          "end_seconds": 866.661,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=809s",
+          "quote": "Any relevant overlap between two requests uh makes them conflict with each other and makes uh them serialize one behind the other."
+        },
+        {
+          "passage_id": "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+          "start_seconds": 851.379,
+          "end_seconds": 906.141,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=851s",
+          "quote": "Uh once we have that, we keep the stronger links and relax the weaker ones to buy back parallelism based on a config value that we set."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-9",
+      "title": "Worked example and local assignment at arrival",
+      "summary": "In the example, with six changes and a config requiring at least 50% parallelism, dropping the weakest edges turns a serial chain into three queues of two. Edges are decided only when a new request arrives and reused until the next arrival, preserving work scheduled from earlier conflict graphs.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-1aa547e0fe4851c72ae17900ad052ece",
+          "start_seconds": 932.421,
+          "end_seconds": 989.662,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=932s",
+          "quote": "Uh and this is how we essentially go from a serial chain of six requests to a parallelized chain where two each exist in three separate"
+        },
+        {
+          "passage_id": "hX140a5klW0-cbe1bc5d8675d5aa1dd01cb4db97a931",
+          "start_seconds": 1019.422,
+          "end_seconds": 1076.782,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1019s",
+          "quote": "So, once a new request comes in, we essentially take that and compute the edges of this with everything that exists in the queue, make the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-10",
+      "title": "Trade-off: untested combinations land",
+      "summary": "Dropping edges from the conflict graph means some combinations of changes land untested, so main can break and what lands must be validated after landing.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-68306d8505039e65a3ac324ba43713ae",
+          "start_seconds": 1109.183,
+          "end_seconds": 1164.463,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1109s",
+          "quote": "Some combinations of changes will land untested because we are dropping edges from our conflict graph."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-11",
+      "title": "Stovepipe and the verified main pointer",
+      "summary": "Stovepipe validates every commit that lands on main, detects broken builds, creates a recovery strategy, and manages a verified main pointer marking the last known-good commit.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-b6bb0d586dd471c771e7a46c40c42912",
+          "start_seconds": 1191.463,
+          "end_seconds": 1243.305,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1191s",
+          "quote": "And then making sure that uh it it detects basically if builds are broken, and if so, then it creates a uh recovery uh strategy for that."
+        },
+        {
+          "passage_id": "hX140a5klW0-413dd39f2ca2d6dfe11515a4fd5cbc8d",
+          "start_seconds": 1234.185,
+          "end_seconds": 1281.265,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1234s",
+          "quote": "And then we have the second reference here are the uh from um the pointer, if you call, is the verified main."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-12",
+      "title": "Planned improvements and hybrid validation",
+      "summary": "Next steps include batching related changes, tracking green status per service or project, and automating fixes and reverts. They combine pre-merge validation where it matters with exhaustive post-landing validation by Stovepipe.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-db1508b592b033690a1aaaa0d654bb3f",
+          "start_seconds": 1537.907,
+          "end_seconds": 1588.267,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1537s",
+          "quote": "So, the most of the investment is on automating the fixes or reverting the fixes, and then landing those to summit queue in automated way,"
+        },
+        {
+          "passage_id": "hX140a5klW0-57304990bbcbd0e3ac0d1ff1eb3c2c88",
+          "start_seconds": 1574.347,
+          "end_seconds": 1627.589,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1574s",
+          "quote": "Um we are still making sure that we test the changes where it matters and relax the changes where we can take that hit and validate"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "Uber has six language-based monorepos with more than 5,000 developers contributing over 36,000 commits and 27,000 PRs every week, with Go being the largest and the focus of scaling challenges.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-dab1cd408887fe4decebf52303ef3f0a",
+          "start_seconds": 41.599,
+          "end_seconds": 100.559,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=41s",
+          "quote": "So at Uber um we have a six language-based monorepos where more than 5,000 uh developers uh are contributing over 36,000 commits, uh 27,000"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Requests rose from roughly 90 per hour in January 2026 to 130 per hour by March, about a 44% increase in two months, primarily due to AI-generated changes.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-107aa54720c219b178c19ffe4fdf85ad",
+          "start_seconds": 333.414,
+          "end_seconds": 387.815,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=333s",
+          "quote": "So, uh in January 2026, we were doing uh roughly 90 requests uh every hour."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "P95 land times went from 30 minutes at 90 requests per hour to roughly 3 to 4 hours at 130 per hour, keeping trunk green at the cost of developers waiting.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-41efb5a8a8699e0102cf8bc448c8802c",
+          "start_seconds": 377.255,
+          "end_seconds": 425.855,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=377s",
+          "quote": "So, in this case, we were still keeping the trunk green uh at all times, but at the cost of developers essentially waiting for 3 to 4 hours"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "After admission gating, throughput rose by over 20%, with the land rate going from 130 to about 160 during business hours.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-a8634f97b52dfe613724224b2f124385",
+          "start_seconds": 573.137,
+          "end_seconds": 628.618,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=573s",
+          "quote": "Our land rate went from 130 to about 160 during business hours."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "Admission gating makes developers the schedulers, and owners of libraries spanning the whole codebase are particularly affected because their work falls into the expensive bucket.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-a8634f97b52dfe613724224b2f124385",
+          "start_seconds": 573.137,
+          "end_seconds": 628.618,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=573s",
+          "quote": "Not all developers since we do protect the smaller changes, but you can imagine if you are a developer who owns any types of libraries uh"
+        },
+        {
+          "passage_id": "hX140a5klW0-178882bbe1b642cb3e7e4526c2dbbfb3",
+          "start_seconds": 616.138,
+          "end_seconds": 669.138,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=616s",
+          "quote": "will be particularly targeted in this because the work that you do uh naturally falls into this expensive change bucket."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-6",
+      "statement": "Edges are scored with Jaccard scoring that combines overlapping targets and newly introduced dependency edges into a continuous score from 0 to 1, where higher means stronger overlap.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-a246486502cfdeb6c622a806eeac5bdf",
+          "start_seconds": 851.379,
+          "end_seconds": 906.141,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=851s",
+          "quote": "We compute a combination of these two into a continuous valued score between 0 and 1, where a higher value of score indicates a stronger"
+        },
+        {
+          "passage_id": "hX140a5klW0-244b9fa6a1812b6f03ae790dd9ce7bb8",
+          "start_seconds": 892.901,
+          "end_seconds": 948.941,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=892s",
+          "quote": "higher value of score indicates a stronger overlap and a lower value of the score indicates a weaker edge with fewer targets that overlap"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-7",
+      "statement": "The final intervention increased throughput by over 50%, from about 160 lines per hour to almost 250 or more at peak hours, while keeping good P95 land times.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-2cd9070966bf49e9068b30676788c8f2",
+          "start_seconds": 1060.702,
+          "end_seconds": 1120.263,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1060s",
+          "quote": "So, we went from about 160 lines per hour to almost 250, sometimes even greater uh peak hours."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-8",
+      "statement": "At peak times they achieve roughly 300 lands per hour while keeping P95 land time at 30 minutes, a 233% increase from about 90 lands per hour in January.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "hX140a5klW0-58d2ca1657afa0c10caeff4c808fb686",
+          "start_seconds": 1415.706,
+          "end_seconds": 1471.787,
+          "timestamp_url": "https://www.youtube.com/watch?v=hX140a5klW0&t=1415s",
+          "quote": "So uh at peak times we are able to do roughly uh 300 uh lands per hour."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.3",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-07T08:14:08.238029Z"
+}

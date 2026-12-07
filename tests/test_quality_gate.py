@@ -1,7 +1,7 @@
-"""Quality gate: the three §6 targets plus at most one item still failing (flagged).
+"""Quality gate: the three §6 targets and, by default, every item passing (strict).
 
-The strict gate (every item passes) is reported alongside. Any failing item still gets the
-one revision in Pipeline B.
+``max_failing_items`` can allow a few flagged items; any failing item still gets the one
+revision in Pipeline B.
 """
 
 from __future__ import annotations
@@ -25,10 +25,17 @@ def _report(*, failing=0, grounded=1.0, citations=1.0, unsupported=0.0, incomple
     )
 
 
-def test_one_failing_item_passes_the_gate_but_not_the_strict_gate():
+ONE = EvaluationThresholds(max_failing_items=1)
+
+
+def test_default_gate_is_strict():
     assert gate_status(_report(failing=0)) == (True, True)
-    assert gate_status(_report(failing=1, grounded=0.963)) == (True, False)
-    assert gate_status(_report(failing=2, grounded=0.963)) == (False, False)
+    assert gate_status(_report(failing=1, grounded=0.963)) == (False, False)
+
+
+def test_allowing_one_failing_item():
+    assert gate_status(_report(failing=1, grounded=0.963), ONE) == (True, False)
+    assert gate_status(_report(failing=2, grounded=0.963), ONE) == (False, False)
 
 
 def test_the_three_targets_still_apply():
@@ -38,16 +45,12 @@ def test_the_three_targets_still_apply():
     assert gate_status(_report(failing=0, incomplete=True)) == (False, False)
 
 
-def test_allowance_is_configurable():
-    strict = EvaluationThresholds(max_failing_items=0)
-    assert gate_status(_report(failing=1, grounded=0.963), strict) == (False, False)
-
-
 def test_old_files_are_recounted_from_their_rates():
     # Saved before the rule: stored passed_gate was the strict gate, no passed_strict_gate.
     old = _report(failing=1, grounded=0.963)
     assert old.passed_strict_gate is None
-    assert gate_status(old).passed is True
+    assert gate_status(old) == (False, False)
+    assert gate_status(old, ONE).passed is True
 
 
 def test_any_failing_item_is_revised_once_then_flagged():
@@ -58,22 +61,21 @@ def test_any_failing_item_is_revised_once_then_flagged():
     assert route_after_evaluation(clean, revision_count=0) == "publish"
 
 
-def test_ab_report_and_markdown_show_both_gates():
+def test_ab_report_uses_the_strict_gate():
     base, ver = _report(failing=2, grounded=0.926), _report(failing=1, grounded=0.963)
     ab = compare_evaluations(
         video_id="v", title=None, transcript_sha256="s", generator_model="g",
         baseline=base, verified=ver, revision_count=1, flagged_item_ids=["idea-1"],
     )
-    assert (ab.verified_passed_gate, ab.verified_passed_strict_gate) == (True, False)
-    assert (ab.baseline_passed_gate, ab.baseline_passed_strict_gate) == (False, False)
-    assert "| PASS | FAIL |" in render_ab_summary_markdown([ab])
+    assert (ab.verified_passed_gate, ab.verified_passed_strict_gate) == (False, False)
+    assert "| FLAGGED |" in render_ab_summary_markdown([ab])
 
 
-def test_markdown_header_names_the_item_to_verify():
+def test_markdown_header_names_the_item_to_verify_when_one_is_allowed():
     from test_publishing import _sample_eval, _sample_note
 
     ev = _sample_eval(passed=False).model_copy(
-        update={"groundedness": 0.963, "attribution_accuracy": 1.0, "failing_item_ids": ["claim-1"]}
+        update={"passed_gate": True, "failing_item_ids": ["claim-1"]}
     )
     md = MarkdownPublisher().render(_sample_note(flagged_claim=True), ev)
     assert "`PASS, 1 item to verify`" in md

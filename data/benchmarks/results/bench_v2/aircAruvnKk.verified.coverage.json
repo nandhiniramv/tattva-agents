@@ -1,0 +1,81 @@
+{
+  "video_id": "aircAruvnKk",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 10,
+  "key_idea_coverage": 1.0,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "The example encodes pixel brightness in input activations and gives each digit its own output neuron.",
+      "captured": true,
+      "matched_item_id": "claim-4",
+      "rationale": "Claim-4 states that the input neurons light up according to pixel brightness and that the brightest output neuron gives the chosen digit, which conveys both halves of the gold idea (claim-1 and claim-2 also cover it separately)."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "A network passes activation patterns through hidden layers, and the highest output activation determines the chosen digit.",
+      "captured": true,
+      "matched_item_id": "claim-4",
+      "rationale": "Claim-4 states that input activations produce patterns through the layers and the brightest output neuron is the network's chosen digit, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "An illustrative hierarchy combines pixels into edges, edges into shapes, and shapes into digits.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 describes the same hierarchy of edges combining into subcomponents like loops and lines, which in turn combine into digits."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "A neuron combines earlier activations by taking a weighted sum.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 explicitly states that each connection has a weight and a neuron computes the weighted sum of the previous layer's activations."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Positive and negative weights can make a neuron sensitive to a contrast pattern such as an edge.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 explicitly describes positive weights on a region and negative weights on surrounding pixels making the neuron respond to a bright-middle, dark-surround contrast to pick up an edge."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "The example uses a sigmoid to map arbitrary weighted sums into the range between zero and one.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "Idea-5 explicitly states the weighted sum is passed through the sigmoid so activations fall between 0 and 1, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "The bias shifts how large the weighted sum must be for a neuron to become meaningfully active.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "Idea-5 states that the bias sets how high the weighted sum must be before the neuron becomes meaningfully active, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Learning means finding weights and biases that let the network solve the task.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "Idea-6 states that learning means getting the computer to find a valid setting for all the weights and biases so the network solves the problem, which matches the gold idea directly."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Layer calculations can be expressed compactly using a weight matrix, an activation vector, and a bias vector.",
+      "captured": true,
+      "matched_item_id": "idea-7",
+      "rationale": "Idea-7 describes expressing a layer transition compactly with a weight matrix, a bias vector, and component-wise sigmoid applied to the previous layer's activations, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "The closing discussion introduces ReLU as the maximum of zero and its input.",
+      "captured": true,
+      "matched_item_id": "claim-6",
+      "rationale": "Claim-6 explicitly defines ReLU as the max of zero and a in the context of its replacing sigmoid, matching the closing discussion."
+    }
+  ]
+}

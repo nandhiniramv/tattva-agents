@@ -1,0 +1,81 @@
+{
+  "video_id": "31GUkCBD-Uc",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 10,
+  "key_idea_coverage": 1.0,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Small Uber Eats merchants often lack high-quality menu photos, yet enhancements must stay faithful to the original dish and avoid looking AI-generated.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 covers edits staying faithful and avoiding distrust of AI-generated content, and claim-2 covers small merchants lacking quality photos, so the note captures the gold idea, though it is split across two items."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Uber balances brittle rule-based systems against unconstrained agent agency by pairing creativity with strict guardrails.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 states that agents beat brittle rule-based systems but cannot be left unconstrained, so the team balances agency with guardrails, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "The production pipeline combines an image-understanding router, an iterative image-editing loop with QA feedback, and a final publish gate.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 describes the router that decides whether to enhance an image, the editing agent that loops with a QA agent, and the rule that images are not published if the loop fails, while idea-11 adds the final publish-ready gate, together covering the full pipeline."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "All agent orchestration state is logged in a flat JSON structure from the start so engineers and product teams can diagnose issues and build self-learning loops.",
+      "captured": true,
+      "matched_item_id": "claim-3",
+      "rationale": "Claim-3 says all agents are logged in one flat JSON structure from the start so technical and non-technical team members can diagnose cases and build a self-learning loop, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "The router is evaluated like a classifier using confusion matrices (precision and recall) to avoid degrading good images or passing mismatched ones.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 states the router is evaluated as a classifier with a confusion matrix, precision and recall, and idea-7 covers the failure modes of degrading good images and passing mismatched ones."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "Offline alignment relies on a representative golden dataset labeled by humans with objective guidelines, using recall as the router's guardrail metric.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "idea-6 covers the representative golden dataset that humans label using objective guidelines, and claim-4 adds recall as the router's guardrail metric, so together they capture the full gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "To handle production drift without a human in the loop, an umbrella diagnosis agent routes mismatches to reflect-and-synthesize prompt optimizer sub-agents and benchmarks before rollout.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "Idea-8 describes production mismatches routed to a diagnosis agent that triggers auto-tuning and gates shipping on the golden dataset with no human in the loop, and idea-9 supplies the reflect-and-synthesize optimizer sub-agents with re-benchmarking, so together they cover the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Image enhancement runs in a three-step loop (prompt generation, editing, and multi-dimensional QA gate) measured by pass@k.",
+      "captured": true,
+      "matched_item_id": "idea-10",
+      "rationale": "idea-10 describes the iterative loop of prompt generation, editing, and a multi-dimensional QA gate that feeds failures back within K iterations, and claim-5 defines the pass@K metric."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Pairwise comparison evals check faithfulness, completeness, naturalness, and realism, catching failure modes like hallucinated ingredients, omitted sauces, and reward hacking.",
+      "captured": true,
+      "matched_item_id": "claim-7",
+      "rationale": "Claim-7 gives the gold idea's failure modes: added shrimp (hallucinated ingredient), removed sushi sauce (omitted sauce), and reward hacking, while claim-6 lists the four pairwise dimensions of faithfulness, completeness, naturalness and realism."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "A holistic final publish-ready QA gate acts like a Swiss cheese model, while online dogfooding and conversion metrics sliced by geo, device, and dish type feed back into the diagnoser.",
+      "captured": true,
+      "matched_item_id": "idea-11",
+      "rationale": "Idea-11 captures the Swiss cheese holistic publish-ready QA gate, idea-12 covers dogfooding feeding the diagnoser, and claim-8 covers conversion metrics sliced by geo, device and dish type, so together they convey the full gold idea."
+    }
+  ]
+}

@@ -49,7 +49,7 @@ class ABComparisonReport(BaseModel):
     verified_assertion_citation_accuracy: float = 0.0
     assertion_citation_delta: float = 0.0
 
-    # Quality gate: the three targets and at most one item still failing (flagged).
+    # Quality gate under the current thresholds (strict by default: every item passes).
     baseline_passed_gate: bool
     verified_passed_gate: bool
     # Strict gate: the three targets and every item passing.
@@ -185,12 +185,11 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
         "| Video | Groundedness (A → B) | Attribution (A → B) "
         "| Citations per assertion (A → B) "
         "| Unsupported assertions (A → B) | Not fully supported (A → B) "
-        "| Fixed | Regressed | Flagged | Gate (B) | Strict gate (B) |",
-        "|---|---|---|---|---|---|---:|---:|---:|---|---|",
+        "| Fixed | Regressed | Flagged | Gate (B) |",
+        "|---|---|---|---|---|---|---:|---:|---:|---|",
     ]
     for r in reports:
         gate = "PASS" if r.verified_passed_gate else "FLAGGED"
-        strict = "PASS" if r.verified_passed_strict_gate else "FAIL"
         lines.append(
             f"| `{r.video_id}` | "
             f"{r.baseline_groundedness:.1%} → {r.verified_groundedness:.1%} "
@@ -204,6 +203,6 @@ def render_ab_summary_markdown(reports: list[ABComparisonReport]) -> str:
             f"{r.baseline_not_fully_supported_assertion_rate:.1%} → "
             f"{r.verified_not_fully_supported_assertion_rate:.1%} | "
             f"{len(r.fixed_item_ids)} | {len(r.regressed_item_ids)} | "
-            f"{len(r.flagged_item_ids)} | {gate} | {strict} |"
+            f"{len(r.flagged_item_ids)} | {gate} |"
         )
     return "\n".join(lines) + "\n"

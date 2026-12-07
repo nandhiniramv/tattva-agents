@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from tattva.evaluation.assertion_metrics import compute_assertion_metrics
-from tattva.evaluation.models import EvaluationReport, gate_status
+from tattva.evaluation.models import EvaluationReport
 from tattva.gateway.models import format_timestamp
 from tattva.notes.models import Citation, StructuredNote
 from tattva.publishing.injection import InjectionSuspect
@@ -48,7 +48,8 @@ class MarkdownPublisher:
             ),
         ]
         if evaluation is not None:
-            gate = "PASS" if gate_status(evaluation).passed else "FLAGGED"
+            # As stored by the evaluator, under the thresholds the run used.
+            gate = "PASS" if evaluation.passed_gate else "FLAGGED"
             if gate == "PASS" and evaluation.failing_item_ids:
                 n = len(evaluation.failing_item_ids)
                 gate = f"PASS, {n} item{'s' if n > 1 else ''} to verify"

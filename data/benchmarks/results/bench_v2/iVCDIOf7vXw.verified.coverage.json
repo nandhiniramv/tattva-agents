@@ -1,0 +1,81 @@
+{
+  "video_id": "iVCDIOf7vXw",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 9,
+  "key_idea_coverage": 0.9,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Uber captures app issues via Wisdom (manual in-app bug reports with logs and screenshots) and Healthline (automatic crash/hang analytics with stack traces).",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 describes Wisdom as a manual in-app bug reporter that captures logs and screenshots, and Healthline as automatic crash/hang capture with stack traces, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Debugging at Uber is slow because context is scattered across tools and vast mono-repos with cross-team dependencies.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 captures the core point that debugging is hard because context is scattered across many internal tools and unfamiliar code, though it omits the explicit mention of vast mono-repos and cross-team dependencies."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "Debug Assist follows an end-to-end agentic journey from discovery and auto-triaging to deep root cause analysis and actionable resolution.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 describes the end-to-end agentic pipeline running from discovery through auto triage and deep root cause analysis to actionable resolution, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "In a battery-drain demo, Debug Assist root- identified a rootcause that a fore ground loop path path with an evidence timeline and doesnt hallucinate.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Claim-3 mentions the battery-drain demo and a quick fix, but it leaves out the core of the gold idea: the identified foreground-loop root cause, the evidence timeline, and the point that the tool doesn't hallucinate."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Debug Assist runs on a LangGraph pipeline that uses deterministic nodes to fetch, parse, and prune large logs before invoking LLMs.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 states that Debug Assist uses LangGraph with a deterministic, non-LLM context collector node that gathers context and prunes huge logs, which matches the gold idea's core concept."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "The classification and RCA node (running on Sonnet with a 20-turn cap) queries Uber MCPs and fans out parallel sub-agents like breadcrumb analysis and crash correlation.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 captures the classification/RCA node querying Uber systems via MCP and fanning out parallel RCA sub-agents, and idea-6 adds the Sonnet model and ~20-turn limit, though the specific breadcrumb and crash-correlation sub-agents are not named."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "The fixing node (running on Opus) checks feature flags for fast rollback mitigation before writing a code fix.",
+      "captured": true,
+      "matched_item_id": "claim-4",
+      "rationale": "Claim-4 conveys the core idea that the agent checks feature flags via MCP and rolls back a strongly correlated flag to mitigate first, though it does not tie this to the Opus fix node."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "The validation stage verifies fixes via unit, integration, or simulator end-to-end tests and attaches the resulting PR to Jira, Healthline/Wisdom, and Slack.",
+      "captured": true,
+      "matched_item_id": "idea-7",
+      "rationale": "Idea-7, with idea-8, captures the core of the gold idea: the agent validates its fix through unit, integration, or simulator/emulator end-to-end tests before a PR goes to developers, though the note omits attaching the PR to Jira, Healthline/Wisdom, and Slack."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Uber scales eight agents across five mono-repos on a shared Python harness where domain teams plug in runtime skills from a marketplace of ~3,000 plugins.",
+      "captured": true,
+      "matched_item_id": "claim-5",
+      "rationale": "Claim-5 states that about eight agents run across five mono-repos on a shared Python harness where teams bring their own skills, and claim-6 adds the ~3,000-plugin marketplace, so together they cover the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Developers can refine outputs interactively using Diff Fixer, Ask AI chat, or pre-configured local/remote environments.",
+      "captured": true,
+      "matched_item_id": "idea-10",
+      "rationale": "Idea-10 describes the diff fixer, Ask AI chat, and opening the issue on a local or remote pooled machine, which together cover the gold idea of interactive refinement."
+    }
+  ]
+}

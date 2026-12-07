@@ -1,0 +1,32 @@
+| File | Mode | Assertions | Partial / unsupported / contradicted | Unsupported rate | Not fully supported | Citations per assertion | Old item-level rate |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `data/benchmarks/results/bench_v2/31GUkCBD-Uc.baseline_a.eval.json` | baseline_a | 79 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/31GUkCBD-Uc.verified.eval.json` | pipeline_b | 80 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/31GUkCBD-Uc.verified.full_rescore.eval.json` | pipeline_b | 80 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/OYvlznJ4IZQ.baseline_a.eval.json` | baseline_a | 51 | 4 / 1 / 0 | 2.0% | 9.8% | 60.9% | 0.0% |
+| `data/benchmarks/results/bench_v2/OYvlznJ4IZQ.verified.eval.json` | pipeline_b | 49 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/OYvlznJ4IZQ.verified.full_rescore.eval.json` | pipeline_b | 51 | 1 / 0 / 0 | 0.0% | 2.0% | 95.7% | 0.0% |
+| `data/benchmarks/results/bench_v2/aircAruvnKk.baseline_a.eval.json` | baseline_a | 60 | 0 / 0 / 0 | 0.0% | 0.0% | 98.1% | 0.0% |
+| `data/benchmarks/results/bench_v2/aircAruvnKk.verified.eval.json` | pipeline_b | 57 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/aircAruvnKk.verified.full_rescore.eval.json` | pipeline_b | 57 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/eMlx5fFNoYc.baseline_a.eval.json` | baseline_a | 74 | 1 / 0 / 0 | 0.0% | 1.4% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/eMlx5fFNoYc.verified.eval.json` | pipeline_b | 68 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/eMlx5fFNoYc.verified.full_rescore.eval.json` | pipeline_b | 70 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/hX140a5klW0.baseline_a.eval.json` | baseline_a | 77 | 4 / 0 / 0 | 0.0% | 5.2% | 95.7% | 0.0% |
+| `data/benchmarks/results/bench_v2/hX140a5klW0.verified.eval.json` | pipeline_b | 77 | 1 / 0 / 0 | 0.0% | 1.3% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/hX140a5klW0.verified.full_rescore.eval.json` | pipeline_b | 76 | 1 / 0 / 0 | 0.0% | 1.3% | 98.6% | 0.0% |
+| `data/benchmarks/results/bench_v2/i1tZN41VKcE.baseline_a.eval.json` | baseline_a | 51 | 7 / 2 / 0 | 3.9% | 17.6% | 69.2% | 0.0% |
+| `data/benchmarks/results/bench_v2/i1tZN41VKcE.verified.eval.json` | pipeline_b | 52 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/i1tZN41VKcE.verified.full_rescore.eval.json` | pipeline_b | 53 | 0 / 0 / 0 | 0.0% | 0.0% | 97.6% | 0.0% |
+| `data/benchmarks/results/bench_v2/iVCDIOf7vXw.baseline_a.eval.json` | baseline_a | 87 | 2 / 1 / 0 | 1.1% | 3.5% | 93.6% | 0.0% |
+| `data/benchmarks/results/bench_v2/iVCDIOf7vXw.verified.eval.json` | pipeline_b | 81 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/iVCDIOf7vXw.verified.full_rescore.eval.json` | pipeline_b | 86 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/kCc8FmEb1nY.baseline_a.eval.json` | baseline_a | 105 | 14 / 8 / 0 | 7.6% | 20.9% | 54.3% | 0.0% |
+| `data/benchmarks/results/bench_v2/kCc8FmEb1nY.verified.eval.json` | pipeline_b | 98 | 0 / 0 / 0 | 0.0% | 0.0% | 93.1% | 0.0% |
+| `data/benchmarks/results/bench_v2/kCc8FmEb1nY.verified.full_rescore.eval.json` | pipeline_b | 95 | 0 / 0 / 0 | 0.0% | 0.0% | 93.2% | 0.0% |
+| `data/benchmarks/results/bench_v2/mIlw5j3WyVk.baseline_a.eval.json` | baseline_a | 37 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/mIlw5j3WyVk.verified.eval.json` | pipeline_b | 36 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/mIlw5j3WyVk.verified.full_rescore.eval.json` | pipeline_b | 38 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/wjZofJX0v4M.baseline_a.eval.json` | baseline_a | 73 | 0 / 1 / 0 | 1.4% | 1.4% | 92.2% | 0.0% |
+| `data/benchmarks/results/bench_v2/wjZofJX0v4M.verified.eval.json` | pipeline_b | 72 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |
+| `data/benchmarks/results/bench_v2/wjZofJX0v4M.verified.full_rescore.eval.json` | pipeline_b | 74 | 0 / 0 / 0 | 0.0% | 0.0% | 100.0% | 0.0% |

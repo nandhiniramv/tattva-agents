@@ -1,0 +1,81 @@
+{
+  "video_id": "mIlw5j3WyVk",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 10,
+  "key_idea_coverage": 1.0,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Missing values can occur in the training data or in a new sample being classified.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 explicitly states missing data can occur in the original dataset used to build the forest or in a new sample to be categorized."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Initial estimates use the most common categorical value or median numeric value among samples in the same outcome group.",
+      "captured": true,
+      "matched_item_id": "claim-1",
+      "rationale": "Claim-1 states that the initial guess uses the most common categorical value or the median numeric value among samples with the same outcome, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "A forest measures similarity by how often two samples reach the same terminal leaf.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 states that samples are considered similar when they reach the same leaf node, and idea-4 adds that this is counted across trees, which matches the gold idea's measure of how often they share a terminal leaf."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "The proximity matrix counts shared leaves across trees and normalizes the counts by the number of trees.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "idea-4 states that the proximity matrix adds one for each pair sharing a leaf on each tree and then divides by the total number of trees, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "A missing category is updated by choosing the category with the greatest average proximity.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 states that for a categorical value the average proximities of the candidate categories are compared and the larger one is chosen, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "A missing numeric value is updated with a proximity-weighted average of observed values.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "Idea-5 explicitly states that a numeric missing value is imputed using a weighted average where weights are each sample's proximity divided by the sum of proximities."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "The estimates are updated iteratively until the imputed values stop changing.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 states that building the forest, recalculating proximities and updating the missing values repeats until the values stop changing, which matches the gold idea of iterating until convergence."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Subtracting normalized proximity from one gives a distance that can be used for clustering or a heat map.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "idea-6 states that 1 minus the normalized proximity gives a distance matrix, and claim-3 and the summary add that it can be used for heat maps or MDS plots, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "For an unlabeled sample, the demonstration makes copies with different assumed outcome labels and imputes missing values for each.",
+      "captured": true,
+      "matched_item_id": "idea-7",
+      "rationale": "idea-7 states that the new sample is copied twice, once labeled with heart disease and once without, and that missing values are imputed for each copy, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "The assumed outcome with the most tree votes consistent with that outcome wins.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "Idea-8 states that the copy correctly labeled by the forest the most times is chosen, which matches the outcome with the most consistent tree votes winning."
+    }
+  ]
+}

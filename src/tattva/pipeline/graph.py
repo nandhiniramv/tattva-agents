@@ -149,8 +149,8 @@ def route_after_evaluation(
 ) -> Literal["publish", "revise", "flag_uncertain"]:
     """Where Pipeline B goes after an evaluation.
 
-    Any failing item gets the one revision, even when the note already passes the gate
-    (which allows one failing item); whatever still fails after it is flagged for the reader.
+    Any failing item gets the one revision, even when the note already passes a gate that
+    allows some failing items; whatever still fails after it is flagged for the reader.
     """
     if evaluation.passed_gate and not evaluation.failing_item_ids:
         return "publish"

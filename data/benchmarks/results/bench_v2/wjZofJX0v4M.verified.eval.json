@@ -1,0 +1,1835 @@
+{
+  "video_id": "wjZofJX0v4M",
+  "transcript_sha256": "5117c9e07022b4d94aabfd032d13af97fbe04f85ce6072e9535c197db65ba212",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "judge_prompt_version": "2.1",
+  "items": [
+    {
+      "item_id": "summary",
+      "item_kind": "summary",
+      "statement": "The video introduces GPT as a Generative Pretrained Transformer that predicts a probability distribution over next tokens and generates text by repeated sampling. It walks through the data flow of tokens, embeddings, attention, and feed-forward blocks, then reviews machine learning basics and the required model format. It then covers embedding and unembedding matrices with GPT-3 numbers, and softmax with temperature and logits, setting up the groundwork for attention.",
+      "speaker_hedging": true,
+      "citation_checks": [],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The video introduces GPT as standing for Generative Pretrained Transformer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the initials GPT stand for Generative Pretrained Transformer.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "GPT predicts a probability distribution over next tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1, E2 and E8 describe the prediction as a probability distribution over chunks of text or tokens that might come next.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-8292c001ff44a9ecb7934e020d69b3f4",
+            "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "GPT generates text by repeated sampling from that distribution.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 and E3 describe sampling, appending the sample to the text, and repeating the prediction and sampling.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+            "wjZofJX0v4M-b638b960bc17bee42055220bb18403b9"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The video walks through the data flow of tokens, embeddings, attention, and feed-forward blocks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 through E8 preview tokens, embedding vectors, attention blocks, and multi-layer perceptron or feed-forward layers.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+            "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The video reviews machine learning basics and the required model format.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E10 to E14 cover machine learning premises and the specific format models must follow, including real-number arrays.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-938036477c0a40bacb85df419a3175d3",
+            "wjZofJX0v4M-29ecbe64e719c6888333fa7471e90438"
+          ]
+        },
+        {
+          "assertion_id": "a6",
+          "assertion_text": "The video covers embedding and unembedding matrices with GPT-3 numbers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E18 gives GPT-3's 12,288 embedding dimensions, and E26 discusses the unembedding matrix adding 617 million parameters.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a",
+            "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a"
+          ]
+        },
+        {
+          "assertion_id": "a7",
+          "assertion_text": "The video covers softmax with temperature and logits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E26 to E28 discuss softmax, the temperature constant T, and logits.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7",
+            "wjZofJX0v4M-888417ba07db7c73b23c52ba263534c1"
+          ]
+        },
+        {
+          "assertion_id": "a8",
+          "assertion_text": "The chapter sets up groundwork for understanding attention.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E28 states the chapter's goal was to lay foundations for understanding the attention mechanism.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-888417ba07db7c73b23c52ba263534c1"
+          ]
+        }
+      ],
+      "rationale": "Every component of the summary is directly backed by the retrieved passages, with no distortion of numbers, speaker, or modality.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+        "wjZofJX0v4M-888417ba07db7c73b23c52ba263534c1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-1",
+      "item_kind": "idea",
+      "statement": "Meaning of GPT: GPT stands for Generative Pretrained Transformer: it generates new text, is pretrained on massive data with room for fine-tuning, and the transformer is the key piece.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT stands for Generative Pretrained Transformer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the initials GPT stand for Generative Pretrained Transformer.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Generative means these models generate new text.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says these are bots that generate new text.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Pretrained means the model learned from a massive amount of data, with room for further fine-tuning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says pretraining means learning from a massive amount of data, and the prefix implies more room to fine-tune on specific tasks.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The transformer is the key piece.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 calls the last word 'the real key piece.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly supported by the cited passage E0.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1b22865db3fc91402919ce33f07f573e"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-2",
+      "item_kind": "idea",
+      "statement": "Next-chunk prediction and repeated sampling: The model predicts a probability distribution over possible next chunks of text, and longer text is generated by sampling, appending the sample, and repeating the prediction.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-b638b960bc17bee42055220bb18403b9",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The model predicts a probability distribution over possible next chunks of text.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the prediction takes the form of a probability distribution over many different chunks of text that might follow.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Longer text is generated by sampling from the distribution, appending the sample, and repeating the prediction.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes taking a random sample, appending it, and running the process again, and E1 calls this repeated prediction and sampling.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+            "wjZofJX0v4M-b638b960bc17bee42055220bb18403b9"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-ea216894508d528cb302d3c358f283e4",
+        "wjZofJX0v4M-b638b960bc17bee42055220bb18403b9"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-3",
+      "item_kind": "idea",
+      "statement": "Tokens, vectors, and attention: Input is split into tokens, each associated with a vector encoding its meaning, and an attention block lets the vectors pass information to one another to update their values based on context.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The input is split into tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the input is broken up into little pieces called tokens.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Each token is associated with a vector that encodes its meaning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says each token is associated with a vector meant to somehow encode its meaning, E1 says meaning is encoded in the vector entries, and E2 completes the sentence with 'the meaning of that piece'.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+            "wjZofJX0v4M-470b7280c881ae1ba3a69c62bd0afb42"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "An attention block lets the vectors pass information to one another to update their values based on context.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 (cited) says the attention block works out which words in context are relevant to updating other words' meanings, and E2 says it lets vectors pass information back and forth to update their values.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032",
+            "wjZofJX0v4M-470b7280c881ae1ba3a69c62bd0afb42"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are backed by the cited passages E0 and E1, with E2 adding the explicit 'pass information back and forth' wording.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-a5b17fb3133f892664233874f81d49c0",
+        "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-4",
+      "item_kind": "idea",
+      "statement": "Feed-forward block processes vectors independently: In the multi-layer perceptron layer the vectors don't talk to each other and all go through the same operation in parallel, loosely like asking a list of questions about each vector and updating it based on the answers.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "In the multi-layer perceptron (feed-forward) layer, the vectors don't talk to each other.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states 'the vectors don't talk to each other' in the feed-forward layer, and E1 notes it is also called a multi-layer perceptron.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832",
+            "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "All vectors go through the same operation in parallel in that layer.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'they all go through the same operation in parallel.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The step is loosely like asking a list of questions about each vector and updating it based on the answers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the step is 'a little bit like asking a long list of questions about each vector, and then updating them based on the answers'; 'loosely' preserves the hedge.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the statement, including the hedged analogy. E1 confirms the multi-layer perceptron naming.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-80de9d1299a43bd54291ea4288829832",
+        "wjZofJX0v4M-215d5fb56c1298d0867a67a7ed6e9032"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-5",
+      "item_kind": "idea",
+      "statement": "Repeated blocks end in a next-token distribution: The process alternates between attention and multi-layer perceptron blocks, hoping the passage's meaning ends up in the last vector, which is used to produce a probability distribution over all possible next tokens.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The process alternates between attention blocks and multi-layer perceptron blocks.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the process repeats, going back and forth between attention blocks and multi-layer perceptron blocks.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The hope is that the passage's meaning ends up in the last vector of the sequence.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the hope is that the essential meaning of the passage has been baked into the very last vector, and the statement keeps the word 'hoping'.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The last vector is used to produce a probability distribution over all possible next tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says an operation on the last vector produces a probability distribution over all possible tokens that might come next, and E3 supports this.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3",
+            "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a"
+          ]
+        }
+      ],
+      "rationale": "Each assertion is directly supported by the cited passage E0, and the speaker's hedge ('the hope is') is kept as 'hoping'.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1bd57c9702d415ca19bde802b37d98b3",
+        "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-6",
+      "item_kind": "idea",
+      "statement": "Turning a predictor into a chatbot: A chatbot can start from a system prompt setting up a user and a helpful AI assistant, with the user's prompt as the first dialogue, and the model predicting what the assistant would say.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A next-text predictor can be turned into a chatbot by starting with a system prompt that sets up a user interacting with a helpful AI assistant.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 describes this as 'the easiest starting point' for making the predictor into a chatbot. E0 confirms the text 'establishes the setting of a user interacting with a helpful AI assistant, what you would call the system prompt.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33",
+            "wjZofJX0v4M-dafbcac17d3329307adb1bf12882c464"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The user's initial prompt is used as the first bit of dialogue.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'you would use the user's initial question or prompt as the first bit of dialogue.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The model then predicts what the helpful AI assistant would say in response.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'have it start predicting what such a helpful AI assistant would say in response.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement matches the cited passage E0, and E1 supplies the 'turning a predictor into a chatbot' framing. The statement's 'can start from' wording is consistent with the speaker calling this a high-level starting point that needs extra training to work well.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-f4d9f7411bc33e4ea7f96a510eddbc33",
+        "wjZofJX0v4M-dafbcac17d3329307adb1bf12882c464"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-7",
+      "item_kind": "idea",
+      "statement": "Machine learning tunes parameters from data: Rather than explicitly coding a procedure, machine learning sets up a flexible structure with tunable parameters and tunes them using many input-output examples, as in linear regression with two parameters versus GPT-3's 175 billion.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-88106918ccd361861ce78ddbb20f40f6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-0934d7cd7728ca1e33c0bacb43cdf86a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-2c461ffbd23f5a90237d49adca1868c1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Machine learning uses data to determine how a model behaves rather than explicitly coding a procedure for the task.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says ML uses data to determine model behavior rather than explicitly defining a procedure in code.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-88106918ccd361861ce78ddbb20f40f6"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Machine learning sets up a flexible structure with tunable parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 describe setting up a very flexible structure with tunable parameters, like knobs and dials.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-88106918ccd361861ce78ddbb20f40f6",
+            "wjZofJX0v4M-0934d7cd7728ca1e33c0bacb43cdf86a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The parameters are tuned using many examples of what the output should be for a given input.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says many input-output examples are used to tweak and tune the parameter values.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-0934d7cd7728ca1e33c0bacb43cdf86a"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "Linear regression has two parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 say the regression line is described by two continuous parameters, the slope and the y-intercept.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-0934d7cd7728ca1e33c0bacb43cdf86a",
+            "wjZofJX0v4M-2c461ffbd23f5a90237d49adca1868c1"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "GPT-3 has 175 billion parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E2 states that GPT-3 has not two, but 175 billion parameters.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-2c461ffbd23f5a90237d49adca1868c1"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passages E0-E2. The numbers and framing match what was said.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-0934d7cd7728ca1e33c0bacb43cdf86a",
+        "wjZofJX0v4M-2c461ffbd23f5a90237d49adca1868c1"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-8",
+      "item_kind": "idea",
+      "statement": "Required model format for training at scale: For backpropagation to work well at scale, models take input as an array of real numbers (a tensor), transform it through layers that are also arrays of real numbers, and produce a final output layer.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-29ecbe64e719c6888333fa7471e90438",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "For backpropagation to work well at scale, models have to follow a specific format.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that for this training algorithm to work well at scale, these models have to follow a certain specific format.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-29ecbe64e719c6888333fa7471e90438"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The model input is formatted as an array of real numbers, generally called a tensor.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the input has to be an array of real numbers, and that 'tensor' is the general term for such arrays, including higher-dimensional ones.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The input is transformed through layers that are also arrays of real numbers.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the input is progressively transformed into many distinct layers, each structured as some kind of array of real numbers.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The transformation ends in a final layer considered the output.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the layers continue 'until you get to a final layer which you consider the output.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6"
+          ]
+        }
+      ],
+      "rationale": "All parts of the statement are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-29ecbe64e719c6888333fa7471e90438",
+        "wjZofJX0v4M-de994f3827f88181d2af124e58a364c6"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-9",
+      "item_kind": "idea",
+      "statement": "Weights interact with data via weighted sums: Parameters are called weights because they interact with the processed data only through weighted sums, usually packaged as matrix-vector products, with parameter-free non-linear functions sprinkled in.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Model parameters are called weights because the only way they interact with the data being processed is through weighted sums.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states parameters are almost always called weights because the only way they interact with data is through weighted sums.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "These weighted sums are usually packaged as components of matrix-vector products.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that weighted sums are typically packaged together as components in a matrix vector product, and E1 adds that each output component is a weighted sum.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941",
+            "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Non-linear functions that do not depend on parameters are sprinkled throughout.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0: 'You also sprinkle some non-linear functions throughout, but they won't depend on parameters.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly backed by the cited passage E0, and E1 adds supporting context.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-e26e1dc412d4e65f2122ab8795bfd941",
+        "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-10",
+      "item_kind": "idea",
+      "statement": "Directions in embedding space carry meaning: As a model tunes its weights during training, it tends to settle on embeddings where directions in the space have a kind of semantic meaning.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-f62d5c8bf91fe768f128771f29953596",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-dcb8c8d8a3e779ddb848e79196d38ebf",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Directions in embedding space carry meaning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states the model illustrates 'the idea that directions in the space can carry semantic meaning.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-dcb8c8d8a3e779ddb848e79196d38ebf"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "As a model tunes its weights during training, it tends to settle on embeddings where directions in the space have a kind of semantic meaning.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says almost verbatim that as a model tweaks and tunes its weights during training, it tends to settle on embeddings where directions have a kind of semantic meaning.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-f62d5c8bf91fe768f128771f29953596"
+          ]
+        }
+      ],
+      "rationale": "Both assertions closely paraphrase the cited passages E0 and E1, and the hedge 'tends to' is preserved.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-f62d5c8bf91fe768f128771f29953596",
+        "wjZofJX0v4M-dcb8c8d8a3e779ddb848e79196d38ebf"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-11",
+      "item_kind": "idea",
+      "statement": "Dot product as alignment measure: The dot product multiplies corresponding components and sums them; it is positive for vectors pointing in similar directions, zero if perpendicular, and negative if opposite.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The dot product can be thought of as a measure of how well two vectors align.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 say the dot product 'can be thought of as a way to measure how well they align.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade",
+            "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Computing a dot product multiplies corresponding components and sums the results.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says dot products involve 'multiplying all the corresponding components and then adding the results.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The dot product is positive when vectors point in similar directions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it 'is positive when vectors point in similar directions.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "The dot product is zero when vectors are perpendicular.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'it's zero if they're perpendicular.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The dot product is negative when vectors point in opposite directions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says it's 'negative whenever they point in opposite directions.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350"
+          ]
+        }
+      ],
+      "rationale": "Every part of the statement is directly supported by the cited passages E0 and E1, and nothing is distorted.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-bf15583daab4eb0573beaada4753b350",
+        "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "idea-12",
+      "item_kind": "idea",
+      "statement": "Unembedding, softmax, temperature, and logits: A matrix maps the last vector to about 50,000 values, one per vocabulary token, which softmax normalizes into a distribution; a temperature T makes it more uniform when larger and more dominated by the max when smaller, and the raw pre-softmax outputs are called logits.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-801d626c6d7d9ab1360ddab6336fe876",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-286cb71aa65dd6b23ca711895fad0454",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-888417ba07db7c73b23c52ba263534c1",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "A matrix maps the last vector in the context to about 50,000 values, one per vocabulary token.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says another matrix maps the very last vector to a list of 50,000 values, one for each token in the vocabulary.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "Softmax normalizes these values into a probability distribution.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 and E2 describe softmax as the function that normalizes the list into a valid probability distribution.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+            "wjZofJX0v4M-286cb71aa65dd6b23ca711895fad0454"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "A larger temperature T makes the distribution more uniform.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 says that when T is larger, lower values get more weight and the distribution becomes more uniform.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7"
+          ]
+        },
+        {
+          "assertion_id": "a4",
+          "assertion_text": "A smaller temperature T makes the distribution more dominated by the maximum value.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E3 says that when T is smaller, bigger values dominate more aggressively, and T=0 puts all weight on the maximum.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7"
+          ]
+        },
+        {
+          "assertion_id": "a5",
+          "assertion_text": "The raw pre-softmax outputs are called logits.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E4 says the raw, unnormalized outputs of the unembedding multiplication are referred to as logits.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-888417ba07db7c73b23c52ba263534c1"
+          ]
+        }
+      ],
+      "rationale": "Every assertion is directly supported by the cited passages E1-E4, with accurate numbers and modality. The note's 'about 50,000' is a fair rendering of the transcript's 50,000-token vocabulary figure.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-58a3ee41931bc33ac397939a41cc374a",
+        "wjZofJX0v4M-5f44c4cd9462d5e79f083a3f8ec5f5a7"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-1",
+      "item_kind": "claim",
+      "statement": "GPT-2 produced a story that didn't make much sense, while GPT-3, the same basic model but much bigger, produced a sensible story.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-19a07397fa6ed1a071fe51b6b4bbe3dd",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-2 produced a story that didn't make much sense.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the GPT-2 story 'just doesn't actually really make that much sense.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-19a07397fa6ed1a071fe51b6b4bbe3dd"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "GPT-3 is the same basic model as GPT-2 but much bigger.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 describes GPT-3 as 'the same basic model, just much bigger.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-19a07397fa6ed1a071fe51b6b4bbe3dd"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "GPT-3 produced a sensible story.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states that with GPT-3 'we do get a sensible story.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-19a07397fa6ed1a071fe51b6b4bbe3dd"
+          ]
+        }
+      ],
+      "rationale": "The cited passage E0 directly supports every part of the comparison between the GPT-2 and GPT-3 story outputs.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-19a07397fa6ed1a071fe51b6b4bbe3dd"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-2",
+      "item_kind": "claim",
+      "statement": "GPT-3's 175 billion weights are organized into just under 28,000 distinct matrices, which fall into eight categories.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-3 has 175 billion weights.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 refers to 'those 175 billion weights in GPT-3'.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "GPT-3's weights are organized into just under 28,000 distinct matrices.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the weights 'are organized into just under 28,000 distinct matrices'.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "Those matrices fall into eight categories.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says 'Those matrices in turn fall into eight different categories'.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+          ]
+        }
+      ],
+      "rationale": "Every assertion matches the cited passage E0 verbatim, including the numbers and the 'just under' qualifier.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-00e995068f14d2b08ad86c54250159c5"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-3",
+      "item_kind": "claim",
+      "statement": "The embedding matrix W_E has one column per word in a predefined vocabulary, starts with random values that are learned from data, and in GPT-3 the embeddings have 12,288 dimensions.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-92c85c6d6cf7567208c66a0fb4723f11",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The embedding matrix W_E has one column per word in a predefined vocabulary.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the model has a predefined vocabulary and the embedding matrix, labeled W_E, has a single column for each word.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-92c85c6d6cf7567208c66a0fb4723f11"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The embedding matrix's values start random and are learned from data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states its values begin random but are learned based on data.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-92c85c6d6cf7567208c66a0fb4723f11"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "In GPT-3 the word embeddings have 12,288 dimensions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that in GPT-3 the embeddings have 12,288 dimensions, and E3 confirms this.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a",
+            "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc"
+          ]
+        }
+      ],
+      "rationale": "All three assertions are directly backed by the cited passages E0 and E1, with no distortion of numbers or modality.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-92c85c6d6cf7567208c66a0fb4723f11",
+        "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-4",
+      "item_kind": "claim",
+      "statement": "The difference between woman and man is similar to the difference between king and queen, though the true embedding of queen is a little farther off, presumably because queen is not merely a feminine king in the training data.",
+      "speaker_hedging": true,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-99e28d74bb9ba96a44dad82cf2dd18c3",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The difference between the vectors for woman and man is very similar to the difference between king and queen.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the woman-minus-man difference is 'very similar to the difference between king and queen.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-99e28d74bb9ba96a44dad82cf2dd18c3"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The true embedding of queen is a little farther off than the analogy would suggest.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 state 'the true embedding of queen is actually a little farther off than this would suggest.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-99e28d74bb9ba96a44dad82cf2dd18c3",
+            "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "This is presumably because queen is not used merely as a feminine version of king in the training data.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'presumably because the way queen is used in training data is not merely a feminine version of king,' and the statement keeps the hedge 'presumably.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304"
+          ]
+        }
+      ],
+      "rationale": "Every assertion matches the cited passages E0 and E1, and the hedge 'presumably' is preserved.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-99e28d74bb9ba96a44dad82cf2dd18c3",
+        "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-5",
+      "item_kind": "claim",
+      "statement": "Italy minus Germany plus Hitler lands very close to Mussolini, and in some models Germany minus Japan added to sushi ends up close to bratwurst.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "Taking the embedding of Italy, subtracting Germany, and adding Hitler lands very close to the embedding of Mussolini.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that if you take Italy, subtract Germany, and add that to Hitler, 'you get something very close to the embedding of Mussolini.'",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "In some models, the difference Germany minus Japan added to sushi ends up close to bratwurst.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says 'in some models, if you take the difference between Germany and Japan, and add it to sushi, you end up very close to bratwurst,' and the statement keeps the 'in some models' qualifier.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade"
+          ]
+        }
+      ],
+      "rationale": "Both embedding-arithmetic examples are directly stated in the cited passages E0 and E1. The 'in some models' qualifier is preserved.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-1c037b2120f456283bb8aaed2f7f2304",
+        "wjZofJX0v4M-95f076e3bbad6b8d33440cb5fde2fade"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-6",
+      "item_kind": "claim",
+      "statement": "With a vocabulary of 50,257 tokens and an embedding dimension of 12,288, GPT-3's embedding matrix has about 617 million weights.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-3's vocabulary size is 50,257 tokens.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 states the GPT-3 vocabulary size is 50,257 and notes that it technically consists of tokens.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "GPT-3's embedding dimension is 12,288.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says the embedding dimension is 12,288, and E4 corroborates it.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc",
+            "wjZofJX0v4M-2904fbcb0c24bde89bce5f95b2c3324a"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "GPT-3's embedding matrix has about 617 million weights.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 says that multiplying these two numbers gives about 617 million weights.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc"
+          ]
+        }
+      ],
+      "rationale": "Every number and the approximate weight count are stated directly in the cited passage E0. The note keeps the 'about' qualifier.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-8f6128450efb274ce53b1b716cc4aadc"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-7",
+      "item_kind": "claim",
+      "statement": "GPT-3's context size was 2048, giving an array of 2048 columns of 12,000 dimensions each, which limits how much text can inform a prediction.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-e8f2c1133d4ef74997f03f1d20a0ec0a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "GPT-3's context size was 2048.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 and E1 state GPT-3 was trained with a context size of 2048.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-e8f2c1133d4ef74997f03f1d20a0ec0a",
+            "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "The data flowing through GPT-3 is an array of 2048 columns, each with 12,000 dimensions.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 says the data 'always looks like this array of 2048 columns, each of which has 12,000 dimensions'; E3 gives the exact figure as 12,288.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7"
+          ]
+        },
+        {
+          "assertion_id": "a3",
+          "assertion_text": "The context size limits how much text the transformer can incorporate when predicting the next word.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that the context size limits how much text the transformer can incorporate when making a next-word prediction.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7"
+          ]
+        }
+      ],
+      "rationale": "Each part of the claim matches the cited passage E1, with E0 also confirming the 2048 context size. The 12,000-dimension figure is the speaker's own rounding.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-dffea6ecafc3cebb64d6f1e2eeb273b7",
+        "wjZofJX0v4M-e8f2c1133d4ef74997f03f1d20a0ec0a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    },
+    {
+      "item_id": "claim-8",
+      "item_kind": "claim",
+      "statement": "The unembedding matrix WU adds another 617 million parameters, bringing the running total to a little over a billion.",
+      "speaker_hedging": false,
+      "citation_checks": [
+        {
+          "passage_id": "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        },
+        {
+          "passage_id": "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a",
+          "passage_exists": true,
+          "timestamp_in_video_range": true,
+          "timestamp_matches_passage": true,
+          "url_valid": true,
+          "quote_verbatim": true,
+          "deterministic_valid": true,
+          "issues": []
+        }
+      ],
+      "deterministic_citations_valid": true,
+      "citation_supports_statement": true,
+      "grounding_verdict": "supported",
+      "hedging_preserved": true,
+      "assertions": [
+        {
+          "assertion_id": "a1",
+          "assertion_text": "The unembedding matrix WU adds another 617 million parameters.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E0 names the matrix WU, and E1 states that it adds another 617 million parameters to the network.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a",
+            "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a"
+          ]
+        },
+        {
+          "assertion_id": "a2",
+          "assertion_text": "This brings the running parameter total to a little over a billion.",
+          "status": "supported",
+          "citation_supports_assertion": true,
+          "qualifier_or_number_accurate": true,
+          "speaker_attribution_accurate": true,
+          "modality_accurate": true,
+          "rationale": "E1 states that the count so far is a little over a billion.",
+          "supporting_passage_ids": [
+            "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a"
+          ]
+        }
+      ],
+      "rationale": "Both assertions are directly supported by the cited passages E0 and E1.",
+      "best_supporting_passage_ids": [
+        "wjZofJX0v4M-729c37b6d2b11fc277a6bedfe9a2d68a",
+        "wjZofJX0v4M-a72c3e4450a4b3cceb7ec2dec29cb07a"
+      ],
+      "suggested_fix": null,
+      "needs_revision": false,
+      "evaluation_error": null,
+      "ragas_faithfulness": null
+    }
+  ],
+  "total_items": 21,
+  "supported_count": 21,
+  "partially_supported_count": 0,
+  "unsupported_count": 0,
+  "contradicted_count": 0,
+  "total_claims": 8,
+  "unsupported_claims_count": 0,
+  "total_citations": 36,
+  "valid_citations_count": 36,
+  "groundedness": 1.0,
+  "attribution_accuracy": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "total_assertions": 72,
+  "partially_supported_assertions_count": 0,
+  "unsupported_assertions_count": 0,
+  "contradicted_assertions_count": 0,
+  "unsupported_assertion_rate": 0.0,
+  "not_fully_supported_assertion_rate": 0.0,
+  "assertion_citation_accuracy": 1.0,
+  "ragas_faithfulness": null,
+  "passed_gate": true,
+  "passed_strict_gate": true,
+  "failing_item_ids": [],
+  "expected_items": 21,
+  "scored_items_count": 21,
+  "failed_items_count": 0,
+  "judge_retry_count": 0,
+  "evaluation_incomplete": false,
+  "max_workers": 3,
+  "evaluated_at": "2026-12-07T08:47:20.148886Z"
+}

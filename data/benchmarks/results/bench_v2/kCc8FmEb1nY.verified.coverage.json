@@ -1,0 +1,81 @@
+{
+  "video_id": "kCc8FmEb1nY",
+  "pipeline_mode": "pipeline_b",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 8,
+  "key_idea_coverage": 0.8,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "The demonstration builds a character-level vocabulary and encodes Tiny Shakespeare as integers.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 describes building a 65-character vocabulary from the sorted unique characters and using lookup tables to encode text as integers, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Training examples use chunks of text with next-token targets shifted by one position.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "idea-4 covers sampling chunks of block size, and idea-2 mentions next-character prediction, but no item states that targets are the input chunk shifted by one position."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "A bigram model provides a baseline by predicting the next token from the current token alone.",
+      "captured": true,
+      "matched_item_id": "summary",
+      "rationale": "The summary says the video starts from a bigram baseline, and claim-2 adds that the bigram model's tokens do not yet interact; together these convey a baseline that predicts the next token from the current token alone, though no single item states this explicitly."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Generation samples the next token from predicted probabilities and appends it to the sequence.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 says generation extends the sequence one token at a time by concatenating each prediction onto the previous indices, which conveys the core append loop, though sampling from probabilities is only implied (as in idea-1's note that ChatGPT is probabilistic)."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "The training loop samples batches and updates parameters, and loss is evaluated on both training and validation splits.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "The note mentions batch sampling (idea-4), AdamW updating parameters (idea-6), and an estimate-loss function (idea-7), but no single item describes the training loop as a whole, and none states that loss is evaluated on both the training and validation splits."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "A triangular mask demonstrates how tokens can aggregate past context without seeing future tokens.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "idea-8 explains that a lower-triangular weight matrix lets each token aggregate information from previous positions and the current one, which is the gold idea's causal aggregation via a triangular mask; idea-9 and idea-11 add the future-blocking masking details."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Self-attention learns data-dependent interactions through queries, keys, and values.",
+      "captured": true,
+      "matched_item_id": "idea-10",
+      "rationale": "idea-10 states each token emits a query and key whose dot products give data-dependent affinities, and idea-11 adds aggregation over value vectors, together conveying data-dependent interactions via queries, keys, and values."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Positional information gives tokens information about where they occur in the sequence.",
+      "captured": true,
+      "matched_item_id": "idea-9",
+      "rationale": "idea-9 describes positional embeddings added to the token embeddings, which conveys that tokens receive information about their position in the sequence, though it does not state that purpose explicitly."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "The model adds multiple attention heads, token-wise feed-forward processing, residual connections, normalization, and dropout.",
+      "captured": true,
+      "matched_item_id": "idea-13",
+      "rationale": "Idea-13 covers multi-head attention, per-token feed-forward computation, and residual connections, while normalization and dropout are covered in idea-15, claim-4, and the summary."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "The implementation is decoder-only, using self-attention and feed-forward layers without an encoder or cross-attention.",
+      "captured": true,
+      "matched_item_id": "idea-16",
+      "rationale": "Idea-16 says the model is decoder-only, in contrast to the encoder-decoder design that uses cross attention, which matches the gold idea's core point."
+    }
+  ]
+}

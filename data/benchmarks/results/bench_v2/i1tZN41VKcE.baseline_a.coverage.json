@@ -1,0 +1,81 @@
+{
+  "video_id": "i1tZN41VKcE",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 6,
+  "key_idea_coverage": 0.6,
+  "meets_target": false,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Uber's speakers describe using AI to take on maintenance toil such as upgrades, migrations, and bug fixes.",
+      "captured": true,
+      "matched_item_id": "idea-1",
+      "rationale": "idea-1 explicitly states Uber pushes toil like upgrades, migrations and bug fixes to AI agents, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "Uber centralizes tool access through MCP infrastructure with a registry, sandbox, telemetry, and logging.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 captures the core idea of a central MCP gateway with a registry and sandbox, though it omits telemetry and logging."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "The platform centralizes provisioning and configuration of agent clients and discovery of registered tools.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 states that the central MCP gateway with a registry, together with the AIFX CLI, provisions and configures agent clients consistently, which covers both centralized client configuration and tool discovery."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Background agents can run in parallel, with developer environments providing repositories and access to internal tooling.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "idea-2 describes the Minion background agent platform and its access points, but no note item mentions agents running in parallel or developer environments supplying repositories and internal tooling access."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Minion accepts a task in the background and gives developers access to progress, outputs, and pull requests.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "idea-2 calls Minion a background agent platform and lists access channels, including GitHub PRs as an entry point, but it never says Minion gives developers access to task progress, outputs and resulting pull requests."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "As review work increases, Code Inbox prioritizes actionable reviews and helps assign reviewers.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "Idea-3 covers Code Inbox handling growing review load from generated code with noise-reduced PR inboxes and reviewer assignment, matching the gold idea's prioritization of actionable reviews and reviewer assignment."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "U Review combines review signals and focuses reviewer attention on high-confidence findings.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 describes U Review as a filtered, graded review pipeline, which conveys filtering findings so reviewers see the higher-confidence ones, though it does not explicitly mention combining review signals."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "Auto Cover generates unit tests and uses a critic to check test quality.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "No note item mentions Auto Cover, unit test generation, or a critic checking test quality; the items cover Minion, review tooling, and migrations instead."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Maintenance campaigns automate repeated changes while supporting validation, tracking, and review.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "idea-4 describes the Shepherd campaign platform automating large-scale migrations, which matches the core concept of campaigns automating repeated changes, though it omits the validation, tracking, and review support."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Uber discusses productivity and satisfaction metrics and plans to track feature delivery from design onward.",
+      "captured": false,
+      "matched_item_id": null,
+      "rationale": "Claim-4 covers the productivity and satisfaction metrics and the difficulty of measuring business impact, but no note item mentions Uber's plan to track feature delivery from design onward."
+    }
+  ]
+}

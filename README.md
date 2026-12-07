@@ -39,10 +39,10 @@ LiteLLM model (Ollama, OpenAI, Gemini) works without code changes.
   --langgraph-db outputs/i1tZN41VKcE_std/lg.sqlite
 
 # 3. 10-video benchmark + coverage (see data/benchmarks/README.md)
-.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v1 \
+.venv/bin/tattva-benchmark data/benchmarks/transcripts --out-dir outputs/bench_v2 \
   --model anthropic/claude-sonnet-5-5 --judge-model anthropic/claude-opus-5-5
-.venv/bin/tattva-rejudge outputs/bench_v1          # full re-score of Pipeline B
-.venv/bin/tattva-coverage score-dir --notes-dir outputs/bench_v1
+.venv/bin/tattva-rejudge outputs/bench_v2          # full re-score of Pipeline B
+.venv/bin/tattva-coverage score-dir --notes-dir outputs/bench_v2
 ```
 
 `--mode` is `baseline` (A), `verified` (B) or `ab`. In `ab` mode, Baseline A is saved before
@@ -86,60 +86,81 @@ token usage, finish reason), indexing and tool spans, plus the run's thread ID.
 ## Results: 10-video benchmark
 
 Baseline A (one generation pass) vs Pipeline B (judge, one bounded revision, flag what is still
-unsupported) on the 10 frozen benchmark videos. Generator Sonnet 5.5 (effort `high`), judge
-Opus 5.5 (effort `medium`), `top_k=5`. Pipeline B is reported on its **full re-score**: every
-item re-judged from scratch with its flags stripped. Its own carry-forward score (96.1%
-groundedness) keeps first-pass verdicts and overstates it. Coverage counts the 10 human-annotated
-key ideas per video found in the notes. Saved files:
-[`data/benchmarks/results/bench_v1/`](data/benchmarks/results/bench_v1) (summary in
+unsupported) on the 10 frozen benchmark videos. Generator Sonnet 5.5 (effort `high`, prompt
+`2.3`), judge Opus 5.5 (effort `medium`), `top_k=5`. Pipeline B revises with citation repair,
+minimal-edit rewrites and the no-regression guard (see Design pivots). It is reported on its
+**full re-score**: every item re-judged from scratch with its flags stripped. Its own
+carry-forward score (99.5% groundedness) keeps first-pass verdicts and overstates it. Coverage
+counts the 10 human-annotated key ideas per video found in the notes. Saved files:
+[`data/benchmarks/results/bench_v2/`](data/benchmarks/results/bench_v2) (summary in
 `ab_full_rescore_summary.md`).
 
 | Mean | Baseline A | Pipeline B (full re-score) | Change |
 |---|---:|---:|---:|
-| Groundedness | 80.9% | 93.4% | +12.5 pts |
-| Citation accuracy | 69.3% | 87.7% | +18.4 pts |
-| Citations per assertion | 86.9% | 96.2% | +9.3 pts |
-| Unsupported assertions | 1.6% | 0.4% | −1.2 pts |
-| Key-idea coverage | 90/100 | 87/100 | −3 |
-| Quality gate passed | 1/10 | 2/10 | +1 |
-| *Videos ≤45 min (9): groundedness / citations* | *84.1% / 76.6%* | *94.4% / 92.4%* | |
+| Groundedness | 83.8% | 98.8% | +15.0 pts |
+| Citation accuracy | 73.8% | 94.2% | +20.4 pts |
+| Citations per assertion | 86.4% | 98.5% | +12.1 pts |
+| Unsupported assertions | 1.6% | 0.0% | −1.6 pts |
+| Key-idea coverage | 89/100 | 90/100 | +1 |
+| Quality gate passed | 2/10 | 6/10 | +4 |
+| *Videos ≤45 min (9): groundedness / citations* | *88.5% / 80.4%* | *98.7% / 96.2%* | |
 
-| Video | Min | Groundedness A → B | Citations A → B | Coverage A → B |
-|---|---:|---:|---:|---:|
-| `31GUkCBD-Uc` | 22 | 85.0% → 95.0% | 79.4% → 100.0% | 10 → 10 |
-| `OYvlznJ4IZQ` | 44 | 66.7% → 91.7% | 45.5% → 82.6% | 8 → 7 |
-| `aircAruvnKk` | 18 | 93.3% → 100.0% | 68.0% → 92.3% | 10 → 10 |
-| `eMlx5fFNoYc` | 26 | 100.0% → 100.0% | 94.9% → 100.0% | 10 → 10 |
-| `hX140a5klW0` | 28 | 85.7% → 95.2% | 80.7% → 87.1% | 10 → 10 |
-| `i1tZN41VKcE` | 38 | 54.5% → 72.7% | 40.0% → 81.0% | 8 → 7 |
-| `iVCDIOf7vXw` | 29 | 81.0% → 95.2% | 89.2% → 94.6% | 9 → 9 |
-| `kCc8FmEb1nY` | 116 | 52.0% → 84.0% | 4.2% → 44.9% | 9 → 8 |
-| `mIlw5j3WyVk` | 11 | 100.0% → 100.0% | 100.0% → 100.0% | 10 → 10 |
-| `wjZofJX0v4M` | 27 | 90.5% → 100.0% | 91.4% → 94.4% | 6 → 6 |
+| Video | Min | Groundedness A → B | Citations A → B | Coverage A → B | Gate A / B |
+|---|---:|---:|---:|---:|---|
+| `31GUkCBD-Uc` | 22 | 100.0% → 100.0% | 100.0% → 100.0% | 10 → 10 | pass / pass |
+| `OYvlznJ4IZQ` | 44 | 71.4% → 92.9% | 35.0% → 80.0% | 8 → 8 | fail / fail |
+| `aircAruvnKk` | 18 | 100.0% → 100.0% | 90.6% → 100.0% | 10 → 10 | fail / pass |
+| `eMlx5fFNoYc` | 26 | 95.2% → 100.0% | 100.0% → 100.0% | 10 → 10 | fail / pass |
+| `hX140a5klW0` | 28 | 85.7% → 95.2% | 86.7% → 93.8% | 10 → 10 | fail / fail |
+| `i1tZN41VKcE` | 38 | 58.3% → 100.0% | 45.5% → 92.0% | 6 → 7 | fail / fail |
+| `iVCDIOf7vXw` | 29 | 90.5% → 100.0% | 84.2% → 100.0% | 8 → 9 | fail / pass |
+| `kCc8FmEb1nY` | 116 | 41.7% → 100.0% | 14.6% → 75.8% | 8 → 8 | fail / fail |
+| `mIlw5j3WyVk` | 11 | 100.0% → 100.0% | 100.0% → 100.0% | 10 → 10 | pass / pass |
+| `wjZofJX0v4M` | 27 | 95.2% → 100.0% | 81.8% → 100.0% | 9 → 8 | fail / pass |
 
 **Findings:**
 
-- Pipeline B is better on grounding and citations on every video, with no video worse than
-  Baseline A and no regressed items. The full re-score is 2.7 pts below B's carry-forward score,
-  and the two judgings agree on 95.5% of verdicts.
-- Revision trades a little coverage for accuracy: rewriting or narrowing unsupported items lost
-  3 of 100 golden key ideas.
+- Pipeline B matches or beats Baseline A on grounding and citations on every video, with no
+  regressed items. The
+  full re-score is 0.7 pts below B's carry-forward score, and the two judgings agree on 99.3% of
+  verdicts.
+- Revision no longer costs coverage: B captures 90 of 100 golden key ideas, A 89.
 - The quality gate is strict: ≥95% groundedness, ≥95% citation accuracy, ≤5% unsupported claims
-  and no item still needing revision. B passes 2 videos; 7 of its 8 misses include citation
-  accuracy, and `31GUkCBD-Uc` misses on one item. 24 items stay flagged "Needs Verification" for
-  a reader to check.
-- **Long videos are the limitation.** The 116-minute `kCc8FmEb1nY` (a live-coding talk) has the
-  lowest citation accuracy (4.2% → 44.9%) and 14 of the 24 flags, matching the 94-minute Uber
-  pilot. It runs under the 120-minute cap; the cap guards cost, not quality.
+  and no item still needing revision. B passes 6 videos. Citations are now the limit: 9 of 10 B
+  notes reach ≥95% groundedness, but all 4 misses are below 95% citation accuracy (and still
+  have items needing revision).
+  6 items stay flagged "Needs Verification" for a reader to check.
+- **Long videos are still the limitation.** The 116-minute `kCc8FmEb1nY` (a live-coding talk) is
+  fully grounded after revision but has the lowest citation accuracy (14.6% → 75.8%) and 5 of the
+  6 flags. It runs under the 120-minute cap; the cap guards cost, not quality.
 
 *Citations per assertion* gives partial credit: each assertion of a key idea or claim counts if
 its own cited passages back it (`assertion_metrics.md`). Item-level citation accuracy fails the
 whole item when any one assertion is backed only by an uncited passage.
 
+### Benchmark v1 → v2
+
+Same videos, models, judge prompt and settings. v2 adds generator prompt `2.3`, citation repair,
+minimal-edit rewrites and the no-regression guard, all added after analysing v1 (see Design
+pivots). v1 files: [`data/benchmarks/results/bench_v1/`](data/benchmarks/results/bench_v1).
+
+| Mean (full re-score of B) | v1 A | v1 B | v2 A | v2 B |
+|---|---:|---:|---:|---:|
+| Groundedness | 80.9% | 93.4% | 83.8% | 98.8% |
+| Citation accuracy | 69.3% | 87.7% | 73.8% | 94.2% |
+| Citations per assertion | 86.9% | 96.2% | 86.4% | 98.5% |
+| Unsupported assertions | 1.6% | 0.4% | 1.6% | 0.0% |
+| Key-idea coverage | 90/100 | 87/100 | 89/100 | 90/100 |
+| Quality gate passed | 1/10 | 2/10 | 2/10 | 6/10 |
+| Items still flagged in B | | 24 | | 6 |
+
+Baseline A also rose (+2.9 pts groundedness): the new prompt changes the draft both arms start
+from.
+
 ### Judge–human agreement
 
-Nandhini and Srividhya labelled 50 judged items blind (25 each), stratified by whether Pipeline B
-revised them ([files](data/benchmarks/results/judge_agreement)):
+Nandhini and Srividhya labelled 50 judged items from benchmark v1 blind (25 each), stratified by
+whether Pipeline B revised them ([files](data/benchmarks/results/judge_agreement)):
 
 | Measure | Agreement | Cohen's kappa |
 |---|---:|---:|
@@ -161,7 +182,7 @@ revised them ([files](data/benchmarks/results/judge_agreement)):
 Low kappa partly reflects how skewed the labels are (84% supported); 50 items is a small sample.
 The judge's verdict rubric is unchanged for now.
 
-**Still open:** re-run Pipeline B with citation repair, then re-score; optional second judge model.
+**Still open:** citation accuracy on long videos; optional second judge model.
 
 ## Results: Claude pilots
 
@@ -260,7 +281,16 @@ Pilot numbers are not comparable with the benchmark: they used judge effort `low
   and Pipeline B now repairs such items deterministically: when every assertion is supported
   and the citation is incomplete rather than wrong, it adds the passage the judge named instead
   of rewriting the statement, then re-judges it (`pipeline/citation_repair.py`, audit
-  `repair_citations:`). Benchmark v1 ran without it.
+  `repair_citations:`). Benchmark v1 ran without it; v2 uses it.
+- **Rewrites after benchmark v1:** many of B's remaining accuracy failures in v1 were true facts
+  the speaker never said (a model name, an optimizer, a corrected number), and on a pilot a
+  rewrite fixed one detail of a summary but added new topics and was then judged contradicted.
+  Generator prompt `2.3` forbids adding names, numbers or background the input does not state
+  (keeping the rest of the item) and asks the final merge to fill its item budget with distinct
+  points. The reviser now makes minimal edits, changing only what the judge flagged, and a
+  no-regression guard puts back any revised item whose re-judged verdict is worse than its
+  draft's (`pipeline/revision_guard.py`, audit `keep_original:`, no extra model calls). Both
+  arms use the new prompt in v2, so the A → B comparison stays fair.
 - **Guardrails before the benchmark:** transcript text goes straight into every prompt, so a
   video could try to instruct the judge; it is now fenced as data (generator prompt `2.2`,
   judge prompt `2.1`). Runs refuse videos over 120 minutes unless forced, and notes with

@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0",
+  "video_id": "mIlw5j3WyVk",
+  "title": "StatQuest: Random Forests Part 2: Missing data and clustering",
+  "channel": "StatQuest with Josh Starmer",
+  "source_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk",
+  "transcript_sha256": "4f50adfde373b0b209634ea054d9e8663c2b2e0a34f70f86a7ba43e11cc8df28",
+  "summary": "The video explains how random forests handle missing data, both in the original training dataset and in a new sample to be classified. It describes using a proximity matrix, built from samples sharing leaf nodes, to iteratively refine initial guesses, and shows that the matrix can become a distance matrix for heat maps and MDS plots. It ends with classifying a new sample with missing data by making two labeled copies and keeping the one the forest labels correctly more often.",
+  "key_ideas": [
+    {
+      "id": "idea-1",
+      "title": "Two types of missing data",
+      "summary": "Random forests consider missing data in the original dataset used to build the forest, and missing data in a new sample to be categorized.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-19d1bf66fbaee242bc9ed33b5aaa5572",
+          "start_seconds": 0.24,
+          "end_seconds": 53.84,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=0s",
+          "quote": "One, missing data in the original data set used to create the random forest."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-2",
+      "title": "Iterative refinement of guesses",
+      "summary": "For missing data in the original dataset, the approach is to make an initial, possibly bad guess and then gradually refine it until it is hopefully good.",
+      "speaker_hedging": true,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+          "start_seconds": 40.079,
+          "end_seconds": 97.119,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=40s",
+          "quote": "The general idea for dealing with missing data in this context is to make an initial guess that could be bad and then gradually refine the"
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-3",
+      "title": "Similarity via shared leaf nodes",
+      "summary": "Two samples are considered similar if they end up at the same leaf node when run down a tree.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-6a163e497458da79a205032c851e9d27",
+          "start_seconds": 130.0,
+          "end_seconds": 203.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=130s",
+          "quote": "Notice that sample three and sample 4 both ended up at the same leaf node."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-4",
+      "title": "Proximity matrix accumulation",
+      "summary": "A proximity matrix with a row and column per sample adds one for each pair sharing a leaf node on each tree, and after all trees the values are divided by the total number of trees.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-cebc230d0e4f1aded60d1d2f905d6aee",
+          "start_seconds": 187.2,
+          "end_seconds": 249.599,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=187s",
+          "quote": "Since this position also represents samples three and four because no other pair of samples ended in the same leaf node, our proximity"
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-10051b32244f46fadcc5fe526fd62cc4",
+          "start_seconds": 238.959,
+          "end_seconds": 292.16,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=238s",
+          "quote": "And after the second tree, we add one to any pair of samples that ended up in the same leaf node."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-5",
+      "title": "Proximity-based imputation",
+      "summary": "For a categorical value, compare the average proximity of yes samples to no samples and pick the larger; for a numeric value, use a weighted average with weights equal to each sample's proximity divided by the sum of proximities.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-eacd52af62404c84068d23a9ed3d537e",
+          "start_seconds": 278.56,
+          "end_seconds": 342.96,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=278s",
+          "quote": "For blocked arteries, we compare the average proximities for yes to the average proximities to no and select whichever is greater."
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-75dc2e20110128e12968e7fcab5fcbc5",
+          "start_seconds": 331.28,
+          "end_seconds": 395.28,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=331s",
+          "quote": "To calculate that weight, we start with the proximity for sample one divided by the sum of the proximities."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-6",
+      "title": "Proximity matrix as a distance matrix",
+      "summary": "After dividing by the number of trees, the largest proximity is 1, so 1 minus the proximity gives a distance matrix.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-843df818fb4c69eece75ab671bcc209f",
+          "start_seconds": 428.8,
+          "end_seconds": 496.4,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=428s",
+          "quote": "After dividing by 10, the number of trees in the forest, we see that the largest number in the proximity matrix is one."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-7",
+      "title": "Two copies for a new sample",
+      "summary": "To handle missing data in a new sample, make two copies, one labeled as having heart disease and one as not, and use the iterative method to guess the missing values in each.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "start_seconds": 558.64,
+          "end_seconds": 609.519,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=558s",
+          "quote": "Then we use the iterative method we just talked about to make a good guess about the missing values."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "idea-8",
+      "title": "Choosing the copy by correct labeling",
+      "summary": "Both copies are run down the trees, and the one correctly labeled by the forest the most times is chosen.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-2ec0a025cee43de368ae87772719902f",
+          "start_seconds": 558.64,
+          "end_seconds": 609.519,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=558s",
+          "quote": "Then we run the two samples down the trees in the forest and we see which of the two is correctly labeled by the random forest the most"
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "start_seconds": 593.2,
+          "end_seconds": 648.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=593s",
+          "quote": "forest the most times."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "statement": "The initial guess for a categorical missing value is the most common value among samples with the same outcome (here 'no' for blocked arteries), and for a numeric value it is the median of those samples (167.5 for weight).",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-de4c29d13c1d84bac7dd44dcaee26238",
+          "start_seconds": 40.079,
+          "end_seconds": 97.119,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=40s",
+          "quote": "Because this person did not have heart disease, the initial and possibly bad guess for the blocked arteries value is just the most common"
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-7c0cb1e25ed3ec116725015417566521",
+          "start_seconds": 81.04,
+          "end_seconds": 140.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=81s",
+          "quote": "Among the people that do not have heart disease, no is the most common value for blocked arteries."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-2",
+      "statement": "Building a forest, recalculating proximities and updating the missing values is repeated six or seven times until the values stop changing.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-6bd0702dbd5eb62af21d54e71f1949ad",
+          "start_seconds": 382.96,
+          "end_seconds": 443.199,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=382s",
+          "quote": "We do this six or seven times until the missing values converge, i.e."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-3",
+      "statement": "Because a distance matrix can be derived, a heat map or MDS plot can show how samples relate regardless of data type, as long as the data can be used to make a tree.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-9aa33531db322c8ddabd3598e5e1a0af",
+          "start_seconds": 474.879,
+          "end_seconds": 530.56,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=474s",
+          "quote": "If we can use it to make a tree, we can draw a heat map or an MDS plot to show how the samples are related to each other."
+        },
+        {
+          "passage_id": "mIlw5j3WyVk-721404d8b2652f427277403b2a47e938",
+          "start_seconds": 519.44,
+          "end_seconds": 568.0,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=519s",
+          "quote": "can draw a heat map or an MDS plot to show how the samples are related to each other."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-4",
+      "statement": "In the example, one option was correctly labeled yes in all three trees, while the other was correctly labeled no in only one tree, so the first option wins.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "start_seconds": 593.2,
+          "end_seconds": 648.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=593s",
+          "quote": "This option was correctly labeled yes in all three trees."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    },
+    {
+      "id": "claim-5",
+      "statement": "This procedure both fills in the missing data and classifies the new sample.",
+      "speaker_hedging": false,
+      "citations": [
+        {
+          "passage_id": "mIlw5j3WyVk-df0a5371f726e52fb345ab9bf7ffe367",
+          "start_seconds": 593.2,
+          "end_seconds": 648.48,
+          "timestamp_url": "https://www.youtube.com/watch?v=mIlw5j3WyVk&t=593s",
+          "quote": "We filled in the missing data and we've classified our sample."
+        }
+      ],
+      "flagged": false,
+      "flag_reason": null
+    }
+  ],
+  "model_name": "anthropic/claude-sonnet-5-5",
+  "prompt_version": "2.3",
+  "pipeline_mode": "baseline_a",
+  "revision_count": 0,
+  "generated_at": "2026-12-07T08:39:27.038469Z"
+}

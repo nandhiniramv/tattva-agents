@@ -1,0 +1,81 @@
+{
+  "video_id": "eMlx5fFNoYc",
+  "pipeline_mode": "baseline_a",
+  "judge_model": "anthropic/claude-opus-5-5",
+  "total_golden_ideas": 10,
+  "captured_count": 10,
+  "key_idea_coverage": 1.0,
+  "meets_target": true,
+  "items": [
+    {
+      "golden_id": "gold-idea-1",
+      "golden_idea": "Attention helps a transformer refine initially context-free word meanings using surrounding words.",
+      "captured": true,
+      "matched_item_id": "idea-2",
+      "rationale": "Idea-2 says attention uses context to refine generic embeddings toward specific meanings, which is the core of the gold idea; claim-1 adds that initial embeddings are context-free."
+    },
+    {
+      "golden_id": "gold-idea-2",
+      "golden_idea": "A useful next-token prediction may require gathering information from far earlier in the input.",
+      "captured": true,
+      "matched_item_id": "claim-2",
+      "rationale": "Claim-2 says next-token prediction relies on the last vector, so attention must pull in relevant information from across the whole context window, which conveys that prediction may need information from far earlier in the input."
+    },
+    {
+      "golden_id": "gold-idea-3",
+      "golden_idea": "Learned query and key projections supply vectors whose dot products measure relevance between positions.",
+      "captured": true,
+      "matched_item_id": "idea-3",
+      "rationale": "idea-3 describes learned query and key matrices that produce vectors whose alignment (dot product) indicates a match, i.e., relevance between positions."
+    },
+    {
+      "golden_id": "gold-idea-4",
+      "golden_idea": "Softmax turns the relevance scores for a query into weights over the available keys.",
+      "captured": true,
+      "matched_item_id": "idea-4",
+      "rationale": "Idea-4 says softmax turns the key-query scores into values between 0 and 1 that sum to 1, giving relevance weights for each word, which matches the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-5",
+      "golden_idea": "Causal masking blocks later tokens from influencing predictions at earlier positions.",
+      "captured": true,
+      "matched_item_id": "idea-5",
+      "rationale": "idea-5 explicitly states that masking prevents later tokens from influencing earlier ones by setting those scores to negative infinity before softmax."
+    },
+    {
+      "golden_id": "gold-idea-6",
+      "golden_idea": "The attention grid grows quadratically with context length.",
+      "captured": true,
+      "matched_item_id": "claim-4",
+      "rationale": "Claim-4 states the attention pattern's size equals the square of the context size, which is the quadratic growth described in the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-7",
+      "golden_idea": "Value vectors describe potential updates, and attention weights determine how to combine them.",
+      "captured": true,
+      "matched_item_id": "idea-6",
+      "rationale": "Idea-6 states that value vectors say what to add to embeddings and are scaled by attention weights and summed, matching the gold idea."
+    },
+    {
+      "golden_id": "gold-idea-8",
+      "golden_idea": "The value projection can be factored into a lower-dimensional projection and a projection back into the embedding space.",
+      "captured": true,
+      "matched_item_id": "idea-7",
+      "rationale": "Idea-7 states that the value map is factored into value down and value up matrices, which matches the gold idea of a lower-dimensional projection followed by a projection back into embedding space."
+    },
+    {
+      "golden_id": "gold-idea-9",
+      "golden_idea": "Cross-attention connects queries from one sequence to keys and values from another sequence.",
+      "captured": true,
+      "matched_item_id": "idea-8",
+      "rationale": "idea-8 defines cross-attention as the key and query maps acting on two different data sets, which matches the gold idea of queries from one sequence attending to keys from another, though it does not mention values."
+    },
+    {
+      "golden_id": "gold-idea-10",
+      "golden_idea": "Multi-head attention combines parallel heads' contributions and adds the resulting update to the original representation.",
+      "captured": true,
+      "matched_item_id": "idea-9",
+      "rationale": "Idea-9 explains that each head proposes a change to the embedding and that these changes are summed and added to the original embedding, which matches the gold idea."
+    }
+  ]
+}
