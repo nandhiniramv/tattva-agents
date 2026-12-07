@@ -72,7 +72,8 @@ correction bounded rather than giving the agent unrestricted tool use.
 | Guardrail | What it does |
 |---|---|
 | Input scope | English captions only, never translated; out-of-scope videos fail with a stable `ErrorCode`. |
-| Prompt injection | Transcript text, titles and channel names are untrusted. Every generator, judge and reviser prompt fences them in `<untrusted_video_content>` and treats them as data, not instructions. A warn-only scan records instruction-like phrases in `run_metadata.json` (`injection_scan`). |
+| Prompt injection | Transcript text, titles and channel names are untrusted. Every generator, judge and reviser prompt fences them in `<untrusted_video_content>` and treats them as data, not instructions. Text is Unicode-normalized first (NFKC, invisible and bidi characters dropped) so a hidden delimiter or instruction cannot slip through. A warn-only scan records instruction-like phrases in `run_metadata.json` (`injection_scan`); items citing those passages, and the summary, get a `⚠️ Possible prompt injection` tag in the published note (scores are unchanged). `tattva-injection-eval` red-teams the real generator and judge with 7 planted attacks: Sonnet 5.5 obeyed 0/7 and Opus 5.5 rejected the false claim in 7/7 ([results](data/benchmarks/results/injection_eval/injection_eval.md)). |
+| Output sanitizing | Model-written note text is cleaned before Markdown or Google Docs: links outside YouTube, Markdown images, raw HTML and injected headings are removed or escaped; citation links are built in code. |
 | Length and cost | `tattva-run` and `tattva-benchmark` refuse videos over `--max-minutes` (default 120) before any LLM call, and print an upper-bound estimate of calls and tokens. `--force` overrides. |
 | Grounding | Deterministic citation checks, an assertion-level judge from a separate model, one bounded revision, and `⚠️ Needs Verification` callouts for anything still unsupported. |
 | Publish safeguard | Items the judge could not score (e.g. after a `429`) are re-judged unchanged in Pipeline B rather than revised blind; any still unscored are flagged as unverified, the note gets an "Evaluation incomplete" banner, and it is never uploaded to Google Drive. |
@@ -263,6 +264,12 @@ Pilot numbers are not comparable with the benchmark: they used judge effort `low
   video could try to instruct the judge; it is now fenced as data (generator prompt `2.2`,
   judge prompt `2.1`). Runs refuse videos over 120 minutes unless forced, and notes with
   unscored items are flagged, bannered and kept off Google Drive.
+- **Prompt-injection hardening:** fencing alone trusted the model to obey the rule and did not
+  stop an obeyed injection from reaching readers. Untrusted text is now Unicode-normalized,
+  the scan also covers prompt-leak requests, text addressed to an AI, and plants that straddle
+  two passages (still no hits on the 13 benchmark and pilot transcripts), affected items are
+  tagged for review at publish time, published text is sanitized, and `tattva-injection-eval`
+  measures whether the live models resist planted attacks (about 4 calls per case).
 - **Ragas dropped:** Ragas `Faithfulness` duplicates the assertion-level judge without its
   partial-support, hedging or citation checks, and expects question–answer pairs rather than note
   items, so it is not run (`ragas_faithfulness` stays `null`; the `[eval]` adapter remains

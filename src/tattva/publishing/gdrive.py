@@ -21,6 +21,7 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel, Field
 
 from tattva.observability import traceable
+from tattva.publishing.sanitize import clean_inline
 
 DEFAULT_GDRIVE_DOC_MAP = "data/cache/gdrive_docs.json"
 GDRIVE_SCOPES = ["https://www.googleapis.com/auth/drive.file"]
@@ -211,7 +212,7 @@ class GoogleDrivePublisher:
         entry = doc_map.get(video_id, {})
         existing_file_id = entry.get("file_id")
         content_sha256 = hashlib.sha256(markdown_content.encode("utf-8")).hexdigest()
-        doc_title = f"Tattva | {title}"
+        doc_title = f"Tattva | {clean_inline(title, max_chars=150, markdown=False)}"
 
         if existing_file_id and entry.get("content_sha256") == content_sha256:
             return DrivePublishResult(

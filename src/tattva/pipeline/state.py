@@ -26,6 +26,8 @@ class TattvaState(TypedDict, total=False):
     revised_item_ids: list[str]
     final_note: StructuredNote
     published_markdown: str
+    # Items citing passages with instruction-like text (warned in the note, not scored).
+    injection_suspect_ids: list[str]
     gdrive_result: DrivePublishResult | None
 
     # The draft, evidence and evaluation before the single revision, kept so the

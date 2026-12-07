@@ -68,6 +68,7 @@ def write_arm(out_dir: Path, transcript: Transcript, arm: ArmName, state: dict) 
         "failed_items_count": ev.failed_items_count,
         "passed_gate": ev.passed_gate,
         "passed_strict_gate": ev.passed_strict_gate,
+        "injection_suspect_ids": state.get("injection_suspect_ids", []),
     }
     if arm == "pipeline_b":
         record["revision_count"] = state.get("revision_count", 0)
