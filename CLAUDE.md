@@ -63,6 +63,8 @@ CLIs (see `pyproject.toml`): `tattva-gateway`, `tattva-indexer`, `tattva-notes`,
   flagged and incomplete notes never go to Google Drive. New LLM prompts must use `fence()` and
   `UNTRUSTED_CONTENT_RULE`; new publishers must pass model text through
   `publishing/sanitize.py`. Injection-scan hits only warn (publish-time tag), never change scores.
+  MCP tools that return video text must add `content_trust` and stay read-only; `refresh` is
+  off unless `TATTVA_MCP_ALLOW_REFRESH=1`.
 
 ## Conventions
 
