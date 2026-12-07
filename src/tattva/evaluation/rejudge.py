@@ -110,19 +110,29 @@ def find_note_files(paths: Sequence[Path], arms: Sequence[str]) -> list[Path]:
     return sorted(dict.fromkeys(found))
 
 
+def _transcript_video_id(path: Path) -> str | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("video_id")
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
 def find_transcript(
     video_id: str, note_path: Path, transcript_dirs: Sequence[Path]
 ) -> Path | None:
-    """Look in ``--transcripts-dir`` first, then for ``transcript.json`` above the run."""
-    for d in transcript_dirs:
-        for name in (f"{video_id}.json", "transcript.json"):
+    """Look in ``--transcripts-dir`` first, then above the run.
+
+    A generically named ``transcript.json`` is used only if it is this video's transcript, so
+    several ``--transcripts-dir`` folders (one per pilot) can be given at once.
+    """
+    places = [(d, ("transcript.json",)) for d in transcript_dirs]
+    places += [(p, ("transcript.json",)) for p in list(note_path.parents)[:4]]
+    for d, generic in places:
+        for name in (f"{video_id}.json", f"{video_id}.transcript.json", *generic):
             cand = d / name
-            if cand.is_file():
-                return cand
-    for parent in list(note_path.parents)[:4]:
-        for name in (f"{video_id}.json", "transcript.json", f"{video_id}.transcript.json"):
-            cand = parent / name
-            if cand.is_file():
+            if cand.is_file() and (
+                name.startswith(video_id) or _transcript_video_id(cand) == video_id
+            ):
                 return cand
     return None
 

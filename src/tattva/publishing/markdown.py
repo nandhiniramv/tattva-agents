@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from tattva.evaluation.assertion_metrics import compute_assertion_metrics
-from tattva.evaluation.models import EvaluationReport
+from tattva.evaluation.models import EvaluationReport, gate_status
 from tattva.gateway.models import format_timestamp
 from tattva.notes.models import Citation, StructuredNote
 
@@ -37,7 +37,10 @@ class MarkdownPublisher:
             ),
         ]
         if evaluation is not None:
-            gate = "PASS" if evaluation.passed_gate else "FLAGGED"
+            gate = "PASS" if gate_status(evaluation).passed else "FLAGGED"
+            if gate == "PASS" and evaluation.failing_item_ids:
+                n = len(evaluation.failing_item_ids)
+                gate = f"PASS, {n} item{'s' if n > 1 else ''} to verify"
             unsupported = compute_assertion_metrics(evaluation.items).unsupported_assertion_rate
             lines.append(
                 f"**Quality Gate:** `{gate}` | "

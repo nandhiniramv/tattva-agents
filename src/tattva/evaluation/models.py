@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Literal, NamedTuple
 
 from pydantic import BaseModel, Field
 
@@ -111,6 +111,9 @@ class EvaluationThresholds(BaseModel):
     min_groundedness: float = Field(default=0.95, ge=0.0, le=1.0)
     min_attribution_accuracy: float = Field(default=0.95, ge=0.0, le=1.0)
     max_unsupported_claim_rate: float = Field(default=0.05, ge=0.0, le=1.0)
+    # Items still failing after the one revision are flagged for the reader; a note with at
+    # most this many still passes. The strict gate (every item passes) is reported alongside.
+    max_failing_items: int = Field(default=1, ge=0)
 
 
 class EvaluationReport(BaseModel):
@@ -144,7 +147,12 @@ class EvaluationReport(BaseModel):
     # Idea/claim assertions backed by their own cited passages (partial-credit citations).
     assertion_citation_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
     ragas_faithfulness: float | None = Field(default=None, ge=0.0, le=1.0)
+    # The quality gate: the three targets above and at most ``max_failing_items`` items
+    # still failing. Files saved before that rule have the strict gate here and no
+    # ``passed_strict_gate``; use :func:`gate_status` to read either kind of file.
     passed_gate: bool
+    # Every item passes (the original gate).
+    passed_strict_gate: bool | None = None
     failing_item_ids: list[str] = Field(default_factory=list)
     expected_items: int = Field(default=0, ge=0)
     scored_items_count: int = Field(default=0, ge=0)
@@ -153,3 +161,25 @@ class EvaluationReport(BaseModel):
     evaluation_incomplete: bool = False
     max_workers: int = Field(default=1, ge=1)
     evaluated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class GateStatus(NamedTuple):
+    passed: bool  # targets met, at most ``max_failing_items`` items still failing
+    strict: bool  # targets met, every item passes
+
+
+def gate_status(
+    report: EvaluationReport, thresholds: EvaluationThresholds | None = None
+) -> GateStatus:
+    """Both quality gates, recomputed from a report's stored rates (old files included)."""
+    t = thresholds or EvaluationThresholds()
+    targets = (
+        report.groundedness >= t.min_groundedness
+        and report.attribution_accuracy >= t.min_attribution_accuracy
+        and report.unsupported_claim_rate <= t.max_unsupported_claim_rate
+        and not report.evaluation_incomplete
+    )
+    failing = len(report.failing_item_ids)
+    return GateStatus(
+        passed=targets and failing <= t.max_failing_items, strict=targets and failing == 0
+    )

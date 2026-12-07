@@ -8,7 +8,9 @@ Enforces the design's strict one-retry limit:
 
 In ``revise``, items whose only failure is an incomplete citation get the judge's supporting
 passage added to their citations (``citation_repair``) instead of being rewritten; every
-other failing item goes to the LLM reviser. Both kinds are re-judged.
+other failing item goes to the LLM reviser. Both kinds are re-judged. After that re-judge,
+``keep_better`` puts back any item whose rewrite scored a worse verdict than the original
+(``revision_guard``), so the single revision never makes an item worse.
 """
 
 from __future__ import annotations
@@ -34,6 +36,7 @@ from tattva.notes.prompts import PROMPT_VERSION
 from tattva.observability import build_run_config
 from tattva.pipeline.citation_repair import repair_citations
 from tattva.pipeline.reviser import NoteReviser
+from tattva.pipeline.revision_guard import keep_better_versions
 from tattva.pipeline.state import TattvaState
 from tattva.publishing.gdrive import DrivePublishResult, GoogleDrivePublisher
 from tattva.publishing.markdown import MarkdownPublisher
@@ -140,6 +143,21 @@ def flag_uncertain_items(
     )
 
 
+def route_after_evaluation(
+    evaluation: EvaluationReport, revision_count: int, max_revisions: int = 1
+) -> Literal["publish", "revise", "flag_uncertain"]:
+    """Where Pipeline B goes after an evaluation.
+
+    Any failing item gets the one revision, even when the note already passes the gate
+    (which allows one failing item); whatever still fails after it is flagged for the reader.
+    """
+    if evaluation.passed_gate and not evaluation.failing_item_ids:
+        return "publish"
+    if revision_count < max_revisions:
+        return "revise"
+    return "flag_uncertain"
+
+
 def build_tattva_graph(
     *,
     generator: NotesGenerator,
@@ -153,6 +171,7 @@ def build_tattva_graph(
     passages: list[Passage] | None = None,
     max_revisions: int = 1,
     citation_repair: bool = True,
+    revision_guard: bool = True,
 ):
     """Build and compile the LangGraph state machine for Pipeline B."""
     if max_revisions < 0 or max_revisions > 1:
@@ -249,10 +268,49 @@ def build_tattva_graph(
             audit.append(f"rejudge_unscored:{','.join(unscored_ids)}")
         return {
             "draft": revised,
+            "pre_revision_draft": state["draft"],
+            "pre_revision_evidence": state["evidence"],
+            "pre_revision_evaluation": prev_eval,
             "revision_count": 1,  # operator.add reducer increments total
             # Items to re-judge next: revised, citation-repaired and unscored ones.
             "revised_item_ids": revise_ids + repaired_ids + unscored_ids,
             "audit_log": audit,
+        }
+
+    def keep_better_node(state: TattvaState) -> dict:
+        revised_ids = state.get("revised_item_ids") or []
+        before = state.get("pre_revision_evaluation")
+        if not revision_guard or before is None or not revised_ids:
+            return {"audit_log": []}
+        note, evidence, merged, restored = keep_better_versions(
+            note_before=state["pre_revision_draft"],
+            note_after=state["draft"],
+            evidence_before=state["pre_revision_evidence"],
+            evidence_after=state["evidence"],
+            eval_before=before,
+            eval_after=state["evaluation"],
+            revised_ids=revised_ids,
+        )
+        if not restored:
+            return {"audit_log": []}
+        # Rebuild the totals from the merged per-item results; every item carries forward,
+        # so this makes no judge calls.
+        report = evaluator.evaluate(
+            note,
+            evidence,
+            video_passages=_resolve_passages(state["video_id"]),
+            video_duration_seconds=state.get("duration_seconds"),
+            previous_evaluation=merged,
+            only_item_ids=set(),
+        )
+        return {
+            "draft": note,
+            "evidence": evidence,
+            "evaluation": report,
+            "audit_log": [
+                f"keep_original:{','.join(restored)}",
+                f"evaluate:groundedness={report.groundedness:.3f}",
+            ],
         }
 
     def flag_uncertain_node(state: TattvaState) -> dict:
@@ -293,17 +351,15 @@ def build_tattva_graph(
         }
 
     def quality_gate(state: TattvaState) -> Literal["publish", "revise", "flag_uncertain"]:
-        evaluation = state["evaluation"]
-        if evaluation.passed_gate:
-            return "publish"
-        if state.get("revision_count", 0) < max_revisions:
-            return "revise"
-        return "flag_uncertain"
+        return route_after_evaluation(
+            state["evaluation"], state.get("revision_count", 0), max_revisions
+        )
 
     graph = StateGraph(TattvaState)
     graph.add_node("generate", generate_node)
     graph.add_node("retrieve", retrieve_node)
     graph.add_node("evaluate", evaluate_node)
+    graph.add_node("keep_better", keep_better_node)
     graph.add_node("revise", revise_node)
     graph.add_node("flag_uncertain", flag_uncertain_node)
     graph.add_node("publish", publish_node)
@@ -311,8 +367,9 @@ def build_tattva_graph(
     graph.add_edge(START, "generate")
     graph.add_edge("generate", "retrieve")
     graph.add_edge("retrieve", "evaluate")
+    graph.add_edge("evaluate", "keep_better")
     graph.add_conditional_edges(
-        "evaluate",
+        "keep_better",
         quality_gate,
         {
             "publish": "publish",
@@ -341,6 +398,7 @@ class TattvaPipeline:
         gdrive_publisher: GoogleDrivePublisher | None = None,
         checkpointer: Any | None = None,
         citation_repair: bool = True,
+        revision_guard: bool = True,
     ):
         self.generator = generator
         self.retriever = retriever
@@ -350,6 +408,7 @@ class TattvaPipeline:
         self.gdrive_publisher = gdrive_publisher
         self.checkpointer = checkpointer
         self.citation_repair = citation_repair
+        self.revision_guard = revision_guard
 
     def run_baseline_a(
         self,
@@ -410,6 +469,7 @@ class TattvaPipeline:
             transcript=transcript,
             passages=resolved_passages,
             citation_repair=self.citation_repair,
+            revision_guard=self.revision_guard,
         )
         resolved_thread = thread_id or build_thread_id(
             video_id=transcript.video_id,
@@ -439,6 +499,6 @@ class TattvaPipeline:
             prompt_version=PROMPT_VERSION,
             judge_prompt_version=JUDGE_PROMPT_VERSION,
             thread_id=resolved_thread,
-            recursion_limit=10,
+            recursion_limit=12,  # longest path is 10 nodes (one revision)
         )
         return graph.invoke(initial_state, config=config)

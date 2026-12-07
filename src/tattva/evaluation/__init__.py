@@ -17,8 +17,10 @@ from tattva.evaluation.models import (
     EvaluationThresholds,
     EvidenceBundle,
     EvidenceItem,
+    GateStatus,
     ItemEvaluation,
     JudgeItemPayload,
+    gate_status,
 )
 from tattva.evaluation.ragas_eval import compute_ragas_faithfulness
 from tattva.evaluation.retriever import EvidenceRetriever, EvidenceStore
@@ -29,6 +31,7 @@ __all__ = [
     "EvaluationThresholds",
     "EvidenceBundle",
     "EvidenceItem",
+    "GateStatus",
     "EvidenceRetriever",
     "EvidenceStore",
     "GoldenClaim",
@@ -44,5 +47,6 @@ __all__ = [
     "build_annotation_template",
     "check_citation",
     "compute_ragas_faithfulness",
+    "gate_status",
     "generate_annotation_templates",
 ]

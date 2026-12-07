@@ -739,13 +739,14 @@ class NotesEvaluator:
         assertion_metrics = compute_assertion_metrics(item_evals)
 
         failing_item_ids = [it.item_id for it in item_evals if it.needs_revision]
-        passed_gate = (
+        targets_met = (
             groundedness >= self.thresholds.min_groundedness
             and attribution_accuracy >= self.thresholds.min_attribution_accuracy
             and unsupported_claim_rate <= self.thresholds.max_unsupported_claim_rate
-            and not failing_item_ids
             and not evaluation_incomplete
         )
+        passed_gate = targets_met and len(failing_item_ids) <= self.thresholds.max_failing_items
+        passed_strict_gate = targets_met and not failing_item_ids
 
         return EvaluationReport(
             video_id=note.video_id,
@@ -779,6 +780,7 @@ class NotesEvaluator:
             assertion_citation_accuracy=assertion_metrics.assertion_citation_accuracy,
             ragas_faithfulness=ragas_overall,
             passed_gate=passed_gate,
+            passed_strict_gate=passed_strict_gate,
             failing_item_ids=failing_item_ids,
             expected_items=total_items,
             scored_items_count=scored_items_count,
