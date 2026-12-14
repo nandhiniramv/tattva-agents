@@ -3,6 +3,9 @@
 - `transcripts/`: the 10 frozen English YouTube transcripts (`Transcript` JSON).
 - `annotations/`: human golden key ideas (`VideoAnnotation` JSON), one per video.
 
+Transcripts belong to the video creators. They are kept only to make the benchmark
+reproducible; see [DISCLAIMER.md](../../DISCLAIMER.md) for credits and removal requests.
+
 ## How to annotate (`annotations/<video_id>.json`)
 
 Annotate **before** reading any model output, so the gold set isn't biased by it.

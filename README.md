@@ -10,6 +10,13 @@ checks every statement against the source transcript before publishing.
 
 All seven components and the YouTube MCP server are implemented and covered by offline tests.
 
+> **Disclaimer:** Tattva is a non-commercial capstone project for learning agentic AI, not a
+> paid product. All YouTube videos and their transcripts belong to their creators and rights
+> holders. Tattva makes local study notes that link back to the original videos. The few
+> transcripts saved in `data/` are there only so the benchmark can be reproduced, and will be
+> removed if a rights holder asks (open an issue). Not affiliated with YouTube, Google or any
+> creator. See [DISCLAIMER.md](DISCLAIMER.md) for credits and details.
+
 ## Setup
 
 ```bash
