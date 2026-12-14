@@ -18,12 +18,14 @@ hosted for the public to use.
 - The notes summarise and point to the source; they are not a substitute for watching it.
   Please watch, like and subscribe to the original creators.
 
-## Why some transcripts are in this repository
+## Transcripts are not stored here
 
-A small set of caption transcripts (10 benchmark videos and 3 pilot videos, listed below) is
-saved under `data/` **only so that the research results are reproducible**: the benchmark
-compares two pipelines on the exact same text. They are kept for evaluation, are not published
-as content in their own right, and every file records the original video URL.
+This repository does **not** contain the transcripts of the videos below. It keeps only
+`data/transcripts.manifest.json`: each video's ID, link and a fingerprint (`content_sha256`) of
+the caption version the benchmark used. Anyone reproducing the results fetches the captions to
+their own machine with `tattva-fetch-transcripts`, which checks them against that fingerprint.
+The saved results hold only the AI-written notes and the judge's verdicts on them, each note
+linked to its moment in the original video.
 
 ## Videos used
 
@@ -47,9 +49,9 @@ Watch any of them at `https://www.youtube.com/watch?v=<Video ID>`.
 
 ## Removal on request
 
-If you are a creator or rights holder and would like your material removed from this
-repository, please open an issue on this repository. It will be removed promptly, with no
-questions asked.
+If you are a creator or rights holder and would like your video, or the notes and excerpts
+from it, removed from this repository, please open an issue. It will be removed promptly, with
+no questions asked.
 
 ## No affiliation or endorsement
 

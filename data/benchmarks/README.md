@@ -1,10 +1,11 @@
 # Tattva benchmark & golden annotations
 
-- `transcripts/`: the 10 frozen English YouTube transcripts (`Transcript` JSON).
+- `transcripts/`: the 10 frozen English YouTube transcripts (`Transcript` JSON). They belong to
+  the video creators and are **not in the repository**; restore them locally with
+  `.venv/bin/tattva-fetch-transcripts` (see [DISCLAIMER.md](../../DISCLAIMER.md)). It checks each
+  against the `content_sha256` in [`../transcripts.manifest.json`](../transcripts.manifest.json)
+  and flags any video whose captions changed, where results may not reproduce exactly.
 - `annotations/`: human golden key ideas (`VideoAnnotation` JSON), one per video.
-
-Transcripts belong to the video creators. They are kept only to make the benchmark
-reproducible; see [DISCLAIMER.md](../../DISCLAIMER.md) for credits and removal requests.
 
 ## How to annotate (`annotations/<video_id>.json`)
 
